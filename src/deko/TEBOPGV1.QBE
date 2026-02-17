@@ -1,0 +1,19 @@
+Query
+ANSWER: :ARBEIT:tebopgv1.DB
+
+F:\PDOXDATA\UMSARCH.DB | LGNr     | VKDatum | KundenNr | BelegNr | 
+                       | Check 74 | Check   | Check    | Check   | 
+
+F:\PDOXDATA\UMSARCH.DB | ArtikelNr          | Pos    | Menge  | VkPreis | 
+                       | Check _Verbindung1 | Check  | Check  | Check   | 
+
+F:\PDOXDATA\UMSARCH.DB | Kennz  | UBNetto | EKB    | UBNutzen | UKNetto | 
+                       | Check  | Check   | Check  | Check    | Check   | 
+
+F:\PDOXDATA\UMSARCH.DB | EKK    | UKNutzen | 
+                       | Check  | Check    | 
+
+TEBOPG.DB | ArtikelNr    | EK             | 
+          | _Verbindung1 | Check als PGEK | 
+
+EndQuery

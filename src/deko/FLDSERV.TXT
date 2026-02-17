@@ -1,0 +1,1348 @@
+:SERVER:
+AENDDATUM
+   artloe.db
+   dekoart.db
+   nobeweg.db
+
+AENDERUNG
+   artprüf.db
+
+ANGELEGT
+   dekokun.db
+
+ANSPRECHPARTNER1
+   dekolif.db
+
+ANSPRECHPARTNER2
+   dekolif.db
+
+ARTIKELBEZEICHNUNG
+   artloe.db
+   dekoart.db
+   nobeweg.db
+   teppich.db
+
+ARTIKELNR
+   artloe.db
+   bestand.db
+   bewegung.db
+   dekoart.db
+   haigvkni.db
+   löschung.db
+   nobeweg.db
+   teppich.db
+   umsar97.db
+   umsarch.db
+   umsatzni.db
+   umsatznj.db
+
+ARTNR
+   artprüf.db
+   baarchp.db
+   ekfposi.db
+   erfeipni.db
+   erfeipnj.db
+
+BANR
+   baarchk.db
+   baarchp.db
+   belegnr.db
+
+BEGRÜNDUNG
+   baarchk.db
+
+BELEGNR
+   haigvkni.db
+   umsar97.db
+   umsarch.db
+   umsatzni.db
+   umsatznj.db
+
+BEST10
+   bestand.db
+
+BEST11
+   bestand.db
+
+BEST50
+   bestand.db
+
+BEST52
+   bestand.db
+
+BEST54
+   bestand.db
+
+BEST56
+   bestand.db
+
+BEST60
+   bestand.db
+
+BEST61
+   bestand.db
+
+BEST63
+   bestand.db
+
+BEST70
+   bestand.db
+
+BEST72
+   bestand.db
+
+BEST73
+   bestand.db
+
+BEST74
+   bestand.db
+
+BEST79
+   bestand.db
+
+BEST85
+   bestand.db
+
+BEST86
+   bestand.db
+
+BEST87
+   bestand.db
+
+BEST99
+   bestand.db
+
+BEZEICHNUNG
+   dekohwg.db
+   dekohwga.db
+   dekouwg.db
+   dekovorz.db
+
+BONUS
+   bonus95.db
+
+BRUTTO
+   ekfrech.db
+
+BRUTTODM
+   baarchk.db
+   erfeirni.db
+   erfeirnj.db
+   fibar97.db
+   fibarch.db
+   fibarni.db
+   fibarnj.db
+
+BUCHDAT
+   baarchk.db
+   ekfrech.db
+   erfeirni.db
+   erfeirnj.db
+
+DATUM
+   artprüf.db
+   dekoprot.db
+
+DATUMAB
+   artloe.db
+   dekoart.db
+   nobeweg.db
+
+DEBITOR
+   umsatzni.db
+   umsatznj.db
+
+DSKDATUM
+   artloe.db
+   dekoart.db
+   nobeweg.db
+
+DSKKZ
+   ekfrech.db
+   erfeirni.db
+   erfeirnj.db
+
+EAN1
+   artloe.db
+   dekoart.db
+   nobeweg.db
+
+EAN2
+   artloe.db
+   dekoart.db
+   nobeweg.db
+
+EIGENSCHAFT
+   teppich.db
+
+EINGKTO
+   baarchk.db
+   erfeirni.db
+   erfeirnj.db
+
+EINLDATUM
+   artloe.db
+   dekoart.db
+   nobeweg.db
+
+EKB
+   haigvkni.db
+   umsar97.db
+   umsarch.db
+   umsatzni.db
+   umsatznj.db
+
+EKDAT
+   artloe.db
+   dekoart.db
+
+EKK
+   haigvkni.db
+   umsar97.db
+   umsarch.db
+   umsatzni.db
+   umsatznj.db
+
+EKPREIS
+   artloe.db
+   dekoart.db
+   nobeweg.db
+   teppich.db
+
+EKPREIS
+   baarchp.db
+   ekfposi.db
+   erfeipni.db
+   erfeipnj.db
+
+ERLÖSKTO
+   fibar97.db
+   fibarch.db
+   fibarni.db
+   fibarnj.db
+
+FAKTOR
+   umsatzni.db
+   umsatznj.db
+
+FIL
+   bonus195.db
+   dekokun.db
+   ekfrech.db
+
+FILBONUS
+   bonus195.db
+
+FILIALE
+   baarchk.db
+   baarchp.db
+   dekofil.db
+   fibar97.db
+   fibarch.db
+   fibarni.db
+   fibarnj.db
+   ibakund.db
+   invw9596.db
+   invwe.db
+   invwe1.db
+   invwe95.db
+   prüfwe.db
+   wejahr.db
+
+FILUMSATZ
+   bonus195.db
+
+FIRMA
+   baarchk.db
+   ekfrech.db
+   erfeirni.db
+   erfeirnj.db
+   fibar97.db
+   fibarch.db
+   fibarni.db
+   fibarnj.db
+
+FMAX
+   artloe.db
+   dekoart.db
+   nobeweg.db
+
+FMIN
+   artloe.db
+   dekoart.db
+   nobeweg.db
+
+FORMULAR
+   dekoctrl.db
+
+GEAENDERT
+   dekokun.db
+
+GEBINDE
+   artloe.db
+   dekoart.db
+   nobeweg.db
+
+GESBNETTO
+   01_1996.db
+   01_1997.db
+   02_1996.db
+   03_1996.db
+   04_1996.db
+   05_1996.db
+   06_1996.db
+   07_1996.db
+   08_1996.db
+   09_1996.db
+   10_1996.db
+   11_1996.db
+   12_1996.db
+   jahr96.db
+
+GESBNUTZEN
+   01_1996.db
+   01_1997.db
+   02_1996.db
+   03_1996.db
+   04_1996.db
+   05_1996.db
+   06_1996.db
+   07_1996.db
+   08_1996.db
+   09_1996.db
+   10_1996.db
+   11_1996.db
+   12_1996.db
+   jahr96.db
+
+GESEKB
+   01_1996.db
+   01_1997.db
+   02_1996.db
+   03_1996.db
+   04_1996.db
+   05_1996.db
+   06_1996.db
+   07_1996.db
+   08_1996.db
+   09_1996.db
+   10_1996.db
+   11_1996.db
+   12_1996.db
+   jahr96.db
+
+GESEKK
+   01_1996.db
+   01_1997.db
+   02_1996.db
+   03_1996.db
+   04_1996.db
+   05_1996.db
+   06_1996.db
+   07_1996.db
+   08_1996.db
+   09_1996.db
+   10_1996.db
+   11_1996.db
+   12_1996.db
+   jahr96.db
+
+GESKNETTO
+   01_1996.db
+   01_1997.db
+   02_1996.db
+   03_1996.db
+   04_1996.db
+   05_1996.db
+   06_1996.db
+   07_1996.db
+   08_1996.db
+   09_1996.db
+   10_1996.db
+   11_1996.db
+   12_1996.db
+   jahr96.db
+
+GESKNUTZEN
+   01_1996.db
+   01_1997.db
+   02_1996.db
+   03_1996.db
+   04_1996.db
+   05_1996.db
+   06_1996.db
+   07_1996.db
+   08_1996.db
+   09_1996.db
+   10_1996.db
+   11_1996.db
+   12_1996.db
+   jahr96.db
+
+GESRAB
+   01_1996.db
+   01_1997.db
+   02_1996.db
+   03_1996.db
+   04_1996.db
+   05_1996.db
+   06_1996.db
+   07_1996.db
+   08_1996.db
+   09_1996.db
+   10_1996.db
+   11_1996.db
+   12_1996.db
+   jahr96.db
+
+GESRABB
+   01_1997.db
+
+GESRABK
+   01_1997.db
+
+GESUMSATZ
+   bonus95.db
+
+GEWICHT
+   artloe.db
+   dekoart.db
+   nobeweg.db
+
+GGVS
+   artloe.db
+   dekoart.db
+   nobeweg.db
+
+HWG
+   dekohwg.db
+   dekohwga.db
+   dekouwg.db
+   haigvkni.db
+   umsar97.db
+   umsarch.db
+
+JJJJ
+   01_1996.db
+   01_1997.db
+   02_1996.db
+   03_1996.db
+   04_1996.db
+   05_1996.db
+   06_1996.db
+   07_1996.db
+   08_1996.db
+   09_1996.db
+   10_1996.db
+   11_1996.db
+   12_1996.db
+   baarchk.db
+   baarchp.db
+   bonus195.db
+   bonus95.db
+   ekfposi.db
+   ekfrech.db
+   erfeipni.db
+   erfeipnj.db
+   erfeirni.db
+   erfeirnj.db
+   fibar97.db
+   fibarch.db
+   fibarni.db
+   fibarnj.db
+   haigvkni.db
+   jahr96.db
+   umsar97.db
+   umsarch.db
+   umsatzni.db
+   umsatznj.db
+
+KASSE
+   haigvkni.db
+   umsar97.db
+   umsarch.db
+   umsatzni.db
+   umsatznj.db
+
+KASSNR
+   dekofil.db
+   umsatzni.db
+   umsatznj.db
+
+KD_NR.
+   liefsta1.db
+
+KENNZ
+   haigvkni.db
+   umsar97.db
+   umsarch.db
+   umsatzni.db
+   umsatznj.db
+
+KONDIT
+   dekokon.db
+
+KONST
+   umsatzni.db
+   umsatznj.db
+
+KOSTEL
+   ekfrech.db
+
+KOSTELLE
+   dekofil.db
+
+KOSTSTELLE
+   baarchk.db
+   erfeirni.db
+   erfeirnj.db
+   fibar97.db
+   fibarch.db
+   fibarni.db
+   fibarnj.db
+
+KUNDENNR
+   fibar97.db
+   fibarch.db
+   fibarni.db
+   fibarnj.db
+   haigvkni.db
+   ibakund.db
+   umsar97.db
+   umsarch.db
+   umsatzni.db
+   umsatznj.db
+
+KUNDNR
+   dekokun.db
+
+KURZEL
+   umsatzni.db
+   umsatznj.db
+
+KZ
+   dekoart.db
+   dekoctrl.db
+   nobeweg.db
+
+LAND
+   baarchk.db
+   dekolif.db
+   ekfrech.db
+   erfeirni.db
+   erfeirnj.db
+   liefsta1.db
+
+LGNR
+   01_1996.db
+   01_1997.db
+   02_1996.db
+   03_1996.db
+   04_1996.db
+   05_1996.db
+   06_1996.db
+   07_1996.db
+   08_1996.db
+   09_1996.db
+   10_1996.db
+   11_1996.db
+   12_1996.db
+   haigvkni.db
+   jahr96.db
+   umsar97.db
+   umsarch.db
+   umsatzni.db
+   umsatznj.db
+   vk96.db
+
+LIEFARTNR
+   artloe.db
+   dekoart.db
+   nobeweg.db
+
+LIEFERANT
+   artloe.db
+   baarchk.db
+   baarchp.db
+   bonus195.db
+   bonus95.db
+   dekoart.db
+   ekfposi.db
+   erfeipni.db
+   erfeipnj.db
+   erfeirni.db
+   erfeirnj.db
+   haigvkni.db
+   lief.db
+   nobeweg.db
+   umsar97.db
+   umsarch.db
+
+LIEFERANTNR
+   teppich.db
+   teppvert.db
+
+LIEFNR
+   dekolif.db
+
+LIEF_NR.
+   liefsta1.db
+
+LIFNR
+   ekfrech.db
+
+LIKDNR
+   dekolif.db
+
+LISTDIFF
+   haigvkni.db
+   umsar97.db
+   umsarch.db
+   umsatzni.db
+   umsatznj.db
+
+LISTFIX
+   artloe.db
+   dekoart.db
+   nobeweg.db
+
+LISTVAR
+   artloe.db
+   dekoart.db
+   nobeweg.db
+
+LOEDATUM
+   artloe.db
+
+LSP
+   dekokun.db
+
+MA
+   artloe.db
+   artprüf.db
+   baarchk.db
+   dekoma.db
+   ekfrech.db
+   erfeirni.db
+   erfeirnj.db
+
+MAHN
+   dekokun.db
+
+MARKTNAME
+   dekofil.db
+
+MARKTNR
+   erfeirni.db
+   erfeirnj.db
+
+MARKTNR
+   ek96.db
+   ekfposi.db
+   erfeipni.db
+   erfeipnj.db
+
+MAßE
+   teppich.db
+
+MATCH
+   dekokun.db
+
+MC
+   dekolif.db
+   liefsta1.db
+
+MEDIFF
+   bestand.db
+
+MENGE
+   baarchp.db
+   haigvkni.db
+   umsar97.db
+   umsarch.db
+   umsatzni.db
+   umsatznj.db
+
+MKTNR
+   bestand.db
+
+MM
+   01_1996.db
+   01_1997.db
+   02_1996.db
+   03_1996.db
+   04_1996.db
+   05_1996.db
+   06_1996.db
+   07_1996.db
+   08_1996.db
+   09_1996.db
+   10_1996.db
+   11_1996.db
+   12_1996.db
+   baarchk.db
+   baarchp.db
+   ekfposi.db
+   ekfrech.db
+   erfeipni.db
+   erfeipnj.db
+   erfeirni.db
+   erfeirnj.db
+   fibar97.db
+   fibarch.db
+   fibarni.db
+   fibarnj.db
+   haigvkni.db
+   jahr96.db
+   umsar97.db
+   umsarch.db
+   umsatzni.db
+   umsatznj.db
+
+MON10
+   bestand.db
+
+MON11
+   bestand.db
+
+MON50
+   bestand.db
+
+MON52
+   bestand.db
+
+MON54
+   bestand.db
+
+MON56
+   bestand.db
+
+MON60
+   bestand.db
+
+MON61
+   bestand.db
+
+MON63
+   bestand.db
+
+MON70
+   bestand.db
+
+MON72
+   bestand.db
+
+MON73
+   bestand.db
+
+MON74
+   bestand.db
+
+MON79
+   bestand.db
+
+MON85
+   bestand.db
+
+MON86
+   bestand.db
+
+MON87
+   bestand.db
+
+MON99
+   bestand.db
+
+MPROZ
+   ekfrech.db
+
+MWST
+   artloe.db
+   dekoart.db
+   ekfrech.db
+   nobeweg.db
+
+MWST%
+   fibar97.db
+   fibarch.db
+   fibarni.db
+   fibarnj.db
+
+MWSTDM
+   baarchk.db
+   erfeirni.db
+   erfeirnj.db
+
+MWSTDM
+   fibar97.db
+   fibarch.db
+   fibarni.db
+   fibarnj.db
+
+MWSTP
+   baarchk.db
+   erfeirni.db
+   erfeirnj.db
+
+NAME
+   dekoma.db
+
+NAME1
+   adress.db
+   adress2.db
+   dekokun.db
+   dekolif.db
+   liefsta1.db
+
+NAME2
+   adress.db
+   dekokun.db
+   dekolif.db
+   liefsta1.db
+
+NAME3
+   dekokun.db
+
+NETTO
+   ekfrech.db
+
+NETTODM
+   baarchk.db
+   erfeirni.db
+   erfeirnj.db
+   fibar97.db
+   fibarch.db
+   fibarni.db
+   fibarnj.db
+
+NETTO_TAGE
+   liefsta1.db
+
+OBJEKT
+   dekoctrl.db
+   dekoprot.db
+
+ORT
+   adress.db
+   adress2.db
+   dekokun.db
+   dekolif.db
+   liefsta1.db
+
+PLZ
+   dekokun.db
+
+PLZ
+   adress.db
+
+PLZPOSTF
+   dekolif.db
+
+PLZSTRASSE
+   adress2.db
+   dekolif.db
+
+PLZ_POSTFACH
+   liefsta1.db
+
+PLZ_STRAßE
+   liefsta1.db
+
+POS
+   baarchp.db
+   ekfposi.db
+   ekfrech.db
+   fibar97.db
+   fibarch.db
+   fibarni.db
+   fibarnj.db
+   haigvkni.db
+   teppich.db
+   umsar97.db
+   umsarch.db
+
+POSITION
+   erfeipni.db
+   erfeipnj.db
+
+POSMEN
+   ekfposi.db
+   erfeipni.db
+   erfeipnj.db
+
+POSTFACH
+   dekolif.db
+   liefsta1.db
+
+POSWERT
+   ekfposi.db
+   erfeipni.db
+   erfeipnj.db
+
+POSWERT
+   baarchp.db
+
+PREH
+   artloe.db
+   dekoart.db
+   nobeweg.db
+
+PWORT
+   dekoma.db
+
+RA
+   ekfrech.db
+
+RABATT
+   dekokun.db
+   haigvkni.db
+   umsar97.db
+   umsarch.db
+   umsatzni.db
+   umsatznj.db
+
+RABB
+   umsatzni.db
+   umsatznj.db
+
+RABK
+   umsatzni.db
+   umsatznj.db
+
+RECHDAT
+   ekfposi.db
+   ekfrech.db
+   erfeipni.db
+   erfeipnj.db
+   erfeirni.db
+   erfeirnj.db
+   fibar97.db
+   fibarch.db
+   fibarni.db
+   fibarnj.db
+
+RECHNART
+   baarchk.db
+   erfeirni.db
+   erfeirnj.db
+   fibar97.db
+   fibarch.db
+   fibarni.db
+   fibarnj.db
+
+RECHNNR
+   ekfposi.db
+   erfeipni.db
+   erfeipnj.db
+
+RECHNR
+   belegnr.db
+   ekfrech.db
+   erfeirni.db
+   erfeirnj.db
+   fibar97.db
+   fibarch.db
+   fibarni.db
+   fibarnj.db
+
+REKLADAT
+   baarchk.db
+   baarchp.db
+
+RGDATUM
+   baarchk.db
+   baarchp.db
+
+RGNR
+   baarchk.db
+   baarchp.db
+
+SKONTO%
+   liefsta1.db
+
+SKONTO_TAGE
+   liefsta1.db
+
+STRASSE
+   adress.db
+   dekokun.db
+
+STRAßE
+   dekokun.db
+
+SUMME VON EKB
+   haigvkni.db
+   vk96.db
+
+SUMME VON EKK
+   haigvkni.db
+   vk96.db
+
+SUMME VON POSWERT
+   ek96.db
+
+SUMME VON WW10
+   best96.db
+
+SUMME VON WW11
+   best96.db
+
+SUMME VON WW50
+   best96.db
+
+SUMME VON WW56
+   best96.db
+
+SUMME VON WW60
+   best96.db
+
+SUMME VON WW61
+   best96.db
+
+SUMME VON WW63
+   best96.db
+
+SUMME VON WW70
+   best96.db
+
+SUMME VON WW72
+   best96.db
+
+SUMME VON WW73
+   best96.db
+
+SUMME VON WW74
+   best96.db
+
+SUMME VON WW79
+   best96.db
+
+SUMME VON WW85
+   best96.db
+
+SUMME VON WW86
+   best96.db
+
+SUMME VON WW87
+   best96.db
+
+TEL
+   dekoma.db
+
+TELEFAXNR
+   dekolif.db
+
+TELEFONNR1
+   dekolif.db
+
+TELEFONNR2
+   dekolif.db
+
+UBNETTO
+   haigvkni.db
+   umsar97.db
+   umsarch.db
+   umsatzni.db
+   umsatznj.db
+
+UBNUTZEN
+   haigvkni.db
+   umsar97.db
+   umsarch.db
+   umsatzni.db
+   umsatznj.db
+
+UBNUTZENPROZ
+   haigvkni.db
+   umsar97.db
+   umsarch.db
+   umsatzni.db
+   umsatznj.db
+
+UHRZEIT
+   haigvkni.db
+   umsar97.db
+   umsarch.db
+   umsatzni.db
+   umsatznj.db
+
+UKNETTO
+   haigvkni.db
+   umsar97.db
+   umsarch.db
+   umsatzni.db
+   umsatznj.db
+
+UKNUTZEN
+   haigvkni.db
+   umsar97.db
+   umsarch.db
+   umsatzni.db
+   umsatznj.db
+
+UKNUTZENPROZ
+   haigvkni.db
+   umsar97.db
+   umsarch.db
+   umsatzni.db
+   umsatznj.db
+
+UMSANTEIL
+   bonus195.db
+
+UMSATZ
+   haigvkni.db
+   umsar97.db
+   umsarch.db
+   umsatzni.db
+   umsatznj.db
+
+UMSKTO
+   dekofil.db
+
+USER
+   baarchk.db
+   dekoart.db
+   dekoctrl.db
+   dekokun.db
+   dekoprot.db
+   nobeweg.db
+
+UWG
+   dekouwg.db
+   haigvkni.db
+   umsar97.db
+   umsarch.db
+
+UWGP2
+   artloe.db
+   dekoart.db
+   nobeweg.db
+
+VALUTA
+   ekfrech.db
+
+VALUTADAT
+   baarchk.db
+   erfeirni.db
+   erfeirnj.db
+
+VALUTADAT
+   fibar97.db
+   fibarch.db
+   fibarni.db
+   fibarnj.db
+
+VEREINBARUNGEN
+   dekolif.db
+
+VERKNR
+   haigvkni.db
+   umsar97.db
+   umsarch.db
+   umsatzni.db
+   umsatznj.db
+
+VERTAUTTEL
+   teppvert.db
+
+VERTFAX
+   teppvert.db
+
+VERTRNAME
+   teppvert.db
+
+VERTRNR
+   umsatzni.db
+   umsatznj.db
+
+VERTRORT
+   teppvert.db
+
+VERTRPLZ
+   teppvert.db
+
+VERTRSTR
+   teppvert.db
+
+VERTTEL
+   teppvert.db
+
+VKART1
+   umsatzni.db
+   umsatznj.db
+
+VKART2
+   umsatzni.db
+   umsatznj.db
+
+VKDATUM
+   haigvkni.db
+   umsar97.db
+   umsarch.db
+   umsatzni.db
+   umsatznj.db
+
+VKPREIS
+   haigvkni.db
+   umsar97.db
+   umsarch.db
+   umsatzni.db
+   umsatznj.db
+
+VORZEICHEN
+   baarchk.db
+   dekovorz.db
+   erfeirni.db
+   erfeirnj.db
+   fibar97.db
+   fibarch.db
+   fibarni.db
+   fibarnj.db
+
+VPREIS0
+   artloe.db
+   dekoart.db
+   nobeweg.db
+   teppich.db
+
+VPREIS1
+   artloe.db
+   dekoart.db
+   nobeweg.db
+
+VPREIS2
+   artloe.db
+   dekoart.db
+   nobeweg.db
+
+VPREIS3
+   artloe.db
+   dekoart.db
+   nobeweg.db
+
+VZ
+   ekfrech.db
+
+WARKTO
+   dekofil.db
+   ekfrech.db
+
+WEDIFF
+   bestand.db
+
+WENUM
+   ekfrech.db
+
+WENUMMER
+   baarchk.db
+   baarchp.db
+   ekfposi.db
+   erfeipni.db
+   erfeipnj.db
+   erfeirni.db
+   erfeirnj.db
+   invwe.db
+   invwe1.db
+   invwe95.db
+   prüfwe.db
+   wejahr.db
+
+WENUMMERI96
+   invw9596.db
+
+WENUMMERJ95
+   invw9596.db
+
+WG
+   artloe.db
+   dekoart.db
+   nobeweg.db
+
+WW10
+   bestand.db
+
+WW11
+   bestand.db
+
+WW50
+   bestand.db
+
+WW52
+   bestand.db
+
+WW54
+   bestand.db
+
+WW56
+   bestand.db
+
+WW60
+   bestand.db
+
+WW61
+   bestand.db
+
+WW63
+   bestand.db
+
+WW70
+   bestand.db
+
+WW72
+   bestand.db
+
+WW73
+   bestand.db
+
+WW74
+   bestand.db
+
+WW79
+   bestand.db
+
+WW85
+   bestand.db
+
+WW86
+   bestand.db
+
+WW87
+   bestand.db
+
+WWERT
+   bestand.db
+
+X
+   artloe.db
+   dekoart.db
+   nobeweg.db
+
+ZA
+   dekokun.db
+
+ZAHLART
+   dekolif.db
+
+ZAHLUNGSZIEL
+   fibar97.db
+   fibarch.db
+   fibarni.db
+   fibarnj.db
+
+ZAHLZIEL
+   baarchk.db
+   erfeirni.db
+   erfeirnj.db
+
+ZALNR
+   dekokon.db
+
+ZEICHEN
+   dekoma.db
+
+ZEIT
+   dekoprot.db
+
+ZS
+   ekfrech.db

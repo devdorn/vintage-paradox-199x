@@ -1,0 +1,13 @@
+Query
+ANSWER: :ARBEIT:UART1.DB
+
+F:\PDOXDATA\INFODB\VART.DB | ArtikelNr    | LGNr   | JJJJ | 
+                           | Check 606600 | Check  | 1996 | 
+
+F:\PDOXDATA\INFODB\VART.DB | Menge                  | Umsatz                  | 
+                           | rechne summe als Menge | Rechne Summe als Umsatz | 
+
+F:\PDOXDATA\INFODB\VART.DB | EK                  | 
+                           | Rechne Summe als EK | 
+
+EndQuery

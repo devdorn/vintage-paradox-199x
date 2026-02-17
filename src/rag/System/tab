@@ -1,0 +1,6 @@
+open ruehl
+dummi
+dummi
+cd /usr/DIBAC
+get /usr/DIBAC/TAB.PROT
+bye

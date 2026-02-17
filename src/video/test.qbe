@@ -1,0 +1,19 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+OPTIONS: LIVE
+FIELDORDER: Vfilm.db->"VFILM", Vfilm.db->"CNr", Vfilm.db->"FNr", 
+Vfilm.db->"Titel", Vfilm.db->"Darsteller", Vfilm.db->"Anfang", Vfilm.db->"Ende", 
+Vfilm.db->"Laenge", Vfilm.db->"Art", Vfilm.db->"Bereich", Vfilm.db->"Datum", Vfilm.db->"GesL"
+
+SORT: Vfilm.db->"Darsteller", Vfilm.db->"CNr", Vfilm.db->"FNr", 
+Vfilm.db->"Titel", Vfilm.db->"Anfang", Vfilm.db->"Ende", Vfilm.db->"Laenge", Vfilm.db->"Art", 
+Vfilm.db->"Bereich", Vfilm.db->"Datum", Vfilm.db->"GesL", Vfilm.db->"VFILM"
+
+Vfilm.db | CNr    | FNr    | Titel  | Darsteller | Anfang | Ende   | Laenge | 
+         | Check  | Check  | Check  | Check      | Check  | Check  | Check  | 
+
+Vfilm.db | Art    | Bereich      | Datum  | GesL   | VFILM  | 
+         | Check  | Check Erotic | Check  | Check  | Check  | 
+
+EndQuery

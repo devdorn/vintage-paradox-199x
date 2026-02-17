@@ -1,0 +1,381 @@
+OnKey Task(2)
+     |if existfile 'c:\invensa8\zuviel'
+     |MESSAGE ( '       Es wurde schon mehr als 20 X eingelesen !!!     ')
+     |MESSAGE ( '           ICH HABE JETZT KEINE LUST MEHR !!!          ')
+     |else
+    |if existfile 'c:\invensa8\d-art.020'
+     |MESSAGE ( '       Dies ist die 21. Ausladung, das ist zu viel !!!    ')
+     |MESSAGE ( '       Die Datei wird mit dem Namen "ZUVIEL"  kopiert     ')
+     |INV
+     |execute 'copy c:\inventu8\d-inv c:\invensa8\zuviel '
+     |execute 'del c:\inventu8\d-inv '
+   |else 
+   |if not existfile 'c:\inventu8\d-inv'
+   |MESSAGE ( '              Es wurde keine Datei eingelesen               ')
+    |else 
+    |if not existfile 'c:\bvvvsp2\ninv08.exe'
+    |MESSAGE ( '       Das ben”tigte Programm fehlt: ninv08.EXE            ')
+    |else
+    |if not existfile 'c:\kasse1\rue922v8.exe'
+    |MESSAGE ( '       Das ben”tigte Programm fehlt: rue922v8.EXE           ')
+    |else
+    |password('inv',10,20)
+    |if existfile 'c:\invensa8\d-art.019'
+      cd\
+      cd\bvvvsp2
+      copy c:\inventu8\d-inv c:\bvvvsp2\d-inv2
+      c:\bvvvsp2\ninv08
+      cd\
+      cd\kasse1
+      c:\kasse1\rue922v8
+      del c:\bvvvsp2\d-inv8
+      del c:\bvvvsp2\d-inv
+      cd\
+      cd\inventu8
+      ren c:\inventu8\d-inv d-art.020
+      copy c:\inventu8\d-art.* c:\invensa8\d-art.*
+      
+    |else
+      |if existfile 'c:\invensa8\d-art.018'
+        cd\
+        cd\bvvvsp2
+        copy c:\inventu8\d-inv c:\bvvvsp2\d-inv2
+        c:\bvvvsp2\ninv08
+        cd\
+        cd\kasse1
+        c:\kasse1\rue922v8
+        del c:\bvvvsp2\d-inv8
+        del c:\bvvvsp2\d-inv
+        cd\
+        cd\inventu8
+        ren c:\inventu8\d-inv d-art.019
+        copy c:\inventu8\d-art.* c:\invensa8\d-art.*
+       
+       |else
+      |if existfile 'c:\invensa8\d-art.017'
+      cd\
+      cd\bvvvsp2
+      copy c:\inventu8\d-inv c:\bvvvsp2\d-inv2
+      c:\bvvvsp2\ninv08
+      cd\
+      cd\kasse1
+      c:\kasse1\rue922v8
+      del c:\bvvvsp2\d-inv8
+      del c:\bvvvsp2\d-inv
+      cd\
+      cd\inventu8
+      ren c:\inventu8\d-inv d-art.018
+      copy c:\inventu8\d-art.* c:\invensa8\d-art.*
+      
+      |else
+      |if existfile 'c:\invensa8\d-art.016'
+        cd\
+        cd\bvvvsp2
+        copy c:\inventu8\d-inv c:\bvvvsp2\d-inv2
+        c:\bvvvsp2\ninv08
+        cd\
+        cd\kasse1
+        c:\kasse1\rue922v8
+        del c:\bvvvsp2\d-inv8
+        del c:\bvvvsp2\d-inv
+        cd\
+        cd\inventu8
+        ren c:\inventu8\d-inv d-art.017
+       copy c:\inventu8\d-art.* c:\invensa8\d-art.*
+       
+       |else
+        |if existfile 'c:\invensa8\d-art.015'
+          cd\
+          cd\bvvvsp2
+          copy c:\inventu8\d-inv c:\bvvvsp2\d-inv2
+          c:\bvvvsp2\ninv08
+          cd\
+          cd\kasse1
+          c:\kasse1\rue922v8
+          del c:\bvvvsp2\d-inv8
+          del c:\bvvvsp2\d-inv
+          cd\
+          cd\inventu8
+          ren c:\inventu8\d-inv d-art.016
+          copy c:\inventu8\d-art.* c:\invensa8\d-art.*
+          
+          |else
+          |if existfile 'c:\invensa8\d-art.014'
+            cd\
+            cd\bvvvsp2
+            copy c:\inventu8\d-inv c:\bvvvsp2\d-inv2
+            c:\bvvvsp2\ninv08
+            cd\
+            cd\kasse1
+            c:\kasse1\rue922v8
+            del c:\bvvvsp2\d-inv8
+            del c:\bvvvsp2\d-inv
+            cd\
+            cd\inventu8
+            ren c:\inventu8\d-inv d-art.015
+           copy c:\inventu8\d-art.* c:\invensa8\d-art.*
+           
+           |else
+            |if existfile 'c:\invensa8\d-art.013'
+              cd\
+              cd\bvvvsp2
+              copy c:\inventu8\d-inv c:\bvvvsp2\d-inv2
+              c:\bvvvsp2\ninv08
+              cd\
+              cd\kasse1
+              c:\kasse1\rue922v8
+              del c:\bvvvsp2\d-inv8
+              del c:\bvvvsp2\d-inv
+              cd\
+              cd\inventu8
+              ren c:\inventu8\d-inv d-art.014
+             copy c:\inventu8\d-art.* c:\invensa8\d-art.*
+             
+             |else
+         |if existfile 'c:\invensa8\d-art.013'
+         cd\
+         cd\bvvvsp2
+         copy c:\inventu8\d-inv c:\bvvvsp2\d-inv2
+         c:\bvvvsp2\ninv08
+         cd\
+         cd\kasse1
+         c:\kasse1\rue922v8
+         del c:\bvvvsp2\d-inv8
+         del c:\bvvvsp2\d-inv
+         cd\
+         cd\inventu8
+         ren c:\inventu8\d-inv d-art.014
+         copy c:\inventu8\d-art.* c:\invensa8\d-art.*
+         
+         |else
+      |if existfile 'c:\invensa8\d-art.012'
+        cd\
+        cd\bvvvsp2
+        copy c:\inventu8\d-inv c:\bvvvsp2\d-inv2
+        c:\bvvvsp2\ninv08
+        cd\
+        cd\kasse1
+        c:\kasse1\rue922v8
+        del c:\bvvvsp2\d-inv8
+        del c:\bvvvsp2\d-inv
+        cd\
+        cd\inventu8
+        ren c:\inventu8\d-inv d-art.013
+        copy c:\inventu8\d-art.* c:\invensa8\d-art.*
+        
+        |else
+      |if existfile 'c:\invensa8\d-art.011'
+      cd\
+      cd\bvvvsp2
+      copy c:\inventu8\d-inv c:\bvvvsp2\d-inv2
+      c:\bvvvsp2\ninv08
+      cd\
+      cd\kasse1
+      c:\kasse1\rue922v8
+      del c:\bvvvsp2\d-inv8
+      del c:\bvvvsp2\d-inv
+      cd\
+      cd\inventu8
+      ren c:\inventu8\d-inv d-art.012
+      copy c:\inventu8\d-art.* c:\invensa8\d-art.*
+      
+      |else
+      |if existfile 'c:\invensa8\d-art.010'
+        cd\
+        cd\bvvvsp2
+        copy c:\inventu8\d-inv c:\bvvvsp2\d-inv2
+        c:\bvvvsp2\ninv08
+        cd\
+        cd\kasse1
+        c:\kasse1\rue922v8
+        del c:\bvvvsp2\d-inv8
+        del c:\bvvvsp2\d-inv
+        cd\
+        cd\inventu8
+        ren c:\inventu8\d-inv d-art.011
+        copy c:\inventu8\d-art.* c:\invensa8\d-art.*
+        
+        |else
+        |if existfile 'c:\invensa8\d-art.009'
+          cd\
+          cd\bvvvsp2
+          copy c:\inventu8\d-inv c:\bvvvsp2\d-inv2
+          c:\bvvvsp2\ninv08
+          cd\
+          cd\kasse1
+          c:\kasse1\rue922v8
+          del c:\bvvvsp2\d-inv8
+          del c:\bvvvsp2\d-inv
+          cd\
+          cd\inventu8
+          ren c:\inventu8\d-inv d-art.010
+          copy c:\inventu8\d-art.* c:\invensa8\d-art.*
+          
+          |else
+          |if existfile 'c:\invensa8\d-art.008'
+            cd\
+            cd\bvvvsp2
+            copy c:\inventu8\d-inv c:\bvvvsp2\d-inv2
+            c:\bvvvsp2\ninv08
+            cd\
+            cd\kasse1
+            c:\kasse1\rue922v8
+            del c:\bvvvsp2\d-inv8
+            del c:\bvvvsp2\d-inv
+            cd\
+            cd\inventu8
+            ren c:\inventu8\d-inv d-art.009
+            copy c:\inventu8\d-art.* c:\invensa8\d-art.*
+            
+            |else
+            |if existfile 'c:\invensa8\d-art.007'
+              cd\
+              cd\bvvvsp2
+              copy c:\inventu8\d-inv c:\bvvvsp2\d-inv2
+              c:\bvvvsp2\ninv08
+              cd\
+              cd\kasse1
+              c:\kasse1\rue922v8
+              del c:\bvvvsp2\d-inv8
+              del c:\bvvvsp2\d-inv
+              cd\
+              cd\inventu8
+              ren c:\inventu8\d-inv d-art.008
+              copy c:\inventu8\d-art.* c:\invensa8\d-art.*
+              
+              |else
+              |if existfile 'c:\invensa8\d-art.006'
+                cd\
+                cd\bvvvsp2
+                copy c:\inventu8\d-inv c:\bvvvsp2\d-inv2
+                c:\bvvvsp2\ninv08
+                cd\
+                cd\kasse1
+                c:\kasse1\rue922v8
+                del c:\bvvvsp2\d-inv8
+                del c:\bvvvsp2\d-inv
+                cd\
+                cd\inventu8
+                ren c:\inventu8\d-inv d-art.007
+                copy c:\inventu8\d-art.* c:\invensa8\d-art.*
+                
+                |else
+                 |if existfile 'c:\invensa8\d-art.005'
+                 cd\
+                 cd\bvvvsp2
+                 copy c:\inventu8\d-inv c:\bvvvsp2\d-inv2
+                 c:\bvvvsp2\ninv08
+                 cd\
+                 cd\kasse1
+                 c:\kasse1\rue922v8
+                 del c:\bvvvsp2\d-inv8
+                 del c:\bvvvsp2\d-inv
+                 cd\
+                 cd\inventu8
+                 ren c:\inventu8\d-inv d-art.006
+                 copy c:\inventu8\d-art.* c:\invensa8\d-art.*
+                 
+                 |else
+                  |if existfile 'c:\invensa8\d-art.004'
+                  cd\
+                  cd\bvvvsp2
+                  copy c:\inventu8\d-inv c:\bvvvsp2\d-inv2
+                  c:\bvvvsp2\ninv08
+                  cd\
+                  cd\kasse1
+                  c:\kasse1\rue922v8
+                  del c:\bvvvsp2\d-inv8
+                  del c:\bvvvsp2\d-inv
+                  cd\
+                  cd\inventu8
+                  ren c:\inventu8\d-inv d-art.005
+                  copy c:\inventu8\d-art.* c:\invensa8\d-art.*
+                  
+                 |else
+                   |if existfile 'c:\invensa8\d-art.003'
+                   cd\
+                   cd\bvvvsp2
+                   copy c:\inventu8\d-inv c:\bvvvsp2\d-inv2
+                   c:\bvvvsp2\ninv08
+                   cd\
+                   cd\kasse1
+                   c:\kasse1\rue922v8
+                   del c:\bvvvsp2\d-inv8
+                   del c:\bvvvsp2\d-inv
+                   cd\
+                   cd\inventu8
+                   ren c:\inventu8\d-inv d-art.004
+                   copy c:\inventu8\d-art.* c:\invensa8\d-art.*
+                   
+                   |else
+                    |if existfile 'c:\invensa8\d-art.002'
+                    cd\
+                    cd\bvvvsp2
+                    copy c:\inventu8\d-inv c:\bvvvsp2\d-inv2
+                    c:\bvvvsp2\ninv08
+                    cd\
+                    cd\kasse1
+                    c:\kasse1\rue922v8
+                    del c:\bvvvsp2\d-inv8
+                    del c:\bvvvsp2\d-inv
+                    cd\
+                    cd\inventu8
+                    ren c:\inventu8\d-inv d-art.003
+                    copy c:\inventu8\d-art.* c:\invensa8\d-art.*
+                    
+                    |else
+                    |if existfile 'c:\invensa8\d-art.001'
+                    cd\
+                    cd\bvvvsp2
+                    copy c:\inventu8\d-inv c:\bvvvsp2\d-inv2
+                    c:\bvvvsp2\ninv08
+                    cd\
+                    cd\kasse1
+                    c:\kasse1\rue922v8
+                    del c:\bvvvsp2\d-inv8
+                    del c:\bvvvsp2\d-inv
+                    cd\
+                    cd\inventu8
+                    ren c:\inventu8\d-inv d-art.002
+                    copy c:\inventu8\d-art.* c:\invensa8\d-art.*
+                    
+                    |else
+                     cd\
+                     cd\bvvvsp2
+                     copy c:\inventu8\d-inv c:\bvvvsp2\d-inv2
+                     c:\bvvvsp2\ninv08
+                     cd\
+                     cd\kasse1
+                     c:\kasse1\rue922v8
+                     del c:\bvvvsp2\d-inv8
+                     del c:\bvvvsp2\d-inv
+                     cd\
+                     cd\inventu8
+                     ren c:\inventu8\d-inv d-art.001
+                     copy c:\inventu8\d-art.* c:\invensa8\d-art.*
+                     
+                    |endif
+                   |endif
+                  |endif
+                 |endif
+                |endif
+               |endif
+              |endif
+             |endif
+            |endif
+           |endif
+          |endif
+         |endif
+        |endif
+      |endif
+     |endif
+    |endif
+   |endif
+ |endif
+|endif
+|endif
+|endif
+|endif
+|endif
+|endif
+|endif

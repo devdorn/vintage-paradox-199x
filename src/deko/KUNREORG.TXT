@@ -1,0 +1,39 @@
+-    18141   Stadt Weimar                   Schwanseestr. 100              99421   Weimar                                  0.00.00
+0    45050   NORDSTERN MOEBEL               GEWERBEPARK NEUHAUS            19273   NEUHAUS/ELBE                            0.00.00
+0    45067   ASCHENBRENNER LEONHARD         KUNKELBERG 14                  21335   LUENEBURG                               0.00.00
+0    45325   SCHMOLKE FRANK                 EBSDORFER STR 1                29553   BIENENBUETTEL                           0.00.00
+0    45492   KROEPKE & HOFFMANN GMBH        ELBUFERSTR 36                  21436   MARSCHACHT                              0.00.00
+0    45533   RUECKER R.                     BILLEWEG 9                     21465   WENTORF                                 0.00.00
+0    45537   PETERSEN HERMANN               HEIDLANDSTR 20/22              29614   SOLTAU                                  0.00.00
+0    45543   LUEDEMANN                      SCHULZE-DELITSCHSTR 10         30938   BURGWEDEL/GROSSBURGWEDEL                0.00.00
+0    45606   MUENKELHOF                     BURGWEDELER STR 25             30900   WEDEMARK                                0.00.00
+0    45620   HTA BAU GMBH                   PERLEBERGER STR 5              29490   PUTLITZ                                 0.00.00
+0    46115   Staatliche                     Am FlÅ·chen 10                 99091   Erfurt                                 20.03.95
+0    46506   Alten-u. Pflegeheim            Im Eulenhîfle                  71540   Murrhardt                              11.01.95
+0    46551   Ursula Freiler                 Niklastorstr. 20               71672   Marbach/Neckar                         11.01.95
+0    46588   Rolf Renner                    Bahnhofstr. 62                 71737   Kirchberg/Murr                         11.01.95
+0    46668   Harald Lenzen                  0                              71573   Liemersbach                            11.01.95
+0    47037   Mikado                         Franz-Menning-Str.20           15230   O-Frankfurt/Oder                       13.01.95
+0    47086   öberbetr. Ausbildungszentrum   Heinrich-Hildebrand-Str.       15232   Frankfurt/Oder                         13.01.95
+0    47092   Stadtverwaltung                FÅrstenwalderstr. 43           152234  Frankfurt/Oder                         16.01.95
+0    47103   Realschule                     Bechmannstr. 6                 15230   Frankfurt/Oder                         16.01.95
+0    47123   Lessingschule                  Potsdamer Str. 5               15234   Frankfurt/Oder                         16.01.95
+0    47140   Deutsche Reichsbahn            Bahnhofstrasse 11/12           15230   Frankfurt Oder                         20.01.95
+0    47143   6.Grundschule                  Weinbergweg 30                 15236   Frankfurt/Oder                         16.01.95
+0    47763   Curie Gymnasium                Demmerstra·e 42                17034   Neubrandenburg                         20.03.95
+0    47764   1. Grundschule "Hort"          Katharienenstra·e 1            17033   Neubrandenburg                         20.03.95
+0    47765   Friedrich-Engels-Gymnasium     Kopernikusstr. 2               17036   Neubrandenburg                         20.03.95
+0    47766   Polizeisportverein 90 e.V.     Darrenstr. 3                   17033   neubrandenburg                         23.01.95
+0    47769   10. Realschule                 Robert-Koch-Strasse 52         17036   Neubrandenburg                         26.01.95
+0    47912   3. Gesamtschule                Neue Rossstrasse 4             10179   Berlin                                 26.01.95
+0    48190   GaststÑtte "Felsenkeller"      Humboltstr. 37                 99425   Weimar                                  0.00.00
+-    48634   Kleda GmbH                     BÅrgerschachtstr. 33           08056   Zwickau                                16.01.95
+0    48636   Rudolf-Wei·-Schule I           Neuplanitzer Stra·e 88         08062   Zwickau                                16.01.95
+0    48637   Stra·en- und Tiefbauamt        Marienthaler Stra·e 185        08060   Zwickau                                16.01.95
+0    49051   SUEBA Generalbau GmbH          Darser Stra·e 153              13051   Berlin                                 20.01.95
+0    49052   Bezirksamt Mitte               Schmidtstra·e 10               10179   Berlin                                 16.01.95
+0    49054   Bezirksamt Lichtenberg         Magdalenenstra·e 1             13065   Berlin                                 16.01.95
+0    49200   Sek.-Schule Grabow             Dorfstr. 31C                   39291   Grabow                                  0.00.00
+0    49404   BaugeschÑft                    Am Sportplatz 18               09221   Neukirchen                             23.01.95
+0    49619   Neuapostolische Kirche         Kurt-Wetzel-Strasse 6          07549   Gera                                   26.01.95
+

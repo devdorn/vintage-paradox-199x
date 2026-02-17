@@ -1,0 +1,12 @@
+Query
+
+ANSWER: :PRIVAT:ANTWORT1.DB
+
+SORT: :PRIVAT:ANTWORT.DB->"ArtNr", :PRIVAT:ANTWORT.DB->"JJJJ", 
+:PRIVAT:ANTWORT.DB->"Summe von Poswert", 
+
+ :PRIVAT:ANTWORT.DB | ArtNr  | JJJJ   | Summe von Poswert |
+                    | Check  | Check  | rechne summe      |
+
+
+EndQuery

@@ -1,0 +1,25 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+:SERVER:UMSAR96.DB | LGNr     | VKDatum | KundenNr | BelegNr | 
+                   | Check 86 | Check   | Check    | Check   | 
+
+:SERVER:UMSAR96.DB | ArtikelNr                               | Pos    | 
+                   | Check 2903800 oder 4338300 oder 3996401 | Check  | 
+
+:SERVER:UMSAR96.DB | Lieferant | VerkNr | Menge  | VkPreis | Umsatz | Kennz  | 
+                   | Check     | Check  | Check  | Check   | Check  | Check  | 
+
+:SERVER:UMSAR96.DB | Kasse  | Uhrzeit | Rabatt | UBNetto | EKB    | UBNutzen | 
+                   | Check  | Check   | Check  | Check   | Check  | Check    | 
+
+:SERVER:UMSAR96.DB | UBNutzenProz | UKNetto | EKK    | UKNutzen | 
+                   | Check        | Check   | Check  | Check    | 
+
+:SERVER:UMSAR96.DB | UKNutzenProz | ListDiff | HWG    | UWG    | MM     | 
+                   | Check        | Check    | Check  | Check  | Check  | 
+
+:SERVER:UMSAR96.DB | JJJJ   | 
+                   | Check  | 
+
+EndQuery

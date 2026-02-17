@@ -1,0 +1,13 @@
+Query
+ANSWER: :ARBEIT:DIenstVK.DB
+
+DIENST.DB | ArtikelNr    | 
+          | _Verbindung1 | 
+
+F:\PDOXDATA\UMSARCH.DB | LGNr   | ArtikelNr          | Menge                  | 
+                       | Check  | Check _Verbindung1 | rechne summe als Menge | 
+
+F:\PDOXDATA\UMSARCH.DB | EKB                  | EKK                  | MM     | 
+                       | rechne summe als EKB | Rechne Summe als EKK | Check  | 
+
+EndQuery

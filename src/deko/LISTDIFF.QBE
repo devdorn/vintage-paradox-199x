@@ -1,0 +1,26 @@
+Query
+
+ANSWER: :ARBEIT:LISTDIFF.DB
+
+ UMSATZ.DB | BelegNr | VerkNr | VKDatum | ArtikelNr    | Menge  | VkPreis |
+           | Check   | Check  | Check   | Check _BSP01 | Check  | Check   |
+           | Check   | Check  | Check   | Check _BSP03 | Check  | Check   |
+
+ UMSATZ.DB | Umsatz | LGNr   | KundenNr | Kasse  | Uhrzeit |
+           | Check  | Check  | Check    | Check  | Check   |
+           | Check  | Check  | Check    | Check  | Check   |
+
+ UMSATZ.DB | Rabatt                   | UBNetto | UBNutzen | UBNutzenProz |
+           | Check                    | Check   | Check    | Check        |
+           | Check <0,00  oder >=0,01 | Check   | Check    | Check        |
+
+ UMSATZ.DB | UKNetto | UKNutzen | UKNutzenProz | ListDiff                 |
+           | Check   | Check    | Check        | Check <0,00  oder >=0,01 |
+           | Check   | Check    | Check        | Check                    |
+
+ DEKOART.DB | ArtikelNr    | ArtikelBezeichnung | EkPreis | Gebinde |
+            | Check _BSP01 | Check              | Check   | Check   |
+            | Check _BSP03 | Check              | Check   | Check   |
+
+
+EndQuery

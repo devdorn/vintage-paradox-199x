@@ -1,0 +1,7 @@
+Query
+ANSWER: :PRIVAT:ANTWORT1.DB
+
+:PRIVAT:ANTWORT.DB | ArtNr  | MarktNr | JJJJ   | Summe von Poswert | 
+                   | Check  | Check   | Check  | rechne summe      | 
+
+EndQuery

@@ -1,0 +1,22 @@
+Query
+ANSWER: f:\pdoxdata\infodb\umsabgr.DB
+
+F:\PDOXDATA\UMSARCH.DB | LGNr             | VKDatum | KundenNr | BelegNr | 
+                       | Check 79 oder 86 | Check   | Check    | Check   | 
+
+F:\PDOXDATA\UMSARCH.DB | ArtikelNr | Pos    | Lieferant | VerkNr | Menge  | 
+                       | Check     | Check  | Check     | Check  | Check  | 
+
+F:\PDOXDATA\UMSARCH.DB | VkPreis | Umsatz | Kennz  | Kasse  | Uhrzeit | 
+                       | Check   | Check  | Check  | Check  | Check   | 
+
+F:\PDOXDATA\UMSARCH.DB | Rabatt | UBNetto | EKB    | UBNutzen | UBNutzenProz | 
+                       | Check  | Check   | Check  | Check    | Check        | 
+
+F:\PDOXDATA\UMSARCH.DB | UKNetto | EKK    | UKNutzen | UKNutzenProz | 
+                       | Check   | Check  | Check    | Check        | 
+
+F:\PDOXDATA\UMSARCH.DB | ListDiff | HWG    | UWG    | MM     | JJJJ   | 
+                       | Check    | Check  | Check  | Check  | Check  | 
+
+EndQuery

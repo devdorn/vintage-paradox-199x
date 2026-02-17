@@ -1,0 +1,10 @@
+Query
+ANSWER: :LOKAL:FFOWert1.DB
+
+C:\x\INVPOS.DB | ArtikelNr    | VK | EKNeu                                    | 
+               | _Verbindung1 | _v | rechne (_v/1,15) - (_v/1,15 *40 /100) als EKNeu| 
+
+:SERVER:DEKOART.DB | ArtikelNr    | WG | UWGP2 | 
+                   | _Verbindung1 | 5  | 11    | 
+
+EndQuery

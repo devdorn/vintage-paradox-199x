@@ -1,0 +1,10 @@
+Query
+ANSWER: :ARBEIT:FILWGJ1.DB
+
+FILWG2.DB | WG     | UWGP2  | LGNr   | Menge                          | 
+          | Check  | Check  | Check  | _m, rechne _m/5 *12 als MengeJ | 
+
+FILWG2.DB | VK                         | EK                         | 
+          | _v, rechne _v/5*12 als VKJ | _e, rechne _e/5*12 als EKJ | 
+
+EndQuery

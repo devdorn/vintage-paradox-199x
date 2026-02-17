@@ -1,0 +1,13 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+FISCHPR1.DB | MarktNr         | RechnNr         | WENummer        | 
+            | 61,_Verbindung1 | _Verbindung2,_r | _Verbindung3,_w | 
+
+F:\PDOXDATA\EKFRECH.DB | Fil          | WeNum                     | 
+                       | _Verbindung1 | _Verbindung3,aendernzu _r | 
+
+F:\PDOXDATA\EKFRECH.DB | RechNr                     | 
+                       | _Verbindung2, aendernzu _w | 
+
+EndQuery

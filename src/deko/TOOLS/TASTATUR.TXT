@@ -1,0 +1,22 @@
+                      ****** TEST.COM ******
+
+TASTATUR-BELEGUNG FšR DAS ODS KASSENSYSTEM AUF EINEM PC AT         09.02.1993
+*****************************************************************************
+
+
+TASTE            BELEGUNG               AUSFšHRUNG
+
+F1                VR                    BAR
+F2                VG                    GUTSCHRIFT
+F3                E X                   BELEGENDE / ENDE KASSENPROGRAMM                  
+F4                150                   RABATT / SKONTO
+F5                S                     MENGE MANUELL
+F6                M                     MENGE AUTO
+F7                I                     PREISINFO
+F8                Q                     INFOENDE
+F9                CR (ENTER)            BARZAHLUNG 
+F10               P                     PASSEND
+S                 S                     SCHECK
++                 ORBIS COMPUTER        PASSWORT FšR STAMMVERWALTUNG
+x                 ocd                   PASSWORT FšR STAMMVERWALTUNG
+

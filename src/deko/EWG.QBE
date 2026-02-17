@@ -1,0 +1,13 @@
+Query
+ANSWER: f:\pdoxdata\EWG.DB
+
+F:\PDOXDATA\EKFPOSI.DB | MarktNr | ArtNr        | Poswert                 | 
+                       | Check   | _Verbindung1 | rechne summe als Umsatz | 
+
+F:\PDOXDATA\EKFPOSI.DB | MM     | JJJJ   | 
+                       | Check  | Check  | 
+
+F:\PDOXDATA\DEKOART.DB | ArtikelNr    | WG     | UWGP2  | 
+                       | _Verbindung1 | Check  | Check  | 
+
+EndQuery

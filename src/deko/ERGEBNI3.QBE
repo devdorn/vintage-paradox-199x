@@ -1,0 +1,10 @@
+Query
+ANSWER: :ARBEIT:ergebni4.DB
+
+ERGEBNI3.DB | ArtikelNr | BestMeng95  | BestWert95  | EKMeng    | 
+            | Check     | Check _bm95 | Check _bw95 | Check _em | 
+
+ERGEBNI3.DB | EKWert    | VKMeng    | VKWert    | BestMeng                                         | BestWert  | 
+            | Check _ew | Check _vm | Check _vw | Check _bm,rechne _bm-(_bm95+_em-_vm)als DiffMeng | Check _bw,rechne _bw-(_bw95+_ew-_vw)als DiffWert  | 
+
+EndQuery

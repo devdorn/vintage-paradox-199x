@@ -1,0 +1,19 @@
+Query
+ANSWER: :INTERNET:Auswert1.DB
+
+BINTEC.DB | Art    | Datum  | Uhrzeit | Duration | Protokoll | 
+          | Check  | Check  | Check   | Check    | Check     | 
+
+BINTEC.DB | Source_IP               | Dest_IP | Outpakets | Outoctets | 
+          | CheckPlus _Verbindung1! | Check   | Check     | Check     | 
+
+BINTEC.DB | Inpakets | Inoctets | MM     | JJJJ   | 
+          | Check    | Check    | Check  | Check  | 
+
+:SYSTEM:HARDWARE.DB | GNUMMER            | TCPIP        | 
+                    | Check _Verbindung2 | _Verbindung1 | 
+
+:SYSTEM:USERNAME.DB | GNUMMER      | ANWENDER | 
+                    | _Verbindung2 | Check    | 
+
+EndQuery

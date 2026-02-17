@@ -1,0 +1,10 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+HARDWARE.DB | GNUMMER      | DIBAC      | 
+            | _Verbindung1 | nicht leer | 
+
+USERNAME.DB | GNUMMER            | ANWENDER | 
+            | Check _Verbindung1 | Check    | 
+
+EndQuery

@@ -1,0 +1,22 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+:SERVER:ORDERARK.DB | OrderNr            | Firma  | Filiale | Lieferant | 
+                    | Check _Verbindung1 | Check  | Check   | Check     | 
+
+:SERVER:ORDERARK.DB | Vorzeichen | BruttoDM | NettoDM | MWStP  | MWStDM | 
+                    | Check      | Check    | Check   | Check  | Check  | 
+
+:SERVER:ORDERARK.DB | OrderDat | LiefDat | Bemerkung | MM     | JJJJ   | 
+                    | Check    | Check   | Check     | Check  | Check  | 
+
+:SERVER:ORDERARK.DB | Land   | User   | BuchDat | KZ      | WENummer | 
+                    | Check  | Check  | Check   | Check B | Check    | 
+
+:SERVER:ORDERARK.DB | RGNummer | RGDatum | DskKz  | 
+                    | Check    | Check   | Check  | 
+
+:SERVER:ORDERARP.DB | OrderNr      | LiefMenge | 
+                    | _Verbindung1 | 0         | 
+
+EndQuery

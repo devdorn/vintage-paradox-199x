@@ -1,0 +1,16 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+TEBOPV12.DB | LGNr         | ArtikelNr    | PGEK         | Menge        | 
+Einfuegen   | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 | 
+
+TEBOPV12.DB | EKKAlt        | EKKNeu      | 
+            | _Verbindung5 | _Verbindung6 | 
+
+TEBOPV22.DB | LGNr         | ArtikelNr    | PGEK         | Menge        | 
+            | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 | 
+
+TEBOPV22.DB | EKKAlt       | EKKNeu       | 
+            | _Verbindung5 | _Verbindung6 | 
+
+EndQuery

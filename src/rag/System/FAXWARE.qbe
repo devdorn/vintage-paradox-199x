@@ -1,0 +1,13 @@
+Query
+ANSWER: :ARBEIT:faxware.DB
+
+HARDWARE.DB | GNUMMER      | GTYP | FA                 | NT | FAXWARE | 
+            | _Verbindung1 | 1    | Check _Verbindung2 | 1  | Check   | 
+
+USERNAME.DB | GNUMMER            | ANWENDER | 
+            | Check _Verbindung1 | Check    | 
+
+FIRMA.DB | Firma        | Bezeichnung | 
+         | _Verbindung2 | Check       | 
+
+EndQuery

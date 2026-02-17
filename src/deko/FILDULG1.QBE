@@ -1,0 +1,16 @@
+Query
+ANSWER: :ARBEIT:FILDULG.DB
+
+FilBEGS.DB | WG                 | UWGP2              |
+            | Check _Verbindung1 | Check _Verbindung2 |
+
+FilBEGS.DB | Bestand     | BestWert     | 
+            | Check _best | Check _bestw | 
+
+FILGWGJ1.DB | WG           | UWGP2        | MengeJ | VKJ    | 
+           | _Verbindung1 | _Verbindung2 | Check  | Check  | 
+
+FILGWGJ1.DB | EKJ                                     | 
+           | Check _e, rechne _e/_bestw als Umschlag | 
+
+EndQuery

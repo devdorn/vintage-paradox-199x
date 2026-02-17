@@ -1,0 +1,19 @@
+Query
+ANSWER: :ARBEIT:FILWG1.DB
+
+F:\PDOXDATA\DEKOART.DB | ArtikelNr    | WG     | UWGP2  | 
+                       | _Verbindung1 | Check  | Check  | 
+
+F:\PDOXDATA\UMSARCH.DB | LGNr   | ArtikelNr    | Menge                  | 
+                       | Check  | _Verbindung1 | rechne summe als Menge | 
+
+F:\PDOXDATA\UMSARCH.DB | UBNetto                  | EKB                  | 
+                       | rechne summe als UBNetto | rechne summe als EKB | 
+
+F:\PDOXDATA\UMSARCH.DB | UKNetto                  | EKK                  | 
+                       | rechne summe als UKNetto | rechne Summe als EKK | 
+
+F:\PDOXDATA\UMSARCH.DB | JJJJ | 
+                       | 1996 | 
+
+EndQuery

@@ -1,0 +1,16 @@
+Query
+ANSWER: :LOKAL:Jahrtest.DB
+
+UMSARCH.DB | LGNr   | Rabatt                  | UBNetto                     | 
+           | Check  | rechne summe als GesRab | rechne summe als GesUBNetto | 
+
+UMSARCH.DB | EKB                     | UBNutzen                     | 
+           | rechne summe als GesEKB | rechne summe als GesUBNutzen | 
+
+UMSARCH.DB | UKNetto                     | EKK                     | 
+           | rechne summe als GesUKNetto | rechne summe als GesEKK | 
+
+UMSARCH.DB | UKNutzen                     | JJJJ | 
+           | rechne summe als GesUKNutzen | 1997 | 
+
+EndQuery

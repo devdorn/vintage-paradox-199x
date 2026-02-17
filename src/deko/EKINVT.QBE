@@ -1,0 +1,13 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+:SERVER:EKFPOS96.DB | MarktNr  | RechDat | RechnNr | WENummer       | 
+                    | Check 86 | Check   | Check   | Check < 860808 | 
+
+:SERVER:EKFPOS96.DB | Lieferant | ArtNr                      | Pos    | 
+                    | Check     | Check 2903800 oder 3996401 | Check  | 
+
+:SERVER:EKFPOS96.DB | PosMen | Poswert | MM     | JJJJ   | EKPreis | 
+                    | Check  | Check   | Check  | Check  | Check   | 
+
+EndQuery

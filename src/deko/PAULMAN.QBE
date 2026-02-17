@@ -1,0 +1,13 @@
+Query
+ANSWER: :Arbeit:Paulman.DB
+
+F:\PDOXDATA\INFODB\VART.DB | ArtikelNr          | Menge                  | 
+                           | Check _Verbindung1 | rechne summe als Menge | 
+
+F:\PDOXDATA\INFODB\VART.DB | Umsatz                  | 
+                           | rechne summe als Umsatz | 
+
+:SERVER:DEKOART.DB | ArtikelNr    | ArtikelBezeichnung | Lieferant   | 
+                   | _Verbindung1 | Check              | Check 80447 | 
+
+EndQuery

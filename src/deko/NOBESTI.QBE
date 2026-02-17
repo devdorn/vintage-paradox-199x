@@ -1,0 +1,28 @@
+Query
+ANSWER: F:\PDOXDATA\NOBESTI.DB
+
+ARTAUFN.DB | ArtikelNr             | 
+           | _Verbindung1,anzahl=0 | 
+
+F:\PDOXDATA\DEKOART.DB | ArtikelNr           | ArtikelBezeichnung | VPreis0 | 
+                       | Check _Verbindung1! | Check              | Check   | 
+
+F:\PDOXDATA\DEKOART.DB | VPreis1 | Preh   | FMin   | FMax   | DatumAb | 
+                       | Check   | Check  | Check  | Check  | Check   | 
+
+F:\PDOXDATA\DEKOART.DB | EkPreis | MWSt   | WG     | X      | VPreis2 | 
+                       | Check   | Check  | Check  | Check  | Check   | 
+
+F:\PDOXDATA\DEKOART.DB | VPreis3 | Gebinde | Lieferant | EAN1   | EAN2   | 
+                       | Check   | Check   | Check     | Check  | Check  | 
+
+F:\PDOXDATA\DEKOART.DB | GGVS   | Gewicht | LiefArtNr | ListFix | ListVar | 
+                       | Check  | Check   | Check     | Check   | Check   | 
+
+F:\PDOXDATA\DEKOART.DB | UWGP2  | EinlDatum | AendDatum | DskDatum | KZ     | 
+                       | Check  | Check     | Check     | Check    | Check  | 
+
+F:\PDOXDATA\DEKOART.DB | User   | 
+                       | Check  | 
+
+EndQuery

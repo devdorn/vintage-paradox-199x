@@ -1,0 +1,16 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+BINTEC.DB | Source_IP          | Datum  | Uhrzeit | Dest_IP | Duration | 
+          | Check _Verbindung1 | Check  | Check   | Check   | Check    | 
+
+BINTEC.DB | Inoctets | Outoctets | Inpakets | Outpakets | Protokoll | Art    | 
+          | Check    | Check     | Check    | Check     | Check     | Check  | 
+
+:SYSTEM:HARDWARE.DB | GNUMMER      | TCPIP        | 
+                    | _Verbindung2 | _Verbindung1 | 
+
+:SYSTEM:USERNAME.DB | GNUMMER            | ANWENDER | 
+                    | Check _Verbindung2 | Check    | 
+
+EndQuery

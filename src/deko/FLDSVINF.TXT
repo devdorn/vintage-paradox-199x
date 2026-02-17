@@ -1,0 +1,323 @@
+:SERVERINFO:
+ARTIKELNR
+   vart.db
+   vorbesta.db
+   vorbeste.db
+
+ARTNR
+   eart.db
+   ekpos95.db
+   ruepos.db
+
+BESTMENG
+   ubest.db
+   umschlag.db
+   vubest.db
+
+BESTWERT
+   ubest.db
+   umschlag.db
+   vubest.db
+
+BRUTTO
+   ekrech95.db
+
+BRUTTODM
+   ruekopf.db
+
+BUCHDAT
+   ruekopf.db
+
+DSKKZ
+   ruekopf.db
+
+EINGKTO
+   ruekopf.db
+
+EK
+   umschlag.db
+   uvk.db
+   vart.db
+   vorbesta.db
+   vorbeste.db
+   vuvk.db
+   vwg.db
+
+EKDATUM
+   updtime.db
+
+EKJ
+   umschlag.db
+   uvk.db
+
+EKPREIS
+   ekpos95.db
+
+EKZEIT
+   updtime.db
+
+FIL
+   ekrech95.db
+   elief.db
+   ubest.db
+   umschlag.db
+
+FILIALE
+   ufil.db
+   vkund.db
+
+FIRMA
+   ekrech95.db
+   ruekopf.db
+
+HWG
+   ewg.db
+   vubest.db
+   vuvk.db
+   vwg.db
+
+IBAPREIS
+   ruepos.db
+
+JJJJ
+   eart.db
+   ekpos95.db
+   ekrech95.db
+   elief.db
+   ewg.db
+   lifum95.db
+   ruekopf.db
+   ruepos.db
+   vart.db
+   vkund.db
+   vlief.db
+   vorbesta.db
+   vorbeste.db
+   vuvk.db
+   vwg.db
+
+KOSTEL
+   ekrech95.db
+
+KOSTSTELLE
+   ruekopf.db
+
+KUNDEN
+   zeitges.db
+
+KUNDENNR
+   vkund.db
+
+LAND
+   ekrech95.db
+   ruekopf.db
+
+LGNR
+   ewg.db
+   uvk.db
+   vart.db
+   vlief.db
+   vorbesta.db
+   vorbeste.db
+   vubest.db
+   vuvk.db
+   vwg.db
+   zeitfil.db
+   zeitges.db
+
+LIEFERANT
+   ekpos95.db
+   ruekopf.db
+   ruepos.db
+   vlief.db
+
+LIFNR
+   ekrech95.db
+   elief.db
+   lifum95.db
+
+LISTWERT
+   ruepos.db
+
+MA
+   ruekopf.db
+
+MARKTNAME
+   ufil.db
+   zeitfil.db
+
+MARKTNR
+   eart.db
+   ekpos95.db
+   ruekopf.db
+   ruepos.db
+
+MENGE
+   umschlag.db
+   uvk.db
+   vart.db
+   vorbesta.db
+   vorbeste.db
+
+MENGEJ
+   umschlag.db
+   uvk.db
+
+MM
+   eart.db
+   ekpos95.db
+   ekrech95.db
+   elief.db
+   ewg.db
+   ruekopf.db
+   ruepos.db
+   vart.db
+   vkund.db
+   vlief.db
+   vorbesta.db
+   vorbeste.db
+   vwg.db
+
+MPROZ
+   ekrech95.db
+
+MWST
+   ekrech95.db
+
+MWSTDM
+   ruekopf.db
+
+MWSTP
+   ruekopf.db
+
+NETTO
+   ekrech95.db
+
+NETTODM
+   ruekopf.db
+
+POS
+   vlief.db
+
+POSITION
+   ekpos95.db
+   ruepos.db
+
+POSMEN
+   ekpos95.db
+   ruepos.db
+
+POSWERT
+   ekpos95.db
+
+POSWERT
+   ruepos.db
+
+RA
+   ekrech95.db
+
+RECHDAT
+   ekpos95.db
+   ekrech95.db
+   ruekopf.db
+   ruepos.db
+
+RECHNART
+   ruekopf.db
+
+RECHNNR
+   ekpos95.db
+
+RECHNR
+   ekrech95.db
+   ruekopf.db
+   ruepos.db
+
+SAKUND
+   zeitges.db
+
+SAUMS
+   zeitges.db
+
+UHR
+   zeitzone.db
+
+UMSATZ
+   eart.db
+   elief.db
+   ewg.db
+   lifum95.db
+   vart.db
+   vkund.db
+   vlief.db
+   vwg.db
+   zeitges.db
+
+UMSCHLAG
+   umschlag.db
+
+UWG
+   ewg.db
+   vubest.db
+   vuvk.db
+   vwg.db
+
+UWGP2
+   ubest.db
+   umschlag.db
+   uvk.db
+
+VALUTA
+   ekrech95.db
+
+VALUTADAT
+   ruekopf.db
+
+VK
+   umschlag.db
+   uvk.db
+   vuvk.db
+
+VKDATUM
+   updtime.db
+
+VKJ
+   umschlag.db
+   uvk.db
+
+VKZEIT
+   updtime.db
+
+VORZEICHEN
+   ruekopf.db
+
+VZ
+   ekrech95.db
+
+WARKTO
+   ekrech95.db
+
+WENUM
+   ekrech95.db
+
+WENUMMER
+   ekpos95.db
+   ruekopf.db
+   ruepos.db
+
+WG
+   ubest.db
+   umschlag.db
+   uvk.db
+
+ZAHLZIEL
+   ruekopf.db
+
+ZEITZ
+   zeitzone.db
+
+ZEITZONE
+   zeitges.db
+
+ZS
+   ekrech95.db

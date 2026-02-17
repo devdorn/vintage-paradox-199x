@@ -1,0 +1,25 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+ERFFILPO.DB | WENummerZu   | ZuFil                        | 
+            | _Verbindung1 | leer, aendernzu _Verbindung2 | 
+
+ERFFILPO.DB | AbFil                        | RechDat                      | 
+            | leer, aendernzu _Verbindung3 | leer, aendernzu _Verbindung4 | 
+
+ERFFILPO.DB | WENummerAb                   | MM                           | 
+            | leer, aendernzu _Verbindung5 | leer, aendernzu _Verbindung6 | 
+
+ERFFILPO.DB | JJJJ                         | 
+            | leer, aendernzu _Verbindung7 | 
+
+ERFFILRE.DB | AbFil        | ZuFil        | RechDat      | 
+            | _Verbindung3 | _Verbindung2 | _Verbindung4 | 
+
+ERFFILRE.DB | WENummerZu          | WENummerAb   | MM           | 
+            | _Verbindung1,790851 | _Verbindung5 | _Verbindung6 | 
+
+ERFFILRE.DB | JJJJ         | 
+            | _Verbindung7 | 
+
+EndQuery

@@ -1,0 +1,16 @@
+Query
+ANSWER: :LOKAL:DIBACL.DB
+
+ERFEINRE.DB | Lieferant    | Marktnr | BruttoDM | NettoDM | MWStDM | RechDat | 
+            | _Verbindung1 | Check   | Check    | Check   | Check  | Check   | 
+
+ERFEINRE.DB | RechNr | 
+            | Check  | 
+
+:SERVER:DEKOLIF.DB | LiefNr             | Name1  | Name2  | Straáe | 
+                   | Check _Verbindung1 | Check  | Check  | Check  | 
+
+:SERVER:DEKOLIF.DB | PlzStrasse | Ort    | Zahlart | DIBACKZ   | 
+                   | Check      | Check  | Check   | Check "*" | 
+
+EndQuery

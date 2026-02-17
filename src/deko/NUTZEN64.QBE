@@ -1,0 +1,28 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+F:\PDOXDATA\DEKOART.DB | ArtikelNr    | WG | 
+                       | _Verbindung1 | 64 | 
+
+F:\PDOXDATA\UMSARCH.DB | ArtikelNr    | UBNetto  | 
+                       | _Verbindung1 | _ubnetto | 
+
+F:\PDOXDATA\UMSARCH.DB | EKB                                    | 
+                       | _EKB, aendernzu _ubnetto-_ubnetto *0,4 | 
+
+F:\PDOXDATA\UMSARCH.DB | UBNutzen                           | 
+                       | _ubnutzen, aendernzu _ubnetto *0,4 | 
+
+F:\PDOXDATA\UMSARCH.DB | UBNutzenProz                                      | 
+                       | _ubnutzproz, aendernzu 100*_ubnetto*0,4 /_ubnetto | 
+
+F:\PDOXDATA\UMSARCH.DB | UKNetto  | EKK                                    | 
+                       | _uknetto | _EKK, aendernzu _uknetto-_uknetto *0,4 | 
+
+F:\PDOXDATA\UMSARCH.DB | UKNutzen                          | 
+                       | _uknutzen, aendernzu _uknetto*0,4 | 
+
+F:\PDOXDATA\UMSARCH.DB | UKNutzenProz                                     | 
+                       | _uknutzproz, aendernzu 100*_uknetto*0,4/_uknetto | 
+
+EndQuery

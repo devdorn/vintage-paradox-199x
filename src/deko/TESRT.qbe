@@ -1,0 +1,13 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+DEKOKKK.DB | KundenNr     | BruttoDM | NettoDM | MWSTDM | RechNr | RechDat | 
+           | _Verbindung1 | Check    | Check   | Check  | Check  | Check   | 
+
+:SERVER:DEKOKUN.DB | KundNr             | Match  | Name1  | Name2  | Name3  | 
+                   | Check _Verbindung1 | Check  | Check  | Check  | Check  | 
+
+:SERVER:DEKOKUN.DB | Strasse | Plz    | Ort    | ZA     | Fil    | DIBACKZ   | 
+                   | Check   | Check  | Check  | Check  | Check  | Check "*" | 
+
+EndQuery

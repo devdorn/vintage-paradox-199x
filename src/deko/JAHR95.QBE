@@ -1,0 +1,19 @@
+Query
+ANSWER: :ARBEIT:jahr.DB
+
+F:\PDOXDATA\JAHR95.DB | LGNr   | JJJJ   | GesRab                  | 
+                      | Check  | Check  | rechne summe als GesRab | 
+
+F:\PDOXDATA\JAHR95.DB | GesBNetto                  | GesEKB                  | 
+                      | rechne summe als GesBNetto | rechne Summe als GesEKB | 
+
+F:\PDOXDATA\JAHR95.DB | GesBNutzen                  | 
+                      | rechne Summe als GesBNutzen | 
+
+F:\PDOXDATA\JAHR95.DB | GesKNetto                  | GesEKK                  | 
+                      | rechne summe als GesKNetto | Rechne Summe als GesEKK | 
+
+F:\PDOXDATA\JAHR95.DB | GesKNutzen                  | 
+                      | rechne summe als GesKNutzen | 
+
+EndQuery

@@ -1,0 +1,37 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+:PRIVAT:ANTWORT1.DB | OrderNr      | Filiale      | Lieferant    | 
+                    | _Verbindung1 | _Verbindung2 | _Verbindung3 | 
+
+:PRIVAT:ANTWORT1.DB | ArtikelNr    | OrderDat     | ArtikelBezeichnung | 
+                    | _Verbindung4 | _Verbindung5 | _Verbindung6       | 
+
+:PRIVAT:ANTWORT1.DB | VE           | VEAnz        | VEEinheit    | 
+                    | _Verbindung7 | _Verbindung8 | _Verbindung9 | 
+
+:PRIVAT:ANTWORT1.DB | VEFakt        | BestMenge     | LiefMenge     | 
+                    | _Verbindung10 | _Verbindung11 | _Verbindung12 | 
+
+:PRIVAT:ANTWORT1.DB | EKPreis       | PosWert       | LiefDiff      | 
+                    | _Verbindung13 | _Verbindung14 | _Verbindung15 | 
+
+:PRIVAT:ANTWORT1.DB | MM            | JJJJ          | 
+                    | _Verbindung16 | _Verbindung17 | 
+
+ORDERPOS.DB | OrderNr      | Filiale      | Lieferant    | ArtikelNr    | 
+Einfuegen   | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 | 
+
+ORDERPOS.DB | OrderDat     | ArtikelBezeichnung | VE           | VEAnz        | 
+            | _Verbindung5 | _Verbindung6       | _Verbindung7 | _Verbindung8 | 
+
+ORDERPOS.DB | VEEinheit    | VEFakt        | BestMenge     | LiefMenge     | 
+            | _Verbindung9 | _Verbindung10 | _Verbindung11 | _Verbindung12 | 
+
+ORDERPOS.DB | EKPreis       | PosWert       | LiefDiff      | MM            | 
+            | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 | 
+
+ORDERPOS.DB | JJJJ          | 
+            | _Verbindung17 | 
+
+EndQuery

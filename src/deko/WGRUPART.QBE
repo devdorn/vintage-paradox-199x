@@ -1,0 +1,12 @@
+Query
+
+ANSWER: :PRIVAT:ANTWORT.DB
+
+ EKFPOSI.DB | MarktNr | ArtNr  | PosMen       | Poswert      | JJJJ   |
+            | Check   | _BSP01 | rechne summe | rechne summe | Check  |
+
+ DEKOART.DB | ArtikelNr | WG     |
+            | _BSP01    | Check  |
+
+
+EndQuery

@@ -1,0 +1,10 @@
+Query
+ANSWER: c:\PDOXWIN\DEKO\11test1.DB
+
+EAN11END.DB | ArtikelNr    | Menge | WWert | 
+            | _Verbindung1 | _m1   | _w1   | 
+
+INV11.DB | ArtikelNr    | Best99                   | WWert                    | 
+         | _Verbindung1 | _m2, aendernzu _m2 + _m1 | _w2, aendernzu _w2 + _w1 | 
+
+EndQuery

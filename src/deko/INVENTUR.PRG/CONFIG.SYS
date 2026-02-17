@@ -1,0 +1,8 @@
+BUFFERS = 20
+FILES = 30
+device=c:\dos\himem.sys 
+dos=high,umb
+device=c:\dos\ansi.sys
+country=049 ,,c:\dos\country.sys
+shell=c:\command.com /e:1024 /p
+lastdrive=f

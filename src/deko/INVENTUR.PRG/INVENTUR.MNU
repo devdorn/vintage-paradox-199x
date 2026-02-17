@@ -1,0 +1,891 @@
+
+;------ Create Variables
+
+Var
+  PrintQueueChoices
+  PortChoices
+  MyServer
+  AllUsers
+  NetAddress
+  Station
+  UserName
+  BMess
+  TitleBackColor
+  TitleInsideColor
+  PersonalMenu
+  FilePicked
+  KeepUsersInMenu
+  MoveCount
+  %Message
+  hiv1
+  hiv2
+  hiv3
+  hiv4
+  x
+
+BrightBackground On
+
+
+KeepUsersInMenu = False    ;set to True if you want to lock in users
+
+MyServer = NovDefaultServer
+Station  = Str(NovConnection)
+UserName = NovMyLoginName
+
+;------ Read network address
+
+NetAddress = NovStationAddress (NovConnection)
+
+;------ Personalize Your Screen Messages
+
+StatusLineText = 'Benutzer: ' + UserName + '  *  Server: ' + MyServer
+StatusLineText = StatusLineText + '  *  Addresse: ' + NetAddress
+if length(StatusLineText) < 64
+   StatusLineText = StatusLineText + '  *  Dos: ' + DosVersionString
+endif
+
+MenuTitle = 'Rhl-Inventur-System (V30)'
+
+
+;------ Set Personal Menu in Environment Variable if menu exists
+
+PersonalMenu = ReadEnv('PMENU')
+if PersonalMenu = ''
+   PersonalMenu = 'F:' + NovMyLoginName + '.MNU'    ;Z: is my home directory
+   if not ExistFile (PersonalMenu)
+      PersonalMenu = 'NONE'
+   endif
+   SetEnv('PMENU=' + PersonalMenu)
+endif
+;------ Load menu look and feel include files
+
+Include 'CUSTOM.INC'
+
+
+AppendArray(PortChoices,'Lpt1')
+AppendArray(PortChoices,'Lpt2')
+AppendArray(PortChoices,'Lpt3')
+
+
+procedure Count
+    MoveCount = MoveCount + 1
+endproc
+
+procedure Count1
+    MoveCount = 1
+endproc
+
+procedure rollerase
+    rollwindow 1
+    erasetopwindow
+endproc
+
+;----- Main Menu
+
+
+addchoice ('  Tel. 06081/9410-0',1)
+addchoice ('  Fax. 06081/9410-20',2)
+cornerstretchbox ('',50,1)
+
+
+AddChoice('Inventur einlesen',1)
+addchoice('Inventur protokollieren',2)
+AddChoice('Buchungsprotokoll drucken',3)
+addchoice('EAN- und ARTIKEL-Dateien zusammenfgen',4)
+addchoice('!!!!!!!!!!!!!!!!',8)
+addchoice('Inventur buchen',5)
+addchoice('Nachbesserung',6)
+addchoice('Neue Daten einspielen/ausspielen',7)
+
+CornerStretchBox ('INVENTUR - MENš',9,8)
+
+OnKey Task(1)
+    ^einlesen
+
+OnKey Task(2)
+   ^protokollieren
+
+onkey F1
+   |showhelp
+   |filelog('c:\marx\usage.log','Marxhelp')
+
+OnKey Task(3)
+   ^buchungsjournal
+
+OnKey ESC
+   |password('hdim',10,20)
+   |LeaveMenu
+
+Onkey Task(4)
+   |password('inv',10,20)
+     echo off
+     echo --------------------------------------------
+     echo  Bitte bei PATH-Angaben c:\bvvvsp2\k39.dat
+     echo              bzw.       c:\bvvvsp2\k38.dat
+     echo              bzw.       c:\bvvvsp2\k30.dat
+     echo --------------------------------------------
+     pause
+     cd\
+     cd\bvvvsp2
+     c:\bvvvsp2\hinv10
+     cd\
+     cd\marx
+
+Onkey Task(5)
+   |password('inv',10,20)
+   |if existfile 'c:\bvvvsp2\k30.dat'
+     cd\
+     cd\kasse1
+;    ren c:\kasse1\alt coblib.dle
+     c:\kasse1\ks900v
+;    ren c:\kasse1\coblib.dle alt
+     cd\
+     cd\bvvvsp2
+     ren c:\bvvvsp2\k30.dat inv.dat
+     cd\
+     cd\marx
+    |endif
+
+onkey task(6)
+   ^vorbereitung
+
+onkey task(7)
+   |password('inv',10,20)
+     c:\pcbackup\pcbackup
+
+onkey task(8)
+    cls
+    echo ----------------------------------------------------
+    echo Bitte erst Artikel-Shiften in der Warenwirtschaft
+    echo Siehe Beschreibung !!! (Nur bei Voll-Inventur!)
+    echo ----------------------------------------------------
+    pause
+
+;----- Inventur einlesen
+
+:einlesen
+
+addchoice('EAN-Ger„t',1)
+addchoice('EAN-STAND',3)
+addchoice('ARTIKEL-Ger„t',2)
+addchoice('ARTIKEL-STAND',4)
+
+cornerstretchbox ('INVENTUR-EINLESEN',40,15)
+
+onkey task(1)
+   |password ('inv',10,20)
+     |if existfile 'c:\inventur\d-inv'
+       echo ------------------------------------
+       echo  Bitte protokollieren Sie erst
+       echo  die vorher eingelesene Datei.
+       echo ------------------------------------
+       pause
+     |else
+       cd\
+       cd\kasse1
+       c:\kasse1\invein2
+       cd\
+       cd\marx
+     |endif
+
+onkey task(2)
+   |password ('inv',10,20)
+     |if existfile 'c:\inventu8\d-inv'
+       echo -------------------------------------
+       echo  Bitte protokollieren Sie erst
+       echo  die vorher eingelesene Datei.
+       echo ------------------------------------
+       pause
+     |else
+       cd\
+       cd\inventu8
+       edit d-inv
+; Auf Wunsch      cd\kasse1
+; der Ruehl AG    c:\kasse1\invein8
+       cd\
+       cd\marx
+     |endif
+
+onkey task(3)
+   dir c:\invensav
+   pause
+
+onkey task(4)
+   dir c:\invensa8
+   pause
+
+;----- Inventur protokollieren
+
+:protokollieren
+
+addchoice ('EAN-Datei',1)
+addchoice ('ARTIKEL-Datei',2)
+
+cornerstretchbox ('INVENTUR-PROTOKOLL',40,15)
+
+onkey task(1)
+   |password('inv',10,20)
+   |if existfile 'c:\invensav\d-inv.011'
+     echo off
+     echo   --------------------------------------------
+     echo      Dies ist die 12. Ausladung, zu viel !!!
+     echo   --------------------------------------------
+     pause
+   |else
+; -------------------------------------------------------
+   |if existfile 'c:\inventur\d-inv'
+    |if existfile 'c:\invensav\d-inv.006'
+      cd\
+      cd\bvvvsp2
+      copy f:\inventur\d-inv f:\bvvvsp2\d-inv2
+      f:\bvvvsp2\ninv01
+      cd\
+      cd\kasse1
+;     f:\kasse1\ks922vgb
+      f:\kasse1\rue922v
+      del f:\bvvvsp2\d-inv
+      del f:\bvvvsp2\d-inv2
+      cd\
+      cd\inventur
+      ren c:\inventur\d-inv d-inv.007
+      copy c:\inventur\*.* \invensav
+      del c:\inventur\*.*
+    |else
+      |if existfile 'c:\invensav\d-inv.005'
+        cd\
+        cd\bvvvsp2
+        copy f:\inventur\d-inv f:\bvvvsp2\d-inv2
+        f:\bvvvsp2\ninv01
+        cd\
+        cd\kasse1
+        f:\kasse1\rue922v
+        del f:\bvvvsp2\d-inv
+        del f:\bvvvsp2\d-inv2
+        cd\
+        cd\inventur
+        ren c:\inventur\d-inv d-inv.006
+        copy c:\inventur\*.* \invensav
+        del c:\inventur\*.*
+      |else
+        |if existfile 'c:\invensav\d-inv.004'
+          cd\
+          cd\bvvvsp2
+          copy f:\inventur\d-inv f:\bvvvsp2\d-inv2
+          f:\bvvvsp2\ninv01
+          cd\
+          cd\kasse1
+          f:\kasse1\rue922v
+          del f:\bvvvsp2\d-inv
+          del f:\bvvvsp2\d-inv2
+          cd\
+          cd\inventur
+          ren c:\inventur\d-inv d-inv.005
+          copy c:\inventur\*.* \invensav
+          del c:\inventur\*.*
+        |else
+          |if existfile 'c:\invensav\d-inv.003'
+            cd\
+            cd\bvvvsp2
+            copy f:\inventur\d-inv f:\bvvvsp2\d-inv2
+            f:\bvvvsp2\ninv01
+            cd\
+            cd\kasse1
+            f:\kasse1\rue922v
+            del f:\bvvvsp2\d-inv
+            del f:\bvvvsp2\d-inv2
+            cd\
+            cd\inventur
+            ren c:\inventur\d-inv d-inv.004
+            copy c:\inventur\*.* \invensav
+            del c:\inventur\*.*
+          |else
+            |if existfile 'c:\invensav\d-inv.002'
+              cd\
+              cd\bvvvsp2
+              copy f:\inventur\d-inv f:\bvvvsp2\d-inv2
+              f:\bvvvsp2\ninv01
+              cd\
+              cd\kasse1
+              f:\kasse1\rue922v
+              del f:\bvvvsp2\d-inv
+              del f:\bvvvsp2\d-inv2
+              cd\
+              cd\inventur
+              ren c:\inventur\d-inv d-inv.003
+              copy c:\inventur\*.* \invensav
+              del c:\inventur\*.*
+            |else
+              |if existfile 'c:\invensav\d-inv.001'
+                cd\
+                cd\bvvvsp2
+                copy f:\inventur\d-inv f:\bvvvsp2\d-inv2
+                f:\bvvvsp2\ninv01
+                cd\
+                cd\kasse1
+                f:\kasse1\rue922v
+                del f:\bvvvsp2\d-inv
+                del f:\bvvvsp2\d-inv2
+                cd\
+                cd\inventur
+                ren c:\inventur\d-inv d-inv.002
+                copy c:\inventur\*.* \invensav
+                del c:\inventur\*.*
+              |else
+                 |if existfile 'c:\invensav\d-inv.007'
+                 cd\
+                 cd\bvvvsp2
+                 copy f:\inventur\d-inv f:\bvvvsp2\d-inv2
+                 f:\bvvvsp2\ninv01
+                 cd\
+                 cd\kasse1
+                 f:\kasse1\rue922v
+                 del f:\bvvvsp2\d-inv
+                 del f:\bvvvsp2\d-inv2
+                 cd\
+                 cd\inventur
+                 ren c:\inventur\d-inv d-inv.008
+                 copy c:\inventur\*.* \invensav
+                 del c:\inventur\*.*
+                 |else
+                  |if existfile 'c:\invensav\d-inv.008'
+                  cd\
+                  cd\bvvvsp2
+                  copy f:\inventur\d-inv f:\bvvvsp2\d-inv2
+                  f:\bvvvsp2\ninv01
+                  cd\
+                  cd\kasse1
+                  f:\kasse1\rue922v
+                  del f:\bvvvsp2\d-inv
+                  del f:\bvvvsp2\d-inv2
+                  cd\
+                  cd\inventur
+                  ren c:\inventur\d-inv d-inv.009
+                  copy c:\inventur\*.* \invensav
+                  del c:\inventur\*.*
+                  |else
+                   |if existfile 'c:\invensav\d-inv.009'
+                   cd\
+                   cd\bvvvsp2
+                   copy f:\inventur\d-inv f:\bvvvsp2\d-inv2
+                   f:\bvvvsp2\ninv01
+                   cd\
+                   cd\kasse1
+                   f:\kasse1\rue922v
+                   del f:\bvvvsp2\d-inv
+                   del f:\bvvvsp2\d-inv2
+                   cd\
+                   cd\inventur
+                   ren c:\inventur\d-inv d-inv.010
+                   copy c:\inventur\*.* \invensav
+                   del c:\inventur\*.*
+                   |else
+                    |if existfile 'c:\invensav\d-inv.010'
+                    cd\
+                    cd\bvvvsp2
+                    copy f:\inventur\d-inv f:\bvvvsp2\d-inv2
+                    f:\bvvvsp2\ninv01
+                    cd\
+                    cd\kasse1
+                    f:\kasse1\rue922v
+                    del f:\bvvvsp2\d-inv
+                    del f:\bvvvsp2\d-inv2
+                    cd\
+                    cd\inventur
+                    ren c:\inventur\d-inv d-inv.011
+                    copy c:\inventur\*.* \invensav
+                    del c:\inventur\*.*
+                    |else
+                     cd\
+                     cd\bvvvsp2
+                     copy f:\inventur\d-inv f:\bvvvsp2\d-inv2
+                     f:\bvvvsp2\ninv01
+                     cd\
+                     cd\kasse1
+                     f:\kasse1\rue922v
+                     del f:\bvvvsp2\d-inv
+                     del f:\bvvvsp2\d-inv2
+                     cd\
+                     cd\inventur
+                     ren c:\inventur\d-inv d-inv.001
+                     copy c:\inventur\*.* \invensav
+                     del c:\inventur\*.*
+                    |endif
+                   |endif
+                  |endif
+                 |endif
+                |endif
+               |endif
+              |endif
+             |endif
+            |endif
+           |endif
+          |else
+           cls
+           echo ----------------------
+           echo keine Datei eingelesen
+           echo ----------------------
+           pause
+          |endif
+          |endif
+
+onkey task(2)
+   |password('inv',10,20)
+   |if existfile 'c:\invensa8\d-inv.011'
+     echo off
+     echo   --------------------------------------------
+     echo      Dies ist die 12. Ausladung, zu viel !!!
+     echo   --------------------------------------------
+     pause
+   |else
+; ----------------------------------------------------------
+   |if existfile 'c:\inventu8\d-inv'
+    |if existfile 'c:\invensa8\d-inv.010'
+      cd\
+      cd\bvvvsp2
+      copy f:\inventu8\d-inv f:\bvvvsp2\d-inv8
+      f:\bvvvsp2\ninv08
+      cd\
+      cd\kasse1
+;     f:\kasse1\ks922v8g
+      f:\kasse1\rue922v8
+      del f:\bvvvsp2\d-inv
+      del f:\bvvvsp2\d-inv8
+      cd\
+      cd\inventu8
+      ren c:\inventu8\d-inv d-inv.011
+      copy c:\inventu8\*.* \invensa8
+      del c:\inventu8\*.*
+    |else
+      |if existfile 'c:\invensa8\d-inv.009'
+        cd\
+        cd\bvvvsp2
+        copy f:\inventu8\d-inv f:\bvvvsp2\d-inv8
+        f:\bvvvsp2\ninv08
+        cd\
+        cd\kasse1
+        f:\kasse1\rue922v8
+        del f:\bvvvsp2\d-inv
+        del f:\bvvvsp2\d-inv8
+        cd\
+        cd\inventu8
+        ren c:\inventu8\d-inv d-inv.010
+        copy c:\inventu8\*.* \invensa8
+        del c:\inventu8\*.*
+        |else
+         |if existfile 'c:\invensa8\d-inv.008'
+         cd\
+         cd\bvvvsp2
+         copy f:\inventu8\d-inv f:\bvvvsp2\d-inv8
+         f:\bvvvsp2\ninv08
+         cd\
+         cd\kasse1
+         f:\kasse1\rue922v8
+         del f:\bvvvsp2\d-inv
+         del f:\bvvvsp2\d-inv8
+         cd\
+         cd\inventu8
+         ren c:\inventu8\d-inv d-inv.009
+         copy c:\inventu8\*.* \invensa8
+         del c:\inventu8\*.*
+         |else
+          |if existfile 'c:\invensa8\d-inv.007'
+          cd\
+          cd\bvvvsp2
+          copy f:\inventu8\d-inv f:\bvvvsp2\d-inv8
+          f:\bvvvsp2\ninv08
+          cd\
+          cd\kasse1
+          f:\kasse1\rue922v8
+          del f:\bvvvsp2\d-inv
+          del f:\bvvvsp2\d-inv8
+          cd\
+          cd\inventu8
+          ren c:\inventu8\d-inv d-inv.008
+          copy c:\inventu8\*.* \invensa8
+          del c:\inventu8\*.*
+          |else
+           |if existfile 'c:\invensa8\d-inv.006'
+           cd\
+           cd\bvvvsp2
+           copy f:\inventu8\d-inv f:\bvvvsp2\d-inv8
+           f:\bvvvsp2\ninv08
+           cd\
+           cd\kasse1
+           f:\kasse1\rue922v8
+           del f:\bvvvsp2\d-inv
+           del f:\bvvvsp2\d-inv8
+           cd\
+           cd\inventu8
+           ren c:\inventu8\d-inv d-inv.007
+           copy c:\inventu8\*.* \invensa8
+           del c:\inventu8\*.*
+           |else
+            |if existfile 'c:\invensa8\d-inv.005'
+            cd\
+            cd\bvvvsp2
+            copy f:\inventu8\d-inv f:\bvvvsp2\d-inv8
+            f:\bvvvsp2\ninv08
+            cd\
+            cd\kasse1
+            f:\kasse1\rue922v8
+            del f:\bvvvsp2\d-inv
+            del f:\bvvvsp2\d-inv8
+            cd\
+            cd\inventu8
+            ren c:\inventu8\d-inv d-inv.006
+            copy c:\inventu8\*.* \invensa8
+            del c:\inventu8\*.*
+            |else
+             |if existfile 'c:\invensa8\d-inv.004'
+             cd\
+             cd\bvvvsp2
+             copy f:\inventu8\d-inv f:\bvvvsp2\d-inv8
+             f:\bvvvsp2\ninv08
+             cd\
+             cd\kasse1
+             f:\kasse1\rue922v8
+             del f:\bvvvsp2\d-inv
+             del f:\bvvvsp2\d-inv8
+             cd\
+             cd\inventu8
+             ren c:\inventu8\d-inv d-inv.005
+             copy c:\inventu8\*.* \invensa8
+             del c:\inventu8\*.*
+             |else
+              |if existfile 'c:\invensa8\d-inv.003'
+              cd\
+              cd\bvvvsp2
+              copy f:\inventu8\d-inv f:\bvvvsp2\d-inv8
+              f:\bvvvsp2\ninv08
+              cd\
+              cd\kasse1
+              f:\kasse1\rue922v8
+              del f:\bvvvsp2\d-inv
+              del f:\bvvvsp2\d-inv8
+              cd\
+              cd\inventu8
+              ren c:\inventu8\d-inv d-inv.004
+              copy c:\inventu8\*.* \invensa8
+              del c:\inventu8\*.*
+              |else
+               |if existfile 'c:\invensa8\d-inv.002'
+               cd\
+               cd\bvvvsp2
+               copy f:\inventu8\d-inv f:\bvvvsp2\d-inv8
+               f:\bvvvsp2\ninv08
+               cd\
+               cd\kasse1
+               f:\kasse1\rue922v8
+               del f:\bvvvsp2\d-inv
+               del f:\bvvvsp2\d-inv8
+               cd\
+               cd\inventu8
+               ren c:\inventu8\d-inv d-inv.003
+               copy c:\inventu8\*.* \invensa8
+               del c:\inventu8\*.*
+               |else
+                |if existfile 'c:\invensa8\d-inv.001'
+                cd\
+                cd\bvvvsp2
+                copy f:\inventu8\d-inv f:\bvvvsp2\d-inv8
+                f:\bvvvsp2\ninv08
+                cd\
+                cd\kasse1
+                f:\kasse1\rue922v8
+                del f:\bvvvsp2\d-inv
+                del f:\bvvvsp2\d-inv8
+                cd\
+                cd\inventu8
+                ren c:\inventu8\d-inv d-inv.002
+                copy c:\inventu8\*.* \invensa8
+                del c:\inventu8\*.*
+                |else
+                 cd\
+                 cd\bvvvsp2
+                 copy f:\inventu8\d-inv f:\bvvvsp2\d-inv8
+                 f:\bvvvsp2\ninv08
+                 cd\
+                 cd\kasse1
+                 f:\kasse1\rue922v8
+                 del f:\bvvvsp2\d-inv
+                 del f:\bvvvsp2\d-inv8
+                 cd\
+                 cd\inventu8
+                 ren c:\inventu8\d-inv d-inv.001
+                 copy c:\inventu8\*.* \invensa8
+                 del c:\inventu8\*.*
+                |endif
+               |endif
+              |endif
+             |endif
+            |endif
+;           |endif
+          |endif
+         |endif
+        |endif
+       |endif
+       |endif
+     |else
+      cls
+      echo ---------------------
+      echo Keine Datei eingelesen
+      echo ----------------------
+      pause
+     |endif
+     |endif
+
+;----- Buchungsjournal
+
+:buchungsjournal
+
+addchoice ('EAN-Datei',1)
+addchoice ('ARTIKEL-Datei',2)
+
+cornerstretchbox ('BUCHUNGS-JOURNAL',40,15)
+
+onkey task(1)
+   |password('inv',10,20)
+   |if existfile 'f:\bvvvsp2\k39.dat'
+    echo *
+    echo Das Buchungsjournal wurde schon gefahren,
+    echo oder die Inventur wurde nicht vorbereitet !
+    echo *
+    pause
+   |else
+     cd\
+     cd\bvvvsp2
+     del c:\bvvvsp2\k30.dat
+     copy f:\invensav\d-inv*.* d-inv2
+     f:\bvvvsp2\ninv01
+     cd\
+     cd\kasse1
+     f:\kasse1\rue921v
+     cd\
+     cd\bvvvsp2
+     del f:\bvvvsp2\d-inv2
+     del f:\bvvvsp2\d-inv
+     ren f:\bvvvsp2\k30.dat k39.dat
+     cls
+     echo Bitte formatierte + leere Diskette einlegen
+     echo zum berspielen der Inventurdaten
+     pause
+     copy f:\bvvvsp2\k39.dat b:
+     cd\
+     cd\marx
+   |endif
+
+onkey task(2)
+   |password('inv',10,20)
+   |if existfile 'f:\bvvvsp2\k38.dat'
+    echo *
+    echo Das Buchungsjournal wurde schon gefahren,
+    echo oder die Inventur wurde nicht vorbereitet !
+    echo *
+   pause
+   |else
+     cd\
+     cd\bvvvsp2
+     del c:\bvvvsp2\k30.dat
+     copy f:\invensa8\d-inv*.* d-inv8
+     f:\bvvvsp2\ninv08
+     cd\
+     cd\kasse1
+     f:\kasse1\rue921v8
+     cd\
+     cd\bvvvsp2
+     del f:\bvvvsp2\d-inv8
+     del f:\bvvvsp2\d-inv
+     ren f:\bvvvsp2\k30.dat k38.dat
+     cls
+     echo Bitte formatierte + leere Diskette einlegen
+     echo zum berspielen der Inventurdaten
+     pause
+     copy f:\bvvvsp2\k38.dat b:
+     cd\
+     cd\marx
+   |endif
+
+:vorbereitung
+
+addchoice ('Firmenstamm von Kasse 1 holen',4)
+addchoice ('Alte Inventurdaten l”schen!!!',1)
+addchoice ('Editor, zur Korrektur',2)
+addchoice ('Neue***entf„llt**m anlegen',3)
+
+Cornerstretchbox ('Hilfs-men',40,15)
+
+onkey task(4)
+      |password ('inv',10,20)
+      copy h:\kasse1\d-stamm1.* c:\kasse1\*.*
+
+onkey task(1)
+      |password ('vorsicht',10,20)
+      del f:\inventur\*.*
+      del f:\invensav\*.*
+      del f:\inventu8\*.*
+      del f:\invensa8\*.*
+      del f:\bvvvsp2\k30.dat
+      del f:\bvvvsp2\k38.dat
+      del f:\bvvvsp2\k39.dat
+
+onkey task(2)
+      |password('inv',10,20)
+      cd\
+      edit
+
+;onkey task(3)
+;   ^v30er
+
+:v30er
+
+addchoice ('Information!!!',1)
+addchoice ('Alten Artikelstamm/Ean l”schen',2)
+addchoice ('Neuen Artikelstamm/Ean einspielen fr 1 Diskette',4)
+;addchoice ('Neuen Artikelstamm aufbauen',3)
+addchoice ('Neuen Artikelstamm/Ean einspielen fr 2 Disketten',5)
+
+cornerstretchbox ('ARTIKELSTAMM',25,12)
+
+onkey task(1)
+      echo -----------------------------------------------------------
+      echo Bitte nicht vergessen, in der ALFS-Warenwirtschaft
+      echo die Adresse und die Lagernummer zu „ndern(TAB 909,003-F11).
+      echo Auáerdem muá der Firmenstamm abge„ndert werden.
+      echo Bitte die Menpunkte in der vorgegebenen Reihenfolge starten
+      echo ------------------------------------------------------------
+      pause
+
+onkey task(2)
+      |password('inv',10,20)
+      cd\
+      del c:\kasse\d-art*.*
+      del c:\kasse\d-ean*.*
+      cd\
+      cd\marx
+
+onkey task(3)
+      |password('inv',10,20)
+      cd\
+      cd\kasse1
+      copy f:\kasse1\d-pr-mc f:\bvvvsp2\k312.dat
+      f:\kasse1\ks912v2
+      del f:\bvvvsp2\k312.dat
+      cd\
+      cd\marx
+
+onkey task(4)
+      |password('inv',10,20)
+      cd\
+      cd\kasse1
+      del c:\kasse1\d-pr-mc
+      echo ----------------------------------------------
+      echo Bitte Artikel-Diskette in Laufwerk B: einlegen
+      echo ----------------------------------------------
+      pause
+      copy b:d-pr-mc c:\kasse1\d-pr-mc
+      cd\
+      cd\kasse
+      del c:\kasse\d-artik.*
+      c:\kasse\kas04
+      cd\
+      cd\kasse1
+      del c:\kasse1\d-ean-in
+      echo ------------------------------------------
+      echo Bitte EAN-Diskette in Laufwerk B: einlegen
+      echo ------------------------------------------
+      pause
+      copy b:d-ean-in c:\kasse1\d-ean-in
+      cd\
+      cd\kasse
+      del c:\kasse\d-ean.*
+      c:\kasse\ean01
+      cd\
+      cd\marx
+
+onkey task(5)
+      |password('inv',10,20)
+      cd\
+      cd\kasse1
+      del c:\kasse1\d-pr-mc
+      echo ----------------------------------------------
+      echo Bitte 1.Artikel-Diskette in Laufwerk B: einlegen
+      echo ----------------------------------------------
+      pause
+      copy b:d-pr-mc c:\kasse1\1.1
+      echo ----------------------------------------------
+      echo Bitte 2.Artikel-Diskette in Laufwerk B: einlegen
+      echo ----------------------------------------------
+      pause
+      copy b:d-pr-mc c:\kasse1\1.2
+      copy c:\kasse1\1.* c:\kasse1\d-pr-mc
+      cd\
+      cd\kasse
+      del c:\kasse\d-artik.*
+      c:\kasse\kas04
+      cd\
+      cd\kasse1
+      del c:\kasse1\d-ean-in
+      echo ------------------------------------------
+      echo Bitte EAN-Diskette in Laufwerk B: einlegen
+      echo ------------------------------------------
+      pause
+      copy b:d-ean-in c:\kasse1\d-ean-in
+      cd\
+      cd\kasse
+      del c:\kasse\d-ean.*
+      c:\kasse\ean01
+      cd\
+      cd\marx
+;----- Select Include File
+
+Procedure GetIncludeFile
+var IncPath
+   IncPath = PathPart(ExistOnPath('CUSTOM.INC'))
+   IncPath = PickAFile(CleanFileName(IncPath + '\*.INC'),'Include Files')
+   if IncPath = '' then Return ''
+   DelFile(ForceExtension(%MenuFileName,'MRX'))
+   Return IncPath
+EndProc
+
+
+Procedure ShowHelp
+
+   BoxBorderColor Grey Blue
+   BoxHeaderColor Yellow Blue
+   BoxInsideColor Yellow Blue
+   BoxHeader = " Help "
+
+   DrawBox(5, 8, 70, 11)
+   ViewTextFile('help.txt')
+
+EndProc ;ShowHelp
+
+
+Procedure PickAFile (Mask,Message)
+var Files Choice MaxSize
+   ReadDirectory(Mask,Files)
+   MaxSize = Min(15,NumberOfElements(Files))
+   if MaxSize = 0
+      Error('No Choices!')
+      Return ''
+   endif
+   DrawTheBox(46,12 - (MaxSize / 2),20,MaxSize + HeightDifference,Message)
+   Choice = PickOne(Files)
+   Return Choice
+EndProc
+
+;----- Display Error and Wait for a Key
+
+Procedure Error (Err)
+var Ch
+   BoxHeader = ' Error * Press any Key '
+   DrawBox 11 19 Max(27,length(Err) + 4) 3
+   Cursor Off
+   UseArrows Off
+   TextColor MenuHeaderFG MenuBG
+   WriteCenter Err
+   Write Char(7)
+   Ch = ReadKey
+   EraseTopWindow
+EndProc
+

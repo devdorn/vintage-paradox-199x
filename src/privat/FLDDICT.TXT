@@ -1,0 +1,709 @@
+
+ABWKZ
+   man10end.db
+   man11end.db
+   man50end.db
+   man56end.db
+   man60end.db
+   man61end.db
+   man63end.db
+   man70end.db
+   man72end.db
+   man73end.db
+   man74end.db
+   man79end.db
+   man85end.db
+   man86end.db
+   man87end.db
+
+ABWPROZ
+   man10end.db
+   man11end.db
+   man50end.db
+   man56end.db
+   man60end.db
+   man61end.db
+   man63end.db
+   man70end.db
+   man72end.db
+   man73end.db
+   man74end.db
+   man79end.db
+   man85end.db
+   man86end.db
+   man87end.db
+
+ARTIKELNR
+   bestnib.db
+   ean10end.db
+   ean11end.db
+   ean50end.db
+   ean56end.db
+   ean60end.db
+   ean61end.db
+   ean63end.db
+   ean70end.db
+   ean72end.db
+   ean73end.db
+   ean74end.db
+   ean79end.db
+   ean85end.db
+   ean86end.db
+   ean87end.db
+   inv10b.db
+   inv10end.db
+   inv11b.db
+   inv11end.db
+   inv50b.db
+   inv50end.db
+   inv56b.db
+   inv56end.db
+   inv60.db
+   inv61b.db
+   inv61end.db
+   inv63b.db
+   inv63end.db
+   inv70b.db
+   inv70end.db
+   inv72.db
+   inv73b.db
+   inv73end.db
+   inv74b.db
+   inv74end.db
+   inv79b.db
+   inv79end.db
+   inv85b.db
+   inv85end.db
+   inv86b.db
+   inv86end.db
+   inv87.db
+   man10end.db
+   man11end.db
+   man50end.db
+   man56end.db
+   man60end.db
+   man61end.db
+   man63end.db
+   man70end.db
+   man72end.db
+   man73end.db
+   man74end.db
+   man79end.db
+   man85end.db
+   man86end.db
+   man87end.db
+   vorbeani.db
+   vorbeeni.db
+
+BEST10
+   bestnib.db
+   inv10end.db
+
+BEST11
+   bestnib.db
+   inv11end.db
+
+BEST50
+   bestnib.db
+   inv50end.db
+
+BEST52
+   bestnib.db
+
+BEST54
+   bestnib.db
+
+BEST56
+   bestnib.db
+   inv56end.db
+
+BEST60
+   bestnib.db
+   inv60.db
+
+BEST61
+   bestnib.db
+   inv61end.db
+
+BEST63
+   bestnib.db
+   inv63end.db
+
+BEST70
+   bestnib.db
+   inv70end.db
+
+BEST72
+   bestnib.db
+   inv72.db
+
+BEST73
+   bestnib.db
+   inv73end.db
+
+BEST74
+   bestnib.db
+   inv74end.db
+
+BEST79
+   bestnib.db
+   inv79end.db
+
+BEST85
+   bestnib.db
+   inv85end.db
+
+BEST86
+   bestnib.db
+   inv86end.db
+
+BEST87
+   bestnib.db
+   inv87.db
+
+BEST99
+   bestnib.db
+   inv10b.db
+   inv10end.db
+   inv11b.db
+   inv11end.db
+   inv50b.db
+   inv50end.db
+   inv56b.db
+   inv56end.db
+   inv60.db
+   inv61b.db
+   inv61end.db
+   inv63b.db
+   inv63end.db
+   inv70b.db
+   inv70end.db
+   inv72.db
+   inv73b.db
+   inv73end.db
+   inv74b.db
+   inv74end.db
+   inv79b.db
+   inv79end.db
+   inv85b.db
+   inv85end.db
+   inv86b.db
+   inv86end.db
+   inv87.db
+
+BLOCK
+   man10end.db
+   man11end.db
+   man50end.db
+   man56end.db
+   man60end.db
+   man61end.db
+   man63end.db
+   man70end.db
+   man72end.db
+   man73end.db
+   man74end.db
+   man79end.db
+   man85end.db
+   man86end.db
+   man87end.db
+
+DATUM
+   man10end.db
+   man11end.db
+   man50end.db
+   man56end.db
+   man60end.db
+   man61end.db
+   man63end.db
+   man70end.db
+   man72end.db
+   man73end.db
+   man74end.db
+   man79end.db
+   man85end.db
+   man86end.db
+   man87end.db
+
+EK
+   ean10end.db
+   ean11end.db
+   ean50end.db
+   ean56end.db
+   ean60end.db
+   ean61end.db
+   ean63end.db
+   ean70end.db
+   ean72end.db
+   ean73end.db
+   ean74end.db
+   ean79end.db
+   ean85end.db
+   ean86end.db
+   ean87end.db
+   man10end.db
+   man11end.db
+   man50end.db
+   man56end.db
+   man60end.db
+   man61end.db
+   man63end.db
+   man70end.db
+   man72end.db
+   man73end.db
+   man74end.db
+   man79end.db
+   man85end.db
+   man86end.db
+   man87end.db
+   vorbeani.db
+   vorbeeni.db
+
+EKGES
+   man10end.db
+   man11end.db
+   man50end.db
+   man56end.db
+   man60end.db
+   man61end.db
+   man63end.db
+   man70end.db
+   man72end.db
+   man73end.db
+   man74end.db
+   man79end.db
+   man85end.db
+   man86end.db
+   man87end.db
+
+EKNEU
+   man10end.db
+   man11end.db
+   man50end.db
+   man56end.db
+   man60end.db
+   man61end.db
+   man63end.db
+   man70end.db
+   man72end.db
+   man73end.db
+   man74end.db
+   man79end.db
+   man85end.db
+   man86end.db
+   man87end.db
+
+FILIALE
+   ean10end.db
+   ean11end.db
+   ean50end.db
+   ean56end.db
+   ean60end.db
+   ean61end.db
+   ean63end.db
+   ean70end.db
+   ean72end.db
+   ean73end.db
+   ean74end.db
+   ean79end.db
+   ean85end.db
+   ean86end.db
+   ean87end.db
+   invwe.db
+   invwe96.db
+   man10end.db
+   man11end.db
+   man50end.db
+   man56end.db
+   man60end.db
+   man61end.db
+   man63end.db
+   man70end.db
+   man72end.db
+   man73end.db
+   man74end.db
+   man79end.db
+   man85end.db
+   man86end.db
+   man87end.db
+
+INVMON
+   ean10end.db
+   ean11end.db
+   ean50end.db
+   ean56end.db
+   ean60end.db
+   ean61end.db
+   ean63end.db
+   ean70end.db
+   ean72end.db
+   ean73end.db
+   ean74end.db
+   ean79end.db
+   ean85end.db
+   ean86end.db
+   ean87end.db
+   man10end.db
+   man11end.db
+   man50end.db
+   man56end.db
+   man60end.db
+   man61end.db
+   man63end.db
+   man70end.db
+   man72end.db
+   man73end.db
+   man74end.db
+   man79end.db
+   man85end.db
+   man86end.db
+   man87end.db
+
+JJJJ
+   vorbeani.db
+   vorbeeni.db
+
+LGNR
+   vorbeani.db
+   vorbeeni.db
+
+LISTEK
+   man10end.db
+   man11end.db
+   man50end.db
+   man56end.db
+   man60end.db
+   man61end.db
+   man63end.db
+   man70end.db
+   man72end.db
+   man73end.db
+   man74end.db
+   man79end.db
+   man85end.db
+   man86end.db
+   man87end.db
+
+MEDIFF
+   bestnib.db
+   inv10end.db
+   inv11end.db
+   inv50end.db
+   inv56end.db
+   inv60.db
+   inv61end.db
+   inv63end.db
+   inv70end.db
+   inv72.db
+   inv73end.db
+   inv74end.db
+   inv79end.db
+   inv85end.db
+   inv86end.db
+   inv87.db
+
+MENGE
+   ean10end.db
+   ean11end.db
+   ean50end.db
+   ean56end.db
+   ean60end.db
+   ean61end.db
+   ean63end.db
+   ean70end.db
+   ean72end.db
+   ean73end.db
+   ean74end.db
+   ean79end.db
+   ean85end.db
+   ean86end.db
+   ean87end.db
+   man10end.db
+   man11end.db
+   man50end.db
+   man56end.db
+   man60end.db
+   man61end.db
+   man63end.db
+   man70end.db
+   man72end.db
+   man73end.db
+   man74end.db
+   man79end.db
+   man85end.db
+   man86end.db
+   man87end.db
+   vorbeani.db
+   vorbeeni.db
+
+MKTNR
+   bestnib.db
+
+MM
+   vorbeani.db
+   vorbeeni.db
+
+MON10
+   bestnib.db
+
+MON11
+   bestnib.db
+
+MON50
+   bestnib.db
+
+MON52
+   bestnib.db
+
+MON54
+   bestnib.db
+
+MON56
+   bestnib.db
+
+MON60
+   bestnib.db
+
+MON61
+   bestnib.db
+
+MON63
+   bestnib.db
+
+MON70
+   bestnib.db
+
+MON72
+   bestnib.db
+
+MON73
+   bestnib.db
+
+MON74
+   bestnib.db
+
+MON79
+   bestnib.db
+
+MON85
+   bestnib.db
+
+MON86
+   bestnib.db
+
+MON87
+   bestnib.db
+
+MON99
+   bestnib.db
+   inv10b.db
+   inv10end.db
+   inv11b.db
+   inv11end.db
+   inv50b.db
+   inv50end.db
+   inv56b.db
+   inv56end.db
+   inv60.db
+   inv61b.db
+   inv61end.db
+   inv63b.db
+   inv63end.db
+   inv70b.db
+   inv70end.db
+   inv72.db
+   inv73b.db
+   inv73end.db
+   inv74b.db
+   inv74end.db
+   inv79b.db
+   inv79end.db
+   inv85b.db
+   inv85end.db
+   inv86b.db
+   inv86end.db
+   inv87.db
+
+POS
+   man10end.db
+   man11end.db
+   man50end.db
+   man56end.db
+   man60end.db
+   man61end.db
+   man63end.db
+   man70end.db
+   man72end.db
+   man73end.db
+   man74end.db
+   man79end.db
+   man85end.db
+   man86end.db
+   man87end.db
+
+SEITE
+   man10end.db
+   man11end.db
+   man50end.db
+   man56end.db
+   man60end.db
+   man61end.db
+   man63end.db
+   man70end.db
+   man72end.db
+   man73end.db
+   man74end.db
+   man79end.db
+   man85end.db
+   man86end.db
+   man87end.db
+
+VK
+   man10end.db
+   man11end.db
+   man50end.db
+   man56end.db
+   man60end.db
+   man61end.db
+   man63end.db
+   man70end.db
+   man72end.db
+   man73end.db
+   man74end.db
+   man79end.db
+   man85end.db
+   man86end.db
+   man87end.db
+
+WEDIFF
+   bestnib.db
+   inv10end.db
+   inv11end.db
+   inv50end.db
+   inv56end.db
+   inv60.db
+   inv61end.db
+   inv63end.db
+   inv70end.db
+   inv72.db
+   inv73end.db
+   inv74end.db
+   inv79end.db
+   inv85end.db
+   inv86end.db
+   inv87.db
+
+WENUMMER
+   invwe.db
+   invwe96.db
+
+WW10
+   bestnib.db
+   inv10end.db
+
+WW11
+   bestnib.db
+   inv11end.db
+
+WW50
+   bestnib.db
+   inv50end.db
+
+WW52
+   bestnib.db
+
+WW54
+   bestnib.db
+
+WW56
+   bestnib.db
+   inv56end.db
+
+WW60
+   bestnib.db
+   inv60.db
+
+WW61
+   bestnib.db
+   inv61end.db
+
+WW63
+   bestnib.db
+   inv63end.db
+
+WW70
+   bestnib.db
+   inv70end.db
+
+WW72
+   bestnib.db
+   inv72.db
+
+WW73
+   bestnib.db
+   inv73end.db
+
+WW74
+   bestnib.db
+   inv74end.db
+
+WW79
+   bestnib.db
+   inv79end.db
+
+WW85
+   bestnib.db
+   inv85end.db
+
+WW86
+   bestnib.db
+   inv86end.db
+
+WW87
+   bestnib.db
+   inv87.db
+
+WWERT
+   bestnib.db
+   ean10end.db
+   ean11end.db
+   ean50end.db
+   ean56end.db
+   ean60end.db
+   ean61end.db
+   ean63end.db
+   ean70end.db
+   ean72end.db
+   ean73end.db
+   ean74end.db
+   ean79end.db
+   ean85end.db
+   ean86end.db
+   ean87end.db
+   inv10b.db
+   inv10end.db
+   inv11b.db
+   inv11end.db
+   inv50b.db
+   inv50end.db
+   inv56b.db
+   inv56end.db
+   inv60.db
+   inv61b.db
+   inv61end.db
+   inv63b.db
+   inv63end.db
+   inv70b.db
+   inv70end.db
+   inv72.db
+   inv73b.db
+   inv73end.db
+   inv74b.db
+   inv74end.db
+   inv79b.db
+   inv79end.db
+   inv85b.db
+   inv85end.db
+   inv86b.db
+   inv86end.db
+   inv87.db

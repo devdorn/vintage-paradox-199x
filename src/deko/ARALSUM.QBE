@@ -1,0 +1,8 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+OPTIONS: LOCAL
+F:\pdoxdata\EKFPOSI.DB | ArtNr  | PosMen       | Poswert      | JJJJ   | 
+           | Check  | rechne summe | rechne summe | Check  | 
+
+EndQuery

@@ -1,0 +1,28 @@
+Query
+ANSWER: :ARBEIT:MONAT.DB
+
+c:\pdoxwin\deko\ums1296 | LGNr   | Rabatt                  | 
+                        | Check  | rechne summe als GesRab | 
+
+c:\pdoxwin\deko\ums1296 | RabB                     | RabK                     | 
+                        | rechne summe als GesRabb | rechne summe als GesRabk | 
+
+c:\pdoxwin\deko\ums1296 | UBNetto                    | 
+                        | rechne summe als GesBNetto | 
+
+c:\pdoxwin\deko\ums1296 | EKB                     | 
+                        | rechne Summe als GesEKB | 
+
+c:\pdoxwin\deko\ums1296 | UBNutzen                    | 
+                        | rechne Summe als GesBNutzen | 
+
+c:\pdoxwin\deko\ums1296 | UKNetto                    | 
+                        | rechne summe als GesKNetto | 
+
+c:\pdoxwin\deko\ums1296 | EKK                     | 
+                        | Rechne Summe als GesEKK | 
+
+c:\pdoxwin\deko\ums1296 | UKNutzen                    | MM       | JJJJ   | 
+                        | rechne summe als GesKNutzen | Check 12 | Check  | 
+
+EndQuery

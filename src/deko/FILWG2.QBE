@@ -1,0 +1,10 @@
+Query
+ANSWER: :ARBEIT:FILWG2.DB
+
+FILWG1.DB | WG     | UWGP2  | LGNr   | Menge        | UBNetto | EKB | 
+          | Check  | Check  | Check  | rechne summe | _ub     | _eb | 
+
+FILWG1.DB | UKNetto                    | EKK                        | 
+          | _uk, rechne _ub+_uk als VK | _ek, rechne _ek+_eb als EK | 
+
+EndQuery

@@ -1,0 +1,28 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+MONAT.DB | LGNr         | MM           | JJJJ         | 
+         | _Verbindung1 | _Verbindung2 | _Verbindung3 | 
+
+MONAT.DB | GesRab                  | GesBNetto                             | 
+         | _gr, aendernzu _gr+_gr1 | _gbnetto,aendernzu _gbnetto+_gbnetto1 | 
+
+MONAT.DB | GesEKB                        | GesBNutzen                         | 
+         | _gekb, aendernzu _gekb+_gekb1 | _gbnutz,aendernzu _gbnutz+_gbnutz1 | 
+
+MONAT.DB | GesKNetto                             | 
+         | _gknetto,aendernzu _gknetto+_gknetto1 | 
+
+MONAT.DB | GesEKK                             | 
+         | _gesekk,aendernzu _gesekk+_gesekk1 | 
+
+MONAT.DB | GesKNutzen                               | 
+         | _gesknutz,aendernzu _gesknutz+_gesknutz1 | 
+
+MONAT1.DB | LGNr         | MM           | JJJJ         | GesRab | GesBNetto | 
+          | _Verbindung1 | _Verbindung2 | _Verbindung3 | _gr1   | _gbnetto1 | 
+
+MONAT1.DB | GesEKB | GesBNutzen | GesKNetto | GesEKK   | GesKNutzen | 
+          | _gekb1 | _gbnutz1   | _gknetto1 | _gesekk1 | _gesknutz1 | 
+
+EndQuery

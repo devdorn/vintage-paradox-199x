@@ -1,0 +1,13 @@
+Query
+ANSWER: :ARBEIT:tebopgvk.DB
+
+TEBOPV12.DB | LGNr   | ArtikelNr | PGEK   | Menge                  | 
+            | Check  | Check     | Check  | rechne summe als Menge | 
+
+TEBOPV12.DB | EKBAlt                  | EKBNeu                  | 
+            | rechne summe als EKBAlt | rechne summe als EKBNeu | 
+
+TEBOPV12.DB | EKKAlt                  | EKKNeu                  | 
+            | rechne summe als EKKAlt | rechne summe als EKKNeu | 
+
+EndQuery

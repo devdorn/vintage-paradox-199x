@@ -1,0 +1,10 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+:SERVER:ERFEIRNJ.DB | Lieferant                         | Marktnr | 
+                    | Check 80175 oder 80458 oder 81241 | Check   | 
+
+:SERVER:ERFEIRNJ.DB | BruttoDM                | NettoDM                | 
+                    | rechne summe als Brutto | rechne summe als Netto | 
+
+EndQuery

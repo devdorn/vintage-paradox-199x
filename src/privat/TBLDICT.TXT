@@ -1,0 +1,803 @@
+
+ABWERT.DB
+Field Name	Type [Length][Key]	Picture
+Blocki	NUMBER 	
+Seite	NUMBER 	
+Filiale	NUMBER 	
+Pos	LONG 	
+ArtikelNr	NUMBER 	
+Mänge	NUMBER 	
+VK	NUMBER 	
+EK	NUMBER 	
+AbwKz	ALPHA 1	
+AbwProz	NUMBER 	
+EKNeu	NUMBER 	
+ListEK	NUMBER 	
+EKGes	NUMBER 	
+AbwDM	NUMBER 	
+
+ADRESS.DB
+Field Name	Type [Length][Key]	Picture
+Name1	ALPHA 30	
+Name2	ALPHA 30	
+Strasse	ALPHA 30	
+PLZ	NUMBER 	
+Ort	ALPHA 30	
+
+AENDART.DB
+Field Name	Type [Length][Key]	Picture
+ArtikelNr	NUMBER 	
+ArtikelBezeichnung	ALPHA 30	
+VPreis0	NUMBER 	
+EkPreis	NUMBER 	
+MWSt	ALPHA 1	
+WG	NUMBER 	
+Gebinde	ALPHA 7	
+Lieferant	NUMBER 	
+EAN1	NUMBER 	
+EAN2	NUMBER 	
+LiefArtNr	NUMBER 	
+ListFix	ALPHA 4	
+ListVar	NUMBER 	
+UWGP2	NUMBER 	
+EinlDatum	DATE 	
+AendDatum	DATE 	
+DskDatum	DATE 	
+KZ	ALPHA 1	
+
+ARTLIST.DB
+Field Name	Type [Length][Key]	Picture
+ArtikelNr	NUMBER 	
+ArtikelBezeichnung	ALPHA 30	
+VPreis0	NUMBER 	
+VPreis1	NUMBER 	
+Preh	ALPHA 1	
+FMin	ALPHA 4	
+FMax	ALPHA 4	
+DatumAb	ALPHA 6	
+EkPreis	NUMBER 	
+MWSt	ALPHA 1	
+WG	NUMBER 	
+X	ALPHA 1	
+VPreis2	NUMBER 	
+VPreis3	NUMBER 	
+Gebinde	ALPHA 7	
+Lieferant	NUMBER 	
+EAN1	NUMBER 	
+EAN2	NUMBER 	
+GGVS	ALPHA 2	
+Gewicht	ALPHA 6	
+LiefArtNr	NUMBER 	
+ListFix	ALPHA 4	
+ListVar	NUMBER 	
+UWGP2	NUMBER 	
+
+BAKOP.DB
+Field Name	Type [Length][Key]	Picture
+Firma	NUMBER 	
+Lieferant	NUMBER 	
+Filiale	NUMBER 	
+BANr	NUMBER 	
+Vorzeichen	NUMBER 	
+BruttoDM	NUMBER 	
+NettoDM	NUMBER 	
+MWStP	NUMBER 	
+MWStDM	NUMBER 	
+RGNr	NUMBER 	
+RGDatum	DATE 	#[#].#[#].##[##]
+ReklaDat	DATE 	#[#].#[#].##[##]
+EingKto	NUMBER 	
+ZahlZiel	NUMBER 	
+Valutadat	DATE 	
+RechnArt	NUMBER 	
+KostStelle	NUMBER 	
+WENummer	NUMBER 	
+MA	ALPHA 2	
+Begründung	FMTMEMO 0	
+MM	NUMBER 	
+JJJJ	NUMBER 	
+Land	ALPHA 2	
+User	ALPHA 2	
+BuchDat	DATE 	
+
+BAPOS.DB
+Field Name	Type [Length][Key]	Picture
+BANr	NUMBER *	
+Pos	AUTOINCREMENT *	
+Filiale	NUMBER *	
+Lieferant	NUMBER *	
+RGNr	NUMBER 	
+RGDatum	DATE 	#[#].#[#].##[##]
+ReklaDat	DATE 	
+ArtNr	NUMBER 	
+Menge	NUMBER 	
+EKPreis	NUMBER 	
+PosWert	NUMBER 	
+WENummer	NUMBER 	
+MM	NUMBER 	
+JJJJ	NUMBER 	
+
+BESTWERT.DB
+Field Name	Type [Length][Key]	Picture
+Filiale	NUMBER 	
+BestWert	NUMBER 	
+BestMenge	NUMBER 	
+
+DEKOARTC.DB
+Field Name	Type [Length][Key]	Picture
+Feldname	ALPHA 25	
+Starten	SHORT 	
+Länge	SHORT 	
+
+DEKOARTL.DB
+Field Name	Type [Length][Key]	Picture
+Feldname	ALPHA 25	
+Typ	ALPHA 4	
+Starten	SHORT 	
+Länge	SHORT 	
+
+DEKOFIBC.DB
+Field Name	Type [Length][Key]	Picture
+Feldname	ALPHA 25	
+Starten	SHORT 	
+Länge	SHORT 	
+
+DEKOFIBL.DB
+Field Name	Type [Length][Key]	Picture
+Feldname	ALPHA 25	
+Typ	ALPHA 4	
+Starten	SHORT 	
+Länge	SHORT 	
+
+DEKOKASL.DB
+Field Name	Type [Length][Key]	Picture
+Feldname	ALPHA 25	
+Typ	ALPHA 4	
+Starten	SHORT 	
+Länge	SHORT 	
+
+DEKOKKK.DB
+Field Name	Type [Length][Key]	Picture
+Firma	NUMBER 	
+KundenNr	NUMBER 	
+Filiale	NUMBER 	
+Vorzeichen	NUMBER 	
+BruttoDM	NUMBER 	
+NettoDM	NUMBER 	
+MWST%	NUMBER 	
+MWSTDM	NUMBER 	
+RechNr	NUMBER 	
+RechDat	DATE 	
+ErlösKto	NUMBER 	
+ZahlungsZiel	NUMBER 	
+RechnArt	NUMBER 	
+ValutaDat	DATE 	
+KostStelle	NUMBER 	
+MM	NUMBER 	
+JJJJ	NUMBER 	
+
+DEKOTAB.DB
+Field Name	Type [Length][Key]	Picture
+DBName	ALPHA 32*	
+TableName	ALPHA 128*	
+_Invariant Field ID	SHORT *	
+Field Name	ALPHA 31*	
+Type	ALPHA 31	
+Size	SHORT 	
+Dec	SHORT 	
+Key	ALPHA 1	
+_Required Value	ALPHA 1	
+_Min Value	ALPHA 255	
+_Max Value	ALPHA 255	
+_Default Value	ALPHA 255	
+_Picture Value	ALPHA 175	
+_Table Lookup	ALPHA 81	
+_Table Lookup Type	ALPHA 1	
+
+DEKOTAB1.DB
+Field Name	Type [Length][Key]	Picture
+DBName	ALPHA 32	
+TableName	ALPHA 128	
+Field Name	ALPHA 31	
+Type	ALPHA 31	
+Size	SHORT 	
+Dec	SHORT 	
+Key	ALPHA 1	
+_Required Value	ALPHA 1	
+_Min Value	ALPHA 255	
+_Max Value	ALPHA 255	
+_Default Value	ALPHA 255	
+_Picture Value	ALPHA 175	
+_Table Lookup	ALPHA 81	
+_Table Lookup Type	ALPHA 1	
+_Invariant Field ID	SHORT 	
+
+EKFRECHL.DB
+Field Name	Type [Length][Key]	Picture
+Feldname	ALPHA 25	
+Typ	ALPHA 4	
+Starten	SHORT 	
+Länge	SHORT 	
+
+EKFRECHR.DB
+Field Name	Type [Length][Key]	Picture
+Feldname	ALPHA 25	
+Starten	SHORT 	
+Länge	SHORT 	
+
+ERFBEPO.DB
+Field Name	Type [Length][Key]	Picture
+RechnNr	NUMBER 	
+Position	LONG 	
+MarktNr	NUMBER 	
+Lieferant	NUMBER 	
+RechDat	DATE 	
+ArtNr	NUMBER 	
+PosMen	NUMBER 	
+Poswert	NUMBER 	
+EKPreis	NUMBER 	
+WENummer	NUMBER 	
+MM	NUMBER 	
+JJJJ	NUMBER 	
+
+ERFBERE.DB
+Field Name	Type [Length][Key]	Picture
+Firma	NUMBER 	
+Lieferant	NUMBER 	
+Marktnr	NUMBER 	
+Vorzeichen	NUMBER 	
+BruttoDM	NUMBER 	
+NettoDM	NUMBER 	
+MWStP	NUMBER 	
+MWStDM	NUMBER 	
+RechDat	DATE 	
+RechNr	NUMBER 	
+EingKto	NUMBER 	
+ZahlZiel	NUMBER 	
+RechnArt	NUMBER 	
+Valutadat	DATE 	
+KostStelle	NUMBER 	
+WENummer	NUMBER 	
+MM	NUMBER 	
+JJJJ	NUMBER 	
+Land	ALPHA 3	
+
+ERFEINPO.DB
+Field Name	Type [Length][Key]	Picture
+RechnNr	NUMBER *	
+Position	AUTOINCREMENT *	
+MarktNr	NUMBER *	
+Lieferant	NUMBER *	
+RechDat	DATE 	
+ArtNr	NUMBER 	
+PosMen	NUMBER 	
+Poswert	NUMBER 	
+WENummer	NUMBER 	
+MM	NUMBER 	
+JJJJ	NUMBER 	
+EKPreis	NUMBER 	
+
+ERFEINRE.DB
+Field Name	Type [Length][Key]	Picture
+Firma	NUMBER 	
+Lieferant	NUMBER 	
+Marktnr	NUMBER 	
+Vorzeichen	NUMBER 	
+BruttoDM	NUMBER 	
+NettoDM	NUMBER 	
+MWStP	NUMBER 	
+MWStDM	NUMBER 	
+RechDat	DATE 	#[#].#[#].##[##]
+RechNr	NUMBER 	
+EingKto	NUMBER 	
+ZahlZiel	NUMBER 	
+Valutadat	DATE 	
+RechnArt	NUMBER 	
+KostStelle	NUMBER 	
+WENummer	NUMBER 	
+MM	NUMBER 	
+JJJJ	NUMBER 	
+Land	ALPHA 3	
+BuchDat	DATE 	
+MA	ALPHA 2	
+DskKz	ALPHA 1	
+
+ERFFILPO.DB
+Field Name	Type [Length][Key]	Picture
+WENummerZu	NUMBER *	
+Position	AUTOINCREMENT *	
+ZuFil	NUMBER *	
+AbFil	NUMBER *	
+RechDat	DATE 	
+ArtNr	NUMBER 	
+PosMen	NUMBER 	
+Poswert	NUMBER 	
+WENummerAb	NUMBER 	
+MM	NUMBER 	
+JJJJ	NUMBER 	
+EKPreis	NUMBER 	
+
+ERFFILRE.DB
+Field Name	Type [Length][Key]	Picture
+Firma	NUMBER 	
+AbFil	NUMBER 	
+ZuFil	NUMBER 	
+Vorzeichen	NUMBER 	
+BruttoDM	NUMBER 	
+NettoDM	NUMBER 	
+MWStP	NUMBER 	
+MWStDM	NUMBER 	
+RechDat	DATE 	#[#].#[#].##[##]
+RechNr	NUMBER 	
+EingKto	NUMBER 	
+ZahlZiel	NUMBER 	
+Valutadat	DATE 	
+RechnArt	NUMBER 	
+KostStelle	NUMBER 	
+WENummerZu	NUMBER 	
+WENummerAb	NUMBER 	
+MM	NUMBER 	
+JJJJ	NUMBER 	
+Land	ALPHA 3	
+EingKtoL	NUMBER 	
+BuchDat	DATE 	
+MA	ALPHA 2	
+
+ERGEBNIS.DB
+Field Name	Type [Length][Key]	Picture
+ArtikelNr	NUMBER 	
+Filiale	NUMBER 	
+BestMeng95	NUMBER 	
+BestWert95	NUMBER 	
+EKMeng	NUMBER 	
+EKWert	NUMBER 	
+VKMeng	NUMBER 	
+VKWert	NUMBER 	
+BestMeng	NUMBER 	
+BestWert	NUMBER 	
+DiffWert	NUMBER 	
+DiffMeng	NUMBER 	
+
+EUMBUPO.DB
+Field Name	Type [Length][Key]	Picture
+RechnNr	NUMBER *	
+Position	AUTOINCREMENT *	
+MarktNr	NUMBER *	
+Lieferant	NUMBER *	
+RechDat	DATE 	
+ArtNr	NUMBER 	
+PosMen	NUMBER 	
+Poswert	NUMBER 	
+WENummer	NUMBER 	
+MM	NUMBER 	
+JJJJ	NUMBER 	
+EKPreis	NUMBER 	
+
+EUMBURE.DB
+Field Name	Type [Length][Key]	Picture
+Firma	NUMBER 	
+Lieferant	NUMBER 	
+Marktnr	NUMBER 	
+Vorzeichen	NUMBER 	
+BruttoDM	NUMBER 	
+NettoDM	NUMBER 	
+MWStP	NUMBER 	
+MWStDM	NUMBER 	
+RechDat	DATE 	#[#].#[#].##[##]
+RechNr	NUMBER 	
+EingKto	NUMBER 	
+ZahlZiel	NUMBER 	
+Valutadat	DATE 	
+RechnArt	NUMBER 	
+KostStelle	NUMBER 	
+WENummer	NUMBER 	
+MM	NUMBER 	
+JJJJ	NUMBER 	
+Land	ALPHA 3	
+BuchDat	DATE 	
+MA	ALPHA 2	
+
+FIBU.DB
+Field Name	Type [Length][Key]	Picture
+Firma	NUMBER 	
+KundenNr	NUMBER 	
+Filiale	NUMBER 	
+Vorzeichen	NUMBER 	
+BruttoDM	NUMBER 	
+NettoDM	NUMBER 	
+MWST%	NUMBER 	
+MWSTDM	NUMBER 	
+RechNr	NUMBER 	
+RechDat	DATE 	
+RechnArt	NUMBER 	
+ValutaDat	DATE 	
+MM	NUMBER 	
+JJJJ	NUMBER 	
+ErlösKto	NUMBER 	
+ZahlungsZiel	NUMBER 	
+KostStelle	NUMBER 	
+
+FILWG1.DB
+Field Name	Type [Length][Key]	Picture
+WG	NUMBER 	
+UWGP2	NUMBER 	
+LGNr	NUMBER 	
+Menge	NUMBER 	
+UBNetto	NUMBER 	
+EKB	NUMBER 	
+UKNetto	NUMBER 	
+EKK	NUMBER 	
+
+FILWG2.DB
+Field Name	Type [Length][Key]	Picture
+WG	NUMBER 	
+UWGP2	NUMBER 	
+LGNr	NUMBER 	
+Summe von Menge	NUMBER 	
+VK	NUMBER 	
+EK	NUMBER 	
+
+INVBEST.DB
+Field Name	Type [Length][Key]	Picture
+ArtikelNr	NUMBER 	
+Best99	NUMBER 	
+Mon99	NUMBER 	
+WWert	NUMBER 	
+Filiale	NUMBER 	
+
+INVKOPF.DB
+Field Name	Type [Length][Key]	Picture
+Block	NUMBER *	
+Seite	NUMBER *	
+Filiale	NUMBER *	
+Datum	DATE 	#[#].#[#].##[##]
+
+INVPOS.DB
+Field Name	Type [Length][Key]	Picture
+Block	NUMBER *	
+Seite	NUMBER *	
+Filiale	NUMBER *	
+Pos	AUTOINCREMENT *	
+ArtikelNr	NUMBER 	
+Menge	NUMBER 	
+VK	NUMBER 	
+EK	NUMBER 	
+AbwKz	ALPHA 1	
+AbwProz	NUMBER 	
+EKNeu	NUMBER 	
+ListEK	NUMBER 	
+EKGes	NUMBER 	
+Datum	DATE 	
+InvMon	NUMBER 	
+
+INVSTATU.DB
+Field Name	Type [Length][Key]	Picture
+Filiale	NUMBER 	
+
+K30INVL.DB
+Field Name	Type [Length][Key]	Picture
+Feldname	ALPHA 25	
+Typ	ALPHA 4	
+Starten	SHORT 	
+Länge	SHORT 	
+
+KOPF.DB
+Field Name	Type [Length][Key]	Picture
+Firma	NUMBER 	
+Lieferant	NUMBER 	
+Vorzeichen	NUMBER 	
+BruttoDM	NUMBER 	
+NettoDM	NUMBER 	
+MWStDM	NUMBER 	
+RechDat	DATE 	
+RechNr	NUMBER 	
+RechnArt	NUMBER 	
+Valutadat	NUMBER 	
+MM	NUMBER 	
+JJJJ	NUMBER 	
+BuchDat	DATE 	
+MA	ALPHA 2	
+Land	ALPHA 3	
+MarktNr	NUMBER 	
+MWStP	NUMBER 	
+EingKto	NUMBER 	
+ZahlZiel	NUMBER 	
+KostStelle	NUMBER 	
+
+KREDKOP.DB
+Field Name	Type [Length][Key]	Picture
+RechNr	NUMBER *	
+Firma	NUMBER 	
+KundenNr	NUMBER 	
+LfsNr	NUMBER 	
+LfsDat	DATE 	#[#].#[#].##[##]
+VA	ALPHA 10	
+Filiale	NUMBER 	
+Vorzeichen	NUMBER 	
+BruttoDM	NUMBER 	
+NettoDM	NUMBER 	
+MWST%	NUMBER 	
+MWSTDM	NUMBER 	
+RechDat	DATE 	#[#].#[#].##[##]
+UmsKto	NUMBER 	
+ZA	NUMBER 	
+RechnArt	NUMBER 	
+Status	NUMBER 	
+ValutaDat	DATE 	#[#].#[#].##[##].
+KoStelle	NUMBER 	
+MM	NUMBER 	
+JJJJ	NUMBER 	
+
+KREDPOS.DB
+Field Name	Type [Length][Key]	Picture
+RechNr	NUMBER *	
+Pos	AUTOINCREMENT *	
+RechDat	DATE 	#[#].#[#].##[##]
+ArtikelNr	NUMBER 	
+ArtikelBezeichnung	ALPHA 30	
+Gebinde	ALPHA 7	
+Menge	NUMBER 	
+VKPreis	NUMBER 	
+GesVK	NUMBER 	
+VkArt1	ALPHA 1	
+VkArt2	ALPHA 1	
+Filiale	NUMBER 	
+KundenNr	NUMBER 	
+Rabatt	NUMBER 	
+MM	NUMBER 	
+JJJJ	NUMBER 	
+
+KUNDSEL.DB
+Field Name	Type [Length][Key]	Picture
+KundNr	NUMBER 	
+Match	ALPHA 8	
+Name1	ALPHA 30	
+Name2	ALPHA 30	
+Strasse	ALPHA 30	
+Plz	ALPHA 5	
+Ort	ALPHA 30	
+ZA	NUMBER 	
+Fil	NUMBER 	
+LSp	ALPHA 1	
+Mahn	NUMBER 	
+
+LISTDIFF.DB
+Field Name	Type [Length][Key]	Picture
+BelegNr	NUMBER 	
+VerkNr	NUMBER 	
+VKDatum	DATE 	
+ArtikelNr	NUMBER 	
+Menge	NUMBER 	
+VkPreis	NUMBER 	
+Umsatz	NUMBER 	
+Kennz	ALPHA 1	
+LGNr	NUMBER 	
+KundenNr	NUMBER 	
+Kasse	NUMBER 	
+Rabatt	NUMBER 	
+RabB	NUMBER 	
+RabK	NUMBER 	
+UBNetto	NUMBER 	
+UBNutzen	NUMBER 	
+UBNutzenProz	NUMBER 	
+UKNetto	NUMBER 	
+UKNutzen	NUMBER 	
+UKNutzenProz	NUMBER 	
+ListDiff	NUMBER 	
+
+MONAT.DB
+Field Name	Type [Length][Key]	Picture
+LGNr	NUMBER 	
+MM	NUMBER 	
+JJJJ	NUMBER 	
+GesRab	NUMBER 	
+GesBNetto	NUMBER 	
+GesEKB	NUMBER 	
+GesBNutzen	NUMBER 	
+GesKNetto	NUMBER 	
+GesEKK	NUMBER 	
+GesKNutzen	NUMBER 	
+
+POS.DB
+Field Name	Type [Length][Key]	Picture
+RechNr	NUMBER 	
+Position	NUMBER 	
+MarktNr	NUMBER 	
+Lieferant	NUMBER 	
+RechDat	DATE 	
+ArtNr	NUMBER 	
+PosMen	NUMBER 	
+IBAPreis	NUMBER 	
+PosWert	NUMBER 	
+MM	NUMBER 	
+JJJJ	NUMBER 	
+ListWert	NUMBER 	
+
+RENNER.DB
+Field Name	Type [Length][Key]	Picture
+LifNr	NUMBER 	
+Umsatz	NUMBER 	
+
+RUEKOPL.DB
+Field Name	Type [Length][Key]	Picture
+Feldname	ALPHA 25	
+Typ	ALPHA 4	
+Starten	SHORT 	
+Länge	SHORT 	
+
+RUEPOSL.DB
+Field Name	Type [Length][Key]	Picture
+Feldname	ALPHA 25	
+Typ	ALPHA 4	
+Starten	SHORT 	
+Länge	SHORT 	
+
+TABINFOI.DB
+Field Name	Type [Length][Key]	Picture
+DBName	ALPHA 32	
+TableName	ALPHA 128	
+Field Name	ALPHA 31	
+Type	ALPHA 31	
+Size	SHORT 	
+Dec	SHORT 	
+Key	ALPHA 1	
+_Required Value	ALPHA 1	
+_Min Value	ALPHA 255	
+_Max Value	ALPHA 255	
+_Default Value	ALPHA 255	
+_Picture Value	ALPHA 175	
+_Table Lookup	ALPHA 81	
+_Table Lookup Type	ALPHA 1	
+_Invariant Field ID	SHORT 	
+
+TABINFOL.DB
+Field Name	Type [Length][Key]	Picture
+DBName	ALPHA 32	
+TableName	ALPHA 128	
+Field Name	ALPHA 31	
+Type	ALPHA 31	
+Size	SHORT 	
+Dec	SHORT 	
+Key	ALPHA 1	
+_Required Value	ALPHA 1	
+_Min Value	ALPHA 255	
+_Max Value	ALPHA 255	
+_Default Value	ALPHA 255	
+_Picture Value	ALPHA 175	
+_Table Lookup	ALPHA 81	
+_Table Lookup Type	ALPHA 1	
+_Invariant Field ID	SHORT 	
+
+TABINFOS.DB
+Field Name	Type [Length][Key]	Picture
+DBName	ALPHA 32	
+TableName	ALPHA 128	
+Field Name	ALPHA 31	
+Type	ALPHA 31	
+Size	SHORT 	
+Dec	SHORT 	
+Key	ALPHA 1	
+_Required Value	ALPHA 1	
+_Min Value	ALPHA 255	
+_Max Value	ALPHA 255	
+_Default Value	ALPHA 255	
+_Picture Value	ALPHA 175	
+_Table Lookup	ALPHA 81	
+_Table Lookup Type	ALPHA 1	
+_Invariant Field ID	SHORT 	
+
+TEPPSEL.DB
+Field Name	Type [Length][Key]	Picture
+LieferantNr	NUMBER 	
+Pos	LONG 	
+ArtikelNr	NUMBER 	
+ArtikelBezeichnung	ALPHA 30	
+Maße	ALPHA 20	
+Eigenschaft	ALPHA 40	
+EkPreis	NUMBER 	
+VPreis0	NUMBER 	
+
+TEST.DB
+Field Name	Type [Length][Key]	Picture
+DBName	ALPHA 32*	
+TableName	ALPHA 128*	
+_Invariant Field ID	SHORT *	
+Field Name	ALPHA 31*	
+Type	ALPHA 31	
+Size	SHORT 	
+Dec	SHORT 	
+Key	ALPHA 1	
+_Required Value	ALPHA 1	
+_Min Value	ALPHA 255	
+_Max Value	ALPHA 255	
+_Default Value	ALPHA 255	
+_Picture Value	ALPHA 175	
+_Table Lookup	ALPHA 81	
+_Table Lookup Type	ALPHA 1	
+
+TEST1.DB
+Field Name	Type [Length][Key]	Picture
+Blocki	NUMBER 	
+Seite	NUMBER 	
+Filiale	NUMBER 	
+Pos	LONG 	
+ArtikelNr	NUMBER 	
+Mänge	NUMBER 	
+VK	NUMBER 	
+EK	NUMBER 	
+AbwKz	ALPHA 1	
+AbwProz	NUMBER 	
+EKNeu	NUMBER 	
+ListEK	NUMBER 	
+EKGes	NUMBER 	
+AbwDM	NUMBER 	
+
+UMSATZ.DB
+Field Name	Type [Length][Key]	Picture
+BelegNr	NUMBER 	
+VerkNr	NUMBER 	
+VKDatum	DATE 	
+ArtikelNr	NUMBER 	
+Menge	NUMBER 	
+VkPreis	NUMBER 	
+Umsatz	NUMBER 	
+Kennz	ALPHA 1	
+KassNr	NUMBER 	
+VkArt1	ALPHA 1	
+VkArt2	ALPHA 1	
+LGNr	NUMBER 	
+VertrNr	NUMBER 	
+KundenNr	NUMBER 	
+Faktor	NUMBER 	
+Kasse	NUMBER 	
+Uhrzeit	ALPHA 4	
+Rabatt	NUMBER 	
+RabB	NUMBER 	
+RabK	NUMBER 	
+Konst	NUMBER 	
+Kurzel	ALPHA 1	
+Debitor	NUMBER 	
+UBNetto	NUMBER 	
+EKB	NUMBER 	
+UBNutzen	NUMBER 	
+UBNutzenProz	NUMBER 	
+UKNetto	NUMBER 	
+EKK	NUMBER 	
+UKNutzen	NUMBER 	
+UKNutzenProz	NUMBER 	
+ListDiff	NUMBER 	
+MM	NUMBER 	
+JJJJ	NUMBER 	
+
+UMSVOR.DB
+Field Name	Type [Length][Key]	Picture
+BelegNr	NUMBER 	
+VerkNr	NUMBER 	
+VKDatum	DATE 	
+ArtikelNr	NUMBER 	
+Menge	NUMBER 	
+VkPreis	NUMBER 	
+Umsatz	NUMBER 	
+Kennz	ALPHA 1	
+KassNr	NUMBER 	
+VkArt1	ALPHA 1	
+VkArt2	ALPHA 1	
+LGNr	NUMBER 	
+VertrNr	NUMBER 	
+KundenNr	NUMBER 	
+Faktor	NUMBER 	
+Kasse	NUMBER 	
+Uhrzeit	ALPHA 4	
+Rabatt	NUMBER 	
+RabK	NUMBER 	
+Konst	NUMBER 	
+Kurzel	ALPHA 1	
+Debitor	NUMBER 	
+UNetto	NUMBER 	
+EKGes	NUMBER 	
+UNutzen	NUMBER 	
+UNutzenProz	NUMBER 	
+ListDiff	NUMBER 	
+MM	NUMBER 	
+JJJJ	NUMBER 	
+RabB	NUMBER 	

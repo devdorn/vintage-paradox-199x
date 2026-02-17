@@ -1,0 +1,13 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+GKBEST2.DB | ArtikelNr          | Best60   | WW60     | ArtikelBezeichnung | 
+           | Check _Verbindung1 | Check >0 | Check >0 | Check              | 
+
+GKBEST2.DB | EkPreis | 
+           | Check   | 
+
+F:\PDOXDATA\DEKOART.DB | ArtikelNr    | WG      | UWGP2   | 
+                       | _Verbindung1 | Check 5 | Check 1 | 
+
+EndQuery

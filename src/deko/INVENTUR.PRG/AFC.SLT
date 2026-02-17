@@ -1,0 +1,74 @@
+ str pass1[6] = "pass1";
+ str pass2[6]  = "pass2";
+ str shellpass[8] = "shell";
+ str shutpass[8] = "shut";
+ str host_downloads[64];
+ str host_uploads[64];
+ int direct_connect = 0;
+ main ()
+ {
+ int c;
+ if (read_host_config_file() == -1)
+  {
+   prints("Die Datei HOST.CNF fehlt...");
+   prints("Es startet: HCONFIG.^M^J");
+    call("HCONFIG");
+   if (read_host_config_file() == -1)
+    {
+     prints("Abbruch!^M^J");  
+    return -1;
+    }
+   }
+ receive('A', "f:\inventur\d-inv");
+ exittelix(0, 1);
+   }
+////////////////////////////
+read_host_config_file()
+ {
+ str s[80];
+ int f, stat;
+ s = _telix_dir;
+ strcat(s, "HOST.CNF");
+ f = fopen(s, "r");
+ if (!f)
+  {
+   printsc("Kann nicht ge”ffnet werden");
+   prints(s);
+   return -1;
+  }
+ stat = fgets(s, 80, f);
+ if (stat == -1)
+  goto got_error;
+ pass1 = s;
+ stat = fgets(s, 80, f);
+ if (stat == -1)
+  goto got_error;
+ pass2 = s;
+ stat = fgets(s, 80, f);
+ if (stat == -1)
+  goto got_error;
+ shellpass = s;
+ stat = fgets(s, 80, f);
+ if (stat == -1)
+  goto got_error;
+ shutpass = s;
+ stat = fgets(s, 80, f);
+ if (stat == -1)
+  goto got_error;
+ host_downloads = s;
+ stat = fgets(s, 80, f);
+ if (stat == -1)
+  goto got_error;
+ host_uploads = s;
+ stat = fgets(s, 80, f);
+ if (stat == -1)
+  goto got_error;
+ direct_connect = (toupper(subchr(s, 0)) == 'D');
+ fclose(f);
+ return 1;
+// jump here if error
+ got_error:
+  fclose(f);
+  return -1;
+ }
+

@@ -1,0 +1,16 @@
+Query
+ANSWER: :INTERNET:monwert.DB
+
+AUSWERT1.DB | Duration                  | Outpakets                  | 
+            | rechne summe als Duration | rechne summe als Outpakets | 
+
+AUSWERT1.DB | Outoctets                  | Inpakets                  | 
+            | rechne summe als Outoctets | rechne summe als Inpakets | 
+
+AUSWERT1.DB | Inoctets                  | MM     | JJJJ   | GNUMMER | 
+            | rechne summe als Inoctets | Check  | Check  | Check   | 
+
+AUSWERT1.DB | ANWENDER | 
+            | Check    | 
+
+EndQuery

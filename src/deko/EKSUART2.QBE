@@ -1,0 +1,11 @@
+Query
+
+ANSWER: :ARBEIT:EKFSU02.DB
+
+SORT: EKFSU01.DB->"ArtNr", EKFSU01.DB->"JJJJ", EKFSU01.DB->"Summe von Poswert", 
+
+ EKFSU01.DB | ArtNr  | JJJJ   | Summe von Poswert |
+            | Check  | Check  | rechne summe      |
+
+
+EndQuery

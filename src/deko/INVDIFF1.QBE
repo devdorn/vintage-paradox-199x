@@ -1,0 +1,13 @@
+Query
+ANSWER: :ARBEIT:invdiff1.DB
+
+INVDIFF.DB | ArtikelNr          | SollBest | SollWert | IstBest | InvDat | 
+           | Check _Verbindung1 | Check   | Check   | Check   | Check  | 
+
+INVDIFF.DB | IstWert  | MeDiff | WeDiff | Filiale | 
+           | Check  | Check  | Check  | Check   | 
+
+F:\PDOXDATA\DEKOART.DB | ArtikelNr    | WG     | Lieferant | UWGP2  | 
+                       | _Verbindung1 | Check  | 84686     | Check  | 
+
+EndQuery

@@ -1,0 +1,13 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+:SERVER:DEKOART.DB | ArtikelNr | ArtikelBezeichnung | VPreis0 | EkPreis | 
+                   | Check     | Check              | Check   | Check   | 
+
+:SERVER:DEKOART.DB | WG               | Gebinde | Lieferant   | EAN1   | 
+                   | Check 22 oder 37 | Check   | Check 84686 | Check  | 
+
+:SERVER:DEKOART.DB | EAN2   | LiefArtNr | ListFix   | 
+                   | Check  | Check     | nicht "*" | 
+
+EndQuery

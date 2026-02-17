@@ -1,0 +1,10 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+VFILM.DB | CNr    | Titel  | Darsteller | Anfang | Ende   | Länge  | Art    | 
+         | Check  | Check  | Check      | Check  | Check  | Check  | Check  | 
+
+VFILM.DB | Bereich | Datum  | 
+         | Check   | Check  | 
+
+EndQuery

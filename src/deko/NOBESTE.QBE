@@ -1,0 +1,22 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+INFODB\EART.DB | ArtNr                 | 
+               | _Verbindung1,anzahl=0 | 
+
+DEKOART.DB | ArtikelNr           | ArtikelBezeichnung | VPreis0 | VPreis1 | 
+           | Check _Verbindung1! | Check              | Check   | Check   | 
+
+DEKOART.DB | Preh   | FMin   | FMax   | DatumAb | EkPreis | MWSt   | WG     | 
+           | Check  | Check  | Check  | Check   | Check   | Check  | Check  | 
+
+DEKOART.DB | X      | VPreis2 | VPreis3 | Gebinde | Lieferant | EAN1   | 
+           | Check  | Check   | Check   | Check   | Check     | Check  | 
+
+DEKOART.DB | EAN2   | GGVS   | Gewicht | LiefArtNr | ListFix | ListVar | 
+           | Check  | Check  | Check   | Check     | Check   | Check   | 
+
+DEKOART.DB | UWGP2  | EinlDatum | AendDatum | DskDatum | KZ     | User   | 
+           | Check  | Check     | Check     | Check    | Check  | Check  | 
+
+EndQuery

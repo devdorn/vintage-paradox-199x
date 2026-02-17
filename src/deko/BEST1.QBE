@@ -1,0 +1,10 @@
+Query
+ANSWER: :LOKAL:BEST1.DB
+
+:SERVER:BESTAND.DB | ArtikelNr | Best56 | WW56   | Best61 | WW61   | Best63 | 
+                   | Check     | Check  | Check  | Check  | Check  | Check  | 
+
+:SERVER:BESTAND.DB | WW63   | Best70 | WW70   | Best73 | WW73   | 
+                   | Check  | Check  | Check  | Check  | Check  | 
+
+EndQuery

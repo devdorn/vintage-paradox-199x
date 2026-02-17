@@ -1,0 +1,64 @@
+Query
+ANSWER: :ARBEIT:vkforts.DB
+
+:ARBEIT:UMSA1.DB   | VKDatum           | LGNr     | Rabatt                  | 
+                   | Check >17.10.1995 | Check 79 | rechne summe als GesRab | 
+                   | Check >18.10.1995 | Check 86 | rechne summe als GesRab | 
+                   | Check >19.10.1995 | Check 72 | rechne summe als GesRab | 
+                   | Check >13.11.1995 | Check 63 | rechne summe als GesRab | 
+                   | Check >14.11.1995 | Check 60 | rechne summe als GesRab | 
+                   | Check >15.11.1995 | Check 50 | rechne summe als GesRab | 
+                   | Check >20.11.1995 | Check 87 | rechne summe als GesRab | 
+                   | Check >21.11.1995 | Check 56 | rechne summe als GesRab | 
+                   | Check >27.11.1995 | Check 74 | rechne summe als GesRab | 
+                   | Check >29.11.1995 | Check 61 | rechne summe als GesRab | 
+                   | Check >30.11.1995 | Check 85 | rechne summe als GesRab | 
+                   | Check >12.12.1995 | Check 73 | rechne summe als GesRab | 
+                   | Check >20.12.1995 | Check 70 | rechne summe als GesRab | 
+
+:ARBEIT:UMSA1.DB   | UBNetto                    | EKB                     | 
+                   | rechne summe als GesBNetto | rechne Summe als GesEKB | 
+                   | rechne summe als GesBNetto | rechne Summe als GesEKB | 
+                   | rechne summe als GesBNetto | rechne Summe als GesEKB | 
+                   | rechne summe als GesBNetto | rechne Summe als GesEKB | 
+                   | rechne summe als GesBNetto | rechne Summe als GesEKB | 
+                   | rechne summe als GesBNetto | rechne Summe als GesEKB | 
+                   | rechne summe als GesBNetto | rechne Summe als GesEKB | 
+                   | rechne summe als GesBNetto | rechne Summe als GesEKB | 
+                   | rechne summe als GesBNetto | rechne Summe als GesEKB | 
+                   | rechne summe als GesBNetto | rechne Summe als GesEKB | 
+                   | rechne summe als GesBNetto | rechne Summe als GesEKB | 
+                   | rechne summe als GesBNetto | rechne Summe als GesEKB | 
+                   | rechne summe als GesBNetto | rechne Summe als GesEKB | 
+
+:ARBEIT:UMSA1.DB   | UBNutzen                    | UKNetto                    | 
+                   | rechne Summe als GesBNutzen | rechne summe als GesKNetto | 
+                   | rechne Summe als GesBNutzen | rechne summe als GesKNetto | 
+                   | rechne Summe als GesBNutzen | rechne summe als GesKNetto | 
+                   | rechne Summe als GesBNutzen | rechne summe als GesKNetto | 
+                   | rechne Summe als GesBNutzen | rechne summe als GesKNetto | 
+                   | rechne Summe als GesBNutzen | rechne summe als GesKNetto | 
+                   | rechne Summe als GesBNutzen | rechne summe als GesKNetto | 
+                   | rechne Summe als GesBNutzen | rechne summe als GesKNetto | 
+                   | rechne Summe als GesBNutzen | rechne summe als GesKNetto | 
+                   | rechne Summe als GesBNutzen | rechne summe als GesKNetto | 
+                   | rechne Summe als GesBNutzen | rechne summe als GesKNetto | 
+                   | rechne Summe als GesBNutzen | rechne summe als GesKNetto | 
+                   | rechne Summe als GesBNutzen | rechne summe als GesKNetto | 
+
+:ARBEIT:UMSA1.DB   | EKK                     | UKNutzen                    | 
+                   | Rechne Summe als GesEKK | rechne summe als GesKNutzen | 
+                   | Rechne Summe als GesEKK | rechne summe als GesKNutzen | 
+                   | Rechne Summe als GesEKK | rechne summe als GesKNutzen | 
+                   | Rechne Summe als GesEKK | rechne summe als GesKNutzen | 
+                   | Rechne Summe als GesEKK | rechne summe als GesKNutzen | 
+                   | Rechne Summe als GesEKK | rechne summe als GesKNutzen | 
+                   | Rechne Summe als GesEKK | rechne summe als GesKNutzen | 
+                   | Rechne Summe als GesEKK | rechne summe als GesKNutzen | 
+                   | Rechne Summe als GesEKK | rechne summe als GesKNutzen | 
+                   | Rechne Summe als GesEKK | rechne summe als GesKNutzen | 
+                   | Rechne Summe als GesEKK | rechne summe als GesKNutzen | 
+                   | Rechne Summe als GesEKK | rechne summe als GesKNutzen | 
+                   | Rechne Summe als GesEKK | rechne summe als GesKNutzen | 
+
+EndQuery

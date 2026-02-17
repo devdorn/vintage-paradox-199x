@@ -1,0 +1,7 @@
+Query
+ANSWER: :PRIVAT:ANTWORT1.DB
+
+:PRIVAT:ANTWORT.DB | Fil         | LifNr        | JJJJ   | Umsatz                  | 
+                                    | Check   | Check     | Check  | rechne Summe als Umsatz | 
+
+EndQuery

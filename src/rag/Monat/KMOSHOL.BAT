@@ -1,0 +1,5 @@
+@echo off
+type U:\KMOSKO1.txt >>F:\EDV\MONAT\KOSTENX\KMOSKO.txt
+type U:\KMOSKO3.txt >>F:\EDV\MONAT\KOSTENX\KMOSKO.txt
+type U:\KMOSKO7.txt >>F:\EDV\MONAT\KOSTENX\KMOSKO.txt
+exit

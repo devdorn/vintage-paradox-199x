@@ -1,0 +1,1259 @@
+
+
+                       JARLTECH POS DEMO SOFTWARE V4.1
+                             INSTRUCTION  MANUAL
+
+
+  CONTENTS
+
+  SECTION 1  OVERVIEW ----------------------------------------
+  SECTION 2  POS DEMO ----------------------------------------
+  SECTION 3  DEMOSTRATION ------------------------------------
+  SECTION 4  TERMINAL-----------------------------------------
+  SECTION 5  PROGRAMMING--------------------------------------
+  SECTION 6  SETUP 8001/8002----------------------------------
+  SECTION 7  SETUP 8005/2 ------------------------------------
+  SECTION 8  SETUP 8006 --------------------------------------
+  SECTION 9  INFO SCREEN -------------------------------------
+
+
+
+  SECTION 1 OVERVIEW
+
+     This software package is to demonstrate and setup the JARLTECH POS
+     family including 20RP CCD scanner, 1200RP magnetic stripe reader, 8001/
+     8002 programmable keyboard, 8003 customer pole display, 8005 & 8005/2
+     cash drawer opener, 8006 terminal-wedge and 8008 POS station.
+
+
+     Series features are:
+
+     20RP : CCD Scanner
+            Simulate a point of sale environment with the 8001/2 keyboards.
+
+     1200RP :magnetic stripe reader
+             Simulate a point of sale environment with the 8001/2 keyboards.
+
+     8001 & 8002 : Keyboards (tactile & membrane type)
+        1) to define keyboard layouts and store them in a database.
+        2) to upload or download the keyboard maps to the keyboard.
+        3) to simulate a point of sale environment.
+
+     8003 : Customer pole display
+        1) to change backlight intensity.
+        2) to change Contrast.
+        3) To store the Contrast and Backlight intensity.
+        4) to simulate a point of sale environment.
+
+     8005 & 8005/2 : Cash draw opener
+        1) for testing procedures.
+        2) to simulate a point of sale environment.
+
+     8006 : Pos-terminal wedge
+        1) to define settings and store them in a database.
+        2) to download settings.
+
+     8008 : Pos station.
+        1) to simulate a point of sale environment.
+
+
+
+  SECTION 2 POS DEMO:
+
+     POS demo has a comand line extension  \c for colour.
+
+     When running the POS.EXE. The program will detect the PC
+     configuration and display if comm 1 or comm 2 is not presented.
+
+     The POS demo software creates an option.stp file to store your setup.
+     It also will create database files with an ADB extension.
+
+     The First menu presented to the user is
+
+
+      ษอออออออออออออออป
+      บ Demonstration บ
+      บ Terminal.     บ
+      บ Programming.  บ
+      บ Info Screen.  บ
+      บ Exit Pos.     บ
+      ศอออออออออออออออผ
+
+     1. Demostration:
+        This option is to display a POS style demo which exercises the
+        Jarltech POS family 8000 series. Please note all the functions
+        described in this section is just for demostration purpose to show
+        the customers the Jarltech POS family. Please refer to Section 3 for
+        details.
+
+     2. Terminal:
+        This option is to turn PC into terminal mode as a dumb ASCII
+        terminal for product testing purpose. This is mainly designed
+        for technicans. Please refer to Section 4 for details.
+
+     3. Programming:
+        This option is for programming of Jarltech POS family. Please refer to
+        Section 6,7,8 for details.
+
+     4. Info Screen:
+        Please refer to Section 9 for details.
+
+     5. Exit Pos:
+        Select this option to Exit. ie. GOTO DOS...
+
+      NB: Options on selecting are move cursor UP or Down or press the letter
+          which is highlighted, this will also move the cursor. Press <ENTER>
+          to select.
+
+      NB: Press the <ESC> key to select this option out one level..
+
+
+
+
+  SECTION 3 DEMOSTRATION
+
+      From the main menu, after demostration functuion is selected, the
+      screen will display:
+
+            ษออออออออออออออออป
+            บ Demo screen.   บ
+            บ Setup 8001 / 2 บ
+            บ Setup 8003     บ
+            บ Setup 8005     บ
+            ศออออออออออออออออผ
+
+      1. Demo Screen :
+         This option is to simulate a POS environment for demo
+         purpose. The products displayed are calculated upon the Hex
+         value of the key being pressed or barcode data being read.
+         (The products data are preset by Jarltech just for
+         demostration purpose)
+
+      2. Setup 8001 / 2
+         This option is to set up 8001/8002 keyboards for using
+         with demo screen for demo purpose
+
+         ษอออออออออออออออออออออออออออออป
+         บ Change keyboard com port.   บ  Keyboard coms port        = COM1
+         บ Setup keyboard baud rate.   บ  Keyboard interface BAUD   = 9600
+         บ Using IBM / RS232 keyboard. บ  Using 8001 / 2 type       - RS232
+         บ Swipe card prefix.          บ  Current Swipe card prefix = DEC181
+         บ Barcoder prefix.            บ  Current Barcode prefix    = DEC180
+         บ Cash key value.             บ  Current Cash key value    = DEC13
+         ศอออออออออออออออออออออออออออออผ
+
+         (1) Change keyboard com port.
+             This function just togles between com 1 and comm 2.
+             Select desired comm port of your PC for 8001/8002
+             Keyboard.
+
+         (2) Setup keyboard baud rate.
+
+                    ษอออออออออออออออออป
+                    บ   300 Baud      บ
+                    บ   600 Baud      บ
+                    บ  1200 Baud      บ
+                    บ  2400 Baud      บ
+                    บ  4800 Baud      บ
+                    บ  9600 Baud      บ
+                    บ 19200 Baud      บ
+                    ศอออออออออออออออออผ
+
+             Move Cusor then press <Enter> to select.
+
+         (3) Using IBM / RS232 keyboard.
+             This function just togles between IBM keyboard and RS232
+             modes for data in coming into the POS demo.
+             Select IBM mode if to use 8001/2 in PC wedge mode.
+
+         (4) Swipe card prefix.
+
+                    ษ3 DIGIT DECIMAL SWIPE CARD PREFIX:-ป
+                    บ180                                บ
+                    ศอออออออออออออออออออออออออออออออออออผ
+
+             The series 1200RP MSR (MAG STRIPE READERS) can be
+             ordered with a prefixed value ie 180. (It will be
+             pre-programmed by factory)
+             This is used to detect that the data has come from the
+             MSR readers.
+
+         (5) Barcoder prefix.
+
+                    ษ3 DIGIT DECIMAL BARCODE PREFIX:-ป
+                    บ181                             บ
+                    ศออออออออออออออออออออออออออออออออผ
+
+             The series 20RP CCD barcode scanner can be programmed
+             with a prefixed data value  ie 181. (it's user
+             programmable,please refer to the 20RP manual for
+             programming)
+             This is used to detect the data has come from the
+             barcode scanner.
+
+         (6) Cash key value.
+
+                     ษ3 DIGIT DECIMAL CASH KEY VALUE:-ป
+                     บ128                             บ
+                     ศออออออออออออออออออออออออออออออออผ
+
+             A value entered here should correspond to a key value
+             being generated by the 8001/2 keyboard. This will allow
+             the POS demo to finalize the order.
+
+      3.Setup 8003
+        This option is for testing the 8003 customer display.
+
+          ษออออออออออออออออออออออออออป
+          บ Enable / Disable 8003.   บ  Pole display is currently -DISABLE
+          บ Enter number of lines.   บ  Number of display lines   = 2
+          บ Enter number of columns. บ  Number of display columns = 20
+          บ Pole display com port.   บ  Current display comm port = COM 1
+          บ Pole display comm setup. บ  Display interface    BAUD = 9600
+          บ Contrast  up , lcd only. บ
+          บ Contrast down, lcd only. บ
+          บ Brilliance down, both.   บ
+          บ Brilliance  Up,  both.   บ
+          บ Save brill / contrast.   บ
+          ศออออออออออออออออออออออออออผ
+
+        (1)Enable / Disable 8003.
+           This function just togles between enable and disable
+           the 8003 customer display.  Select enable if pole
+           display is present for POS demo.
+
+           NB: Select enable if Jarltech terminal-wedge 8006 or
+               Jarltech POS station 8008 is present.
+
+        (2)Enter number of lines.
+
+                ษEnter number of lines - 1, 2 or 4ป
+                บ2                                บ
+                ศอออออออออออออออออออออออออออออออออผ
+
+           Enter " 2 " for 8003.
+
+        (3) Enter number of columns.
+
+                ษEnter number of columns - 20 or 40ป
+                บ20                                บ
+                ศออออออออออออออออออออออออออออออออออผ
+
+            Enter " 20 "  for 8003
+
+        (4) Pole display com port.
+            This function just togles between com 1 and comm 2.
+            Select desired comm port of your PC for 8003 pole
+            display.
+
+        (5) Pole display comm setup.
+
+                      ษอออออออออออออออออป
+                      บ   300 Baud      บ
+                      บ   600 Baud      บ
+                      บ  1200 Baud      บ
+                      บ  2400 Baud      บ
+                      บ  4800 Baud      บ
+                      บ  9600 Baud      บ
+                      บ 19200 Baud      บ
+                      บ Flow control    บ
+                      บ DSR or CTS flow บ
+                      ศอออออออออออออออออผ
+
+                      Flow control is ON
+                      Flow control is CTS
+                      Baud rate = 9600
+
+                      Move Cusor then press <Enter> to select.
+
+        (6) Contrast  up , lcd only,
+        (7) Contrast down, lcd only,
+        (8) Brilliance down, both,
+        (9) Brilliance  Up,  both.
+
+            These functons control the customer display. Each time
+            the contrast and brightness are selected, that
+            function will be increased or decreased by one of the
+            sixteen steps.
+
+        (10) Save brill / contrast,
+             Once the contrast and Brilliance has been set to the
+             desired level then select this function. The display
+             will store the current contrast and brilliance levels
+             to the display EEPROM.
+             So the next time the customer display is powered on,
+             the settings will be reinstalled.
+
+      4.Setup 8005
+        This option is for setup and testing 8005 cash drawer opener
+
+          ษออออออออออออออออออออออออออป
+          บ Enable / Disable 8005.   บ 8005 is currently         - DISABLE
+          บ Step 8005 port address.  บ Current 8005 port address = ADD340
+          บ Test cash draw 1.        บ Cash draw is - CLOSED
+          บ Test cash draw 2.        บ Cash draw is - CLOSED
+          บ Test cash draw 3.        บ Cash draw is - CLOSED
+          บ Test cash draw 4.        บ Cash draw is - CLOSED
+          ศออออออออออออออออออออออออออผ
+
+          (1)Enable / Disable 8005.
+             This function just togles between enable and disable.
+             Select enable if the 8005 cash draw card is present for
+             POS demo.
+
+          (2)Step 8005 port address.
+             This function will step through 16 possible address
+             locations for the 8005 cash draw card.
+
+                   Possible address are:
+                         340, 344, 348, 34C, 350, 354, 358, 35C,
+                         360, 364, 368, 36C, 370, 374, 378, 37C
+
+          (3) Test cash draw 1,
+          (4) Test cash draw 2,
+          (5) Test cash draw 3,
+          (6) Test cash draw 4.
+
+              By selecting Test cash draw 1 through 4 will exercise
+              the 8005 PC slot cash draw card if it is installed..
+
+              NB: Press the test cash draw once the status will be
+                  displayed. i.e. (OPEN) or (CLOSED)
+                  If the status changes then by pressing the test cash
+                  draw again will display its new status.
+
+
+
+    SECTION 4  TERMINAL
+
+        From the main menu, after the terminal function is selected, the
+        screen will display:
+
+           ษออออออออออออออออออออออป
+           บ Enter terminal mode  บ
+           บ Change Input  port.  บ   Current Input  port = COM 1
+           บ Change output port.  บ   Current Output port = COM 1
+           บ Input  port setup.   บ   Current Input  BAUD = 9600
+           บ Output port setup.   บ   Current Output BAUD = 9600
+           ศออออออออออออออออออออออผ
+
+         1. Enter terminal mode
+            This option is to turn the PC into an basic ASCII terminal.
+            In this mode,function key F3 : Exits terminal mode.
+                                      F9 : Togel between Hex and ASCII
+                                      F10: clear screen.
+
+         2. Change Input Port.
+            This function allows you to select the receiving comm port.
+            By pressing <Enter> will togel between Comm1 and Comm2.
+
+         3. Change Output Port.
+            This function allows you to select the Transmitting comm
+            port.  By pressing <Enter> will togel between Comm1 and
+            Comm2.
+
+         4. Input  port setup,
+         5. Output port setup.
+
+            These two functions allow you to setup baud rate and flow
+            control for the input and output ports
+
+               ษอออออออออออออออออป
+               บ   300 Baud      บ
+               บ   600 Baud      บ
+               บ  1200 Baud      บ
+               บ  2400 Baud      บ
+               บ  4800 Baud      บ
+               บ  9600 Baud      บ
+               บ 19200 Baud      บ
+               บ Flow control    บ
+               บ DSR or CTS flow บ
+               ศอออออออออออออออออผ
+
+               Flow control is OFF
+               Flow control is CTS
+               Baud rate = 9600
+
+               Move Cusor then press Enter to select.
+
+
+
+   SECTION 5 PROGRAMMING
+
+          From the main menu, after the programming function is selected,
+          the screen will display:
+
+          ษออออออออออออออออออออออป
+          บ Select Program Port. บ    Programming com port = COM1
+          บ Setup 8001 / 2.      บ
+          บ Setup 8005 / 2.      บ
+          บ Setup 8006.          บ
+          ศออออออออออออออออออออออผ
+
+          1. Select Program Port.
+             This function allows you to select the Programing comms port
+             of your PC. By pressing <Enter> will togel between Comm1 and
+             Comm2.
+
+             NB: All programming is defaultd at 9600 bps. If the 8001/2
+                 or 8006 has a different operation baud rate, then the
+                 operation baud rate will be implemented when exiting
+                 programming mode.
+
+          2. Setup 8001 / 2.
+             This function allows you to programming the keyboard 8001/8002.
+             The programming features include program keyboard setting,
+             setup keyboard parameters first, retrieve map from data base,
+             create new data base and delete map from database. Please refer
+             to Section 6 for details.
+
+          3. Setup 8005 / 2.
+             This function allows you to programming the cash drawwr opener
+             8005/2. The programming features include program settings, test
+             settings, setup device first and database functions.Please refer
+             to Section 7 for details.
+
+          4. Setup 8006
+             This function allows you to programming the terminal-wedge 8006.
+             The programming features include program settings, test settings,
+             setup device first and database functions. Please refer to
+             Section 8 for details.
+
+
+
+
+  SECTION 6 SETUP 8001/8002 KEYBOARD
+
+          From the programming menu, after setup 8001/8002 is selected, the
+          screen will display:
+
+               ษออออออออออออออออออออออออออออออออออป
+               บ Program keyboard settings.       บ
+               บ Setup keyboard parameters first. บ
+               บ Retrieve map from data base.     บ
+               บ Create new data base.            บ
+               บ Delete map from database.        บ
+               ศออออออออออออออออออออออออออออออออออผ
+
+           NB: All options to do with this menu will display current
+               selected data base and keyboard map will be displayed at
+               the bottom of screen.
+               IE: DataBase =   Jarltech      Map = linear
+
+          1. Program keyboard settings.
+             This function is to download the set keyboard map to
+             8001/8002 keyboard. Before select this function,please
+             refer to "setup keyboard parameters" and "retrieve map
+             from data base" first.
+
+             Please follow the next instructions carefully. Then press
+             ANY KEY to continue!
+
+             STEP (1): Set switches on the 9 WAY DIP SWITCH to the
+                       desired mode!
+             STEP (2): Plug the RS232 cable into HOST PORT on the
+                       keyboard
+             STEP (3): Plug the RS232 cable into COM PORT 1 of IBM PC
+             STEP (4): Disconnect ALL other RS232 devices from the
+                       keyboard
+             STEP (5): Set DIP SWITCH 8 of the keyboard to the ON
+                       position, DOWN!
+             STEP (6): Set DIP SWITCH 8 of the keyboard to the OFF
+                       position, UP!
+             STEP (7): PRESS ENTER TO CONFIRM THESE STEPS ARE DONE OR
+                       ESC TO EXIT!
+
+          2. Setup keyboard parameters first.
+
+                   ษอออออออออออออออออออออออออป
+                   บ Define a key - 8001.    บ
+                   บ Define a key - 8002.    บ
+                   บ Setup Misc timings.     บ
+                   บ Read keyboard map.      บ
+                   บ Name keyboard map.      บ
+                   บ Save to data base file. บ
+                   ศอออออออออออออออออออออออออผ
+
+             (1) Define a key - 8001,
+             (2) Define a key - 8002.
+
+                 These functions provide a key map. For every key a
+                 Hex value can be assinged. Also  Shift, CTRL, ALT,
+                 Click, Runout can be assigned with each key.
+
+                 NB: If using keyboard for RS232 mode, the Shift, CTRL
+                     and ALT are not implemented.
+
+                 NB: if using POS demo on OS2 then you will have to
+                     press "ALT" and "HOME". This will display the key
+                     layout. Also you will have to press "ALT" and "P"
+                     which assigns the keyboard to the window. When
+                     escapeing from this window,press "ALT" and "HOME"
+
+                 NB: The only difference beteen the 8001 and 8002 is
+                     that 8001 has only 6 rows where the 8002 has 7
+                     rows..
+
+             (3) Setup Misc timings.
+
+             ษออออออออออออออออออออออออออออออออออออออป
+             บ Set Delay before run out. ? * 10mS.  บ  Run out delay  = 0mS.
+             บ Set Rate for run out.     ? * 10mS.  บ  Run out rate   = 0mS.
+             บ Set Beep  time.           ? * 10mS.  บ  Err Beep time  = 0mS.
+             บ Set Click time.           ? * 10mS.  บ  Key click time = 0mS.
+             บ Set Keyboard  Data stream ID BYTE!!  บ  Keyboard ID!  = 0 Dec
+             บ Set Aux RS232 Data stream ID BYTE!!  บ  Auxiliary ID! = 0 Dec
+             บ Set Baud rate. 300 - 19200 BPS.      บ  Keyboard rate.=300
+             ศออออออออออออออออออออออออออออออออออออออผ
+
+                  (a) Set Delay before run out. ? * 10mS.
+                      Run out delay is the time taken from the key
+                      depression until the key will start to run out.
+
+         ษEnter DELAY BEFORE KEY RUN, Entry is a decimal multiple of 10mS:-ป
+         บ6                                                                บ
+         ศอออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออผ
+
+                       A good value to enter here is  6 .
+
+                  (b) Set Rate for run out.     ? * 10 mS.
+                      Rate for run out is the rate between two repeat
+                      keys.
+
+         ษEnter KEY RUN REPEAT RATE, Entry is a decimal multiple of 10mS:-ป
+         บ10                                                              บ
+         ศออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออผ
+
+                       A good value to enter here is  10.
+
+
+                  (c) Set Beep time.           ? * 10mS.
+                      Beep time is the duration for the long beep tone
+                      (error tone)
+
+             ษEnter ERROR BEEP TIME, Entry is a decimal multiple of 10mS:-ป
+             บ100                                                         บ
+             ศออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออผ
+
+                          A good value to enter here is  100.
+
+
+                  (d) Set Click time.           ? * 10mS.
+                      Click time is the duration for the short beep
+                      tone (valid key press tone)
+
+              ษEnter KEY CLICK TIME, Entry is a decimal multiple of 10mS:-ป
+              บ5                                                          บ
+              ศอออออออออออออออออออออออออออออออออออออออออออออออออออออออออออผ
+
+                          A good value to enter here is 5.
+
+
+                  (e) Set Keyboard  Data stream ID BYTE!!
+                      Keyboard data stream ID byte is a Hex value
+                      prefixed to all data comning from the keypad
+
+                   ษEnter decimal ID value for the keyboard data stream
+                   บ0                                                  บ
+                     ศอออออออออออออออออออออออออออออออออออออออออออออออออผ
+
+                       The keyboard has a redirection pointer.
+                       Each time the redirection pointer changes form
+                       the RS232 to the keypad, you can get the 8001/2
+                       to send this ID VALUE. It is only sent once
+                       before the key value is sent, so host device
+                       will know the data is coming from the keypad on
+                       the keyboard.
+
+                  (f) Set Aux RS232 Data stream ID BYTE!!
+
+           ษEnter decimal ID VALUE for the AUXILLIARY RS232 data streams:-ป
+           บ0                                                             บ
+           ศออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออผ
+
+                      The keyboard has a redirection pointer.
+                      Each time the redirection pointer changes from
+                      the keypad to the RS232, you can get the 8001/2
+                      to send this ID VALUE. It is only sent once
+                      before the incoming comm port is transmitted on.
+                      So host device will know the data is coming from
+                      the RS232 inputs on the keyboard.
+
+                  (g) Set Baud rate. 300 - 19200 BPS.
+
+            ษEnter keyboards baud rate - 300,600,1200,2400,4800,9600,19200ป
+            บ300                                                          บ
+            ศอออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออผ
+
+                      NB: If using 8001/2 in keyboard wedge mode and a
+                          1200RP MSR reader or 20RP CCD scanner or
+                          other RS232 input devices is present, the baud
+                          rate should be set at 1200 bps. Also the
+                          peripherals have to be set for 1200bps.
+
+
+             (4) Read keyboard map.
+                 This function allows you to read keyboard map from a
+                 keyboard and to be stored in a data base file to which
+                 then be changed and reloaded back to the keyboard.
+
+                 ษอออออออออออออออออออออออออออออออออออออออออออออออออออออป
+                 บ                                                     บ
+                 บ              Working ... Please Wait!               บ
+                 บ                                                     บ
+                 บ WAITING RESPONSE, FLICK PROGRAM SWITCH ON KEYBOARD! บ
+                 บ                                                     บ
+                 ศอออออออออออออออออออออออออออออออออออออออออออออออออออออผ
+
+
+             (5) Name keyboard map.
+                 This function asks you for a name of up to 20
+                 characters. This is used to save the keyboard map
+                 under a name.
+
+                      ษKeyboard map name upto 20 characters:- ป
+                      บLINEAR                                 บ
+                      ศอออออออออออออออออออออออออออออออออออออออผ
+
+             (6) Save to data base file.
+                 This function saves the named keyboard map to a data
+                 base file.
+
+                         ษออออออออออออออป
+                        ษบ GET DATABASE บป
+                        บศออออออออออออออผบ
+                        บ JARLTECH.ADB   บ
+                        ศออออออออออออออออผ
+
+                  Select data base. If a keyboard map exists with the
+                  same name then the user will be prompted.
+
+    ออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออ
+    บ Database entry already exists! Replace existing entry  ... (Y/N): ? บ
+    ศอออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออ
+
+
+          3. Retrieve map from data base.
+             This option will provide a list of databases to
+             Select from and this will present a list of keyboard
+             maps within that database to select from.
+
+             NB : to edit the key map, Goto "SETUP KEYBOARD MAP" first
+
+                        ษออออออออออออออป
+                       ษบ GET DATABASE บป
+                       บศออออออออออออออผบ
+                       บ JARLTECH.ADB   บ
+                       ศออออออออออออออออผ
+
+
+          4. Create new data base.
+             This option asks you for a name to which it will
+             create a new database on your PC, to which you can
+             store keyboard maps.
+
+                      ษDatabase name upto 8 chars without ext:- ป
+                      บJARLTECH                                 บ
+                      ศอออออออออออออออออออออออออออออออออออออออออผ
+
+
+          5. Delete map from database.
+             This option will provide a list of databases
+             to select from.
+
+                      ษออออออออออออออป
+                     ษบ GET DATABASE บป
+                     บศออออออออออออออผบ
+                     บ JARLTECH.ADB   บ
+                     ศออออออออออออออออผ
+
+             Once selected, a list of keyboard maps will be presented;
+
+                       ษอออออออออออออออออออออป
+                      ษบ DATA-JARLTECH.ADB   บป
+                      บศอออออออออออออออออออออผบ
+                      บ style-1               บ
+                      บ                       บ
+                      ศอออออออออออออออออออออออผ
+
+                     ARE YOU SURE ON DELETE ... (Y/N): ?
+
+
+
+
+  SECTION 7 SETUP 8005/2
+
+           From the programming men,after setup 8005/2 is selected, the screen
+           will display:
+
+               ษออออออออออออออออออออออออออออออออออป
+               บ Program settings.                บ
+               บ Test settings.                   บ
+               บ Setup device first.              บ
+               บ Database functions.              บ
+               ศออออออออออออออออออออออออออออออออออผ
+
+           1. Program settings.
+
+                ษออออออออออออออออออออออออออออป
+                บ                            บ
+                บ  Working ... Please Wait!  บ
+                บ                            บ
+                บ PRESS WEDGE PROGRAM SWITCH บ
+                บ                            บ
+                ศออออออออออออออออออออออออออออผ
+
+               Connect Program cable and press Program Switch Located on
+               the bottom of 8005/2.
+
+               NB: Press ESC to Exit.
+
+           2. Test settings.
+              This function sends cash draw open cammands from the
+              selected database to the 8005/2.
+
+           3. Setup device first.
+
+          ษอออออออออออออออออออออออออออออออออป
+          บ Setup misc item and streams.    บ
+          บ Setup device's internal baud.   บ Internal  BAUD   = 9600
+          บ Setup Esc  Introducer.          บ Escape Intro     = DEC  27
+          บ Enable/Disable cash draw sense. บ Draw sense       = ENABLED
+          บ Enable/Disable booster circuit. บ draw booster     = ENABLED
+          บ Enable/Disable escape mode.     บ Device Mode      = STRING MODE
+          ศอออออออออออออออออออออออออออออออออผ
+
+               (1) Setup misc item and streams.
+
+    ษออออออออออออออออออออออออออออออออออออออออป
+    บ Cash draw 1 solenoid fire time.        บDraw 1 open time  = 10mS * 26
+    บ Cash draw 2 solenoid fire time.        บDraw 2 open time  = 10mS * 26
+    บ Cash draw 1 sense switch no / nc.      บDraw 1 switch is NORMALLY -CLOSED
+    บ Cash draw 2 sense switch no / nc.      บDraw 2 switch is NORMALLY -CLOSED
+    บ Cash draw 1 sense switch debounce time บDraw 1 debounce   = 10mS * 32
+    บ Cash draw 2 sense switch debounce time บDraw 2 debounce   = 10mS * 32
+    บ Cash draw 1 sense switch opened stream บ
+    บ Cash draw 2 sense switch opened stream บ
+    บ Cash draw 1 sense switch closed stream บ
+    บ Cash draw 2 sense switch closed stream บ
+    บ Open Cash draw 1 stream.               บ
+    บ Open Cash draw 2 stream.               บ
+    ศออออออออออออออออออออออออออออออออออออออออผ
+
+
+                    (a) Cash draw 1 solenoid fire time,
+                    (b) Cash draw 2 solenoid fire time.
+
+                          This function is the time that the solenoid will
+                          remain open.
+
+                          NB: The value entered here is multiplied by 10 mS.
+
+                         ษEnter cash draw 1 fire time = ? * 10mSป
+                         บ26                                    บ
+                         ศออออออออออออออออออออออออออออออออออออออผ
+
+
+                    (c) Cash draw 1 sense switch no / nc.
+                    (d) Cash draw 2 sense switch no / nc.
+
+                          This function just togles between the sense switch
+                          state: NO (normal open) and NC (normally closed).
+
+                          NB : this is referred to when the draw is opened.
+
+
+                    (e) Cash draw 1 sense switch debounce time
+                    (f) Cash draw 2 sense switch debounce time
+
+                          This function allows the cash draw sense switch to
+                          settle before reporting its status.
+
+                        ษEnter cash draw switch 1 debounce time = ? * 10mSป
+                        บ32                                               บ
+                        ศอออออออออออออออออออออออออออออออออออออออออออออออออผ
+
+                    (g) Cash draw 1 sense switch opened stream
+                    (h) Cash draw 2 sense switch opened stream
+
+                       ษEnter cash draw 1 opened return stream --- 8 bytesป
+                       บOPEN1                                             บ
+                       ศออออออออออออออออออออออออออออออออออออออออออออออออออผ
+
+                       Enter the data stream that will be transmitted when the
+                       draw is opened.
+
+                       NB : if Escape Introducer is Enabled then only one byte
+                            can be entered here.
+
+                    (i) Cash draw 1 sense switch closed stream
+                    (j) Cash draw 2 sense switch closed stream
+
+                       ษEnter cash draw 1 closed return stream --- 8 bytesป
+                       บCLOSED1                                           บ
+                       ศออออออออออออออออออออออออออออออออออออออออออออออออออผ
+
+                        Enter the data stream that will be transmitted when the
+                        draw is closed.
+
+                        NB : If Escape Introducer is Enabled then only one byte
+                        can be entered here.
+
+                    (k) Open Cash draw 1 stream.
+                    (l) Open Cash draw 2 stream.
+
+                          ษEnter Open draw 1 output stream --- 12 bytesป
+                          บOPEN_DRAW1                                  บ
+                          ศออออออออออออออออออออออออออออออออออออออออออออผ
+
+                          Enter the data stream that will open the draw.
+
+                          NB :if Escape Introducer is Enabled then only one byte
+                              can be entered here.
+
+                (2) Setup device's internal baud.
+
+      ษEnter device's internal baud rate - 300,600,1200,2400,4800,9600,19200ป
+      บ9600                                                                 บ
+      ศอออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออผ
+
+                (3) Setup Esc  Introducer.
+
+                     ษEnter decimal Escape Introducer, 00 - 31ป
+                     บ27                                      บ
+                     ศออออออออออออออออออออออออออออออออออออออออผ
+
+                     The 8005/2 can use any Hex digit from 00 through 31
+                     as a qualifier to its ESC sequence.
+
+                (4) Enable/Disable cash draw sense.
+
+                    This function just togles between Enable and Disable for
+                    cash draw sensing.
+
+                (5) Enable/Disable booster circuit.
+
+                    This function just togles between Enable and Disable for
+                    8005/2 cash draw booster circuit.
+
+                    NB: The 8005/2 has 12 volt power supply. But with the
+                        booster enable,the 8005/2 will provide a 24 volt pulse.
+                        This will open 18V cash draws.
+
+                (6) Enable/Disable escape mode.
+
+                    This function just togles between Enable and Disable for
+                    8005/2 for Escape MODE.
+
+                    NB: The 8005/2 can operate its internal functions based
+                        on a ESC sequence or a desired data string for the
+                        appropriate functions.
+
+             4. Database functions
+
+                  ษออออออออออออออออออออออป
+                  บ Create new database. บ
+                  บ Name settings.       บ
+                  บ Save settings.       บ
+                  บ Load settings.       บ
+                  บ Delete settings.     บ
+                  ศออออออออออออออออออออออผ
+
+               (1) Create new database.
+                   Create a data base to hold different configurations of the
+                   8005/2 cash draw opener.
+
+                  ษDatabase name upto 8 chars without ext:- ป
+                  บ********                                 บ
+                  ศอออออออออออออออออออออออออออออออออออออออออผ
+
+
+               (2) Name settings.
+                   Name the different configurations appropriately.
+
+                   ษKeyboard map name upto 20 characters:- ป
+                   บ                                       บ
+                   ศอออออออออออออออออออออออออออออออออออออออผ
+
+
+               (3) Save settings.
+                   This option will provide a list of databases
+                   to Select from for saving keyboard map.
+
+                     ษออออออออออออออป
+                    ษบ GET DATABASE บป
+                    บศออออออออออออออผบ
+                    บ WEDGE.ADW      บ
+                    ศออออออออออออออออผ
+
+                  NB : If kbd map exists then a message will ask do you wish to
+                       overwrite KBD map y/n.
+
+               (4) Load settings.
+                   This option will provide a list of databases to select
+                   from.
+
+                     ษออออออออออออออป
+                    ษบ GET DATABASE บป
+                    บศออออออออออออออผบ
+                    บ WEDGE.ADW      บ
+                    ศออออออออออออออออผ
+
+                    Once selected, select a data file.
+
+                     ษอออออออออออออออออออออป
+                    ษบ DATA-WEDGE.ADW      บป
+                    บศอออออออออออออออออออออผบ
+                    บ CUST1                 บ
+                    ศอออออออออออออออออออออออผ
+
+                    Once selected,the bottom of the screen will show the current
+                    database and file loaded.
+
+                    DataBase =   WEDGE.ADW       Set = CUST1
+
+               (5) Delete settings.
+                   This option will provide a list of databases
+                   to select from.
+
+                     ษออออออออออออออป
+                    ษบ GET DATABASE บป
+                    บศออออออออออออออผบ
+                    บ WEDGE.ADW      บ
+                    ศออออออออออออออออผ
+
+                   once selected, select a data file.
+
+                      ษอออออออออออออออออออออป
+                     ษบ DATA-WEDGE.ADW      บป
+                     บศอออออออออออออออออออออผบ
+                     บ CUST1                 บ
+                     ศอออออออออออออออออออออออผ
+
+                   Select the 8005/2 data file for deletion
+                   Then you are presented with
+                   ARE YOU SURE ON DELETE ... (Y/N): ?
+
+
+
+
+  SECTION 8 SETUP 8006
+
+             From the programming menu, after the setup 8006 function is
+             selected, the screen will display:
+
+             ษอออออออออออออออออออออป
+             บ Program settings.   บ
+             บ Test settings.      บ
+             บ Setup device first. บ
+             บ Database functions. บ
+             ศอออออออออออออออออออออผ
+
+             1. Program settings.
+
+                ษออออออออออออออออออออออออออออป
+                บ                            บ
+                บ  Working ... Please Wait!  บ
+                บ                            บ
+                บ PRESS WEDGE PROGRAM SWITCH บ
+                บ                            บ
+                ศออออออออออออออออออออออออออออผ
+
+               Connect Program cable and press Program Switch located on
+               the bottom of 8006.
+
+               NB: Press ESC to Exit.
+
+             2. Test settings.
+                This function sends cash draw open cammands from the selected
+                database to the 8006.
+
+             3. Setup device first.
+
+              ษอออออออออออออออออออออออออออออออออป
+              บ Setup misc item and streams.    บ
+              บ Setup device's internal baud.   บ Internal  BAUD = 9600
+              บ Setup Esc  Introducer.          บ Escape Intro   = DEC  27
+              บ Enable/Disable cash draw sense. บ Draw sense     = ENABLED
+              บ Enable/Disable booster circuit. บ draw booster   = ENABLED
+              บ Enable/Disable escape mode.     บ Device Mode    = STRING MODE
+              บ Enable/disable aux 1 flow.      บ Flow AUX '1'   = ENABLED
+              บ Enable/disable aux 2 flow.      บ Flow AUX '2'   = ENABLED
+              บ Enable/disable aux 3 flow.      บ Flow AUX '3'   = ENABLED
+              ศอออออออออออออออออออออออออออออออออผ
+
+                (1) Setup misc item and streams.
+
+    ษออออออออออออออออออออออออออออออออออออออออป
+    บ Cash draw 1 solenoid fire time.        บDraw 1 open time  = 10mS * 26
+    บ Cash draw 2 solenoid fire time.        บDraw 2 open time  = 10mS * 26
+    บ Cash draw 1 sense switch no / nc.      บDraw 1 switch is NORMALLY -CLOSED
+    บ Cash draw 2 sense switch no / nc.      บDraw 2 switch is NORMALLY -CLOSED
+    บ Cash draw 1 sense switch debounce time บDraw 1 debounce   = 10mS * 32
+    บ Cash draw 2 sense switch debounce time บDraw 2 debounce   = 10mS * 32
+    บ Cash draw 1 sense switch opened stream บ
+    บ Cash draw 2 sense switch opened stream บ
+    บ Cash draw 1 sense switch closed stream บ
+    บ Cash draw 2 sense switch closed stream บ
+    บ Open Cash draw 1 stream.               บ
+    บ Open Cash draw 2 stream.               บ
+    บ Select Auxilliary device 1 stream.     บ
+    บ Select Auxilliary device 2 stream.     บ
+    บ Select Auxilliary device 3 stream.     บ
+    ศออออออออออออออออออออออออออออออออออออออออผ
+
+                    (a)Cash draw 1 solenoid fire time,
+                    (b)Cash draw 2 solenoid fire time.
+
+                       This function is the time that the solenoid will remain
+                       open.
+
+                       ษEnter cash draw 1 fire time = ? * 10mSป
+                       บ26                                    บ
+                       ศออออออออออออออออออออออออออออออออออออออผ
+
+                       NB: The value entered here is multiplied by 10mS.
+
+                    (c) Cash draw 1 sense switch no / nc.
+                    (d) Cash draw 2 sense switch no / nc.
+
+                        This function just togles between the sense switch
+                        state: NO (normal open) and NC (normally closed).
+
+                        NB : this is referred to when the draw is open.
+
+                    (e) Cash draw 1 sense switch debounce time
+                    (f) Cash draw 2 sense switch debounce time
+
+                        This function allows the cash draw sense switch to
+                        settle before reporting its status.
+
+                       ษEnter cash draw switch 1 debounce time = ? * 10mSป
+                       บ32                                               บ
+                       ศอออออออออออออออออออออออออออออออออออออออออออออออออผ
+
+                    (g) Cash draw 1 sense switch opened stream
+                    (h) Cash draw 2 sense switch opened stream
+
+                      ษEnter cash draw 1 opened return stream --- 8 bytesป
+                      บOPEN1                                             บ
+                      ศออออออออออออออออออออออออออออออออออออออออออออออออออผ
+
+                      Enter the data stream that will be transmitted when the
+                      draw is opened.
+
+                      NB : if Escape Introducer is Enabled then only one byte
+                           can be entered here.
+
+                    (i) Cash draw 1 sense switch closed stream
+                    (j) Cash draw 2 sense switch closed stream
+
+                       ษEnter cash draw 1 closed return stream --- 8 bytesป
+                       บCLOSED1                                           บ
+                       ศออออออออออออออออออออออออออออออออออออออออออออออออออผ
+
+                      Enter the data stream that will be transmitted when the
+                      draw is closed.
+
+                      NB : If Escape Introducer is Enabled then only one byte
+                           can be entered here.
+
+                    (k) Open Cash draw 1 stream.
+                    (l) Open Cash draw 2 stream.
+
+                       ษEnter Open draw 1 output stream --- 12 bytesป
+                       บOPEN_DRAW1                                  บ
+                       ศออออออออออออออออออออออออออออออออออออออออออออผ
+
+                       Enter the data stream that will open the draw.
+
+                       NB : if Escape Introducer is Enabled then only one byte
+                            can be entered here.
+
+                    (m) Select Auxilliary device 1 stream,
+                    (n) Select Auxilliary device 2 stream,
+                    (o) Select Auxilliary device 3 stream.
+
+                       ษEnter Select DEVICE 1 output stream --- 12 bytesป
+                       บSELECT_AUX1                                     บ
+                       ศออออออออออออออออออออออออออออออออออออออออออออออออผ
+
+                       Enter the data stream that the 8006 will redirect its
+                       transmitting data to the desired aux port.
+
+                       NB : if Escape Introducer is Enabled then only one byte
+                            can be entered here.
+
+                (2) Setup device's internal baud.
+
+    ษEnter device's internal baud rate - 300,600,1200,2400,4800,9600,19200ป
+    บ9600                                                                 บ
+    ศอออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออผ
+
+                     Set the desired operating baud rate for the 8006.
+
+
+                (3) Setup Esc Introducer.
+
+                      ษEnter decimal Escape Introducer, 00 - 31ป
+                      บ27                                      บ
+                      ศออออออออออออออออออออออออออออออออออออออออผ
+
+                     The 8006 can use any Hex digit from 00 through 31
+                     as a qualifier to its ESC sequence.
+
+               (4) Enable/Disable cash draw sense.
+                   This function just togles between Enable and Disable for
+                   cash draw senseing.
+
+                   NB: This function can only work if the 8006 does not have a
+                       keyboard connected to it as the 8006 and keyboard
+                       transmits will be conflict.
+
+               (5) Enable/Disable booster circuit.
+                   This function just togles between Enable and Disable for
+                   cash draw booster circuit.
+
+                   NB: The 8006 has 12 volt power supply. But with the booster
+                       enable, the 8006 will provide a  24 volt pulse. This will
+                       open 18 volts draws.
+
+               (6) Enable/Disable escape mode.
+                   This function just togles between Enable and Disable for 8006
+                   for Escape MODE.
+
+                   NB: The 8006 can operate its internal functions based on a ESC
+                       sequence or a desired data string for the appropriate
+                       functions.
+
+               (7) Enable/disable aux 1 flow,
+               (8) Enable/disable aux 2 flow,
+               (9) Enable/disable aux 3 flow,
+
+                   These functions Enables or Disables the CTS for the 8006
+                   aux ports.
+
+                   NB: aux1 = terminal port , aux2 = printer port,
+                       aux3 = display port.
+
+                   NB: if the aux flow is turned on but no CTS is connected,
+                       the aux port will not transmit any data. The 8006 has
+                       only a 80 bytes buffer.
+
+                   NB: the naming on the aux ports are only an indication to
+                       what could plug in there.
+
+            4. Database functions.
+
+               ษออออออออออออออออออออออป
+               บ Create new database. บ
+               บ Name settings.       บ
+               บ Save settings.       บ
+               บ Load settings.       บ
+               บ Delete settings.     บ
+               ศออออออออออออออออออออออผ
+
+               (1) Create new database.
+                   Create a data base to hold different configurations of
+                   the 8006.
+
+                   ษDatabase name upto 8 chars without ext:- ป
+                   บ********                                 บ
+                   ศอออออออออออออออออออออออออออออออออออออออออผ
+
+               (2) Name settings.
+                   Name the different configurations appropriately.
+
+                   ษKeyboard map name upto 20 characters:- ป
+                   บ                                       บ
+                   ศอออออออออออออออออออออออออออออออออออออออผ
+
+               (3) Save settings.
+                   This option will provide a list of databases
+                   to Select from for saving keyboard map.
+
+                         ษออออออออออออออป
+                        ษบ GET DATABASE บป
+                        บศออออออออออออออผบ
+                        บ WEDGE.ADW      บ
+                        ศออออออออออออออออผ
+
+                    NB : If keyboard map exists then a message will ask do you
+                         wish to over write keyboard map, y/n.
+
+               (4) Load settings.
+                   This option will provide a list of databases
+                   to select from.
+
+                    ษออออออออออออออป
+                   ษบ GET DATABASE บป
+                   บศออออออออออออออผบ
+                   บ WEDGE.ADW      บ
+                   ศออออออออออออออออผ
+
+                   Once selected, select a data file
+
+                   ษอออออออออออออออออออออป
+                  ษบ DATA-WEDGE.ADW      บป
+                  บศอออออออออออออออออออออผบ
+                  บ CUST1                 บ
+                  ศอออออออออออออออออออออออผ
+
+                   Once selected,the bottom of the screen will show the current
+                   database and file loaded.
+
+                   DataBase =   WEDGE.ADW       Set = CUST1
+
+              (5) Delete settings.
+                  This option will provide a list of databases
+                  to Select from.
+
+                     ษออออออออออออออป
+                    ษบ GET DATABASE บป
+                    บศออออออออออออออผบ
+                    บ WEDGE.ADW      บ
+                    ศออออออออออออออออผ
+
+                  Select the 8006 data file for deletion
+
+                     ษอออออออออออออออออออออป
+                    ษบ DATA-WEDGE.ADW      บป
+                    บศอออออออออออออออออออออผบ
+                    บ CUST1                 บ
+                    ศอออออออออออออออออออออออผ
+
+                  Then you are presented with.
+                  ARE YOU SURE ON DELETE ... (Y/N): ?
+
+
+
+
+
+
+   SECTION 9  INFO SCREEN
+
+      This demonstration package was written by JARLTECH INTERNATIONAL in
+      NZ  for JARLTECH INTERNATIONAL in Taiwan, to demonstrate the new range of
+      hardware products. For further information on Software & hardware
+      developments contact JARLTECH INTERNATIONAL in Taiwan.
+      PHONE:  (02)736-5965
+      FAX:  886-2-736-4749
+      ADDRESS:  3F-1, No.267, Sec2 - Tun Hwa South Rd., Taipei, TAIWAN R.O.C
+
+      Your local distributor details are below:-
+      ---------------------------------------------------------------------------
+      COMPANY :
+      ADDRESS :
+      CITY    :
+      COUNTRY :
+      PHONE   :
+      FAX     :
+
+
+      NB: distributor details can be set by a program called editcomp.exe
+          which creates a file called info.scr to hold its data.
+
+
+
+
+

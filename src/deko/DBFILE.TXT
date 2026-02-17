@@ -1,0 +1,74 @@
+Verzeichnis von C:\PDOXWIN\DEKO
+
+ARTLIST  DB         
+DEKOARTC DB         
+K30INVL  DB         
+DEKOFIBC DB         
+DEKOFIBL DB         
+DEKOKASL DB         
+DEKOKKK  DB         
+ERFFILRE DB         
+EKFRECHL DB         
+EKFRECHR DB         
+EUMBURE  DB         
+EUMBUPO  DB         
+ERFEINRE DB         
+ERFEINPO DB         
+ERFFILPO DB         
+RUEPOSL  DB         
+RUEKOPL  DB         
+KREDKOP  DB         
+KREDPOS  DB         
+INVPOS   DB         
+INVKOPF  DB         
+UMSATZ   DB         
+UMSVOR   DB         
+INVSTATU DB         
+RENNER   DB         
+BESTWERT DB         
+LISTDIFF DB         
+AENDART  DB         
+
+
+Verzeichnis von C:\PDOXWIN\PRIVAT
+
+EINUPD   DB         
+MAN      DB         
+EINUPDE  DB         
+
+Verzeichnis von F:\PDOXDATA
+
+DEKOUWG  DB      
+TEPPICH  DB      
+EKFPOSI  DB      
+DEKOLIF  DB      
+EKFRECH  DB      
+IBAKUND  DB      
+ARTPRšF  DB      
+DEKOKON  DB      
+TEPPVERT DB      
+FIBARCH  DB      
+UMSARCH  DB     
+RECHNR   DB      
+DEKOFIL  DB      
+BESTAND  DB     
+INVWE    DB      
+DEKOHWG  DB      
+DEKOART  DB      
+DEKOKUN  DB      
+ARTLOE   DB      
+ 
+Verzeichnis von F:\PDOXDATA\INFODB
+
+VWG      DB       
+VLIEF    DB       
+VORBESTE DB       
+VORBESTA DB       
+EART     DB      
+RUEPOS   DB       
+RUEKOPF  DB       
+VART     DB      
+EWG      DB       
+ELIEF    DB       
+VKUND    DB       
+

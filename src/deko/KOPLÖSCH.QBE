@@ -1,0 +1,9 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+KREDKOP.DB | RechNr | KundenNr | Filiale | 
+Loeschen   | leer   |          |         | 
+Loeschen   |        | leer     |         | 
+Loeschen   |        |          | leer    | 
+
+EndQuery

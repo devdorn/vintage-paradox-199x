@@ -1,0 +1,10 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+:SERVER:DEKOKUN.DB | KundNr       | Limit        | LSp           | Saldo         | 
+           | _Verbindung1 | aendernzu _l | aendernzu _sp | aendernzu _sa | 
+
+:LOKAL:MASU08.DB | KdNr         | Limit | Saldo | Sperre | 
+                 | _Verbindung1 | _l    | _sa   | _sp    | 
+
+EndQuery

@@ -1,0 +1,10 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+:SERVER:UMSAR96.DB | LGNr     | VKDatum     | ArtikelNr                  | 
+                   | Check 86 | <06.11.1996 | Check 2903800 oder 3996401 | 
+
+:SERVER:UMSAR96.DB | Menge        | 
+                   | rechne summe | 
+
+EndQuery

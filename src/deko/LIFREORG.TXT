@@ -1,0 +1,10 @@
+-    80180   ALLES PALETTI                  VOLLERSDORFER STR. 60          07548   GERA                                    0.00.00
+0    80376   LOBA GmbH & Co. KG             POSTFACH  1250                 71241   Ditzingen                              16.12.94
+0    80740   WUDECO Bel„ge GmbH             POSTFACH  1871                 37508   Osterode am Harz                       16.12.94
+0    84840   SPARKASSEN REISEN GMBH         POSTFACH  10076                61147   FRIEDBERG                              16.12.94
+0    86456   TIME/SYSTEM GMBH               KELLERBLEEK 3                  22529   HAMBURG                                16.12.94
+0    86985   WALDEMAR UTKE-SCHILDER-        ARENSKULE 3A                   21339   LUENEBURG                               7.12.94
+0    88680   Lindenhof Hotel GmbH           Hugenottenstr. 47-49           61381   Friedrichsdorf                         11.01.95
+0    90098   KLIMM GMBH & CO KG             UHLANDSTR 20                   74177   BAD FRIEDRICHSHALL                      7.12.94
+0    90108   VERSORGUNGSTECHNIK BURG        Uferstr. 5 B                   39288   Burg                                   16.12.94
+

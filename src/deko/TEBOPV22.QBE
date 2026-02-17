@@ -1,0 +1,10 @@
+Query
+ANSWER: :ARBEIT:tebopv22.DB
+
+TEBOPV21.DB | LGNr   | ArtikelNr | PGEK       | 
+            | Check  | Check     | Check _pge | 
+
+TEBOPV21.DB | Menge                               | EKKAlt | 
+            | Check _m, rechne _m*_pge als EKKNeu | Check  | 
+
+EndQuery

@@ -1,0 +1,10 @@
+Query
+ANSWER: :LOKAL:FFOWert2.DB
+
+:LOKAL:FFOWERT1.DB | ArtikelNr    | Menge | EKNeu | EKGes           | 
+               | _Verbindung1 | _m    | _e    | rechne _e*_m als EKGes| 
+
+:SERVER:DEKOART.DB | ArtikelNr    | WG | UWGP2 | 
+                   | _Verbindung1 | 5  | 11    | 
+
+EndQuery

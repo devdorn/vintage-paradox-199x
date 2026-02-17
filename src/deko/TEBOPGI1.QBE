@@ -1,0 +1,19 @@
+Query
+ANSWER: :ARBEIT:tebopgi1.DB
+
+F:\PDOXDATA\INVENTUR\MAN74END.DB | Block  | Seite  | Filiale | Pos    | 
+                                 | Check  | Check  | Check   | Check  | 
+
+F:\PDOXDATA\INVENTUR\MAN74END.DB | ArtikelNr          | 
+                                 | Check _Verbindung1 | 
+
+F:\PDOXDATA\INVENTUR\MAN74END.DB | Menge                              | 
+                                 | Check _m, rechne _m*_e als PGEKGes | 
+
+F:\PDOXDATA\INVENTUR\MAN74END.DB | AbwKz  | AbwProz | ListEK | EKGes  | 
+                                 | Check  | Check   | Check  | Check  | 
+
+TEBOPG.DB | ArtikelNr    | EK                 | 
+          | _Verbindung1 | Check _e, als PGEK | 
+
+EndQuery

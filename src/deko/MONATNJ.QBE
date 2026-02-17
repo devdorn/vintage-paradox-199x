@@ -1,0 +1,28 @@
+Query
+ANSWER: :ARBEIT:MONAT.DB
+
+F:\PDOXDATA\UMSATZNJ.DB | LGNr   | Rabatt                  | 
+                        | Check  | rechne summe als GesRab | 
+
+F:\PDOXDATA\UMSATZNJ.DB | RabB                     | RabK                     | 
+                        | rechne summe als GesRabb | rechne summe als GesRabk | 
+
+F:\PDOXDATA\UMSATZNJ.DB | UBNetto                    | 
+                        | rechne summe als GesBNetto | 
+
+F:\PDOXDATA\UMSATZNJ.DB | EKB                     | 
+                        | rechne Summe als GesEKB | 
+
+F:\PDOXDATA\UMSATZNJ.DB | UBNutzen                    | 
+                        | rechne Summe als GesBNutzen | 
+
+F:\PDOXDATA\UMSATZNJ.DB | UKNetto                    | 
+                        | rechne summe als GesKNetto | 
+
+F:\PDOXDATA\UMSATZNJ.DB | EKK                     | 
+                        | Rechne Summe als GesEKK | 
+
+F:\PDOXDATA\UMSATZNJ.DB | UKNutzen                    | MM      | JJJJ       | 
+                        | rechne summe als GesKNutzen | Check 2 | Check 1997 | 
+
+EndQuery

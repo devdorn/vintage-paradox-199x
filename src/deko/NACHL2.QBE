@@ -1,0 +1,22 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+:SERVER:ORDERARK.DB | OrderNr      | KZ | 
+                    | _Verbindung1 | B  | 
+
+:SERVER:ORDERARP.DB | OrderNr            | Pos    | Filiale | Lieferant | 
+                    | Check _Verbindung1 | Check  | Check   | Check     | 
+
+:SERVER:ORDERARP.DB | ArtikelNr | OrderDat | ArtikelBezeichnung | VE     | 
+                    | Check     | Check    | Check              | Check  | 
+
+:SERVER:ORDERARP.DB | VEAnz  | VEEinheit | VEFakt | BestMenge | LiefMenge | 
+                    | Check  | Check     | Check  | Check     | Check 0   | 
+
+:SERVER:ORDERARP.DB | EKPreis | PosWert | LiefDiff | MM     | JJJJ   | 
+                    | Check   | Check   | Check    | Check  | Check  | 
+
+:SERVER:ORDERARP.DB | WENummer | RGNr   | RGDatum | 
+                    | Check    | Check  | Check   | 
+
+EndQuery

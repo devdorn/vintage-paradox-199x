@@ -1,0 +1,10 @@
+Query
+ANSWER: :ARBEIT:tebopgi2.DB
+
+TEBOPGI1.DB | Filiale | ArtikelNr | Menge                  | ListEK | 
+            | Check   | Check     | rechne summe als Menge | Check  | 
+
+TEBOPGI1.DB | EKGes                  | PGEK   | PGEKGes                | 
+            | rechne summe als WWAlt | Check  | rechne summe als WWNeu | 
+
+EndQuery

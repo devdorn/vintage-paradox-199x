@@ -1,0 +1,40 @@
+Query
+ANSWER: :ARBEIT:FILBEWG.DB
+
+F:\PDOXDATA\BESTAND.DB | ArtikelNr    | Best11       | WW11         | 
+                       | _Verbindung1 | rechne Summe | rechne Summe | 
+
+F:\PDOXDATA\BESTAND.DB | Best50       | WW50         | Best52       | 
+                       | rechne Summe | rechne Summe | rechne Summe | 
+
+F:\PDOXDATA\BESTAND.DB | WW52         | Best56       | WW56         | 
+                       | rechne Summe | rechne Summe | rechne Summe | 
+
+F:\PDOXDATA\BESTAND.DB | Best60       | WW60         | Best61       | 
+                       | rechne Summe | rechne Summe | rechne Summe | 
+
+F:\PDOXDATA\BESTAND.DB | WW61         | Best63       | WW63         | 
+                       | rechne Summe | rechne Summe | rechne Summe | 
+
+F:\PDOXDATA\BESTAND.DB | Best70       | WW70         | Best72       | 
+                       | rechne Summe | rechne Summe | rechne Summe | 
+
+F:\PDOXDATA\BESTAND.DB | WW72         | Best73       | WW73         | 
+                       | rechne Summe | rechne Summe | rechne Summe | 
+
+F:\PDOXDATA\BESTAND.DB | Best74       | WW74         | Best79       | 
+                       | rechne Summe | rechne Summe | rechne Summe | 
+
+F:\PDOXDATA\BESTAND.DB | WW79         | Best85       | WW85         | 
+                       | rechne Summe | rechne Summe | rechne Summe | 
+
+F:\PDOXDATA\BESTAND.DB | Best86       | WW86         | Best87       | 
+                       | rechne Summe | rechne Summe | rechne Summe | 
+
+F:\PDOXDATA\BESTAND.DB | WW87         | 
+                       | rechne Summe | 
+
+F:\PDOXDATA\DEKOART.DB | ArtikelNr    | WG     | UWGP2  | 
+                       | _Verbindung1 | Check  | Check  | 
+
+EndQuery

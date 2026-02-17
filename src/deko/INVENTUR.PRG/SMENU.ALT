@@ -1,0 +1,883 @@
+
+;------ Create Variables
+
+Var
+  PrintQueueChoices
+  PortChoices
+  MyServer
+  AllUsers
+  NetAddress
+  Station
+  UserName
+  BMess
+  TitleBackColor
+  TitleInsideColor
+  PersonalMenu
+  FilePicked
+  KeepUsersInMenu
+  MoveCount
+  %Message
+  hiv1
+  hiv2
+  hiv3
+  hiv4
+  x
+
+BrightBackground On
+
+
+KeepUsersInMenu = False    ;set to True if you want to lock in users
+
+MyServer = NovDefaultServer
+Station  = Str(NovConnection)
+UserName = NovMyLoginName
+
+;------ Read network address
+
+NetAddress = NovStationAddress (NovConnection)
+
+;------ Personalize Your Screen Messages
+
+StatusLineText = 'Benutzer: ' + UserName + '  *  Server: ' + MyServer
+StatusLineText = StatusLineText + '  *  Addresse: ' + NetAddress
+if length(StatusLineText) < 64
+   StatusLineText = StatusLineText + '  *  Dos: ' + DosVersionString
+endif
+
+MenuTitle = 'ORBIS-DIALOG-SOFTWARE    '
+
+
+;------ Set Personal Menu in Environment Variable if menu exists
+
+PersonalMenu = ReadEnv('PMENU')
+if PersonalMenu = ''
+   PersonalMenu = 'F:' + NovMyLoginName + '.MNU'    ;Z: is my home directory
+   if not ExistFile (PersonalMenu)
+      PersonalMenu = 'NONE'
+   endif
+   SetEnv('PMENU=' + PersonalMenu)
+endif
+;------ Load menu look and feel include files
+
+Include 'CUSTOM.INC'
+
+AppendArray(PortChoices,'Lpt1')
+AppendArray(PortChoices,'Lpt2')
+AppendArray(PortChoices,'Lpt3')
+
+
+procedure Count
+    MoveCount = MoveCount + 1
+endproc
+
+procedure Count1
+    MoveCount = 1
+endproc
+
+procedure rollerase
+    rollwindow 1
+    erasetopwindow
+endproc
+
+;----- Main Menu
+
+
+addchoice ('  Tel. 06081/43001',1)
+addchoice ('  Fax. 06081/43106',2)
+cornerstretchbox ('',50,1)
+
+
+AddChoice('ALFS Warenwirtschaft',1)
+addchoice('ALFS Men',2)
+AddChoice('Dienstprogramme',20)
+addchoice('Modem-Bereitschaft',3)
+addchoice('Inventur-Men',4)
+
+CornerStretchBox ('Haupt-Men',11,6)
+
+OnKey Task(1)
+    ^alfs
+
+OnKey Task(2)
+   ^kasse1
+
+Onkey Task(3)
+   |password('modem',10,20)
+   |hiv1 = datestring
+   |hiv2 = timestring
+   |hiv3 = '  '
+   |hiv4 = 'Modem Bereitschaft'
+   |x = hiv1 + hiv3 + hiv2 + hiv3 + hiv4
+   |filelog('c:\marx\usage.log',x)
+    cd\
+    cd\ccplus
+    c:\ccplus\ccremove
+    c:\ccplus\cc
+    cd\marx
+
+onkey F1
+   |showhelp
+   |filelog('c:\marx\usage.log','Marxhelp')
+
+OnKey Task(20)
+   |hiv1 = datestring
+   |hiv2 = timestring
+   |hiv3 = '  '
+   |hiv4 = 'Utility Men'
+   |x = hiv1 + hiv3 + hiv2 + hiv3 + hiv4
+   |filelog('c:\marx\usage.log',x)
+   ^Util
+
+OnKey ESC
+   |password('hdim',10,20)
+   |hiv1 = datestring
+   |hiv2 = timestring
+   |hiv3 = '  '
+   |hiv4 = 'Marxmenu verlassen'
+   |x = hiv1 + hiv3 + hiv2 + hiv3 + hiv4
+   |filelog('c:\marx\usage.log',x)
+   |LeaveMenu
+
+OnKey task(4)
+   |password('inv',10,20)
+   |hiv1 = datestring
+   |hiv2 = timestring
+   |hiv3 = '  '
+   |hiv4 = 'Inventurverwaltung'
+   |x = hiv1 + hiv3 + hiv2 + hiv3 + hiv4
+   |filelog('c:\marx\usage.log',x)
+   cd\marx
+   marx inventur
+
+;----- kasse1 menu
+
+:kasse1
+
+addchoice ('Logbuch drucken',9)
+addchoice ('Logbuch l”schen',10)
+addchoice ('Logbuch einsehen',11)
+addchoice('Kassen-Datensicherung',4)
+
+cornerstretchbox ('ALFS Men',15,8)
+
+; *************************************
+
+onkey task(9)
+   |password('kasse',10,20)
+     cd\marx
+     type header.bat > prn
+     type c:\marx\usage.log > prn
+
+onkey task(10)
+    |password('Kasse',10,20)
+    cd\marx
+     del c:\marx\usage.log
+
+onkey task(11)
+    |password('kasse',10,20)
+    type c:\marx\usage.log
+    pause
+
+onkey task(4)
+   |password('kasse',10,20)
+   |hiv1 = datestring
+   |hiv2 = timestring
+   |hiv3 = '  '
+   |hiv4 = 'PCBACKUP'
+   |x = hiv1 + hiv3 + hiv2 + hiv3 + hiv4
+   |filelog('c:\marx\usage.log',x)
+   cd\pctools
+   c:\pctools\pcbackup
+   cd\marx
+
+:alfs
+
+addchoice ('ALFS-WAWI-HAUPTMENš',1)
+addchoice ('Artikel einspielen/„ndern',2)
+addchoice ('Zugangsdiskette testen',3)
+addchoice ('Warenzugang einspielen',4)
+addchoice ('Zugang auf b:l”schen',5)
+addchoice ('Vorfakturierung',6)
+addchoice ('Nachfakturierung',7)
+addchoice ('Setzen Anfangsbestand fr UHF',8)
+
+cornerstretchbox ('Alfs-Warenwirtschaft',15,8)
+
+onkey task(1)
+   |password('alfs',10,20)
+   |hiv1 = datestring
+   |hiv2 = timestring
+   |hiv3 = '  '
+   |hiv4 = 'ALFS-Warenwirtschaft'
+   |x = hiv1 + hiv3 + hiv2 + hiv3 + hiv4
+   |filelog('c:\marx\usage.log',x)
+; ALFS - Warenwirtschaft aufrufen
+     noblink on
+     cls
+     cd\
+     cd\bvvvsp1
+     xm +jr /p6 run mt001d
+     cd\
+     cd\marx
+
+onkey task(8)
+   |password('woodstock',10,20)
+   |hiv1 = datestring
+   |hiv2 = timestring
+   |hiv3 = '  '
+   |hiv4 = 'UHF'
+   |x = hiv1 + hiv3 + hiv2 + hiv3 + hiv4
+   |filelog('c:\marx\usage.log',x)
+    cd\
+    cd\bvvvsp1
+    run vs940v
+    cd\
+    cd\marx
+
+onkey task(2)
+   |password('alfs',10,20)
+   |hiv1 = datestring
+   |hiv2 = timestring
+   |hiv3 = '  '
+   |hiv4 = 'Artikel einspielen/„ndern'
+   |x = hiv1 + hiv3 + hiv2 + hiv3 + hiv4
+   |filelog('c:\marx\usage.log',x)
+; Artikel von Diskette holen
+   cd\kasse1
+   del c:\kasse1\d-pr-mc
+   echo ***   Bitte warten   ***
+   copy b:d-pr-mc c:\kasse1\d-pr-mc
+; Artikel einspielen/„ndern
+   copy c:\kasse1\d-pr-mc f:\bvvvsp2\k312.dat
+   c:\kasse1\ks912v2
+   del f:\bvvvsp2\k312.dat
+   cd\marx
+   cls
+   echo ***   Bitte warten   ***
+   copy c:\bvvvsp2\v30.* h:\bvvvsp2\*.*
+   copy c:\bvvvsp2\v34.* h:\bvvvsp2\*.*
+
+onkey task(3)
+   |password('alfs',10,20)
+   |hiv1 = datestring
+   |hiv2 = timestring
+   |hiv3 = '  '
+   |hiv4 = 'Zugangsdiskette testen'
+   |x = hiv1 + hiv3 + hiv2 + hiv3 + hiv4
+   |filelog('c:\marx\usage.log',x)
+; Zugangs - Test
+      type b:\zugang.dat 
+      pause
+
+onkey task(4)
+   |password('alfs',10,20)
+   |hiv1 = datestring
+   |hiv2 = timestring
+   |hiv3 = '  '
+   |hiv4 = 'Warenzugang einspielen'
+   |x = hiv1 + hiv3 + hiv2 + hiv3 + hiv4
+   |filelog('c:\marx\usage.log',x)
+; Zugang einspielen
+    cd\bvvvsp2
+    copy b:\zugang.dat k32.dat
+    cd\kasse1
+    c:\kasse1\ks910v
+    cd\marx
+
+onkey task(5)
+   |password('alfs',10,20)
+   |hiv1 = datestring
+   |hiv2 = timestring
+   |hiv3 = '  '
+   |hiv4 = 'Warenzugang auf b: l”schen'
+   |x = hiv1 + hiv3 + hiv2 + hiv3 + hiv4
+   |filelog('c:\marx\usage.log',x)
+; Zugang auf b: l”schen
+     del b:\zugang.dat
+
+onkey task(6)
+   |password('vor',10,20)
+   |hiv1 = datestring
+   |hiv2 = timestring
+   |hiv3 = '  '
+   |hiv4 = 'Vorfakturierung'
+   |x = hiv1 + hiv3 + hiv2 + hiv3 + hiv4
+   |filelog('c:\marx\usage.log',x)
+   cd\
+   cd\bvvvsp2
+   c:\bvvvsp2\vorfakt
+   cd\
+   cd\marx
+
+onkey task(7)
+   |password('nach',10,20)
+   |hiv1 = datestring
+   |hiv2 = timestring
+   |hiv3 = '  '
+   |hiv4 = 'Nachfakturierung'
+   |x = hiv1 + hiv3 + hiv2 + hiv3 + hiv4
+   |filelog('c:\marx\usage.log',x)
+   cd\
+   cd\bvvvsp2
+   c:\bvvvsp2\nachfakt
+   cd\
+   cd\marx
+
+;----- Util Menu
+
+:Util
+
+;AddChoice('Drucker-Selektion',1)
+AddChoice('Formatier-Men',2)
+AddChoice('Dos-Funktionen',3)
+;if novconsoleoperator
+;   AddChoice('Novell-Informationen',4)
+;   AddChoice('Novell-User-Optionen',5)
+;   AddChoice('Novell Utilities',6)
+;   AddChoice('Service',7)
+;   AddChoice('Men Utilities',8)
+;   AddChoice('Kommando Zeile',9)
+;endif
+
+CornerStretchBox ('Utility Men',43,6)
+
+;OnKey Task(1)
+;  |SelectPrintQueue
+;  |Dispose Choices
+;  |LastKey = ' '
+
+OnKey Task(2)
+  |SelectFormat
+  |LastKey = ' '
+
+OnKey Task(3)
+  ^Dos
+
+;OnKey Task(4)
+;  ^NovInfo
+;
+;OnKey Task(5)
+;  ^NovUser
+;
+;OnKey Task(6)
+;  ^NovUtils
+;
+;OnKey Task(7)
+;  ^Maint
+;
+;OnKey Task(8)
+;  ^MenuUtil
+;
+;OnKey Task(9)
+;  |if ExistOnPath('DOLIST.EXE') > ''
+;     DropTo DoList
+;  |else
+;  |  Bat 'DropTo ' + ReadEnv('COMSPEC')
+;  |endif
+
+onkey F1
+  |showhelp
+
+;----- Dos Menu
+
+:Dos
+
+AddChoice('DM Programm',1)
+AddChoice('PD Programm',2)
+AddChoice('Liste dieser DIR',3)
+AddChoice('Wieviel Platz ist frei?',4)
+AddChoice('Hauptspeicher-Auszug',5)
+AddChoice('Device Treiber',6)
+
+CenterStretchBox ('DOS Men',38,15)
+
+OnKey Task(1)
+;  |if NovConsoleOperator
+     DropTo DM3
+;  |else
+;     DropTo DMLITE
+;  |endif
+
+OnKey Task(2)
+   PD
+
+OnKey Task(3)
+   D/W
+
+OnKey Task(4)
+   Free
+   Pause
+
+OnKey Task(5)
+   RamMap
+   Pause
+
+OnKey Task(6)
+   Device
+   Pause
+
+
+;----- Novell Utilities Menu
+
+:NovUtils
+
+
+AddChoice('Sitzungs-Kontrolle',1)
+AddChoice('Datei Management',2)
+AddChoice('Platten Informationen',3)
+AddChoice('System Konfiguration',4)
+AddChoice('File Server Monitor',5)
+AddChoice('Drucker Queue Management',6)
+AddChoice('Drucker Job Konfigurationen',7)
+AddChoice('Drucker Definitionen',8)
+AddChoice('Folio Hilfe System',9)
+addchoice('Fresh Netvision',10)
+CenterStretchBox ('Novell Utilities',38,15)
+
+OnKey Task(1)
+   Session
+
+OnKey Task(2)
+   Filer
+
+OnKey Task(3)
+   VolInfo
+
+OnKey Task(4)
+   Syscon
+
+OnKey Task(5)
+   FConsole
+
+OnKey Task(6)
+   PConsole
+
+OnKey Task(7)
+   PrintCon
+
+OnKey Task(8)
+   PrintDef
+
+OnKey Task(9)
+   f:\public\Help
+
+onkey Task(10)
+   f:\netvisio\nv
+
+;----- Novell Information Menu
+
+:NovInfo
+
+AddChoice('Benutzer-Liste',1)
+AddChoice('Platten-Liste',2)
+AddChoice('Liste diese Dir',3)
+AddChoice('Dir Rechte',4)
+AddChoice('Liste der Server',5)
+AddChoice('Wer bin ich?',6)
+AddChoice('Sicherheiten',7)
+AddChoice('System Zeit',8)
+AddChoice('ChkVol',9)
+AddChoice('Drucker Status',10)
+
+CenterStretchBox ('Novell Informationen',38,15)
+
+OnKey Task(1)
+   UserList/A
+   Echo.
+   Pause
+
+OnKey Task(2)
+   Map
+   Echo.
+   Pause
+
+OnKey Task(3)
+   NDir
+   Pause
+
+OnKey Task(4)
+   Rights
+   Echo.
+   Pause
+
+OnKey Task(5)
+   SList
+   Echo.
+   Pause
+
+OnKey Task(6)
+   WhoAmI/A
+   Echo.
+   Pause
+
+OnKey Task(7)
+   TList
+   Echo.
+   Pause
+
+OnKey Task(8)
+   SysTime
+   Echo.
+   Pause
+
+OnKey Task(9)
+   ChkVol
+   Echo.
+   Pause
+
+OnKey Task(10)
+   Capture Show
+   Echo.
+   Pause
+
+;----- Novell User Menu
+
+:NovUser
+
+AddChoice('Žndern Passwort',1)
+AddChoice('Sperren Nachrichten',2)
+AddChoice('Zulassen Nachrichten',3)
+AddChoice('Ende Drucker Capture',4)
+AddChoice('Sende eine Nachricht',5)
+
+CenterStretchBox ('Novell User Men',38,15)
+
+OnKey Task(1)
+   SetPass
+
+OnKey Task(2)
+   CastOff
+
+OnKey Task(3)
+   CastOn
+
+OnKey Task(4)
+   EndCap
+
+OnKey Task(5)
+   |SendMessage
+
+
+
+;----- Maintenence Menu
+
+:Maint
+
+AddChoice('Magnetband Backup',1)
+AddChoice('Delete *.BAK Files',2)
+AddChoice('Delete *.MRX Files',3)
+
+CenterStretchBox ('Verwaltungs Men',38,15)
+
+OnKey Task(1)
+   f:\tape\tape
+
+OnKey Task(2)
+   Whereis *.BAK /D
+
+OnKey Task(3)
+   Whereis *.MRX /D
+
+;----- Menu Utilities
+
+:MenuUtil
+
+AddChoice('Edit dieses Men',1)
+AddChoice('Zeige Include Dateien',2)
+AddChoice('Edit Include Dateien',3)
+AddChoice('Zeige eine Men Datei',4)
+AddChoice('Edit eine Men Datei',5)
+AddChoice('Starte ein Men',6)
+AddChoice('Lade MarxHelp',7)
+AddChoice('Entlade MarxHelp',8)
+
+CenterStretchBox ('Men Utilities',38,15)
+
+OnKey Task(1)
+   me %MenuFileName
+
+OnKey Task(2)
+   |FilePicked = PickAFile('*.INC','Include Files')
+   |ViewFile(FilePicked)
+
+OnKey Task(3)
+   |FilePicked = GetIncludeFile
+   |if FilePicked > ''
+   |   Bat 'me ' + FilePicked
+   |endif
+
+OnKey Task(4)
+   |FilePicked = PickAFile ('*.MNU','Menus')
+   |ViewFile(FilePicked)
+
+OnKey Task(5)
+   |FilePicked = PickAFile ('*.MNU','Menus')
+   |if FilePicked > ''
+   |   Bat 'me ' + FilePicked
+   |endif
+
+OnKey Task(6)
+   |FilePicked = PickAFile ('*.MNU','Menus')
+   |if FilePicked > ''
+   |   Bat 'MARX ' + FilePicked
+   |endif
+
+OnKey Task(7)
+   |MxCmd = 'MarxHelp'
+
+OnKey Task(8)
+   |MxCmd = 'MarxHelp /U'
+
+;----- This routines selects a print queue
+
+Procedure SelectPrintQueue
+var Queue PrnPort QCmd
+   if NumberOfElements(PrintQueueChoices) = 0
+      NovPrintQueues(PrintQueueChoices)
+   endif
+   Choices = PrintQueueChoices
+   DrawTheBox(28,11,23,Min(12,NumberOfElements(Choices) + HeightDifference),'Print Queues')
+   Queue = PickOne(Choices)
+   if LastKey = Esc then Return
+   Choices = PortChoices
+   CenterStretchBox ('Port',38,20)
+   PrnPort = Char(Ord(ReadKey) - 16)
+   if LastKey = Esc then Return
+   EraseTopWindow
+   TextColor MenuHeaderFG MenuBG
+   ClearScreen
+   Write ' Working ...'
+   ClearScreenFirst Off
+   QCmd = 'Queue=' + Queue + ' C=1 NB NFF TimeOut=5 Local=' + PrnPort
+   ExecProg('Capture ' + QCmd + '>nul')
+EndProc
+
+;----- This routines selects floppy disk format
+
+Procedure SelectFormat
+var Ch Message Option
+
+   DrawTheBox(20,12,42,4 + HeightDifference,'Format Floppy Disk Men')
+
+   Writeln ' 1 - Format 360    5 - Format /S 360'
+   Writeln ' 2 - Format 1.2M   6 - Format /S 1.2M'
+   Writeln ' 3 - Format 720    7 - Format /S 720'
+   Write   ' 4 - Format 1.4M   8 - Format /S 1.4M'
+
+   Ch = ReadKey
+
+   if Ch = '1'
+      Message = '360k Format ohne System Files.'
+      Option = '/4'
+
+   elseif Ch = '2'
+      Message = '1.2m Format ohne System Files.'
+      Option = ''
+
+   elseif Ch = '3'
+      Message = '720k Format ohne System Files.'
+      Option = '/N:9/T:80'
+
+   elseif Ch = '4'
+      Message = '1.4m Format ohne System Files.'
+      Option = '/N:18/T:80'
+
+   elseif Ch = '5'
+      Message = '360k Format mit System Files.'
+      Option = '/4/S'
+
+   elseif Ch = '6'
+      Message = '1.2m Format mit System Files.'
+      Option = '/S'
+
+   elseif Ch = '7'
+      Message = '720k Format mit System Files.'
+      Option = '/N:9/T:80/S'
+
+   elseif Ch = '8'
+      Message = '1.4m Format mit System Files.'
+      Option = '/N:18/T:80/S'
+
+   else
+      Return
+
+   endif
+
+   if DosVersionString >= '5.00'
+      Option = Option + '/U'     ;unconditional
+      Option = Option + '/V:DOS' ;automatically adds volume label
+   endif
+
+   DrawTheBox(46,18,11,2 + HeightDifference,'Drive')
+   Writeln '  A:'
+   Write   '  B:'
+   Ch = ReadKey
+   if Ch = Esc then Return
+   ExecFormat(Ch,Option,Message)
+EndProc
+
+;----- Execute FORMAT in a DOS Window
+
+Procedure ExecFormat (Drv,Option,Message)
+var FormatProg
+
+   FormatProg = ExistOnPath('FORMAT.EXE')
+   if FormatProg = '' then FormatProg = ExistOnPath('FORMAT.COM')
+   if FormatProg = ''
+      Error('FORMAT Programm nicht gefunden!')
+      Return
+   endif
+
+   BoxHeader = ' Formatiere Drive ' + Drv + ': ' + Message + ' '
+   Shadow Off
+   DrawBox 1 4 80 21
+   Window  4 5 74 19
+   Writeln
+   ExecProg (FormatProg + ' ' + Drv + ': ' + Option)
+   EraseTopWindow
+EndProc
+
+;----- Sends a novell message
+
+Procedure SendMessage
+var Choice Message
+   Choice = PickUser('Sende Nachricht an')
+   if Choice = '' then Return
+   Message = ReadTextLine('Nachricht:','',0,21)
+   if LastKey = Esc then Return
+   ClearScreen
+   TextColor MenuHeaderFG MenuBG
+   Write ' Sende ... '
+   ClearScreenFirst Off
+   ExecProg ('Sende "' + Message + '" an ' + Choice + '>nul')
+EndProc
+
+;----- Select Include File
+
+Procedure GetIncludeFile
+var IncPath
+   IncPath = PathPart(ExistOnPath('CUSTOM.INC'))
+   IncPath = PickAFile(CleanFileName(IncPath + '\*.INC'),'Include Files')
+   if IncPath = '' then Return ''
+   DelFile(ForceExtension(%MenuFileName,'MRX'))
+   Return IncPath
+EndProc
+
+;----- Reads a list of all users on the system
+
+Procedure ReadUsers
+   if NumberOfElements(AllUsers) > 0 then Return
+   NovUsersLoggedIn(AllUsers)
+   SortArray(AllUsers)
+EndProc
+
+
+Procedure PickUser (Message)
+var MaxSize
+   ReadUsers
+   MaxSize = Min(15,NumberOfElements(AllUsers))
+   DrawTheBox(46,12 - (MaxSize / 2),20,MaxSize + HeightDifference,Message)
+   Return PickOne(AllUsers)
+EndProc
+
+;----- Execute a program in a window
+
+Procedure ExecProg (Prog)
+   TextColor MenuHeaderFG MenuBG
+   Cursor Off
+   DosWindow
+   Execute Prog
+EndProc
+
+;----- View a File
+
+Procedure ViewFile (Name)
+   if Name = '' then Return
+   BoxHeader = ' Viewing ' + Name + ' '
+   Shadow Off
+   DrawBox 1 4 80 21
+   TextColor MenuHeaderFG MenuBG
+   ViewTextFile Name
+EndProc
+
+
+Procedure ShowHelp
+
+   BoxBorderColor Grey Blue
+   BoxHeaderColor Yellow Blue
+   BoxInsideColor Yellow Blue
+   BoxHeader = " Help "
+
+   DrawBox(5, 8, 70, 11)
+   ViewTextFile('help.txt')
+
+EndProc ;ShowHelp
+
+
+Procedure PickAFile (Mask,Message)
+var Files Choice MaxSize
+   ReadDirectory(Mask,Files)
+   MaxSize = Min(15,NumberOfElements(Files))
+   if MaxSize = 0
+      Error('No Choices!')
+      Return ''
+   endif
+   DrawTheBox(46,12 - (MaxSize / 2),20,MaxSize + HeightDifference,Message)
+   Choice = PickOne(Files)
+   Return Choice
+EndProc
+
+;----- Display Error and Wait for a Key
+
+Procedure Error (Err)
+var Ch
+   BoxHeader = ' Error * Press any Key '
+   DrawBox 11 19 Max(27,length(Err) + 4) 3
+   Cursor Off
+   UseArrows Off
+   TextColor MenuHeaderFG MenuBG
+   WriteCenter Err
+   Write Char(7)
+   Ch = ReadKey
+   EraseTopWindow
+EndProc
+
+;
+: ----- Tagesabschluá - Message - Fenster
+;
+
+Procedure tagesabschluss
+          if existfile 'c:\kasse1\a'
+             drawbox(40,15,31,4)
+             writeln '  Bitte erst "A.Endsumme"'
+             wait 250
+          elseif existfile 'c:\kasse1\b'
+             drawbox(40,15,31,4)
+             writeln '  Bitte erst "B./C.Journal"'
+             wait 250
+          elseif existfile 'c:\kasse1\d'
+             drawbox(35,15,40,4)
+             writeln ' Bitte erst " D.Floppy vorher testen"'
+             wait 250
+          elseif existfile 'c:\kasse1\e'
+             drawbox(40,15,31,4)
+             writeln '  Bitte erst "E.Floppy Save"'
+             wait 250
+          elseif existfile 'c:\kasse1\f'
+             drawbox(35,15,40,4)
+             writeln ' Bitte erst "F.Floppy vorher testen"'
+             wait 250
+          elseif existfile 'c:\kasse1\g'
+             drawbox(37,15,34,4)
+             writeln ' Bitte erst "G.Daten auf Floppy"'
+             wait 250
+          elseif existfile 'c:\kasse1\h'
+             drawbox(35,15,40,4)
+             writeln ' Bitte erst "H.Floppy nachher testen"'
+             wait 250
+          elseif existfile 'c:\kasse1\z'
+             drawbox(40,15,31,4)
+             writeln 'Tagesabschluss schon erledigt'
+             wait 250
+          endif
+EndProc

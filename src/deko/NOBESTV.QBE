@@ -1,0 +1,28 @@
+Query
+ANSWER: F:\PDOXDATA\NOBESTV.DB
+
+:SERVERDAT:DEKOART.DB | ArtikelNr           | ArtikelBezeichnung | VPreis0 | 
+                      | Check _Verbindung1! | Check              | Check   | 
+
+:SERVERDAT:DEKOART.DB | VPreis1 | Preh   | FMin   | FMax   | DatumAb | 
+                      | Check   | Check  | Check  | Check  | Check   | 
+
+:SERVERDAT:DEKOART.DB | EkPreis | MWSt   | WG     | X      | VPreis2 | 
+                      | Check   | Check  | Check  | Check  | Check   | 
+
+:SERVERDAT:DEKOART.DB | VPreis3 | Gebinde | Lieferant | EAN1   | EAN2   | 
+                      | Check   | Check   | Check     | Check  | Check  | 
+
+:SERVERDAT:DEKOART.DB | GGVS   | Gewicht | LiefArtNr | ListFix | ListVar | 
+                      | Check  | Check   | Check     | Check   | Check   | 
+
+:SERVERDAT:DEKOART.DB | UWGP2  | EinlDatum | AendDatum | DskDatum | KZ     | 
+                      | Check  | Check     | Check     | Check    | Check  | 
+
+:SERVERDAT:DEKOART.DB | User   | 
+                      | Check  | 
+
+:SERVERDAT:INFODB\VART.DB | ArtikelNr             | 
+                          | _Verbindung1,Anzahl=0 | 
+
+EndQuery

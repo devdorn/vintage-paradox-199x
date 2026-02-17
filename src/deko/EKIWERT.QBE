@@ -1,0 +1,10 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+F:\PDOXDATA\EKFPOSI.DB | MarktNr            | WENummer      | Poswert      | 
+                       | Check _Verbindung1 | > _95,  < _96 | rechne summe | 
+
+F:\PDOXDATA\INVW9596.DB | Filiale      | WENummerI96 | WENummerJ95 | 
+                        | _Verbindung1 | _96         | _95         | 
+
+EndQuery

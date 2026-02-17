@@ -1,0 +1,23 @@
+     var
+        tblVar         Table
+     endvar
+                 if not isTable(":PRIVAT::PRIVAT:ANTWORT.DB") then
+                     try
+                          tblVar = create ":PRIVAT::PRIVAT:ANTWORT.DB"
+                            with
+                             "ArtikelNr"          :  "N",
+                             "ArtikelBezeichnung" :  "A30"
+                          endcreate
+
+                          if not tblVar.isAssigned() then
+                              fail()
+                          endif
+
+                     onFail
+                          if msgRetryCancel("", "Failed to create :PRIVAT::PRIVAT:ANTWORT.DB") = "Retry" then
+                             retry
+                          else
+                              close(false)
+                          endif
+                     endtry
+                 endif

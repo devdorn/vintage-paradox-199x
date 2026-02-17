@@ -1,0 +1,10 @@
+Query
+ANSWER: :ARBEIT:tebopv21.DB
+
+TEBOPGV1.DB | LGNr   | ArtikelNr | Menge                  | Kennz | 
+            | Check  | Check     | rechne summe als Menge | K     | 
+
+TEBOPGV1.DB | EKK                    | PGEK   | 
+            | rechne summe als EKKAlt | Check  | 
+
+EndQuery

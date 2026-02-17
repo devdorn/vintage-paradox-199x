@@ -1,0 +1,16 @@
+Query
+ANSWER: :ARBEIT:test.DB
+
+FILBEWG3.DB | WG                  | UWGP2               | Fil                 | 
+            | Check _Verbindung1! | Check _Verbindung2! | Check _Verbindung3! | 
+
+FILBEWG3.DB | Bestand     | BestWert     | 
+            | Check _best | Check _bestw | 
+
+FILWGJ1.DB | WG           | UWGP2        | LGNr         | MengeJ | VKJ    | 
+           | _Verbindung1 | _Verbindung2 | _Verbindung3 | Check  | Check  | 
+
+FILWGJ1.DB | EKJ                                     | 
+           | Check _e, rechne _e/_bestw als Umschlag | 
+
+EndQuery

@@ -1,0 +1,25 @@
+Query
+ANSWER: :ARBEIT:NOBEWeG.DB
+
+BEWEGUNG.DB | ArtikelNr             | 
+            | _Verbindung1,anzahl=0 | 
+
+:SERVER:DEKOART.DB | ArtikelNr           | ArtikelBezeichnung | VPreis0 | 
+                   | Check _Verbindung1! | Check              | Check   | 
+
+:SERVER:DEKOART.DB | VPreis1 | Preh   | FMin   | FMax   | DatumAb | EkPreis | 
+                   | Check   | Check  | Check  | Check  | Check   | Check   | 
+
+:SERVER:DEKOART.DB | MWSt   | WG     | X      | VPreis2 | VPreis3 | Gebinde | 
+                   | Check  | Check  | Check  | Check   | Check   | Check   | 
+
+:SERVER:DEKOART.DB | Lieferant | EAN1   | EAN2   | GGVS   | Gewicht | 
+                   | Check     | Check  | Check  | Check  | Check   | 
+
+:SERVER:DEKOART.DB | LiefArtNr | ListFix | ListVar | UWGP2  | EinlDatum | 
+                   | Check     | Check   | Check   | Check  | Check     | 
+
+:SERVER:DEKOART.DB | AendDatum | DskDatum | KZ     | User   | 
+                   | Check     | Check    | Check  | Check  | 
+
+EndQuery

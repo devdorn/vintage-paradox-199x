@@ -1,0 +1,23 @@
+DEKOKKK  DB          
+FIBARCH  DB          
+DEKA400              
+DEKOINP  TXT         
+DEKOFIBC DB          
+UMSATZ   DB          
+DEKOFIBL DB          
+UMSARCH  DB        
+LISTDIFF DB        
+UMS      DB        
+UMSBAR   DB
+UMSKRED  DB
+UMSVOR   DB          
+DEKOKASL DB          
+DEKOART  DB          
+DEKOARTC DB          
+DEKOARTL DB          
+DEKOKON  DB          
+DEKOKUNL DB          
+ARCHIVK  TXT
+D-MC-PR  KAS
+D-MC-FIB DAT
+KUNDFEHL DB

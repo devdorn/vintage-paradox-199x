@@ -1,0 +1,10 @@
+Query
+ANSWER: :ARBEIT:invdiff1.DB
+
+INVDIFF.DB | ArtikelNr    | 
+Loeschen   | _Verbindung1 | 
+
+F:\PDOXDATA\DEKOART.DB | ArtikelNr    | Lieferant | 
+                       | _Verbindung1 | 84686     | 
+
+EndQuery

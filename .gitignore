@@ -1,0 +1,26 @@
+# Paradox temporary and lock files
+*.LCK
+*.NX
+*.NET
+*.PX
+*.XG*
+*.YG*
+*.VAL
+*.TV
+*.FAM
+*.MB
+*.DBF
+*.LKO
+*.LCL
+
+# Compiled & Binary files
+*.EXE
+*.GNT
+*.OBJ
+*.RES
+*.ZIP
+*.mdb
+
+# OS files
+.DS_Store
+Thumbs.db

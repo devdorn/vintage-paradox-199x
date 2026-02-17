@@ -1,0 +1,10 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+MARTITST.DB | KdNr   | ArtNr  | Datum                | 
+            | Check  | Check  | rechne max als RGDat | 
+
+MARTITST.DB | VK                       | 
+            | _vi,rechne _vi als Preis | 
+
+EndQuery

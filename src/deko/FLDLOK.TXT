@@ -1,0 +1,1027 @@
+
+ABFIL
+   erffilpo.db
+   erffilre.db
+
+ABWDM
+   abwert.db
+   test1.db
+
+ABWKZ
+   abwert.db
+   invpos.db
+   test1.db
+
+ABWPROZ
+   abwert.db
+   invpos.db
+   test1.db
+
+AENDDATUM
+   aendart.db
+
+ARTIKELBEZEICHNUNG
+   aendart.db
+   artlist.db
+   kredpos.db
+   teppsel.db
+
+ARTIKELNR
+   abwert.db
+   aendart.db
+   artlist.db
+   ergebnis.db
+   invbest.db
+   invpos.db
+   kredpos.db
+   listdiff.db
+   teppsel.db
+   test1.db
+   umsatz.db
+   umsvor.db
+
+ARTNR
+   bapos.db
+   erfbepo.db
+   erfeinpo.db
+   erffilpo.db
+   eumbupo.db
+   pos.db
+
+BANR
+   bakop.db
+   bapos.db
+
+BEGRÜNDUNG
+   bakop.db
+
+BELEGNR
+   listdiff.db
+   umsatz.db
+   umsvor.db
+
+BEST99
+   invbest.db
+
+BESTMENG
+   ergebnis.db
+
+BESTMENG95
+   ergebnis.db
+
+BESTMENGE
+   bestwert.db
+
+BESTWERT
+   bestwert.db
+   ergebnis.db
+
+BESTWERT95
+   ergebnis.db
+
+BLOCK
+   invkopf.db
+   invpos.db
+
+BLOCKI
+   abwert.db
+   test1.db
+
+BRUTTODM
+   bakop.db
+   dekokkk.db
+   erfbere.db
+   erfeinre.db
+   erffilre.db
+   eumbure.db
+   fibu.db
+   kopf.db
+   kredkop.db
+
+BUCHDAT
+   bakop.db
+   erfeinre.db
+   erffilre.db
+   eumbure.db
+   kopf.db
+
+DATUM
+   invkopf.db
+   invpos.db
+
+DATUMAB
+   artlist.db
+
+DBNAME
+   dekotab.db
+   dekotab1.db
+   tabinfoi.db
+   tabinfol.db
+   tabinfos.db
+   test.db
+
+DEBITOR
+   umsatz.db
+   umsvor.db
+
+DEC
+   dekotab.db
+   dekotab1.db
+   tabinfoi.db
+   tabinfol.db
+   tabinfos.db
+   test.db
+
+DIFFMENG
+   ergebnis.db
+
+DIFFWERT
+   ergebnis.db
+
+DSKDATUM
+   aendart.db
+
+DSKKZ
+   erfeinre.db
+
+EAN1
+   aendart.db
+   artlist.db
+
+EAN2
+   aendart.db
+   artlist.db
+
+EIGENSCHAFT
+   teppsel.db
+
+EINGKTO
+   bakop.db
+   erfbere.db
+   erfeinre.db
+   erffilre.db
+   eumbure.db
+   kopf.db
+
+EINGKTOL
+   erffilre.db
+
+EINLDATUM
+   aendart.db
+
+EK
+   abwert.db
+   filwg2.db
+   invpos.db
+   test1.db
+
+EKB
+   filwg1.db
+   umsatz.db
+
+EKGES
+   abwert.db
+   invpos.db
+   test1.db
+   umsvor.db
+
+EKK
+   filwg1.db
+   umsatz.db
+
+EKMENG
+   ergebnis.db
+
+EKNEU
+   abwert.db
+   invpos.db
+   test1.db
+
+EKPREIS
+   aendart.db
+   artlist.db
+   teppsel.db
+
+EKPREIS
+   bapos.db
+   erfbepo.db
+   erfeinpo.db
+   erffilpo.db
+   eumbupo.db
+
+EKWERT
+   ergebnis.db
+
+ERLÖSKTO
+   dekokkk.db
+   fibu.db
+
+FAKTOR
+   umsatz.db
+   umsvor.db
+
+FELDNAME
+   dekoartc.db
+   dekoartl.db
+   dekofibc.db
+   dekofibl.db
+   dekokasl.db
+   ekfrechl.db
+   ekfrechr.db
+   k30invl.db
+   ruekopl.db
+   rueposl.db
+
+FIELD NAME
+   dekotab.db
+   dekotab1.db
+   tabinfoi.db
+   tabinfol.db
+   tabinfos.db
+   test.db
+
+FIL
+   kundsel.db
+
+FILIALE
+   abwert.db
+   bakop.db
+   bapos.db
+   bestwert.db
+   dekokkk.db
+   ergebnis.db
+   fibu.db
+   invbest.db
+   invkopf.db
+   invpos.db
+   invstatu.db
+   kredkop.db
+   kredpos.db
+   test1.db
+
+FIRMA
+   bakop.db
+   dekokkk.db
+   erfbere.db
+   erfeinre.db
+   erffilre.db
+   eumbure.db
+   fibu.db
+   kopf.db
+   kredkop.db
+
+FMAX
+   artlist.db
+
+FMIN
+   artlist.db
+
+GEBINDE
+   aendart.db
+   artlist.db
+   kredpos.db
+
+GESBNETTO
+   monat.db
+
+GESBNUTZEN
+   monat.db
+
+GESEKB
+   monat.db
+
+GESEKK
+   monat.db
+
+GESKNETTO
+   monat.db
+
+GESKNUTZEN
+   monat.db
+
+GESRAB
+   monat.db
+
+GESVK
+   kredpos.db
+
+GEWICHT
+   artlist.db
+
+GGVS
+   artlist.db
+
+IBAPREIS
+   pos.db
+
+INVMON
+   invpos.db
+
+JJJJ
+   bakop.db
+   bapos.db
+   dekokkk.db
+   erfbepo.db
+   erfbere.db
+   erfeinpo.db
+   erfeinre.db
+   erffilpo.db
+   erffilre.db
+   eumbupo.db
+   eumbure.db
+   fibu.db
+   kopf.db
+   kredkop.db
+   kredpos.db
+   monat.db
+   pos.db
+   umsatz.db
+   umsvor.db
+
+KASSE
+   listdiff.db
+   umsatz.db
+   umsvor.db
+
+KASSNR
+   umsatz.db
+   umsvor.db
+
+KENNZ
+   listdiff.db
+   umsatz.db
+   umsvor.db
+
+KEY
+   dekotab.db
+   dekotab1.db
+   tabinfoi.db
+   tabinfol.db
+   tabinfos.db
+   test.db
+
+KONST
+   umsatz.db
+   umsvor.db
+
+KOSTELLE
+   kredkop.db
+
+KOSTSTELLE
+   bakop.db
+   dekokkk.db
+   erfbere.db
+   erfeinre.db
+   erffilre.db
+   eumbure.db
+   fibu.db
+   kopf.db
+
+KUNDENNR
+   dekokkk.db
+   fibu.db
+   kredkop.db
+   kredpos.db
+   listdiff.db
+   umsatz.db
+   umsvor.db
+
+KUNDNR
+   kundsel.db
+
+KURZEL
+   umsatz.db
+   umsvor.db
+
+KZ
+   aendart.db
+
+LÄNGE
+   dekoartc.db
+   dekoartl.db
+   dekofibc.db
+   dekofibl.db
+   dekokasl.db
+   ekfrechl.db
+   ekfrechr.db
+   k30invl.db
+   ruekopl.db
+   rueposl.db
+
+LAND
+   bakop.db
+   erfbere.db
+   erfeinre.db
+   erffilre.db
+   eumbure.db
+   kopf.db
+
+LFSDAT
+   kredkop.db
+
+LFSNR
+   kredkop.db
+
+LGNR
+   filwg1.db
+   filwg2.db
+   listdiff.db
+   monat.db
+   umsatz.db
+   umsvor.db
+
+LIEFARTNR
+   aendart.db
+   artlist.db
+
+LIEFERANT
+   aendart.db
+   artlist.db
+   bakop.db
+   bapos.db
+   erfbepo.db
+   erfbere.db
+   erfeinpo.db
+   erfeinre.db
+   eumbupo.db
+   eumbure.db
+   kopf.db
+   pos.db
+
+LIEFERANTNR
+   teppsel.db
+
+LIFNR
+   renner.db
+
+LISTDIFF
+   listdiff.db
+   umsatz.db
+   umsvor.db
+
+LISTEK
+   abwert.db
+   invpos.db
+   test1.db
+
+LISTFIX
+   aendart.db
+   artlist.db
+
+LISTVAR
+   aendart.db
+   artlist.db
+
+LISTWERT
+   pos.db
+
+LSP
+   kundsel.db
+
+MA
+   bakop.db
+   erfeinre.db
+   erffilre.db
+   eumbure.db
+   kopf.db
+
+MÄNGE
+   abwert.db
+   test1.db
+
+MAHN
+   kundsel.db
+
+MARKTNR
+   erfbere.db
+   erfeinre.db
+   eumbure.db
+
+MARKTNR
+   erfbepo.db
+   erfeinpo.db
+   eumbupo.db
+   kopf.db
+   pos.db
+
+MAßE
+   teppsel.db
+
+MATCH
+   kundsel.db
+
+MENGE
+   bapos.db
+   filwg1.db
+   invpos.db
+   kredpos.db
+   listdiff.db
+   umsatz.db
+   umsvor.db
+
+MM
+   bakop.db
+   bapos.db
+   dekokkk.db
+   erfbepo.db
+   erfbere.db
+   erfeinpo.db
+   erfeinre.db
+   erffilpo.db
+   erffilre.db
+   eumbupo.db
+   eumbure.db
+   fibu.db
+   kopf.db
+   kredkop.db
+   kredpos.db
+   monat.db
+   pos.db
+   umsatz.db
+   umsvor.db
+
+MON99
+   invbest.db
+
+MWST
+   aendart.db
+   artlist.db
+
+MWST%
+   dekokkk.db
+   fibu.db
+   kredkop.db
+
+MWSTDM
+   bakop.db
+   erfbere.db
+   erfeinre.db
+   erffilre.db
+   eumbure.db
+   kopf.db
+
+MWSTDM
+   dekokkk.db
+   fibu.db
+   kredkop.db
+
+MWSTP
+   bakop.db
+   erfbere.db
+   erfeinre.db
+   erffilre.db
+   eumbure.db
+   kopf.db
+
+NAME1
+   adress.db
+   kundsel.db
+
+NAME2
+   adress.db
+   kundsel.db
+
+NETTODM
+   bakop.db
+   dekokkk.db
+   erfbere.db
+   erfeinre.db
+   erffilre.db
+   eumbure.db
+   fibu.db
+   kopf.db
+   kredkop.db
+
+ORT
+   adress.db
+   kundsel.db
+
+PLZ
+   kundsel.db
+
+PLZ
+   adress.db
+
+POS
+   abwert.db
+   bapos.db
+   invpos.db
+   kredpos.db
+   teppsel.db
+   test1.db
+
+POSITION
+   erfbepo.db
+   erfeinpo.db
+   erffilpo.db
+   eumbupo.db
+   pos.db
+
+POSMEN
+   erfbepo.db
+   erfeinpo.db
+   erffilpo.db
+   eumbupo.db
+   pos.db
+
+POSWERT
+   erfbepo.db
+   erfeinpo.db
+   erffilpo.db
+   eumbupo.db
+
+POSWERT
+   bapos.db
+   pos.db
+
+PREH
+   artlist.db
+
+RABATT
+   kredpos.db
+   listdiff.db
+   umsatz.db
+   umsvor.db
+
+RABB
+   listdiff.db
+   umsatz.db
+   umsvor.db
+
+RABK
+   listdiff.db
+   umsatz.db
+   umsvor.db
+
+RECHDAT
+   dekokkk.db
+   erfbepo.db
+   erfbere.db
+   erfeinpo.db
+   erfeinre.db
+   erffilpo.db
+   erffilre.db
+   eumbupo.db
+   eumbure.db
+   fibu.db
+   kopf.db
+   kredkop.db
+   kredpos.db
+   pos.db
+
+RECHNART
+   bakop.db
+   dekokkk.db
+   erfbere.db
+   erfeinre.db
+   erffilre.db
+   eumbure.db
+   fibu.db
+   kopf.db
+   kredkop.db
+
+RECHNNR
+   erfbepo.db
+   erfeinpo.db
+   eumbupo.db
+
+RECHNR
+   dekokkk.db
+   erfbere.db
+   erfeinre.db
+   erffilre.db
+   eumbure.db
+   fibu.db
+   kopf.db
+   kredkop.db
+   kredpos.db
+   pos.db
+
+REKLADAT
+   bakop.db
+   bapos.db
+
+RGDATUM
+   bakop.db
+   bapos.db
+
+RGNR
+   bakop.db
+   bapos.db
+
+SEITE
+   abwert.db
+   invkopf.db
+   invpos.db
+   test1.db
+
+SIZE
+   dekotab.db
+   dekotab1.db
+   tabinfoi.db
+   tabinfol.db
+   tabinfos.db
+   test.db
+
+STARTEN
+   dekoartc.db
+   dekoartl.db
+   dekofibc.db
+   dekofibl.db
+   dekokasl.db
+   ekfrechl.db
+   ekfrechr.db
+   k30invl.db
+   ruekopl.db
+   rueposl.db
+
+STATUS
+   kredkop.db
+
+STRASSE
+   adress.db
+   kundsel.db
+
+SUMME VON MENGE
+   filwg2.db
+
+TABLENAME
+   dekotab.db
+   dekotab1.db
+   tabinfoi.db
+   tabinfol.db
+   tabinfos.db
+   test.db
+
+TYP
+   dekoartl.db
+   dekofibl.db
+   dekokasl.db
+   ekfrechl.db
+   k30invl.db
+   ruekopl.db
+   rueposl.db
+
+TYPE
+   dekotab.db
+   dekotab1.db
+   tabinfoi.db
+   tabinfol.db
+   tabinfos.db
+   test.db
+
+UBNETTO
+   filwg1.db
+   listdiff.db
+   umsatz.db
+
+UBNUTZEN
+   listdiff.db
+   umsatz.db
+
+UBNUTZENPROZ
+   listdiff.db
+   umsatz.db
+
+UHRZEIT
+   umsatz.db
+   umsvor.db
+
+UKNETTO
+   filwg1.db
+   listdiff.db
+   umsatz.db
+
+UKNUTZEN
+   listdiff.db
+   umsatz.db
+
+UKNUTZENPROZ
+   listdiff.db
+   umsatz.db
+
+UMSATZ
+   listdiff.db
+   renner.db
+   umsatz.db
+   umsvor.db
+
+UMSKTO
+   kredkop.db
+
+UNETTO
+   umsvor.db
+
+UNUTZEN
+   umsvor.db
+
+UNUTZENPROZ
+   umsvor.db
+
+USER
+   bakop.db
+
+UWGP2
+   aendart.db
+   artlist.db
+   filwg1.db
+   filwg2.db
+
+VA
+   kredkop.db
+
+VALUTADAT
+   bakop.db
+   erfbere.db
+   erfeinre.db
+   erffilre.db
+   eumbure.db
+   kopf.db
+
+VALUTADAT
+   dekokkk.db
+   fibu.db
+   kredkop.db
+
+VERKNR
+   listdiff.db
+   umsatz.db
+   umsvor.db
+
+VERTRNR
+   umsatz.db
+   umsvor.db
+
+VK
+   abwert.db
+   filwg2.db
+   invpos.db
+   test1.db
+
+VKART1
+   kredpos.db
+   umsatz.db
+   umsvor.db
+
+VKART2
+   kredpos.db
+   umsatz.db
+   umsvor.db
+
+VKDATUM
+   listdiff.db
+   umsatz.db
+   umsvor.db
+
+VKMENG
+   ergebnis.db
+
+VKPREIS
+   listdiff.db
+   umsatz.db
+   umsvor.db
+
+VKPREIS
+   kredpos.db
+
+VKWERT
+   ergebnis.db
+
+VORZEICHEN
+   bakop.db
+   dekokkk.db
+   erfbere.db
+   erfeinre.db
+   erffilre.db
+   eumbure.db
+   fibu.db
+   kopf.db
+   kredkop.db
+
+VPREIS0
+   aendart.db
+   artlist.db
+   teppsel.db
+
+VPREIS1
+   artlist.db
+
+VPREIS2
+   artlist.db
+
+VPREIS3
+   artlist.db
+
+WENUMMER
+   bakop.db
+   bapos.db
+   erfbepo.db
+   erfbere.db
+   erfeinpo.db
+   erfeinre.db
+   eumbupo.db
+   eumbure.db
+
+WENUMMERAB
+   erffilpo.db
+   erffilre.db
+
+WENUMMERZU
+   erffilpo.db
+   erffilre.db
+
+WG
+   aendart.db
+   artlist.db
+   filwg1.db
+   filwg2.db
+
+WWERT
+   invbest.db
+
+X
+   artlist.db
+
+ZA
+   kredkop.db
+   kundsel.db
+
+ZAHLUNGSZIEL
+   dekokkk.db
+   fibu.db
+
+ZAHLZIEL
+   bakop.db
+   erfbere.db
+   erfeinre.db
+   erffilre.db
+   eumbure.db
+   kopf.db
+
+ZUFIL
+   erffilpo.db
+   erffilre.db
+
+_DEFAULT VALUE
+   dekotab.db
+   dekotab1.db
+   tabinfoi.db
+   tabinfol.db
+   tabinfos.db
+   test.db
+
+_INVARIANT FIELD ID
+   dekotab.db
+   dekotab1.db
+   tabinfoi.db
+   tabinfol.db
+   tabinfos.db
+   test.db
+
+_MAX VALUE
+   dekotab.db
+   dekotab1.db
+   tabinfoi.db
+   tabinfol.db
+   tabinfos.db
+   test.db
+
+_MIN VALUE
+   dekotab.db
+   dekotab1.db
+   tabinfoi.db
+   tabinfol.db
+   tabinfos.db
+   test.db
+
+_PICTURE VALUE
+   dekotab.db
+   dekotab1.db
+   tabinfoi.db
+   tabinfol.db
+   tabinfos.db
+   test.db
+
+_REQUIRED VALUE
+   dekotab.db
+   dekotab1.db
+   tabinfoi.db
+   tabinfol.db
+   tabinfos.db
+   test.db
+
+_TABLE LOOKUP
+   dekotab.db
+   dekotab1.db
+   tabinfoi.db
+   tabinfol.db
+   tabinfos.db
+   test.db
+
+_TABLE LOOKUP TYPE
+   dekotab.db
+   dekotab1.db
+   tabinfoi.db
+   tabinfol.db
+   tabinfos.db
+   test.db

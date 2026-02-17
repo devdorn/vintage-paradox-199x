@@ -1,0 +1,16 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+GKBEST2.DB | ArtikelNr    | Best60          | WW60            | 
+           | _Verbindung1 | >0,rechne summe | >0,rechne summe | 
+           | _Verbindung2 | >0,rechne summe | >0,rechne summe | 
+           | _Verbindung3 | >0,rechne summe | >0,rechne summe | 
+           | _Verbindung4 | >0,rechne summe | >0,rechne summe | 
+
+F:\PDOXDATA\DEKOART.DB | ArtikelNr    | WG      | UWGP2   | 
+                       | _Verbindung1 | Check 2 | Check 1 | 
+                       | _Verbindung2 | Check 2 | Check 2 | 
+                       | _Verbindung3 | Check 2 | Check 6 | 
+                       | _Verbindung4 | Check 5 | Check 1 | 
+
+EndQuery

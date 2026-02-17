@@ -1,0 +1,13 @@
+Query
+ANSWER: :PRIVAT:invtxx.DB
+
+F:\PDOXDATA\BESTAND.DB | ArtikelNr          | Best63 | Mon63  | Best99 | Mon99  | Mktnr  | 
+           | Check _Verbindung1 | Check  | Check  | Check  | Check  | Check  | 
+
+F:\PDOXDATA\BESTAND.DB | WWert  | MeDiff | 
+           | Check  | Check  | 
+
+F:\PDOXDATA\DEKOART.DB | ArtikelNr    | ArtikelBezeichnung | EkPreis | 
+           | _Verbindung1 | Check              | Check   | 
+
+EndQuery

@@ -1,0 +1,19 @@
+Query
+ANSWER: :ARBEIT:ERGEBNI3.DB
+
+ERGEBNI2.DB | ArtikelNr | BestMeng95                  | 
+            | Check     | rechne summe als BestMeng95 | 
+
+ERGEBNI2.DB | BestWert95                  | EKMeng                  | 
+            | rechne summe als BestWert95 | rechne summe als EKMeng | 
+
+ERGEBNI2.DB | EKWert                  | VKMeng                  | 
+            | rechne summe als EKWert | rechne summe als VKMeng | 
+
+ERGEBNI2.DB | VKWert                  | BestMeng                  | 
+            | rechne summe als VKWert | rechne summe als BestMeng | 
+
+ERGEBNI2.DB | BestWert                  | 
+            | rechne summe als BestWert | 
+
+EndQuery

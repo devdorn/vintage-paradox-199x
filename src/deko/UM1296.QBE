@@ -1,0 +1,40 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+UMS1296.DB | BelegNr      | VerkNr       | VKDatum      | ArtikelNr    | 
+           | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 | 
+
+UMS1296.DB | Menge        | VkPreis      | Umsatz       | Kennz        | 
+           | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 | 
+
+UMS1296.DB | KassNr       | LGNr          | Uhrzeit       | UBNetto       | 
+           | _Verbindung9 | _Verbindung22 | _Verbindung10 | _Verbindung11 | 
+
+UMS1296.DB | EKB           | UBNutzen      | UBNutzenProz  | UKNetto       | 
+           | _Verbindung12 | _Verbindung13 | _Verbindung14 | _Verbindung15 | 
+
+UMS1296.DB | EKK           | UKNutzen      | UKNutzenProz  | ListDiff      | 
+           | _Verbindung16 | _Verbindung17 | _Verbindung18 | _Verbindung19 | 
+
+UMS1296.DB | MM            | JJJJ          | 
+           | _Verbindung20 | _Verbindung21 | 
+
+UMS12962.DB | LGNr          | VKDatum      | BelegNr      | ArtikelNr    | 
+Einfuegen   | _Verbindung22 | _Verbindung3 | _Verbindung1 | _Verbindung4 | 
+
+UMS12962.DB | VerkNr       | Menge        | VkPreis      | Umsatz       | 
+            | _Verbindung2 | _Verbindung5 | _Verbindung6 | _Verbindung7 | 
+
+UMS12962.DB | Kennz        | Kasse        | Uhrzeit       | UBNetto       | 
+            | _Verbindung8 | _Verbindung9 | _Verbindung10 | _Verbindung11 | 
+
+UMS12962.DB | EKB           | UBNutzen      | UBNutzenProz  | UKNetto       | 
+            | _Verbindung12 | _Verbindung13 | _Verbindung14 | _Verbindung15 | 
+
+UMS12962.DB | EKK           | UKNutzen      | UKNutzenProz  | ListDiff      | 
+            | _Verbindung16 | _Verbindung17 | _Verbindung18 | _Verbindung19 | 
+
+UMS12962.DB | MM            | JJJJ          | 
+            | _Verbindung20 | _Verbindung21 | 
+
+EndQuery
