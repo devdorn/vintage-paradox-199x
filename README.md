@@ -22,7 +22,7 @@ I have opened my "Code Box" and am now storing rare code snippets and files for 
 
 -   **Human**: Bernhard Dorn
 -   **Agent**: Antigravity (Google DeepMind)
--   **Role of Human**: Requirements definition, code review, verification, and deployment.
+-   **Role of Human**: Requirements definition, verification, and deployment.
 -   **Role of AI**: Archiving, directory restructuring, and documentation.
 
 #### What the AI had to add
