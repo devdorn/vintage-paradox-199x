@@ -1,25 +1,26 @@
 # Paradox temporary and lock files
 *.LCK
-*.NX
-*.NET
-*.PX
-*.XG*
-*.YG*
+*.lck
+LOCKS.DB
+PDOXUSRS.NET
+PDOXUSRS.LCK
+PARADOX.LCK
 *.VAL
-*.TV
-*.FAM
+*.val
+*.xg0
+*.yg0
+*.XG0
+*.YG0
+*.xg1
+*.yg1
+*.XG1
+*.YG1
+*.mb
 *.MB
-*.DBF
-*.LKO
-*.LCL
-
-# Compiled & Binary files
-*.EXE
-*.GNT
-*.OBJ
-*.RES
-*.ZIP
-*.mdb
+*.px
+*.PX
+*.tv
+*.TV
 
 # OS files
 .DS_Store
