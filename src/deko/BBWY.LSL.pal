@@ -1,0 +1,146 @@
+This program must be run under Microsoft Windows.
+BBWY
+LIBENTRY
+SELF
+SELF
+SELF
+SELF
+Borland Standard File
+Library
+Form
+UIManager
+UIContainer
+UIObject
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+BBWY
+Steuer
+Leiste
+MsgEnd
+method BBWY()
+tc.open(":SERVER:dekoprot.db")then
+tc.setBatchOn()
+tc.edit()
+tc.insertRecord()
+tc.User=User
+tc.datum=Today()
+tc.Zeit=time()
+if self.class="Button"
+then
+tc.Objekt=String("*** "+self.name+"***")
+else
+tc.Objekt=String(self.name)
+endIf
+tc.setBatchoff()
+tc.close()
+else
+endIf
+endmethod
+BBWY
+method Steuer()
+if tc.open(":SERVER:dekoctrl.DB")then
+Formular=self.name
+scan tc for tc.Formular=Formular:
+if tc."User"=User or 
+tc."User"="AU"
+and tc."KZ"="N"
+then
+obj.attach(tc."Objekt")
+Obj.visible=false
+endIf
+endScan
+endIf
+endmethod
+Steuer
+method Leiste()
+self.formular=self.manager
+self.Datei=self.title
+self.Datum_Zeit.visible=true
+self.Nutzer=UserLong
+endmethod
+Leiste
+method Msg(text1 String)
+obj.attach(self.manager)
+farbe="DarkBlue"
+obj.Formular.value=text1
+obj.Formular.font.color=red
+obj.Datei.visible=false
+obj.Datum_Zeit.visible=false
+obj.Nutzer.visible=false
+endmethod
+Farbe
+String
+obj    UIObject
+TCursor
+User,UserLong,Formular
+String
+endVar
+method MsgEnd()
+obj.Formular.value=string(obj.self.manager)
+obj.Formular.font.color=Farbe
+obj.Datei.visible=true
+obj.Datum_Zeit.visible=true
+obj.Nutzer.visible=true
+endmethod
+MsgEnd
+method open(var eventInfo Event)
+User=getNetUserName()
+User=User.substr(1, 2) 
+User=format("cu",user)
+tc.open(":SERVER:DEKOMA.DB")
+if tc.locate("MA",User)then
+UserLong=tc.Name
+endIf
+endmethod
+open
+C:\PDOXWIN\DEKOPRG\PXTOOLS.FT
+:SERVER:dekoprot.db
+USER
+DATUM
+ZEIT
+Button
+OBJEKT
+*** 
+:SERVER:dekoctrl.DB
+FORMULAR
+User
+Objekt
+DATEI
+DATUM_ZEIT
+NUTZER
+DarkBlue
+SELF
+:SERVER:DEKOMA.DB
+NAME

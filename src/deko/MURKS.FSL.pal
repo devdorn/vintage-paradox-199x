@@ -1,0 +1,83 @@
+This program must be run under Microsoft Windows.
+MURKS
+LIBENTRY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+C:\PDOXWIN\EIGEN1.FT
+Leiste07
+method pushButton(var eventInfo Event)
+close()
+endmethod
+pushButton
+ENDE
+method pushButton(var eventInfo Event)
+action(DataSearchNext)
+endmethod
+pushButton
+WEITER
+method pushButton(var eventInfo Event)
+action(DataPriorRecord)
+endmethod
+pushButton
+method pushButton(var eventInfo Event)
+action(DataNextRecord)
+endmethod
+pushButton
+method pushButton(var eventInfo Event)
+action(DataBegin)
+endmethod
+pushButton
+ERSTER
+method pushButton(var eventInfo Event)
+action(DataEnd)
+endmethod
+pushButton
+LETZTER
+method pushButton(var eventInfo Event)
+action(DataSearch)
+endmethod
+pushButton
+SUCHEN
+Arial
+Fixedsys

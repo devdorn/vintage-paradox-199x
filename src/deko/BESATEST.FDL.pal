@@ -1,0 +1,371 @@
+This program must be run under Microsoft Windows.
+BESATEST
+LIBENTRY
+VERGL
+ENDE
+FILNR
+QUERY
+               |ArtikelNr|Best                      |WW                          |
+                        |check    |check nicht leer, als BestMeng|check nicht leer, als BestWert |
+ENDQUERY
+BESTMSG
+QUERY
+            | ArtNr    | MarktNr | PosMen                  |
+                      | Check  | check        | rechne Summe als EKMeng |
+                      | Check  | check  52        | rechne Summe als EKMeng |
+            | Poswert                            | WENummer |
+                     | rechne summe als EKWert |                    |
+                     | rechne summe als EKWert | > 520379     |
+ENDQUERY
+QUERY
+            | ArtNr    | EKMeng                             | EKWert                             |
+                      | Check  | rechne Summe als EKMeng | rechne summe als EKWert |
+ENDQUERY
+EKMSG
+QUERY
+   | ArtikelNr | LGNr             |Menge                               | EKB                                    |EKK                            |
+           | Check     |  oder 52   |rechne summe als VKMeng | rechne summe als GesEKB  |rechne summe als GesEKK  |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB  | ArtikelNr | VKMeng  | GesEKB | GesEKK                                             |
+           | Check     | Check     | _bar       | _Kred, rechne _bar+_Kred als VKWert  |
+ENDQUERY
+VKMSG
+QUERY
+F:\PDOXDATA\DEKOART.DB | ArtikelNr        |
+                                            | _Verbindung1 |
+    | ArtikelNr    |
+Einfuegen   | _Verbindung1 |
+ENDQUERY
+QUERY
+              |ArtikelNr|BestMeng |BestWert|
+                          |_art     |_Best    |_Wert |
+           | ArtikelNr | BestMeng           | BestWert          |
+                   | _art      | aendernzu _Best    |aendernzu _Wert    |
+ENDQUERY
+QUERY
+              |ArtikelNr|BestMeng |BestWert|
+                              |_art     |_Best    |_Wert |
+           | ArtikelNr | BestMengALt             | BestWertAlt          |
+                       | _art        | aendernzu _Best    |aendernzu _Wert    |
+ENDQUERY
+QUERY
+               |ArtNr   | EKMeng   | EKWert    |
+                         |_art    |_Best      |_Wert   |
+            | ArtikelNr | EKMeng             | EKWert    |
+                    | _art      | aendernzu _Best    |aendernzu _Wert    |
+ENDQUERY
+QUERY
+               |ArtikelNr| VKMeng  | VKWert    |
+                         |_art     |_Best    |_Wert      |
+            | ArtikelNr | VKMeng          | VKWert        |
+                    | _art      | aendernzu _Best |aendernzu _Wert|
+ENDQUERY
+QUERY
+                      | ArtikelNr |Filiale|BestMengAlt | BestWertAlt|BestMeng | BestWert  |
+                                  | Check     |check|Check _ba | Check _bwa | Check _b | Check _bw |
+                      | EKMeng   | EKWert    |
+                                   | Check _e | Check _ew |
+                      | VKMeng                                                           |
+                                   | Check _v,rechne _bw-(_bwa+_ew-_vw) als DiffWert |
+                      | VKWert                                      |
+                              | Check _vw,rechne _b-(_ba+_e-_v) als DiffMeng |
+ENDQUERY
+QUERY
+                      | ArtikelNr |Filiale   | BestMengAlt | BestWertAlt | EKMeng |
+                                  | Check     | check |Check            | Check          | Check |
+                      | EKWert | VKMeng | VKWert |BestMeng|BestWert| DiffWert      | DiffMeng      |
+                                  | Check    | Check    | Check   |check      |check     | Check nicht 0 | Check nicht 0 |
+ENDQUERY
+QUERY
+                | Filiale      |
+                           |aendernzu | 
+ENDQUERY
+ERGEBMSG
+QUERY
+               |ArtikelNr|Best52                   |WW52                          |
+                            |check    |check nicht leer, als BestMeng|check nicht leer, als BestWert |
+ENDQUERY
+BESTALTMSG
+FILNR
+MOMENTMSG
+FILNR
+MOMENTMSG
+FILNR
+QUERY
+            | MarktNr    | PosMen                  |
+                    | Check  | rechne Summe als EKMeng |
+            | Poswert                            |
+                    | rechne summe als EKWert |
+ENDQUERY
+MOMENTMSG
+FILNR
+QUERY
+   | LGNr | Menge                                | EKB                                    |EKK                            |
+            |    |rechne summe als VKMenge | rechne summe als GesEKB  |rechne summe als GesEKK  |
+ENDQUERY
+MOMENTMSG
+FILNR
+QUERY
+               |ArtikelNr|Best                      |WW                          |
+                       |check    |check nicht leer, als BestMeng|check nicht leer, als BestWert |
+ENDQUERY
+BESTMSG
+QUERY
+            | ArtNr  | MarktNr    | PosMen                  |
+                     | Check  |   | rechne Summe als EKMeng |
+            | Poswert                 | WENummer |
+                    | rechne summe als EKWert |       |
+ENDQUERY
+EKMSG
+QUERY
+   | ArtikelNr | LGNr |Menge                               | EKB                                    |EKK                            |
+           | Check     |    |rechne summe als VKMeng | rechne summe als GesEKB  |rechne summe als GesEKK  |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB  | ArtikelNr | VKMeng  | GesEKB | GesEKK                                             |
+           | Check     | Check     | _bar       | _Kred, rechne _bar+_Kred als VKWert  |
+ENDQUERY
+VKMSG
+QUERY
+:SERVER:DEKOART.DB | ArtikelNr        |
+                                            | _Verbindung1 |
+    | ArtikelNr    |
+Einfuegen   | _Verbindung1 |
+ENDQUERY
+QUERY
+              |ArtikelNr|BestMeng |BestWert|
+                          |_art     |_Best    |_Wert |
+           | ArtikelNr | BestMeng           | BestWert          |
+                   | _art      | aendernzu _Best    |aendernzu _Wert    |
+ENDQUERY
+QUERY
+              |ArtikelNr|BestMeng |BestWert|
+                              |_art     |_Best    |_Wert |
+           | ArtikelNr | BestMengALt             | BestWertAlt          |
+                       | _art        | aendernzu _Best    |aendernzu _Wert    |
+ENDQUERY
+QUERY
+               |ArtNr   | EKMeng   | EKWert    |
+                         |_art    |_Best      |_Wert   |
+            | ArtikelNr | EKMeng             | EKWert    |
+                    | _art      | aendernzu _Best    |aendernzu _Wert    |
+ENDQUERY
+QUERY
+               |ArtikelNr| VKMeng  | VKWert    |
+                         |_art     |_Best    |_Wert      |
+            | ArtikelNr | VKMeng          | VKWert        |
+                    | _art      | aendernzu _Best |aendernzu _Wert|
+ENDQUERY
+QUERY
+                      | ArtikelNr |Filiale|BestMengAlt | BestWertAlt|BestMeng | BestWert  |
+                                  | Check     |check|Check _ba | Check _bwa | Check _b | Check _bw |
+                      | EKMeng   | EKWert    |
+                                   | Check _e | Check _ew |
+                      | VKMeng                                                           |
+                                   | Check _v,rechne _bw-(_bwa+_ew-_vw) als DiffWert |
+                      | VKWert                                      |
+                              | Check _vw,rechne _b-(_ba+_e-_v) als DiffMeng |
+ENDQUERY
+QUERY
+                      | ArtikelNr |Filiale   | BestMengAlt | BestWertAlt | EKMeng |
+                                  | Check     | check |Check            | Check          | Check |
+                      | EKWert | VKMeng | VKWert |BestMeng|BestWert| DiffWert      | DiffMeng      |
+                                  | Check    | Check    | Check   |check      |check     | Check nicht 0 | Check  |
+ENDQUERY
+QUERY
+                | Filiale      |
+                           |aendernzu | 
+ENDQUERY
+ERGEBMSG
+QUERY
+               |ArtikelNr|Best                      |WW                          |
+                            |check    |check nicht leer, als BestMeng|check nicht leer, als BestWert |
+ENDQUERY
+BESTALTMSG
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Text
+Line
+Button
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+Bestand
+Einkauf
+Verkauf
+Ergebnis
+Report
+BestandAlt
+Summe
+open
+keyPhysical
+C:\PDOXWIN\DEFAULT.FT
+Bestand - Test - Programm
+ENDE
+pushButton
+menuAction
+ENDE
+Vergl
+pushButton
+Bestand
+Einkauf
+Verkauf
+Ergebnis
+Report
+BestandAlt
+Vergl.
+Vergl. Positionen-Archive <> Bestandsdatei
+BestMsg
+Aktueller Bestand...
+BestAltMsg
+Alter Bestand...
+EKMsg
+Zugang...
+VKMsg
+Abgang...
+Ergebmsg
+Ergebnisberechnung...
+FilNr
+Momentmsg
+Einen Moment bitte...
+pushButton
+Summe
+Verkauf
+pushButton
+Summe
+Einkauf
+pushButton
+Summe
+Bestand
+pushButton
+Summe
+BestandAlt
+TESTERFURT
+pushButton
+Bestand
+Einkauf
+Verkauf
+Ergebnis
+Report
+BestandAlt
+Vergl.
+Erfurt
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+deko
+Bitte Filial-Nr. eingeben:
+F:\PDOXDATA\DEKOFIL
+Filiale
+Fehler
+Filiale 
+ nicht vorhanden !!
+F:\PDOXDATA\Bestand.DB
+F:\1995\Besta95.DB
+F:\PDOXDATA\Ekfposi.DB
+F:\PDOXDATA\INFODB\Umsabgr.DB
+C:\PDOXWIN\DEKO\
+Best.DB
+Bestal.DB
+EK.DB
+VK.DB
+C:\PDOXWIN\DEKO\abgrenz.db
+C:\PDOXWIN\DEKO\ERGLETBL.DB
+C:\PDOXWIN\DEKO\Ergeb1.db
+C:\PDOXWIN\DEKO\Ergebnis.db
+Erg.DB
+Full
+Halt!
+Kann Tabelle 
+ nicht sperren.
+ArtikelNr
+ArtNr
+:PRIVAT:ANTWORT.DB
+Ausdruck
+BestandsDiff f
+r  Filiale 
+ ausdrucken
+YesErgebnis.rdl
+F:\PDOXDATA\Umsarch.DB
+Anzeige
+Alte Bestandswert f
+r Filiale 
+ anzeigen
+Best
+WW!Alte Bestands-Werte f
+r  Filiale 
+Gesamt-Menge : 
+Gesamt-Wert : 
+Bestandswert f
+r Filiale 
+Bestands-Werte f
+r  Filiale 
+Einkaufssumme f
+r Filiale 
+EKMENG
+EKWERT
+Verkaufsumme f
+r Filiale 
+VKMENGE
+GESEKB
+GESEKK#***********************************
+Gesamt-Bar     : 
+Gesamt-Kredit : ----------------------------------------------
+Gesamt-Wert  : 
+:SERVER:DEKOFIL
+:SERVER:Bestand.DB
+:VORJAHR2:Besta96.DB
+:SERVER:Ekfposi.DB
+:SERVER:Umsabgr.DB
+:LOKAL:
+:LOKAL:abgrenz.db
+:LOKAL:ERGLETBL.DB
+:LOKAL:Ergeb1.db
+:LOKAL:Ergebnis.db
+:LOKAL:Abgrenz.db
+:PRG:Ergebnis.rdl

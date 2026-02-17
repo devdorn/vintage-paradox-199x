@@ -1,0 +1,471 @@
+This program must be run under Microsoft Windows.
+DEKOBA
+LIBENTRY
+BARCHSONDERGRP
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+BBWY
+MSGEND
+MSGEND
+QUERY
+ | BANr         | Pos          | Filiale      | Lieferant    |
+      | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+   | ReklaDat      | ArtNr        | Menge        | EKPreis       |
+         | _Verbindung14 | _Verbindung6 | _Verbindung7 | _Verbindung12 |
+  | PosWert      | WENummer     | MM            | JJJJ          |
+         | _Verbindung8 | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+ | RechnNr      | Position     | MarktNr      | Lieferant    |
+Einfuegen   | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+ | RechDat       | ArtNr        | PosMen       | Poswert      |
+            | _Verbindung14 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+  | WENummer     | MM            | JJJJ          | EKPreis       |
+            | _Verbindung9 | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+ENDQUERY
+QUERY
+ | Firma        | Lieferant    | Filiale      | BANr         |
+         | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung9 |
+  | Vorzeichen   | BruttoDM     | NettoDM      | MWStP        |
+         |<8, _Verbindung4 | _Verbindung5 | _Verbindung6 | _Verbindung7 |
+ | MWStDM       | ReklaDat      | EingKto       | ZahlZiel      |
+         | _Verbindung8 | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+  | Valutadat     | RechnArt      | KostStelle    | WENummer      |
+         | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 |
+ | MM            | JJJJ          | Land          | User          |
+         | _Verbindung17 | _Verbindung18 | _Verbindung19 | _Verbindung21 |
+  | BuchDat       |
+         | _Verbindung20 |
+| Firma        | Lieferant    | Marktnr      | Vorzeichen   |
+Einfuegen   | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+| BruttoDM     | NettoDM      | MWStP        | MWStDM       |
+            | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+| RechDat       | RechNr       | EingKto       | ZahlZiel      |
+            | _Verbindung10 | _Verbindung9 | _Verbindung11 | _Verbindung12 |
+| Valutadat     | RechnArt      | KostStelle    | WENummer      |
+            | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 |
+| MM            | JJJJ          | Land          | BuchDat       |
+            | _Verbindung17 | _Verbindung18 | _Verbindung19 | _Verbindung20 |
+| MA            |
+            | _Verbindung21 |
+ENDQUERY
+BBWY
+MSGEND
+MSGEND
+QUERY
+ | BANr         | Pos          | Filiale      | Lieferant    |
+      | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+   | ReklaDat      | ArtNr        | Menge        | EKPreis       |
+         | _Verbindung14 | _Verbindung6 | _Verbindung7 | _Verbindung12 |
+  | PosWert      | WENummer     | MM            | JJJJ          |
+         | _Verbindung8 | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+ | RechnNr      | Position     | MarktNr      | Lieferant    |
+Einfuegen   | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+ | RechDat       | ArtNr        | PosMen       | Poswert      |
+            | _Verbindung14 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+  | WENummer     | MM            | JJJJ          | EKPreis       |
+            | _Verbindung9 | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+ENDQUERY
+QUERY
+ | Firma        | Lieferant    | Filiale      | BANr         |
+         | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung9 |
+  | Vorzeichen   | BruttoDM     | NettoDM      | MWStP        |
+         |<8, _Verbindung4 | _Verbindung5 | _Verbindung6 | _Verbindung7 |
+ | MWStDM       | ReklaDat      | EingKto       | ZahlZiel      |
+         | _Verbindung8 | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+  | Valutadat     | RechnArt      | KostStelle    | WENummer      |
+         | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 |
+ | MM            | JJJJ          | Land          | User          |
+         | _Verbindung17 | _Verbindung18 | _Verbindung19 | _Verbindung21 |
+  | BuchDat       |
+         | _Verbindung20 |
+| Firma        | Lieferant    | Marktnr      | Vorzeichen   |
+Einfuegen   | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+| BruttoDM     | NettoDM      | MWStP        | MWStDM       |
+            | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+| RechDat       | RechNr       | EingKto       | ZahlZiel      |
+            | _Verbindung10 | _Verbindung9 | _Verbindung11 | _Verbindung12 |
+| Valutadat     | RechnArt      | KostStelle    | WENummer      |
+            | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 |
+| MM            | JJJJ          | Land          | BuchDat       |
+            | _Verbindung17 | _Verbindung18 | _Verbindung19 | _Verbindung20 |
+| MA            |
+            | _Verbindung21 |
+ENDQUERY
+BBWY
+MSGEND
+MSGEND
+MSGEND
+SELF
+ZAHL
+QUERY 
+:LOKAL:BaPos.db | Filiale      | ArtNr        | Menge       | Poswert      |
+            | _Verbindung4 | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+:LOKAL:BaPos.db| MM           | JJJJ         |
+               | _Verbindung5 | _Verbindung6 |
+  | ArtikelNr    | Menge        | EK           |
+Einfuegen | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+  | LGNr         | MM           | JJJJ         |
+          | _Verbindung4 | _Verbindung5 | _Verbindung6 |
+ENDQUERY
+QUERY
+ | BANr      | Filiale      | Lieferant    | ReklaDat      |
+      | _Verbindung3 | _Verbindung1 | _Verbindung5 | _Verbindung2 |
+| ArtNr        | Menge       | Poswert      | WENummer     |
+     | _Verbindung6 | _Verbindung7 | _Verbindung8 | _Verbindung4 |
+| MM           | JJJJ          | EKPreis       |
+     | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+ | MarktNr      | RechDat      | RechnNr      |
+Einfuegen| _Verbindung1 | _Verbindung2 | _Verbindung3 |
+ | WENummer     | Lieferant    | ArtNr        |
+         | _Verbindung4 | _Verbindung5 | _Verbindung6 |
+ | PosMen       | Poswert      | MM           |
+         | _Verbindung7 | _Verbindung8 | _Verbindung9 |
+ | JJJJ          | EKPreis       |
+         | _Verbindung10 | _Verbindung11 |
+ENDQUERY
+QUERY
+ | Firma        | Lieferant    | Filiale      | Vorzeichen   |            
+| _Verbindung1 | _Verbindung3 | _Verbindung2 |< 8, _Verbindung7 |
+ | BruttoDM     | NettoDM      | MWStP         | MWStDM        |
+      | _Verbindung8 | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+ | ReklaDat      | BANr       | EingKto       | ZahlZiel      |
+      | _Verbindung5 | _Verbindung6 | _Verbindung12 | _Verbindung13 |
+ | Valutadat     | RechnArt      | KostStelle    | WENummer     |
+      | _Verbindung14 | _Verbindung15 | _Verbindung16 | _Verbindung4 |
+ | MM            | JJJJ          | Land                 |BuchDat         |User                |
+      | _Verbindung17 | _Verbindung18 | _Verbindung19 |_Verbindung20|_Verbindung21|
+ | Firma        | Fil          | WeNum        |
+Einfuegen| _Verbindung1 | _Verbindung2 | _Verbindung4 |
+ | RechDat      | LifNr        | RechNr       |
+         | _Verbindung5 | _Verbindung3 | _Verbindung6 |
+ | VZ           | Brutto       | Netto        |
+         | _Verbindung7 | _Verbindung8 | _Verbindung9 |
+ | MProz         | MWSt          | WarKto        |
+         | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+ | Zs            | Valuta        | Ra            |
+         | _Verbindung13 | _Verbindung14 | _Verbindung15 |
+ | Kostel        | MM            | JJJJ          |
+         | _Verbindung16 | _Verbindung17 | _Verbindung18 |
+ | Land          |BuchDat         |MA                |
+         | _Verbindung19 |_Verbindung20|_Verbindung21|
+ENDQUERY
+BBWY
+QUERY
+                :LOKAL:Bakop.DB|Firma|Lieferant|Filiale                 |Vorzeichen      |BruttoDM|NettoDM|MWStP  |MWStDM |BuchDat      |BaNr                      |EingKto|ZahlZiel|Valutadat|RechnArt|KostStelle|WENummer|MM    |JJJJ  |Land  |
+                               |check|check   |check als Marktnr|check 6 oder 7  |check     |check   |check     |check      |check als RechDat|check als RechNr   |check  |check   |check    |check     |check      |check         |check |check|check|
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB|Vorzeichen      |
+                  | 6,aendernzu 1 |
+   |7, aendernzu 0|
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB|RechnArt
+                  | 6, aendernzu 1|
+   | 7, aendernzu 0|
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB|Firma|Lieferant|Marktnr|Vorzeichen        |BruttoDM|NettoDM|MWStP  |MWStDM |RechDat|RechNr|EingKto|ZahlZiel|Valutadat|RechnArt|KostStelle|WENummer|MM   |JJJJ  |Land  |
+                                  |check|check   |check   |check 0 oder 1  |check     |check    |check     |check       |check   |check  |check   |check   |check    |check     |check      |check         |check|check|check|
+ENDQUERY
+5>-$
+5>-$
+SELF
+ZAHL
+QUERY 
+:LOKAL:BAKOP.DB | Lieferant    | Filiale | BruttoDM | NettoDM | MWStDM | RGDatum | 
+            | _Verbindung1 | Check   | Check    | Check   | Check  | Check   | 
+:LOKAL:BAKOP.DB | RGNr | 
+            | Check  | 
+:SERVER:DEKOLIF.DB | LiefNr             | Name1  | Name2  | Stra
+e | 
+                   | Check _Verbindung1 | Check  | Check  | Check  | 
+:SERVER:DEKOLIF.DB | PlzStrasse | Ort    | Zahlart | DIBACKZ   | 
+                   | Check      | Check  | Check   | Check "*" | 
+ENDQUERY
+BBWY
+ZAHL
+SELF
+BBWY
+SELF
+ZAHL
+ORIENTATION
+PAPERSIZE
+PAPERWIDTH
+PAPERLENGTH
+SCALE
+COPIES
+DEFAULTSOURCE
+PRINTQUALITY
+COLOR
+DUPLEX
+ORIENTATION
+PAPERSIZE
+PAPERWIDTH
+PAPERLENGTH
+SCALE
+COPIES
+DEFAULTSOURCE
+PRINTQUALITY
+COLOR
+DUPLEX
+DRIVERNAME
+DEVICENAME
+PORTNAME
+DEFAULTPRINTER
+ORIENTATION
+PAPERSIZE
+PAPERWIDTH
+PAPERLENGTH
+SCALE
+COPIES
+DEFAULTSOURCE
+PRINTQUALITY
+COLOR
+DUPLEX
+ORIENTATION
+PAPERSIZE
+PAPERWIDTH
+PAPERLENGTH
+SCALE
+COPIES
+DEFAULTSOURCE
+PRINTQUALITY
+COLOR
+DUPLEX
+DRIVERNAME
+DEVICENAME
+PORTNAME
+DEFAULTPRINTER
+BBWY
+ZAHL
+SELF
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+BBWY
+#Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Group
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+BaPos
+BaKop
+Vorbest
+diskaus
+Anlage
+Normal
+LocateBonus
+Bonus
+Print
+PrintBa
+PrintBonus
+BA_ERFASSUNG
+keyPhysical
+Uses
+open
+close
+C:\PDOXWIN\DEFAULT.FT
+Page1
+Ende
+pushButton
+ENDE
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Auswahl :
+anwahl
+depart
+ALLESCHALTER
+PB1GRP
+pushButton
+Zahl
+Buchen Belastungsanzeigen
+PB2GRP
+pushButton
+Print
+PrintBa
+PrintBonus
+Zahl
+Druck Belastungsanzeigen
+PB3GRP
+Ausdruck Kontroll-Listen Filialen/Buchhaltung
+pushButton
+Normal
+LocateBonus
+Bonus
+Zahl
+PB4GRP
+Ausgabe Disketten f
+r Buchhaltung
+pushButton
+diskaus
+Anlage
+Zahl
+PB5GRP
+pushButton
+Vorbest
+BaPos
+BaKop
+Zahl
+Aktualisieren Archiv 
+bArchSonderGRP
+BArchNIGRP
+Aktualisieren Archiv EINKAUF n. Inventur
+BArchNI
+pushButton
+BaPos
+BaKop
+bArch
+bArchNJGRP
+Aktualisieren Archiv EINKAUF neuse Jahr
+BArchNJ
+pushButton
+BaPos
+BaKop
+bArch
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+MW*/MW*r
+LW*d
+`IW*`IW*
+BW*`
+BW*9
+'FW*'FW*9
+=W*2
+@W*`
+N2W*N2W*
+I W*I W*
+*W*:
+D"W*D"W*
+VK_F5
+:PRG:bbwy.ldl
+:LOKAL:BAKop.DB
+Vorl
+ufiges Archiv
+Keine BA-Buchungen vorhanden !
+BA-Buchungen archivieren
+:LOKAL:BApos.DB
+Positionen werden archiviert...
+Kopfdaten werden archiviert...
+bergabe in vorl
+ufiges Archiv
+BA-Buchungen sind archiviert !
+:SERVER:ERFEIPNJ.DB
+:SERVER:BAArchP.DB
+:LOKAL:BaPos.db
+write
+Halt!)Ein anderer Benutzer bearbeitet Tabelle  
+ !!!
+:LOKAL:BaKop.db
+:SERVER:ERFEIRNJ.DB
+:SERVER:BaArchK.DB
+:SERVER:ERFEIPNI.DB
+:SERVER:ERFEIRNI.DB
+BA archivieren
+Archiv
+vorbereiten Best
+nde...
+bergabe in Archiv
+:SERVERINFO:VORBESTE.DB
+:SERVER:EKFPOSI.DB
+:SERVER:EKFRECH.DB
+Disketten-Ausgabe
+:LOKAL:Bakop.DB
+Diskettenausgabe
+Keine Buchungen vorhanden !
+w2, el2
+JJJJ
+EUEB
+.L08
+:PRIVAT:ANTWORT.DB
+Fehler)Bonus wird nicht per Diskette 
+bergeben !
+Disketten ausgeben
+:PRIVAT:ANTWORT1.DB
+:LOKAL:dekoweg.txt
+:PRG:ekfrechr.db
+c:\pdoxwin\deko\fibla60.pif
+DEKE400&Bitte Diskette f
+r Buchaltung einlegenDEKE400-SAVE
+Bitte Diskette SAVE einlegen"Fibu-Daten sind jetzt auf Diskette
+:LOKAL:DEKE400
+a:\DEKE400
+Kopieren fehlgeschlagen!
+:LOKAL:DibacL.db
+Lieferantenanlage5ACHTUNG Lieferanten m
+ssen in DIBAC angelegt werden !
+:LOKAL:DIBACL.RDL
+KontrollLst drucken
+Kontrollisten
+Listen ausdrucken
+:PRG:BAkop.rdl
+:LOKAL:Bapos.db
+:PRG:BApos.rdl
+:LOKAL:BaKop.DB
+Vorzeichen
+:PRG:BonusLst.rdl
+BA drucken
+Belastungsanzeige
+:PRG:BaBellas.rdl
+,'Epson LQ-870 ESC/P 2,ESCP2MS,LPT2:,true
+:PRG:BaBel.rdl,Konnte Druckereinstellungen nicht vornehmen.
+:PRG:BonusBel.rdl
+BA buchen
+:PRG:BAERF.fdl
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : 

@@ -1,0 +1,290 @@
+This program must be run under Microsoft Windows.
+DIENST
+LIBENTRY
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+BBWY
+ZAHL
+SELF
+BBWY
+SELF
+ZAHL
+BBWY
+SELF
+ZAHL
+BBWY
+SELF
+ZAHL
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+BBWY
+%Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Group
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+DIENSTPROGRAMME
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+if eventInfo.isPreFilter() then
+; Anweisungen f
+r jedes Objekt im Formular.
+       if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+     else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+   endIf
+endIf
+endmethod
+keyPhysical
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+Library
+Form
+Form
+endVar
+C:\PDOXWIN\DEFAULT.FT
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+close()
+endMethod 
+pushButton
+ENDE
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Auswahl :
+anwahl
+method depart(var eventInfo MoveEvent)
+nummer String
+knopf,knopfGruppe
+UIOBJECT
+form Form
+ALLE,gruppe,formular string
+FileSystem
+endVar
+if Anwahl.value=Blank()
+then
+else
+nummer ="PB"+anwahl.value
+Gruppe="PB"+anwahl.value+"GRP"
+Alle
+="ALLESCHALTER"
+if knopf.attach(nummer)
+then
+knopfGruppe.attach(ALLE)
+if KnopfGruppe.visible=true
+  then
+knopfGruppe.attach(Gruppe)
+if KnopfGruppe.visible=true
+then
+knopf.pushButton()
+else
+lib.msg("Programm gesperrt : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+else
+lib.msg("Alle Programme gesperrt ! ")
+sleep(500)
+lib.msgEnd()
+endIf
+else
+formular=":PRG:"+self.value+".FDL"
+if fs.findfirst(formular)then
+form.open(formular)
+else
+lib.msg("Programm nicht existent : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+endIf
+endIf
+disableDefault
+anwahl.moveto()
+anwahl=blank()
+endmethod
+depart
+ALLESCHALTER
+PB1GRP
+method pushButton(var eventInfo Event)
+self.name="Update Statistiken"
+zahl.Font.color=red
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB1"
+Form.open(":PRG:Update.fdl")
+zahl.Font.color=black
+endmethod
+pushButton
+Zahl
+Update Statistik
+PB2GRP
+method pushButton(var eventInfo Event)
+self.name="SonderPRG_Teppich"
+zahl.Font.color=red
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB2"
+Form.open(":PRG:Teppich.fdl")
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+Teppich
+PB4GRP
+method pushButton(var eventInfo Event)
+self.name="SysOp"
+zahl.Font.color=red
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB4"
+Form.open(":PRG:SYSOP.fdl")
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+Sonderprogramme SysOp
+PB3GRP
+Listendruck
+method pushButton(var eventInfo Event)
+self.name="Listendruck"
+zahl.Font.color=red
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB3"
+Form.open(":PRG:Listen.fdl")
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+:PRG:bbwy.ldl
+Listendruck
+:PRG:Listen.fdl
+SysOp
+:PRG:SYSOP.fdl
+SonderPRG_Teppich
+:PRG:Teppich.fdl
+Update Statistiken
+:PRG:Update.fdl
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : 

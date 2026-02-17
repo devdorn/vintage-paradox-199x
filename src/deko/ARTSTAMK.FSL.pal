@@ -1,0 +1,354 @@
+This program must be run under Microsoft Windows.
+ARTSTAMK
+LIBENTRY
+WEITERSUCHEN
+SUCHEN
+ENDE
+BEZEICHNUNG
+ARTNUM
+ARTSTAMM
+NDERN
+EAN2
+VKPREIS
+EKPREIS
+GEBINDE
+LIEFERANT
+MWST
+LISTVAR
+LISTFIX
+ARTNUM
+GEWICHT
+LIEFARTNR
+GGVS
+EAN1
+BBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+Field
+EditRegion
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+ArtStamm
+ndern
+method action(var eventInfo ActionEvent)
+if eventInfo.isPreFilter()
+then
+; Anweisungen f
+r jedes Objekt im Formular.
+else
+; Anweisungen nur f
+r das Formular.
+if eventInfo.id() = DataUnlockRecord or
+      eventInfo.id() = DataPostRecord then
+       doDefault
+    if errorCode() = peKeyViol then
+       msgStop("Problem", "Artikel-Nr. existiert bereits")
+    endIf
+   endIf
+endIf
+endMethod
+action
+method open(var eventInfo Event)
+if eventInfo.isPreFilter()
+then
+; Anweisungen f
+r jedes Objekt im Formular.
+else
+; Anweisungen nur f
+r das Formular.
+endIf
+endMethod
+open
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter()
+then
+; Anweisungen f
+r jedes Objekt im Formular.
+    if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "S" then
+         disableDefault
+         pushButton(Suchen) 
+        else
+    if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "W" then
+         disableDefault
+         pushButton(WeiterSuchen) 
+        else   
+ if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+else
+; Anweisungen nur f
+r das Formular.
+endIf
+endIf
+endIf
+endIf
+endMethod
+keyPhysical
+Artikelstamm 
+ndern
+C:\PDOXWIN\DEFAULT.FT
+F:\PDOXDATA\SOPOFIL\SOPOART.DB
+ArtikelNr
+ArtikelBezeichnung
+VPreis0
+EkPreis
+MWSt
+Gebinde
+Lieferant
+EAN1
+EAN2
+GGVS
+Gewicht
+LiefArtNr
+ListFix
+ListVar
+UWGP2
+PARADOX
+intl
+Seite
+Ende
+method pushButton(var eventInfo Event)
+close()
+endMethod 
+pushButton
+method menuAction(var eventInfo MenuEvent)
+endMethod
+menuAction
+ENDE
+WeiterSuchen
+method pushButton(var eventInfo Event)
+action(DataSearchNext)
+endMethod
+pushButton
+SUCHEN
+method pushButton(var eventInfo Event)
+action(DataSearch)
+endMethod
+pushButton
+Suchen
+ndern  Artikel-Stamm Sopo-Filiale
+EkPreis
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+EAN1.moveTo() 
+endIf
+endMethod
+action
+EKPreis : 
+MWSt
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+GGVS.moveTo() 
+endIf
+endMethod
+action
+MWSt : 
+Lieferant
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+LiefArtNr.moveTo() 
+endIf
+endMethod
+action
+Lieferant : 
+EAN2
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+HWG.moveTo() 
+endIf
+endMethod
+action
+EAN2 : 
+GGVS
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+Gewicht.moveTo() 
+endIf
+endMethod
+action
+GGVS : 
+Gewicht
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+artNum.moveTo() 
+endIf
+endMethod
+action
+Gewicht : 
+LiefArtNr
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+ListFix.moveTo() 
+endIf
+endMethod
+action
+LiefArtNr : 
+ListFix
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+ListVar.moveTo() 
+endIf
+endMethod
+action
+ListFix : 
+ListVar
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+MWST.moveTo() 
+endIf
+endMethod
+action
+ListVar : 
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+Lieferant.moveTo() 
+endIf
+endMethod
+action
+UWG : 
+Bezeichnung
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+Gebinde.moveTo()
+endIf
+endMethod
+action
+Bezeichnung : 
+VKPreis
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+EKPreis.moveTo() 
+endIf
+endMethod
+action
+VKPreis : 
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+UWG.moveTo() 
+endIf
+endMethod
+action
+HWG : 
+Gebinde
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+VKPreis.moveTo()  
+endIf
+endMethod
+action
+Gebinde : 
+EAN1
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+EAN2.moveTo() 
+endIf
+endMethod
+action
+EAN1 : 
+artNum
+method removeFocus(var eventInfo Event)
+ArtNr String
+tc TCursor
+endVar
+ArtNr = artNum.value
+tc.attach(ArtStamm
+ndern)
+if tc.locate("ArtikelNr",ArtNr) then
+ArtStamm
+ndern.moveToRecord(tc)
+ArtStamm
+ndern."Bezeichnung".moveTo()
+doDefault
+else
+disableDefault
+msgInfo("INFO","Artikel-Nr. nicht vorhanden !")
+ArtStamm
+ndern.action(DataInsertRecord)
+ArtStamm
+ndern."artNum".moveTo()
+endIf
+endMethod
+removeFocus
+ArtikelNr
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+Bezeichnung.moveTo()
+endIf
+endMethod
+action
+method removeFocus(var eventInfo Event)
+endMethod
+removeFocus
+ArtikelNr : 
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Windows Zahl),W.W,ENWDWLW
+N(Allgemein),W.2,ED,T
+Problem
+Artikel-Nr. existiert bereits
+ArtikelNr
+Bezeichnung
+INFO
+Artikel-Nr. nicht vorhanden !
+artNum

@@ -1,0 +1,80 @@
+This program must be run under Microsoft Windows.
+STAMM01
+LIBENTRY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+C:\PDOXWIN\DEFAULT.FT
+method pushButton(var eventInfo Event)
+form
+endvar
+fm.open("artstamm.fdl")
+endmethod
+pushButton
+ARTSTAMM
+Artikel
+method pushButton(var eventInfo Event)
+Form
+endvar
+fm.open("Sopofil.fdl")
+endMethod
+pushButton
+DEKOFIL1
+Markt-Nr.-Tabelle
+berschrift
+Stammdaten Sopo-Filiale
+Ende
+method pushButton(var eventInfo Event)
+close()
+endMethod 
+pushButton
+method menuAction(var eventInfo MenuEvent)
+endMethod
+menuAction
+ENDE
+Arial
+Arial
+Arial
+Arial
+Sopofil.fdlartstamm.fdl

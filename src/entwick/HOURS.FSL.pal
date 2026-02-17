@@ -1,0 +1,78 @@
+This program must be run under Microsoft Windows.
+hours
+LIBENTRY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Field
+EditRegion
+Text
+Button
+Bitmap
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+C:\PDOXWIN\DEFAULT.FT
+HOURS.DB
+Social security
+Week ending
+Regular
+Overtime
+PARADOX
+ascii
+Social_security
+Social security : 
+Week_ending
+Week ending : 
+Regular
+Regular : 
+Overtime
+Overtime : 
+method pushButton(var eventInfo Event)
+; This button does not check to see if changes were made to 
+; the record, if any.
+close()
+endmethod
+pushButton
+Done
+"""H
+Arial
+Arial
+MS Sans Serif
+N(Windows Short),DWSMSDSYSOS
+N(Windows #),W.W,ENWDWLW

@@ -1,0 +1,201 @@
+This program must be run under Microsoft Windows.
+DEKOFIL1
+LIBENTRY
+NDERN
+WEITERSUCHEN
+SUCHEN
+ENDE
+FILIALE
+FILIALE
+KOSTELLE
+"Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Field
+Text
+Button
+Line
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+; Anweisungen f
+r jedes Objekt im Formular.
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "N" then
+         disableDefault
+         pushButton(Neu)
+        else      
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "S" then
+         disableDefault
+         pushButton(SUCHEN) 
+        else
+    if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "W" then
+         disableDefault
+         pushButton(WeiterSuchen) 
+        else 
+    if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "D" then
+         disableDefault
+         pushButton(
+ndern) 
+        else 
+ if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+     else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+   endIf
+endIf
+endIf
+endIf
+endIf
+endmethod
+keyPhysical
+D:\PDOX50\DEFAULT.FT
+F:\PDOXDATA\SOPOFIL\SOPOFIL.DB
+Filiale
+KoStelle
+KassNr
+MarktName
+UmsKto
+WarKto
+PARADOX
+intl
+Filiale
+KoStelle
+KassNr
+MarktName
+UmsKto
+WarKto
+MarktName
+MarktNr.
+KassenNr
+KostenStelle
+UmsatzErl
+sKto
+WarenEinggKto
+ndern
+method pushButton(var eventInfo Event)
+;.....................................
+nderung von Markt-Stammdaten DEKO
+;.....................................
+var 
+neueNr  Number
+endvar
+neueNr = 0
+neueNr.view("Bitte Markt-Nr. eingeben:")
+if neueNr <> 0 then
+if not Filiale.locate("Filiale", neueNr)
+then
+msgStop(neueNr, "nicht vorhanden!")
+endif
+action(DataBeginEdit)
+moveto(Kostelle)
+endif
+endMethod
+pushButton
+ndern
+method pushButton(var eventInfo Event)
+;..............................................
+; Neuanlage von M
+rkten  DEKO
+;..............................................
+neueNr
+Number
+Form
+endvar
+neueNr = 0
+neueNr.view("Bitte Markt-Nr eingeben!")
+if neueNr <> 0 then
+if Filiale.locate("Filiale", neueNr)
+then
+msgStop(neueNr, " Markt bereits vorhanden!")
+else
+action(DataBeginEdit)
+action(DataInsertRecord)
+doDefault
+plf.attach("dekolif1.fdl")
+Filiale.Value = neueNr
+endif
+endif
+endMethod
+pushButton
+   Neu   
+berschrift
+Filial-Stamm Sopo-Filiale
+SUCHEN
+method pushButton(var eventInfo Event)
+action(DataSearch)
+endMethod
+pushButton
+Suchen
+WeiterSuchen
+method pushButton(var eventInfo Event)
+action(DataSearchNext)
+endMethod
+pushButton
+Ende
+method pushButton(var eventInfo Event)
+close()
+endMethod 
+pushButton
+method menuAction(var eventInfo MenuEvent)
+endMethod
+menuAction
+ENDE
+Arial
+Arial
+Arial
+ 6 x"D
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+Bitte Markt-Nr eingeben!
+Filiale
+ Markt bereits vorhanden!dekolif1.fdl
+Bitte Markt-Nr. eingeben:
+nicht vorhanden!

@@ -1,0 +1,264 @@
+This program must be run under Microsoft Windows.
+VKITEST
+LIBENTRY
+ENDE
+GESWERT1
+VART
+GESWERT2
+VLIEF
+GESWERT
+SELF
+SELF
+SELF
+SELF
+SELF
+SELF
+CMBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+TableFrame
+Header
+Text
+Record
+Field
+Group
+Button
+Line
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+VKITEST
+method action(var eventInfo ActionEvent)
+if eventInfo.isPreFilter()
+then
+; Anweisungen f
+r jedes Objekt im Formular.
+else
+; Anweisungen nur f
+r das Formular.
+if eventInfo.id() = DataUnlockRecord or
+      eventInfo.id() = DataPostRecord then
+       doDefault
+    if errorCode() = peKeyViol then
+       msgStop("Problem", "Artikel-Nr. existiert bereits")
+    endIf
+   endIf
+endIf
+endMethod
+action
+method open(var eventInfo Event)
+if eventInfo.isPreFilter()
+then
+; Anweisungen f
+r jedes Objekt im Formular.
+else
+; Anweisungen nur f
+r das Formular.
+endIf
+endMethod
+open
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+        else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endif
+endmethod
+keyPhysical
+C:\PDOXWIN\DORN.FT
+:SERVER:DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+Lieferant
+UWGP2
+PARADOX
+"1" 
+intl
+:SERVER:DEKOLIF.DB
+LiefNr
+Name1
+PARADOX
+intl
+:SERVERINFO:VLIEF.DB
+Lieferant
+LGNr
+JJJJ
+Umsatz
+PARADOX
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+PARADOX
+intl
+:SERVER:DEKOHWG.DB
+Bezeichnung
+PARADOX
+intl
+:SERVERINFO:VWG.DB
+LGNr
+JJJJ
+Umsatz
+PARADOX
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+PARADOX
+intl
+:SERVER:DEKOUWG.DB
+Bezeichnung
+PARADOX
+intl
+:SERVERINFO:VART.DB
+ArtikelNr
+LGNr
+JJJJ
+Menge
+Umsatz
+PARADOX
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+PARADOX
+intl
+Seite
+LGNr
+Umsatz
+JJJJ
+method arrive(var eventInfo MoveEvent)
+self.color=white
+endmethod
+arrive
+method depart(var eventInfo MoveEvent)
+self.color=gray
+endmethod
+depart
+LGNr
+JJJJ
+Umsatz
+Warengruppe
+Bezeichnung
+UWGP2
+Bezeichnung1
+Ende
+method pushButton(var eventInfo Event)
+close()
+endMethod 
+pushButton
+method menuAction(var eventInfo MenuEvent)
+endMethod
+menuAction
+ENDE
+VART
+LGNr
+JJJJ
+Menge
+Umsatz
+method arrive(var eventInfo MoveEvent)
+self.color=white
+endmethod
+arrive
+method depart(var eventInfo MoveEvent)
+self.color=gray
+endmethod
+depart
+LGNr
+JJJJ
+Menge
+Umsatz
+ArtikelNr
+ArtikelBezeichnung
+Artikel
+VLIEF
+LGNr
+JJJJ
+Umsatz
+method arrive(var eventInfo MoveEvent)
+self.color=white
+endmethod
+arrive
+method depart(var eventInfo MoveEvent)
+self.color=gray
+endmethod
+depart
+LGNr
+JJJJ
+Umsatz
+Name1
+Lieferant
+Lieferant
+method pushButton(var eventInfo Event)
+Tcursor
+endVar
+tc.attach(VLief)
+GesWert=tc.Csum("Umsatz")
+endmethod
+pushButton
+GesWert
+GesWert2
+method pushButton(var eventInfo Event)
+Tcursor
+endVar
+tc.attach(VArt)
+GesWert2=tc.Csum("Umsatz")
+endmethod
+pushButton
+GesWert1
+method pushButton(var eventInfo Event)
+Tcursor
+endVar
+tc.attach(VWG)
+GesWert1=tc.Csum("Umsatz")
+endmethod
+pushButton
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+Problem
+Artikel-Nr. existiert bereits
+Umsatz

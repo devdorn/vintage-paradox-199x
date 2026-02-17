@@ -1,0 +1,56 @@
+This program must be run under Microsoft Windows.
+AUTOSTRT
+LIBENTRY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Text
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+Automatischer Programmstart
+C:\PDOXWIN\DEFAULT.FT
+method mouseDouble(var eventInfo MouseEvent)
+close()
+endmethod
+mouseDouble
+Programm *                    wird gestartet....
+Programm
+Arial
+Arial

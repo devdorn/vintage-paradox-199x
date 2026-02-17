@@ -1,0 +1,98 @@
+This program must be run under Microsoft Windows.
+EANLIF
+LIBENTRY
+SELF
+ARTIKELBEZEICHNUNG
+BEZALT
+BISHER
+PFEIL
+GESSATZ
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Field
+Button
+Text
+Line
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+EANLif
+EAN ---> LiefArtNr
+C:\PDOXWIN\DEFAULT.FT
+LIEFART.DB
+ArtikelNr
+ArtikelBezeichnung
+Lieferant
+PARADOX
+intl
+ArtikelNr
+ArtikelBezeichnung
+Feuerbttn
+pushButton
+Feuer
+EANA
+EANB
+Lieferant
+Lieferant-Nr
+Ende
+pushButton
+menuAction
+ENDE
+ArtikelBezeichnung1
+Bezalt
+Pfeil
+Anzahl S
+tze     :
+GesSatz
+bisher
+tze bearbeitet :
+pushButton
+Drucker
+Algerian
+nded MT Bold
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+Umsatz.rdl
+WEITER
+  Wirklich abfeuern
+test.DB
+FERTISCH
+Ich w
+dann fertisch !

@@ -1,0 +1,371 @@
+This program must be run under Microsoft Windows.
+/P/
+DEKOSTAM
+LIBENTRY
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+BBWY
+SELF
+ZAHL
+BBWY
+ZAHL
+SELF
+BBWY
+ZAHL
+SELF
+BBWY
+ZAHL
+SELF
+BBWY
+ZAHL
+SELF
+BBWY
+ZAHL
+SELF
+BBWY
+ZAHL
+SELF
+BBWY
+ZAHL
+SELF
+BBWY
+b3Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Group
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+STAMMDATEN
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+        else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endif
+endmethod
+keyPhysical
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+Library
+Form
+Form
+endVar
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+C:\PDOXWIN\DEFAULT.FT
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+close()
+endMethod 
+pushButton
+ENDE
+Formular
+Datum_Zeit
+Nutzer
+Datei
+ALLESCHALTER
+PB1GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Lieferantenstamm"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB1"
+Form.open(":PRG:dekolief.fdl")
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+Lieferanten
+PB2GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Kundenstamm"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB2"
+Form.open(":PRG:dekokun.fdl")
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+Kunden
+PB3GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Zahlungsschl
+sselstamm"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB3"
+Form.open(":PRG:dekokon.fdl")
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+Zahlungsschl
+ssel
+PB5GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Artikelstamm"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB5"
+Form.open(":PRG:artstamm.fdl")
+zahl.Font.color=black
+endmethod
+pushButton
+Zahl
+Artikel
+PB4GRP
+Belegvorzeichen
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Belegvorzeichenstamm"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB4"
+Form.open(":PRG:dekovorz.fdl")
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+PB6GRP
+Warengruppen
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Warengruppenstamm"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB6"
+Form.open(":PRG:dekowg.fdl")
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+PB7GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Filialstamm"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB7"
+Form.open(":PRG:dekofil.fdl")
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+Filialen
+PB8GRP
+Wawi-Mitarbeiter
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Mitarbeiterstamm"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB8"
+Form.open(":PRG:dekoma.fdl")
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+Auswahl :
+anwahl
+method depart(var eventInfo MoveEvent)
+nummer String
+knopf,knopfGruppe
+UIOBJECT
+form Form
+ALLE,gruppe,formular string
+FileSystem
+endVar
+if Anwahl.value=Blank()
+then
+else
+nummer ="PB"+anwahl.value
+Gruppe="PB"+anwahl.value+"GRP"
+Alle
+="ALLESCHALTER"
+if knopf.attach(nummer)
+then
+knopfGruppe.attach(ALLE)
+if KnopfGruppe.visible=true
+  then
+knopfGruppe.attach(Gruppe)
+if KnopfGruppe.visible=true
+then
+knopf.pushButton()
+else
+lib.msg("Programm gesperrt : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+else
+lib.msg("Alle Programme gesperrt ! ")
+sleep(500)
+lib.msgEnd()
+endIf
+else
+formular=":PRG:"+self.value+".FDL"
+if fs.findfirst(formular)then
+form.open(formular)
+else
+lib.msg("Programm nicht existent : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+endIf
+endIf
+disableDefault
+anwahl.moveto()
+anwahl=blank()
+endmethod
+depart
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+:PRG:bbwy.ldl
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : 
+Mitarbeiterstamm
+:PRG:dekoma.fdl
+Filialstamm
+:PRG:dekofil.fdl
+Warengruppenstamm
+:PRG:dekowg.fdl
+Belegvorzeichenstamm
+:PRG:dekovorz.fdlArtikelstamm
+:PRG:artstamm.fdl
+Zahlungsschl
+sselstamm
+:PRG:dekokon.fdl
+Kundenstamm
+:PRG:dekokun.fdl
+Lieferantenstamm
+:PRG:dekolief.fdl

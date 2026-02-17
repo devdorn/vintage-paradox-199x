@@ -1,0 +1,150 @@
+This program must be run under Microsoft Windows.
+RGLIST
+LIBENTRY
+-Borland Standard File
+Report
+Form
+UIManager
+UIContainer
+UIObject
+Band
+FormObj
+Text
+Field
+EditRegion
+TableFrame
+Header
+Record
+Line
+Group
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX0
+GENPROCXX1
+GENPROCXX2
+GENPROCXX3
+GENPROCXX4
+GENPROCXX5
+GENPROCXX6
+GENPROCXX7
+C:\PDOXWIN\DEFAULT.FP
+:LOKAL:DEKOKKK.DB
+KundenNr
+Filiale
+BruttoDM
+NettoDM
+MWST%
+MWSTDM
+RechNr
+RechDat
+PARADOX
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+MarktName
+PARADOX
+intl
+:SERVER:DEKOKUN.DB
+KundNr
+DIBACKZ
+PARADOX
+intl
+#Report_Kopfbereich
+#Seite_Kopfbereich
+Seite *
+Seitennummer
+Heutiges_Datum
+Rechnungsliste
+Fa.: 0008
+Filiale
+Filiale : 
+MarktName
+#Datensatz_Abschnitt
+FIBU
+KundenNr
+RechNr
+RechDat
+NettoDM
+MwStDM
+BruttoDM
+RechNr
+RechDat
+NettoDM
+MWSTDM
+BruttoDM
+KundenNr
+DIBACKZ
+            ZWSUMME :
+SNettoDM
+Summe([DEKOKKK.NettoDM])
+calcField
+SBruttoDM
+ Summe([DEKOKKK.BruttoDM])
+calcField
+SMwstDM
+ Summe([DEKOKKK.MWSTDM])
+calcField
+SNettoDM+(SNettoDM*MWSTPROZ/100)
+calcField
+MWSTPROZ
+#Seite_Fu
+bereich
+#Report_Fu
+bereich
+Group1
+           ENDSUMME :
+SNettoDM
+Summe([DEKOKKK.NettoDM])
+calcField
+SBruttoDM
+ Summe([DEKOKKK.BruttoDM])
+calcField
+SMwstDM
+ Summe([DEKOKKK.MWSTDM])
+calcField
+SNettoDM+(SNettoDM*MWSTPROZ/100)
+calcField
+Arial
+Arial
+Arial
+P/J,
+Arial
+P/J,
+Arial
+N(Integer),S-
+N(Windows Lang),DWLMLDLYLOL
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+N(Windows Kurz),DWSMSDSYSOS

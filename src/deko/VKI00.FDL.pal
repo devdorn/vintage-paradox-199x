@@ -1,0 +1,335 @@
+This program must be run under Microsoft Windows.
+VKI00
+LIBENTRY
+QUERY
+f:\pdoxdata\infodb\VLief.DB | Umsatz                  | MM       | JJJJ  |
+               
+          | rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+        :PRIVAT:ANTWORT.DB | JJJJ     | Umsatz                                 |
+                           | Check  | rechne summe  als Umsatz    |
+ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\VLief.DB | LGNr    | Umsatz                  | MM       | JJJJ  |
+            | Check   | rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+      
+         :PRIVAT:ANTWORT.DB | LGNr     | JJJJ   | Umsatz                                   |
+                            | Check   | Check  | rechne summe als Umsatz     |
+      ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\INFODB\VART.DB | ArtikelNr  
+ |Menge                  | Umsatz                  | MM      | JJJJ  |
+                  | Check   | rechne summe als Menge|rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | ArtikelNr |Menge                  | Umsatz                 | JJJJ  |
+          | Check     | rechne summe als Menge|rechne Summe als Umsatz | Check |
+ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\VART.DB | ArtikelNr 
+|LGNr   |Menge                 | Umsatz                  | MM       | JJJJ  |
+                  | Check  |check  |rechne summe als Menge| rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | ArtikelNr |LGNr  |Menge                 | Umsatz                  | JJJJ  |
+          | Check     |check |rechne summe als Menge| rechne Summe als Umsatz | Check |
+ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\VKund.DB | KundenNr| Umsatz                  | MM       | JJJJ  |
+                   | Check   | rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+      :PRIVAT:ANTWORT.DB | KundenNr |JJJJ   | Umsatz                                 |
+                         | Check    |Check  | rechne summe  als Umsatz    |
+       ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\VWG.DB | HWG        |UWG| Umsatz                  | MM       | JJJJ  |
+           
+              | Check  |check| rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | HWG   | Umsatz                             | JJJJ  |
+           
+          | Check | rechne Summe als Umsatz | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | UWG  | Umsatz                             | JJJJ  |
+           
+          | Check | rechne Summe als Umsatz | Check |
+ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\VWG.DB | HWG          |UWG|LGNr   | Umsatz                  | MM       | JJJJ  |
+           
+               | Check  |check|check  | rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | HWG   |UWG|LGNr  | Umsatz                  | JJJJ  |
+     
+                     | Check |check|check | rechne Summe als Umsatz | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB| HWG  |LGNr   | Umsatz                  | MM       | JJJJ  |
+           
+         | Check |check  | rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | HWG  |LGNr  | Umsatz                  | JJJJ  |
+     
+                    | Check |check | rechne Summe als Umsatz | Check |
+ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\VKund.DB | KundenNr| Filiale  |  Umsatz                  | MM       | JJJJ  |
+                   | Check   | Check  | rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+      :PRIVAT:ANTWORT.DB | KundenNr| Filiale | JJJJ   | Umsatz                             |
+                         | Check   | Check   | Check| rechne Summe als Umsatz |
+ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\VART.DB | ArtikelNr 
+  |LGNr               |Menge                            | Umsatz                             |EK                             | JJJJ                      |
+           
+               | Check  |check nicht 10  |rechne summe als Menge| rechne Summe als Umsatz |rechne Summe als EK |check 1996,als BestWert  |
+ENDQUERY
+QUERY
+:Privat:ANTWORT.DB |LGNr                  |
+                                           |52, aendernzu 11|           
+     
+ENDQUERY
+QUERY
+:Privat:ANTWORT.DB| ArtikelNr |LGNr  |Menge                            | Umsatz                             |EK                             |BestWert   |
+           
+      | Check   |check |rechne summe als Menge| rechne Summe als Umsatz |rechne Summe als EK |check        |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB| ArtikelNr|LGNr  |Menge| Umsatz   |EK                                                                  | BestWert                                              |
+           
+       | Check    |check |check |check_u   |check _e, rechne (_e/*12)/_B als Umschlag |check _B, rechne (_u-_e)*100/_u als RE |
+ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\VLief.DB | Lieferant
+  | Umsatz                  | MM       | JJJJ  |
+                   | Check   | rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+      :PRIVAT:ANTWORT.DB | Lieferant |JJJJ   | Umsatz                                 |
+                         | Check     |Check  | rechne summe  als Umsatz    |
+       ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\VLief.DB | Lieferant
+    | LGNr   |  Umsatz                  | MM       | JJJJ  |
+            | Check  | Check  | rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+      :PRIVAT:ANTWORT.DB | Lieferant| LGNr  | JJJJ   | Umsatz                             |
+                         | Check   | Check| Check| rechne Summe als Umsatz |
+ENDQUERY
+MOMENTMSG
+QUERY
+F:\PDOXDATA\INFODB\VUVK.DB| HWG             | UWG  | LGNr               | VK                                                  | EK                                                  |
+                                                 | Check   | Check    | Check nicht 10 |check _v, rechne _v/*12 als VKJ |check _e, rechne _e/*12 als EKJ |
+ENDQUERY
+MOMENTMSG
+QUERY
+:PRIVAT:ANTWORT.DB | LGNr                         | HWG                              | UWG                       |  VK       |
+                                     | Check _Verbindung3!| Check  , _Verbindung1! | Check _Verbindung2! | Check _v |
+:PRIVAT:ANTWORT.DB | EK                                                    | VKJ     | EKJ       |
+                                   | Check _e,rechne (_v-_e)*100/_v als RE | Check  | Check _ej |
+F:\PDOXDATA\INFODB\VUBEST.DB | HWG          | UWG          | LGNr         |
+                                                     | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+F:\PDOXDATA\INFODB\VUBEST.DB | BestMeng | BestWert                            |
+                                                        | Check    | Check _b,rechne _ej/_b als Umschlag |
+ENDQUERY
+5Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Text
+Line
+Button
+Field
+Group
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+VKIDX01
+VKIDX02
+HochRG
+Umschlag
+C:\PDOXWIN\DEFAULT.FT
+F:\PDOXDATA\INFODB\UPDTIME.DB
+VKDatum
+VKZeit
+PARADOX
+intl
+Verkaufsinformation
+Ende2
+pushButton
+menuAction
+ENDE
+MomentMsg
+Einen Moment bitte...
+VKDatum
+VKZeit
+Datum letztes Update :
+Umschlag
+HochRG
+pushButton
+Umschlag
+VKI12
+Umschlag WG/Filiale
+pushButton
+VKI06
+VerkVol Lieferant / Filiale
+pushButton
+VKI05
+VerkVol Lieferant
+pushButton
+VKIDX01
+VKI11
+Umschlag Artikel/Filiale
+VerkVol Kredit / Filiale
+pushButton
+VKI10
+VerkVol WG / Filiale
+pushButton
+VKI04
+VerkVol WG
+pushButton
+VKI03
+VerkVol Kunde
+pushButton
+vkidx02
+VKI09
+VerkVol Artikel / Filiale
+pushButton
+VKIDX01
+VKIDX02
+VKI02
+pushButton
+VKIDX01
+VKIDX02
+VKI01
+VerkVol Artikel
+pushButton
+VKI07
+VerkVol Filiale
+pushButton
+VKI08
+VerkVol Gesamt
+Arial
+Arial
+Arial
+Arial
+N(Windows Kurz),DWSMSDSYSOS
+N(Windows Zeit),THWMWSWNWOW
+Y7/Qo7/Qr
+7/Q<
+6/QA
+N./QN./Qe
+2/Q9
+.+/Q.+/Q 
+:Privat:Antwort.DB
+:Privat:Antwort1.DB
+VKI08.fdl
+VKI07.fdl
+Bitte Art.-Nr. eingeben
+F:\PDOXDATA\DEKOART.DB
+ArtikelNr
+:Privat:ANTWORT.DB
+VKI01.fdl
+Fehler
+Artikel-Nr. nicht vorhanden
+:PRIVAT:ANTWORT.DB
+Full
+Halt!
+Kann Tabelle 
+ nicht sperren.
+ArtNr
+ArtnrMM
+ nicht finden.
+:PRIVAT:ANTWORT1.DB
+JJJJ
+ArtnrJJJJ
+VKI02.fdl
+LGNr
+ArtnrLGNrMM
+ArtnrLGNrJJJJ
+VKI09.fdl
+KundenNr
+KdJJJJ
+Bitte WG eingeben 
+F:\PDOXDATA\DEKOHWG.DB
+:Privat:Antwort2.DB
+VKI03.fdl
+WG nicht vorhanden
+Bitte HWG eingeben 
+:Privat:ANTWORT2.DB
+:Privat:Antwort3.DB
+VKI04.fdl
+:Privat:ANTWORT1.DB
+VKI10.fdl!Monat f
+r Hochrechnung eingeben :
+F:\PDOXDATA\BESTAND.DB
+LGNR
+ARTIKELNR
+BESTWERT
+vki11.fdl
+ArtnrLGNr
+Bitte Lief.-Nr. eingeben
+F:\PDOXDATA\DEKOLIF.DB
+LiefNr
+VKI05.fdl
+Lieferant nicht vorhanden
+VKI06.fdl
+Kann Tabelle nicht sperren.
+VKI12.FDL
+WG falsch !!!
+Monat falsch !!!

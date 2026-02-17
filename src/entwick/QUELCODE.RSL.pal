@@ -1,0 +1,77 @@
+This program must be run under Microsoft Windows.
+PX03432C
+LIBENTRY
+Borland Standard File
+Report
+Form
+UIManager
+UIContainer
+UIObject
+Band
+FormObj
+Text
+Field
+Line
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+:WORK:QUELCODE.DB
+Objekt
+Methode
+Text
+PARADOX
+#Report_Kopfbereich
+#Seite_Kopfbereich
+Seite :
+Heutiges_Datum
+Seitennummer
+head_Line
+Text
+#Datensatz_Abschnitt
+Objekt
+MethodName
+Source
+Objekt :
+Methode :
+Text :
+#Seite_Fu
+bereich
+#Report_Fu
+bereich
+Arial
+Arial
+Arial
+Serif
+N(Windows Kurz),DWSMSDSYSOS
+N(Integer),S-

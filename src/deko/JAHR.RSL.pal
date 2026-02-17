@@ -1,0 +1,184 @@
+This program must be run under Microsoft Windows.
+JAHR
+LIBENTRY
+NBBorland Standard File
+Report
+Form
+UIManager
+UIContainer
+UIObject
+Band
+FormObj
+Text
+Field
+Line
+Group
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX149
+GENPROCXX150
+GENPROCXX151
+GENPROCXX152
+GENPROCXX153
+GENPROCXX154
+GENPROCXX155
+GENPROCXX156
+GENPROCXX157
+GENPROCXX158
+GENPROCXX159
+GENPROCXX160
+GENPROCXX161
+GENPROCXX162
+GENPROCXX163
+GENPROCXX164
+C:\PDOXWIN\DEFAULT.FP
+:LOKAL:JAHR.DB
+LGNr
+JJJJ
+GesBNetto
+GesEKB
+GesBNutzen
+GesKNetto
+GesEKK
+GesKNutzen
+PARADOX
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+MarktName
+WarKto
+PARADOX
+intl
+#Report_Kopfbereich
+#Seite_Kopfbereich
+Seite *
+Seitennummer
+Jahres-Umsatz-Protokoll
+Heutiges_Datum
+JJJJ
+Filiale
+MarktName
+#Datensatz_Abschnitt
+Bar-Umsatz netto
+Kredit-Umsatz netto
+GesBNutzen
+Rohertrag/DM
+Rohertrag/DM
+GesKNutzen
+Summe([Jahr.GesBNutzen])*100/Summe([Jahr.GesBNetto])
+calcField
+Summe([Jahr.GesKNutzen])*100/Summe([Jahr.GesKNetto])
+calcField
+Rohertrag/%
+Rohertrag/%
+Summe([Jahr.GesBNetto])*115/100
+calcField
+Bar-Umsatz brutto
+Kredit-Umsatz brutto
+Summe([Jahr.GesKNetto])*115/100
+calcField
+GesBNetto
+GesKNetto
+GesEKB
+Ges. EK netto
+GesEKK
+Ges. EK netto
+[Jahr.GesBNutzen]+[Jahr.GesKNutzen]
+calcField
+Ges. Rohertrag/DM
+./. Abwertung 0,8 %
+Abwert
+IIF(FILIALE=10,"0",([JAHR.GesBNetto]+[JAHR.GesKNetto])*0.8/100)
+calcField
+Neuer EK netto
+EKNeu
+EK+Abwert
+calcField
+Ges. Umsatz netto
+NettoVK
+Summe([Jahr.GesBNetto])+Summe([Jahr.GesKNetto])
+calcField
+Ges. EK netto
+[Jahr.GesEKB]+[Jahr.GesEKK]
+calcField
+WarKto
+Waren-Kto.:
+Neuer Rohertrag / %
+(NettoVK-EKNeu)*100/NettoVK
+calcField
+#Seite_Fu
+bereich
+#Report_Fu
+bereich
+Ges. Rohertrag/DM
+./. Abwertung 0,8 %
+Neuer EK netto
+Ges. Umsatz netto
+Ges. EK netto
+NettoVK1
+SUMME([JAHR.GesBNetto])+SUMME([JAHR.GesKNetto])
+calcField
+SUMME([JAHR.GesBNutzen])+SUMME([JAHR.GesKNutzen])
+calcField
+Abwert1
+NettoVK1*0.8/100
+calcField
+SUMME([JAHR.GesEKB])+SUMME([JAHR.GesEKK])
+calcField
+EKNeu1
+EK1+Abwert1
+calcField
+Summen aller M
+rkte 
+Box1
+JJJJ
+Neuer Rohertrag / %
+(NettoVK1-EKNeu1)*100/NettoVK1
+calcField
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Integer),S-
+N(tt/mm/jj),DO(%D/%M/%Y)
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW

@@ -1,0 +1,80 @@
+This program must be run under Microsoft Windows.
+PX005FC1
+LIBENTRY
+Borland Standard File
+Report
+Form
+UIManager
+UIContainer
+UIObject
+Band
+FormObj
+Text
+Field
+TableFrame
+Header
+Record
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+DEKOARTL.DB
+Feldname
+Starten
+PARADOX
+#Report_Kopfbereich
+#Seite_Kopfbereich
+Seite *
+Seitennummer
+Heutiges_Datum
+Tabellenname
+#Datensatz_Abschnitt
+DEKOARTL
+Feldname
+Starten
+Feldname
+Starten
+Der Deko-Artikelstamm von der CTM an Paradox
+ist vor der Verarbeitung in ARTIKCTM.TXT umzubenennen.
+Danach l
+uft das Programm ARTIKEIN.EXE, welches die f
+r das Paradoxformat verwendbare
+ASCII-Datei  ARTIKELE.TXT umgesetzt ausgibt.
+Der Artikelstamm DEKO ist nun mit ARTIKELE.TXT und der Hilfsladetabelle DEKOARTL.DB als DEKOART.DB  in Paradox aufzubauen.
+#Seite_Fu
+bereich
+#Report_Fu
+bereich
+Arial
+N(Integer),S-
+N(Windows Lang),DWLMLDLYLOL

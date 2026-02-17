@@ -1,0 +1,162 @@
+This program must be run under Microsoft Windows.
+DEKOMA
+LIBENTRY
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+BBWY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+TableFrame
+Header
+Record
+Field
+Group
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX30
+MITARBEITERSTAMM
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+      
+    
+ if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endIf
+endmethod
+keyPhysical
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+Library
+endVar
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+D:\PDOX50\DEFAULT.FT
+:SERVER:DEKOMA.DB
+Name
+Zeichen
+PARADOX
+intl
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+close()
+endMethod 
+pushButton
+ENDE
+Tabelle
+Name
+Zeichen
+Name
+Zeichen
+Formular
+Datum_Zeit
+Nutzer
+Datei
+MA.recno+" von "+MA.nrecords
+calcField
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Windows Zahl),W.W,ENWDWLW
+:PRG:bbwy.ldl
+ von 

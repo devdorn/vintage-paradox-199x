@@ -1,0 +1,81 @@
+This program must be run under Microsoft Windows.
+PX02F46F
+LIBENTRY
+Borland Standard File
+Report
+Form
+UIManager
+UIContainer
+UIObject
+Band
+FormObj
+Text
+Field
+Line
+Header
+TableFrame
+Record
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+OBJNAMES.DB
+Object
+Class
+PARADOX
+#Report_Kopfbereich
+#Seite_Kopfbereich
+Text1
+Seite :  
+Heutiges_Datum
+Seitennummer
+head_line
+Text
+UIObjekt - Liste :
+Objekt - Name
+Objekt - Typ
+#Datensatz_Abschnitt
+OBJNAMES
+Object
+Class
+#Seite_Fu
+bereich
+#Report_Fu
+bereich
+Arial
+MS Sans Serif
+Arial
+Serif
+Arial
+N(Windows Kurz),DWSMSDSYSOS
+N(Integer),S-

@@ -1,0 +1,733 @@
+This program must be run under Microsoft Windows.
+ARTSTAKP
+LIBENTRY
+LEISTE
+BBWY
+STEUER
+ARTFELD
+WEITERSUCHEN
+SUCHEN
+ENDE
+BBWY
+BBWY
+BBWY
+BBWY
+VKPREIS
+LISTVAR
+SELF
+ARTNUM
+ARTIKELNR
+ARTFELD
+ARTSTAMM
+NDERNPREIS
+BEZEICHNUNG
+ARTIKELNR
+ARTNUM
+ARTFELD
+ARTFELD
+GEBINDE
+VKPREIS
+SELF
+VKPREIS
+ARTIKELNR
+AENDDATUM
+EKPREIS
+SELF
+ARTIKELNR
+EKDAT
+EKPREIS
+ARTNUM
+>jBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Field
+EditRegion
+Text
+Group
+Button
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX0
+ArtStamm
+ndernPreis
+method action(var eventInfo ActionEvent)
+if eventInfo.isPreFilter()
+then
+ if  eventInfo.id()= DataDeleteRecord
+then
+   disableDefault
+; Anweisungen f
+r jedes Objekt im Formular.
+else
+; Anweisungen nur f
+r das Formular.
+if eventInfo.id() = DataUnlockRecord or
+      eventInfo.id() = DataPostRecord then
+       doDefault
+    if errorCode() = peKeyViol then
+       msgStop("Problem", "Artikel-Nr. existiert bereits")
+    endIf
+   endIf
+endIf
+endIf
+endMethod
+action
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+Artfeld.value =blank()
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+addPassword("buffer")
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter()
+then
+; Anweisungen f
+r jedes Objekt im Formular.
+if eventInfo.vChar() = "VK_PRIOR"or
+;      eventInfo.vChar() = "VK_NEXT" or
+   if  eventInfo.vChar() = "VK_INSERT" 
+     then
+   disableDefault
+else
+    if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "S" then
+         disableDefault
+         pushButton(Suchen) 
+        else
+    if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "W" then
+         disableDefault
+         pushButton(WeiterSuchen) 
+        else   
+ if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+else   
+; Anweisungen nur f
+r das Formular.
+endIf
+endIf
+endIf
+endIf
+endIf
+endMethod
+keyPhysical
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+removePassword("buffer")
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+tc TCursor
+user
+String
+Library
+Form
+Form
+endVar
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+C:\PDOXWIN\DEFAULT.FT
+:SERVER:DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+VPreis0
+EkPreis
+MWSt
+Gebinde
+Lieferant
+EAN1
+EAN2
+GGVS
+Gewicht
+LiefArtNr
+ListFix
+ListVar
+UWGP2
+EinlDatum
+AendDatum
+DskDatum
+EKDat
+PARADOX
+intl
+Seite
+tc TCursor
+endVar
+EkPreis
+EKalt Number
+endVar
+method arrive(var eventInfo MoveEvent)
+EkAlt=EkPreis.value
+endmethod
+arrive
+method removeFocus(var eventInfo Event)
+if EkPreis.value <> EkAlt then
+EKDat=today()
+tc.open(":SERVER:ARTPRUEF.DB")
+tc.edit()
+tc.insertRecord()
+tc.ArtNr=ArtikelNr.value
+tc.Aenderung=self.FieldName
+User=getNetUserName()
+User=User.substr(1, 2) 
+tc.MA=User
+tc.Datum=today()
+endIF
+disableDefault
+artNum.moveTo() 
+endmethod
+removeFocus
+EKPreis : 
+MWSt
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+GGVS.moveTo() 
+endIf
+endMethod
+action
+MwstAlt Number
+endVar
+MWSt : 
+Lieferant
+lieferantalt Number
+endVar
+method arrive(var eventInfo MoveEvent)
+;LieferantAlt=Lieferant.value
+endmethod
+arrive
+method removeFocus(var eventInfo Event)
+if Lieferant.value <> LieferantAlt then
+tc.open("F:\\PDOXDATA\\DEKOLIF.DB")
+if not tc.locate("LiefNr", Lieferant)
+then
+DisableDefault
+self.moveto()
+MsgStop("Fehler","Lieferant nicht vorhanden !!")
+tc.close()
+else
+tc.close()
+tc.open("F:\\PDOXDATA\\ARTPR
+F.DB")
+tc.edit()
+tc.insertRecord()
+tc.ArtNr=ArtikelNr.value
+tc.Aenderung=self.FieldName
+User=getNetUserName()
+User=User.substr(1, 2) 
+tc.MA=User
+tc.Datum=today()
+endIf
+endIf
+endmethod
+removeFocus
+Lieferant : 
+EAN2
+ean2alt number
+endVar
+method arrive(var eventInfo MoveEvent)
+;EAN2Alt=EAN2.value
+endmethod
+arrive
+method removeFocus(var eventInfo Event)
+if EAN2.value <> EAN2Alt then
+tc.open("F:\\PDOXDATA\\ARTPR
+F.DB")
+tc.edit()
+tc.insertRecord()
+tc.ArtNr=ArtikelNr.value
+tc.Aenderung=self.FieldName
+User=getNetUserName()
+User=User.substr(1, 2) 
+tc.MA=User
+tc.Datum=today()
+endIf
+endmethod
+removeFocus
+EAN2 : 
+GGVS
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+Gewicht.moveTo() 
+endIf
+endMethod
+action
+GGVSAlt Number
+endVar
+GGVS : 
+Gewicht
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+artNum.moveTo() 
+endIf
+endMethod
+action
+GewichtAlt Number
+endVar
+Gewicht : 
+LiefArtNr
+LiefArtNrAlt Number
+endVar
+method arrive(var eventInfo MoveEvent)
+;LiefArtNrAlt=LiefArtNr.value
+endmethod
+arrive
+method removeFocus(var eventInfo Event)
+if LiefArtNr.value <> LiefArtNrAlt then
+tc.open("F:\\PDOXDATA\\ARTPR
+F.DB")
+tc.edit()
+tc.insertRecord()
+tc.ArtNr=ArtikelNr.value
+tc.Aenderung=self.FieldName
+User=getNetUserName()
+User=User.substr(1, 2) 
+tc.MA=User
+tc.Datum=today()
+endIf
+endmethod
+removeFocus
+LiefArtNr : 
+Uwgalt Number
+endVar
+method arrive(var eventInfo MoveEvent)
+;UWGAlt=UWG.value
+endmethod
+arrive
+method depart(var eventInfo MoveEvent)
+if ArtStamm
+ndern.editing=true then
+tc.open("F:\\PDOXDATA\\DEKOUWG.DB")
+if not tc.locate("UWG", UWG)
+then
+DisableDefault
+self.moveto()
+MsgStop("Fehler","UWG nicht vorhanden !!")
+tc.close()
+else
+tc.close()
+if UWG.value <> UWGAlt then
+tc.open("F:\\PDOXDATA\\ARTPR
+F.DB")
+tc.edit()
+tc.insertRecord()
+tc.ArtNr=ArtikelNr.value
+tc.Aenderung=self.FieldName
+User=getNetUserName()
+User=User.substr(1, 2) 
+tc.MA=User
+tc.Datum=today()
+Lieferant.MOVETO()
+endIf
+endIf
+else
+disableDefault
+Lieferant.MOVETO()
+endIf
+endmethod
+depart
+UWG : 
+Bezeichnung
+BezAlt String
+endVar
+method arrive(var eventInfo MoveEvent)
+;BezAlt=Bezeichnung.value
+endmethod
+arrive
+method removeFocus(var eventInfo Event)
+If Bezeichnung.value = Blank()
+then
+MsgStop("Fehler","Bezeichnung ist leer !")
+Bezeichnung.moveto()
+Bezeichnung.value = BezAlt
+else
+if Bezeichnung.value <> BezAlt then
+tc.open("F:\\PDOXDATA\\ARTPR
+F.DB")
+tc.edit()
+tc.insertRecord()
+tc.ArtNr=ArtikelNr.value
+tc.Aenderung=self.FieldName
+User=getNetUserName()
+User=User.substr(1, 2) 
+tc.MA=User
+tc.Datum=today()
+Gebinde.moveTo()
+endIf
+endIf
+}   
+endmethod
+removeFocus
+Bezeichnung : 
+VKPreis
+VKAlt Number
+endVar
+method arrive(var eventInfo MoveEvent)
+VKAlt=VKPreis.Value
+doDefault
+endmethod
+arrive
+method removeFocus(var eventInfo Event)
+if VKPreis.value <> VKalt then
+AendDatum=today()
+KZ="K"
+tc.open(":SERVER:ARTPRUEF.DB")
+tc.edit()
+tc.insertRecord()
+tc.ArtNr=ArtikelNr.value
+tc.Aenderung=self.FieldName
+User=getNetUserName()
+User=User.substr(1, 2) 
+tc.MA=User
+tc.Datum=today()
+endIf
+endmethod
+removeFocus
+VKPreis : 
+hwgalt Number
+endVar
+method arrive(var eventInfo MoveEvent)
+;HWGAlt=HWG.value
+endmethod
+arrive
+method depart(var eventInfo MoveEvent)
+if ArtStamm
+ndern.editing=true then
+tc.open("F:\\PDOXDATA\\DEKOHWG.DB")
+if not tc.locate("HWG", HWG)
+then
+DisableDefault
+self.moveto()
+MsgStop("Fehler","HWG nicht vorhanden !!")
+tc.close()
+else
+tc.close()
+if HWG.value <> HWGAlt then
+tc.open("F:\\PDOXDATA\\ARTPR
+F.DB")
+tc.edit()
+tc.insertRecord()
+tc.ArtNr=ArtikelNr.value
+tc.Aenderung=self.FieldName
+User=getNetUserName()
+User=User.substr(1, 2) 
+tc.MA=User
+tc.Datum=today()
+UWG.MOVETO()
+endIf
+endIf
+else
+disableDefault
+UWG.MOVETO()
+endIf
+endmethod
+depart
+HWG : 
+Gebinde
+GebindeAlt String
+endVar
+method arrive(var eventInfo MoveEvent)
+Gebindealt=Gebinde.value
+endmethod
+arrive
+method removeFocus(var eventInfo Event)
+if Gebinde.value <> GebindeAlt then
+tc.open("F:\\PDOXDATA\\ARTPR
+F.DB")
+tc.edit()
+tc.insertRecord()
+tc.ArtNr=ArtikelNr.value
+tc.Aenderung=self.FieldName
+User=getNetUserName()
+User=User.substr(1, 2) 
+tc.MA=User
+tc.Datum=today()
+endIf
+endmethod
+removeFocus
+Gebinde : 
+EAN1
+ean1alt number
+endVar
+method arrive(var eventInfo MoveEvent)
+;EAN1Alt=EAN1.value
+endmethod
+arrive
+method removeFocus(var eventInfo Event)
+if EAN1.value <> EAN1Alt then
+tc.open("F:\\PDOXDATA\\ARTPR
+F.DB")
+tc.edit()
+tc.insertRecord()
+tc.ArtNr=ArtikelNr.value
+tc.Aenderung=self.FieldName
+User=getNetUserName()
+User=User.substr(1, 2) 
+tc.MA=User
+tc.Datum=today()
+endIf
+endmethod
+removeFocus
+EAN1 : 
+AendDatum
+Letzte VK-
+nderung :
+Letzte Ausspielung :
+Einlistung :    
+DskDatum
+EinlDatum
+ListVar
+method depart(var eventInfo MoveEvent)
+;if self.value < 25 and
+ ;  self.value  > 0 then
+;MsgInfo("Rohertrag","Roertrag mu
+ber 25% betragen !")
+;ListVar.moveto()
+;endIF
+endmethod
+depart
+ListVarAlt Number
+endVar
+method arrive(var eventInfo MoveEvent)
+;ListVArAlt=ListVar.value
+endmethod
+arrive
+method removeFocus(var eventInfo Event)
+if ListVar.value <> ListVaralt then
+tc.open("F:\\PDOXDATA\\ARTPR
+F.DB")
+tc.edit()
+tc.insertRecord()
+tc.ArtNr=ArtikelNr.value
+tc.Aenderung=self.FieldName
+User=getNetUserName()
+User=User.substr(1, 2) 
+tc.MA=User
+tc.Datum=today()
+endIf
+endmethod
+removeFocus
+RE %  : 
+ListFix
+ListFixAlt String
+endVar
+method arrive(var eventInfo MoveEvent)
+;ListFixAlt=ListFix.value
+endmethod
+arrive
+method removeFocus(var eventInfo Event)
+if ListFix.value <> ListFixalt then
+     disableDefault
+     tc.open("F:\\PDOXDATA\\ARTPR
+F.DB")
+     tc.edit()
+     tc.insertRecord()
+     tc.ArtNr=ArtikelNr.value
+     tc.Aenderung=self.FieldName
+  User=getNetUserName()
+  User=User.substr(1, 2) 
+  tc.MA=User
+     tc.Datum=today()
+    endIf   
+endmethod
+removeFocus
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+ if ListVar.visible=true then
+   DisableDefault
+   ListVar.moveTo() 
+ else
+  DisableDefault
+ MWst.moveto()
+endIF
+endIF
+endmethod
+action
+ListFix : 
+artikelgrp
+artNum
+method removeFocus(var eventInfo Event)
+ArtNr Number
+tc TCursor
+endVar
+ArtNr = artNum.value
+if self.value=Blank()then
+action(DataEndEdit)
+Bezeichnung.moveto()
+else
+tc.attach(ArtStamm
+ndernPreis)
+if tc.locate("ArtikelNr",ArtNr) then
+action(DataBeginEdit)
+   Artfeld.color =gray
+   ArtStamm
+ndernPreis.moveToRecord(tc)
+ArtikelNr.Visible =true
+Artfeld.Visible =false
+  if HWG.Value = 5 and UWG.Value=11 then
+      ListVar.visible=true
+Bezeichnung.moveto()
+  else ListVar.visible =false
+VKPreis.moveto()
+  endIf
+else
+disableDefault
+artNum.moveTo()
+msgInfo("INFO","Artikel-Nr. nicht vorhanden !")
+action(DataEndEdit)
+Artfeld.color =red
+endIf
+endIf
+endMethod
+removeFocus
+method setFocus(var eventInfo Event)
+ArtNum.value = ArtikelNr.Value
+ArtikelNr.Visible =false
+Artfeld.Visible =true
+Artfeld.color =gray
+endmethod
+setFocus
+method arrive(var eventInfo MoveEvent)
+Artfeld.color =gray
+endmethod
+arrive
+artfeld
+ArtikelNr :
+ArtikelNr
+EKDat
+Letzte EK-
+nderung :
+ArtikelNr.recno+" von "+ArtikelNr.nrecords
+calcField
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+close()
+endMethod 
+pushButton
+ENDE
+WeiterSuchen
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+action(DataSearchNext)
+endMethod
+pushButton
+Suchen
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+action(DataSearch)
+endMethod
+pushButton
+Suchen
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Windows Zahl),W.W,ENWDWLW
+N(Allgemein),W.2,ED,T
+N(Windows Kurz),DWSMSDSYSOS)
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+2'Q2'Q
+buffer
+:PRG:bbwy.ldl
+VK_INSERT
+ von 
+ArtikelNr
+INFO
+Artikel-Nr. nicht vorhanden !
+:SERVER:ARTPRUEF.DB
+ARTNR
+AENDERUNG
+DATUM

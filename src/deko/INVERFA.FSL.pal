@@ -1,0 +1,483 @@
+This program must be run under Microsoft Windows.
+INVERFA
+LIBENTRY
+INVENTURERFASSUNG
+ACTIVE
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+BBWY
+BBWY
+DATUM
+FILIALE
+BLOCK
+BLOCK
+INVENTURERFASSUNG
+MENGE
+EKGES
+EKNEU
+LISTVAR
+ABWPROZ
+LISTEK
+UWGP2
+ABWKZ
+INVENTURERFASSUNG
+EKPREIS
+LISTEK
+UWGP2
+MENGE
+EKGES
+EKPREIS
+EKNEU
+ABWPROZ
+ABWKZ
+SELF
+INVENTURERFASSUNG
+LISTVAR
+INVENTURERFASSUNG
+ABWKZ
+EKPREIS
+EKNEU
+UWGP2
+MENGE
+ARTIKELNR
+INVENTURERFASSUNG
+ABWKZ
+UWGP2
+POSDATUM
+DATUM
+FILIALE
+SEITE
+BLOCK
+INVENTURERFASSUNG
+VPREIS0
+EKPREIS
+LISTEK
+ARTIKELNR
+MENGE
+INVENTURERFASSUNG
+&OBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+TableFrame
+Header
+Text
+Record
+Field
+Button
+Group
+Line
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX25
+INVENTURERFASSUNG
+method keyPhysical(var eventInfo KeyEvent)
+var form Form endvar
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Inventurerfassung.editing=true then
+ if eventInfo.vChar() = "VK_ADD" then
+        disableDefault
+ active.action(dataDitto)
+endIf
+endIf
+    if eventInfo.vChar() = "VK_F1" then
+        disableDefault
+        form.open(":PRG:Artstamm.fdl")
+        else   
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "N" then
+         disableDefault
+         pushButton(Neu)
+        else      
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+       
+endif
+endif
+endif
+endif
+endmethod
+keyPhysical
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endMethod
+open
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+Library
+endVar
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+C:\PDOXWIN\DEFAULT.FT
+:LOKAL:INVKOPF.DB
+Block
+Seite
+Filiale
+Datum
+PARADOX
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+MarktName
+PARADOX
+intl
+:LOKAL:INVPOS.DB
+Block
+Seite
+Filiale
+ArtikelNr
+Menge
+AbwKz
+AbwProz
+EKNeu
+ListEK
+EKGes
+Datum
+PARADOX
+intl
+:SERVER:DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+VPreis0
+EkPreis
+Gebinde
+ListVar
+UWGP2
+PARADOX
+intl
+INVPOS
+ArtikelNr
+Menge
+ArtikelBezeichnung
+Gebinde
+ListEK
+EKNeu
+EKGes
+Datum
+method depart(var eventInfo MoveEvent)
+endmethod
+depart
+ArtikelNr
+method depart(var eventInfo MoveEvent)
+RGDat  Date
+ArtNr String
+tc TCursor
+endVar
+if Inventurerfassung.editing=true then
+if ArtikelNr.value=Blank() then
+Pos.moveTo()
+else
+   ArtNr = ArtikelNr.value
+   tc.open(":SERVER:DEKOART.DB")
+   if not tc.locate("ArtikelNr",ArtNr) then
+   disableDefault
+   msgStop("Fehler","Artikel-Nr. " +ArtNr+ " nicht vorhanden !")
+   tc.close()
+   DisableDefault
+   ArtikelNr.moveTo()
+   else
+   ListEK.value=EkPreis.value
+   VK.value=VPreis0.value
+   dmput(":LOKAL:InvPos", "Block", Block.value)
+   dmput(":LOKAL:InvPos", "Seite", Seite.value)
+   dmput(":LOKAL:InvPos", "Filiale", Filiale.value)
+   dmput(":LOKAL:InvPos", "InvMon", Datum.substr(9,2) + string(Datum.month()))
+   PosDatum.value=today()
+   if   WG.Value = 5 and
+  UWGP2.value = 11 then
+  DisableDefault
+  VK.value=0
+endIf
+Menge.moveTo()
+endIf
+endIf
+else
+Dodefault
+endIf
+endmethod
+depart
+method arrive(var eventInfo MoveEvent)
+if Inventurerfassung.editing=true then
+action (DataLockRecord)
+endIf
+endmethod
+arrive
+Menge
+method depart(var eventInfo MoveEvent)
+Art String
+endVar
+if Inventurerfassung.editing=true then
+Art = ArtikelNr.Value
+   if Menge.Value = 0 then
+disableDefault
+   msgStop("FEHLER", "Keine Menge !")
+   Menge.moveTo()
+   else
+if WG.Value =5 and
+UWGP2.value=11
+ then
+   VK.moveTo()
+   else
+   EKNeu.value=EkPreis.value
+   AbwKz.moveTo()
+endif
+endif
+else
+dodefault
+endIF
+endmethod
+depart
+method depart(var eventInfo MoveEvent)
+if Inventurerfassung.editing=true then
+if VK.value = 0 then
+   disableDefault
+   msgStop("FEHLER", "Keine Preis !")
+   VK.moveto()
+else
+   AbwKZ.moveto()
+endIf    
+endIf
+endmethod
+depart
+AbwKz
+method depart(var eventInfo MoveEvent)
+if Inventurerfassung.editing=true then
+   self.value=format("cu",Self)
+   if AbwKz = "J" then
+   AbwProz.tabStop=true
+   AbwProz.moveto()
+   else
+   AbwProz.value=blank()
+  If VK.value <> 0 and AbwKZ.value <> "J" then
+    AbwKZ.value ="N"
+    EKNeu.value=EkPreis.value
+    EKGes.value = EKNeu.value * Menge.value
+    EKGes.value=format("W.W, EDW, ENW", EKGes.round(2))
+    if WG.Value =5 and UWGP2.value=11 then
+       ListEK.value = (VK.value*100/116) - (VK.value*100/116 * ListVar.value /100)
+       EKNeu.value = (VK.value*100/116) - (VK.value*100/116 * ListVar.value /100)
+       EKGes.value = EKNeu.value * Menge.value
+       EKNeu.value=format("W.W, EDW, ENW", EKNeu.round(2))
+       EKGes.value=format("W.W, EDW, ENW", EKGes.round(2))
+     endIf 
+   endIf 
+endIf
+else
+dodefault
+endIf
+endmethod
+depart
+AbwProz
+method depart(var eventInfo MoveEvent)
+if Inventurerfassung.editing=true then
+if AbwKZ="J" and
+   AbwProz = 0 then
+   msgStop("FEHLER", "Prozensatz fehlt")
+   AbwProz.tabStop=false
+   AbwKZ.moveTo()
+else
+ If VK.value <> 0 and AbwKZ.value = "J" then
+  if WG.value =5 and
+UWGP2.value=11 then    
+      ListEK.value = (VK.value*100/116) - (VK.value*100/116 * ListVar.value /100)
+      EKNeu.value = ((VK.value*100/116) - (VK.value*100/116 * ListVar.value /100))-(((VK.value*100/116) - (VK.value*100/116 * ListVar.value /100))* AbwProz.value/100)
+      EKGes.value = EKNeu.value*Menge.value
+      EKNeu.value=format("W.W, EDW, ENW", EKNeu.round(2))
+      EKGes.value=format("W.W, EDW, ENW", EKGes.round(2))
+  else
+    EKNeu.value = EkPreis.value-(EkPreis.value* AbwProz.value/100)   
+    EKGes.value = EKNeu.value * Menge.value
+    EKGes.value=format("W.W, EDW, ENW", EKGes.round(2))
+     endIf
+  endIf
+endIf
+AbwProz.tabStop=false
+else
+DoDefault
+endIf
+endmethod
+depart
+ArtikelBezeichnung
+Gebinde
+ListEK
+EKNeu
+EKGes
+PosDatum
+Block
+Seite
+method depart(var eventInfo MoveEvent)
+Pos1 Number
+endVar
+if Inventurerfassung.editing=true then
+   if msgQuestion("Erfassung","      Eingabe o.k.")="No"then
+      disableDefault
+      Block.moveTo()
+   else
+   action(DataPostRecord)
+   Pos.moveTo()
+   endIf
+else
+dodefault
+endIf
+endmethod
+depart
+Filiale
+Datum
+MarktName
+Datum :
+Block :
+Seite :
+Filiale :
+method pushButton(var eventInfo Event)
+var tc TCursor endVar
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+action(DataBeginEdit)
+action(DataInsertRecord)
+tc.open(":LOKAL:invstatu.db")
+Filiale.value = tc."Filiale"
+Datum.value=today()
+Block.moveto()
+endMethod
+pushButton
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+action(DataEndEdit)
+Close()
+endMethod 
+pushButton
+ENDE
+EkPreis
+VPreis0
+ListVar
+F1 = Artikelstamm
+UWGP2
+Block.recno+" von "+Block.nrecords
+calcField
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+N(Windows Kurz),DWSMSDSYSOS)
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+VK_ADD
+VK_F1
+:PRG:Artstamm.fdl
+:PRG:bbwy.ldl
+ von 
+:LOKAL:invstatu.db
+Filiale
+Erfassung
+      Eingabe o.k.
+FEHLER
+Prozensatz fehlt
+W.W, EDW, ENW
+Keine Preis !
+Keine Menge !
+:SERVER:DEKOART.DB
+ArtikelNr
+FehlerArtikel-Nr. 
+ nicht vorhanden !
+:LOKAL:InvPos
+Block
+Seite
+InvMon

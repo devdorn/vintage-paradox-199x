@@ -1,0 +1,952 @@
+This program must be run under Microsoft Windows.
+IBADSK
+LIBENTRY
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+BBWY
+QUERY 
+:SERVERINFO:RUEKOPF.DB|WENummer|
+                      |check   |
+                                                                                                                                                                                           
+    ENDQUERY
+MSGEND
+ZAHL
+SELF
+QUERY 
+:SERVERINFO:RUEKOPF.DB|RechNr|WENummer|
+                      |_BSP01|_WE     |
+                                                                                                                                                                                                  
+:SERVERINFO:RUEPOS.DB |RechNr       |Position|MarktNr|Lieferant|Rechdat|ArtNr|PosMen|IBAPreis|PosWert|ListWert |WENummer                |MM   |JJJJ |
+                      |Check _BSP01 |check   |check  |check    |check  |check|check |check   |check  | check   |rechne _WE als WENummer |check|check|
+ENDQUERY
+QUERY 
+:SERVERINFO:RUEKOPF.DB|Firma|Lieferant|MarktNr|Vorzeichen|BruttoDM|NettoDM|MWStP  |MWStDM |RechDat|RechNr|EingKto|ZahlZiel|RechnArt|Valutadat|KostStelle|WENummer      |MM |JJJJ |Land      |BuchDat|MA|DskKz|
+                      |_FA  |_LIEF    |_FIL   |_VORZ     |_BRUT   |_NET   |_MWSTP |_MWSTDM|_RGDAT |_RGNR |_EKTO  |_ZZ     |_RGART  |_VALUTA  |_KOST     |_WE,nicht leer|_MM|_JJJJ|_Land|_BuchD|_MA|_DKZ|
+                 :LOKAL:ERFEINRE.DB|Firma|Lieferant|MarktNr|Vorzeichen|BruttoDM|NettoDM|MWStP  |MWStDM |RechDat|RechNr|EingKto|ZahlZiel|RechnArt|Valutadat|KostStelle|WENummer|MM |JJJJ |Land |BuchDat|MA|DskKz|
+                     EINFUEGEN|_FA  |_LIEF    |_FIL   |_VORZ     |_BRUT   |_NET   |_MWSTP |_MWSTDM|_RGDAT |_RGNR |_EKTO  |_ZZ     |_RGART  |_VALUTA  |_KOST     |_WE     |_MM|_JJJJ|_Land|_BuchD|_MA|_DKZ|
+  ENDQUERY
+QUERY 
+                                                                                                                                                                                                     
+:SERVERINFO:RUEPOS.DB |RechNr|MarktNr|Lieferant|Rechdat|ArtNr|PosMen |PosWert |IBAPreis|WENummer      |MM |JJJJ |
+                      |_RGN  |_FIL   |_LIEF    |_RGDAT |_ART |_POSMEN|_POSWERT|_IBA    |_WE,nicht leer|_MM|_JJJJ|
+            :LOKAL:ERFEINPO.DB |RechnNr|MarktNr|Lieferant|Rechdat|ArtNr|PosMen |PosWert |EKPreis|WENummer|MM |JJJJ |
+                    EINFUEGEN  |_RGN   |_FIL   |_LIEF    |_RGDAT |_ART |_POSMEN|_POSWERT|_IBA   |_WE     |_MM|_JJJJ|
+    ENDQUERY
+QUERY 
+                                                                                                                                                                                                     
+:SERVERINFO:RUEPOS.DB |WENummer  |
+             loeschen |nicht leer|
+    ENDQUERY
+QUERY 
+:SERVERINFO:RUEKOPF.DB|WENummer  |
+             loeschen |nicht leer|
+    ENDQUERY
+BBWY
+SELF
+ZAHL
+BBWY
+ZAHL
+SELF
+BBWY
+QUERY
+ :SERVERINFO:Ruekopf|RechNr|
+            loeschen|   |  
+ENDQUERY
+QUERY
+:SERVERINFO:RuePos|RechNr|
+          loeschen|   |  
+ENDQUERY
+SELF
+ZAHL
+BBWY
+SELF
+ZAHL
+QUERY 
+                                                                                                                                                                                                     
+                    :LOKAL:KOPF.DB|Firma|Lieferant         |MarktNr                                |Vorzeichen|BruttoDM|NettoDM|MWStP                             |MWStDM |RechDat|RechNr|EingKto                  |ZahlZiel                     |RechnArt|Valutadat|KostStelle                     |MM   |JJJJ |BuchDat|MA|
+                             |check|check _BSP01      |_BSP02, rechne _BSP03 als MarktNr      |check     |check   |check  |_mwstp,rechne _mwstp/100 als MWStP|check  |check  |check |Rechne_WarKto als EingKto|Rechne _zahlziel als ZahlZiel|check   |check    |Rechne _kststel als KostStelle |check|check|check|check|
+     :SERVER:IBAKund.DB  |KundenNr|Filiale|
+                         |_BSP02  |_BSP03 |                            
+     :SERVER:DEKOFIL.DB  |Filiale|KoStelle|WarKto |
+                         |_BSP03 |_kststel|_WarKto|  
+                                                                                                                                                                                                        
+     :SERVER:DEKOLIF.DB  |LiefNr|Zahlart  |Land |
+                             |_BSP01|_zahlziel|check|
+    ENDQUERY
+QUERY 
+                                                                                                                                                                                                     
+                   :LOKAL:KOPF.DB|BuchDat
+|MA|
+|Aendernzu today|aendernzu |
+    ENDQUERY
+QUERY 
+                                                                                                                                                                                                     
+                     :LOKAL:POS.DB |RechNr       |Position|MarktNr                      |Lieferant|Rechdat|ArtNr|PosMen      |IBAPreis                               |MM   |JJJJ |
+                             |check _BSP01 |check   |rechne _MarktNr als MarktNr  |check    |check  |check|check _Menge|check _EK, rechne_Menge*_EK als PosWert|check|check|
+                                                                                                                                                                                                     
+                    :LOKAL:KOPF.DB|MarktNr |RechNr|
+                             |_MarktNr|_BSP01|
+    ENDQUERY
+QUERY 
+                                                                                                                                                                                                     
+                    :LOKAL:POS.DB |RechNr|Position|MarktNr|Lieferant|Rechdat|ArtNr       |PosMen      |IBAPreis|PosWert                                |MM   |JJJJ |
+                             |check |check   |check  |check    |check  |check _BSP01|check _Menge|check   |check rechne _Menge*_EK als ListWert   |check|check|
+                                                                                                                                                                                                     
+      :SERVER:DEKOART.DB |EAN1|EkPreis|
+                             |_BSP01    |_EK    |
+    ENDQUERY
+QUERY 
+                                                                                                                                                                                                     
+                    :LOKAL:POS.DB |ArtNr       |
+                                              | _BSP01,aendernzu _Art|
+                                                                                                                                                                                                     
+      :SERVER:DEKOART.DB |EAN1|ArtikelNr|
+                             |_BSP01    |_Art   |
+    ENDQUERY
+MSGEND
+QUERY 
+                    :LOKAL:POS.db |RechNr|Position|ArtNr        |
+                             |check |check   |check_BSP01! |
+       :SERVER:dekoart.db|EAN1       |
+                         |_BSP01, ANZAHL=0|
+    ENDQUERY
+QUERY 
+                :LOKAL:RUEFEHL.DB |ArtNr
+ |RechNr |
+                             | _BSP01|  _BSP02|
+                 :LOKAL:POS.db 
+|ArtNr        |RechNr|
+                       LOESCHEN |_BSP01 |_BSP02|
+    ENDQUERY
+QUERY 
+                                                                                                                                                                                                     
+                     :LOKAL:kopf.DB|RechDat           |
+                             |aendernzu ..|
+    ENDQUERY
+QUERY 
+                                                                                                                                                                                                     
+                  :LOKAL:pos.DB|RechDat           |
+                           |aendernzu ..|
+    ENDQUERY
+QUERY 
+                                                                                                                                                                                                     
+                    :LOKAL:POS.DB |RechNr|Position|MarktNr|Lieferant|Rechdat|ArtNr |PosMen|IBAPreis|PosWert |ListWert|MM   |JJJJ |
+                             |_rg   |_pos    |_lg    |_lief    |_rgDat |_art  |_PMen |_IBA    |_PWert  |_list   |_mm  |_JJJJ|
+                                                                                                                                                                                                     
+:SERVERINFO:RUEPOS.DB |RechNr|Position|MarktNr|Lieferant|Rechdat|ArtNr |PosMen|IBAPreis|PosWert |ListWert|MM   |JJJJ |
+                    EINFUEGEN|_rg   |_pos    |_lg    |_lief    |_rgDat |_art  |_PMen |_IBA    |_PWert  |_list   |_mm  |_JJJJ|
+    ENDQUERY
+QUERY 
+                     :LOKAL:KOPF.DB|RechNr|Firma|Lieferant|MarktNr|Vorzeichen|BruttoDM|NettoDM|MWStP |MWStDM |RechDat|EingKto |ZahlZiel|RechnArt|Valutadat|KostStelle|MM   |JJJJ  |Land|BuchDat|MA|
+                             |_rg   |_Fa  |_Lief    |_fil   |_vz       |_brut   |_net   |_mwstp|_mwst  |_rgDat |_eingKto|_zZ     |_art    |_val     | _kst     |_mm  |_JJJJ |_land|_BuchD|_MA|
+:SERVERINFO:RUEKOPF.DB|RechNr|Firma|Lieferant|MarktNr|Vorzeichen|BruttoDM|NettoDM|MWStP |MWStDM |RechDat|EingKto |ZahlZiel|RechnArt|Valutadat|KostStelle|MM   |JJJJ  |Land|BuchDat|MA|
+                   EINFUEGEN |_rg   |_Fa  |_Lief    |_fil   |_vz       |_brut   |_net   |_mwstp|_mwst  |_rgDat |_eingKto|_zZ     |_art    |_val     | _kst     |_mm  |_JJJJ |_land|_BuchD|_MA|
+    ENDQUERY
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+BBWY
+mBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+Group
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+berGab
+DskEin
+VerArb
+ltArt
+FehlArt
+AenderDate
+AddIn
+IBADISKETTEN
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter()
+then
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+        else
+     
+     ; Anweisungen f
+r jedes Objekt im Formular.
+; Anweisungen nur f
+r das Formular.
+endIf
+endIf
+endMethod
+keyPhysical
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+Library
+Form
+Form
+endVar
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+C:\PDOXWIN\DEFAULT.FT
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+close()
+endMethod 
+pushButton
+ENDE
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Auswahl :
+anwahl
+method depart(var eventInfo MoveEvent)
+nummer String
+knopf,knopfGruppe
+UIOBJECT
+form Form
+ALLE,gruppe,formular string
+FileSystem
+endVar
+if Anwahl.value=Blank()
+then
+else
+nummer ="PB"+anwahl.value
+Gruppe="PB"+anwahl.value+"GRP"
+Alle
+="ALLESCHALTER"
+if knopf.attach(nummer)
+then
+knopfGruppe.attach(ALLE)
+if KnopfGruppe.visible=true
+  then
+knopfGruppe.attach(Gruppe)
+if KnopfGruppe.visible=true
+then
+knopf.pushButton()
+else
+lib.msg("Programm gesperrt : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+else
+lib.msg("Alle Programme gesperrt ! ")
+sleep(500)
+lib.msgEnd()
+endIf
+else
+formular=":PRG:"+self.value+".FDL"
+if fs.findfirst(formular)then
+form.open(formular)
+else
+lib.msg("Programm nicht existent : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+endIf
+endIf
+disableDefault
+anwahl.moveto()
+anwahl=blank()
+endmethod
+depart
+ALLESCHALTER
+PB1GRP
+method pushButton(var eventInfo Event)
+fs FileSystem
+tc TCursor
+endVar
+zahl.Font.color=red
+self.name="IBA_Diskette"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB1"
+ if tc.open(":SERVERINFO:RUEKOPF.DB") then
+  if not tc.isEmpty() then
+  if MsgQuestion("I N F O ", "Es existieren noch offene Rechnungen !"+"\n"+
+                              "I.B.A.-Diskette einspielen ???")="Yes" then      
+      tc.close()
+     fs.delete(":LOKAL:Kopf.txt")
+     fs.delete(":LOKAL:Pos.txt")
+     DskEin()
+   endIf
+  else
+  tc.close()
+  if MsgQuestion("I.B.A.- DISKETTE","I.B.A.-Diskette einspielen") = "Yes" then
+     fs.delete(":LOKAL:Kopf.txt")
+     fs.delete(":LOKAL:Pos.txt")
+     DskEin()
+  else  
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endMethod
+pushButton
+method DskEin()
+var 
+Quelle1,Quelle2,Ziel1,Ziel2 String
+fs Filesystem
+endVar
+MsgInfo("I.B.A.-Diskette","Bitte I.B.A.-Diskette in Laufwerk A: einlegen")
+Quelle1 ="a:\\Kopf.dat"
+Ziel1    =":LOKAL:Kopf.txt"
+Quelle2 ="a:\\Pos.dat"
+Ziel2    =":LOKAL:Pos.txt"
+if fs.findFirst(Quelle1) and
+fs.findFirst(Quelle2) then
+fs.copy(Quelle1, Ziel1) 
+fs.copy(Quelle2, Ziel2) 
+VerArb()
+else
+MsgStop("Datei(n) nicht gefunden", Quelle1+" oder "+Quelle2)
+endIf
+endMethod
+DskEin
+method VerArb()
+q Query
+tbl Table
+fs FileSystem
+User,User1
+string
+ENDVAR
+lib.MSG("Aufbereitung l
+uft...")
+importASCIIFix(":LOKAL:Kopf.TXT",":LOKAL:kopf.DB",":PRG:RUEKOPL.DB",False)
+importASCIIFix(":LOKAL:Pos.TXT",":LOKAL:pos.DB",":PRG:RUEPOSL.DB",False)
+ltArt()
+User1=getNetUserName()
+User=User1.substr(1, 2) 
+q = query 
+                                                                                                                                                                                                     
+                    :LOKAL:KOPF.DB|Firma|Lieferant         |MarktNr                                |Vorzeichen|BruttoDM|NettoDM|MWStP                             |MWStDM |RechDat|RechNr|EingKto                  |ZahlZiel                     |RechnArt|Valutadat|KostStelle                     |MM   |JJJJ |BuchDat|MA|
+                             |check|check _BSP01      |_BSP02, rechne _BSP03 als MarktNr      |check     |check   |check  |_mwstp,rechne _mwstp/100 als MWStP|check  |check  |check |Rechne_WarKto als EingKto|Rechne _zahlziel als ZahlZiel|check   |check    |Rechne _kststel als KostStelle |check|check|check|check|
+     :SERVER:IBAKund.DB  |KundenNr|Filiale|
+                         |_BSP02  |_BSP03 |                            
+     :SERVER:DEKOFIL.DB  |Filiale|KoStelle|WarKto |
+                         |_BSP03 |_kststel|_WarKto|  
+                                                                                                                                                                                                        
+     :SERVER:DEKOLIF.DB  |LiefNr|Zahlart  |Land |
+                             |_BSP01|_zahlziel|check|
+    endQuery                 
+ if not executeQBE(q,":LOKAL:Kopf.DB") then
+   errorshow()
+else
+q = query 
+                                                                                                                                                                                                     
+                   :LOKAL:KOPF.DB|BuchDat
+|MA|
+|Aendernzu today|aendernzu ~User|
+    endQuery                 
+ if not executeQBE(q,":LOKAL:Kopf.DB") then
+   errorshow()
+else
+q = query 
+                                                                                                                                                                                                     
+                     :LOKAL:POS.DB |RechNr       |Position|MarktNr                      |Lieferant|Rechdat|ArtNr|PosMen      |IBAPreis                               |MM   |JJJJ |
+                             |check _BSP01 |check   |rechne _MarktNr als MarktNr  |check    |check  |check|check _Menge|check _EK, rechne_Menge*_EK als PosWert|check|check|
+                                                                                                                                                                                                     
+                    :LOKAL:KOPF.DB|MarktNr |RechNr|
+                             |_MarktNr|_BSP01|
+    endQuery                 
+ if not executeQBE(q,":LOKAL:Pos.DB") then
+   errorshow()
+else
+q = query 
+                                                                                                                                                                                                     
+                    :LOKAL:POS.DB |RechNr|Position|MarktNr|Lieferant|Rechdat|ArtNr       |PosMen      |IBAPreis|PosWert                                |MM   |JJJJ |
+                             |check |check   |check  |check    |check  |check _BSP01|check _Menge|check   |check rechne _Menge*_EK als ListWert   |check|check|
+                                                                                                                                                                                                     
+      :SERVER:DEKOART.DB |EAN1|EkPreis|
+                             |_BSP01    |_EK    |
+    endQuery                 
+ if not executeQBE(q,":LOKAL:Pos.DB") then
+   errorshow()
+else
+q = query 
+                                                                                                                                                                                                     
+                    :LOKAL:POS.DB |ArtNr       |
+                                              | _BSP01,aendernzu _Art|
+                                                                                                                                                                                                     
+      :SERVER:DEKOART.DB |EAN1|ArtikelNr|
+                             |_BSP01    |_Art   |
+    endQuery                 
+ if not executeQBE(q,":LOKAL:Pos.DB") then
+   errorshow()
+else
+AenderDate()
+AddIn()
+Lib.MsgEnd()
+MsgInfo("I.B.A.-Diskette","Vorbereitung I.B.A.-Daten erledigt"+"\n"+
+        " "+"\n"+  
+        "Bitte WENummern erg
+nzen !")
+endIf
+endIf
+endIf
+endIf
+endIf
+endMethod
+VerArb
+method G
+ltArt()
+FehlTbl String
+tbl Table
+q Query
+tc  TCursor
+ENDVAR
+q = query 
+                    :LOKAL:POS.db |RechNr|Position|ArtNr        |
+                             |check |check   |check_BSP01! |
+       :SERVER:dekoart.db|EAN1       |
+                         |_BSP01, ANZAHL=0|
+    endQuery
+ if not executeQBE(q,":LOKAL:RUEFEHL.db") then
+   errorshow()
+ else
+FehlTbl=":LOKAL:RUEFEHL.db"
+if tc.open(FehlTbl) then
+   if tc.isEmpty() then
+      tc.close()
+      tbl.attach(FehlTbl)
+      tbl.delete()
+   else
+tc.close()
+FehlArt()
+endIf
+endIf
+endIf
+endmethod
+ltArt
+method FehlArt()
+rep Report
+tbl Table
+FehlTbl String
+Query
+endvar
+msgStop("
+berpr
+fung Artikel-Nr.", "Falsche Artikel-Nr. gefunden !"+"\n"+
+        "Bitte Protokoll drucken !")
+if MsgQuestion("FEHLER-PROTOKOLL","Protokoll ausdrucken")="Yes" then
+rep.open(":PRG:RUEFEHL.rdl")
+rep.print()
+rep.close()
+endIf
+MsgInfo("Achtung","Die Falschen ArtikelNr. werden gel
+scht !"+"\n"+
+""+"\n"+
+"Sollte die Rechnung nur aus falschen ArtikelNr. bestehen, bitte die Rechnung man. 
+ber Storno l
+schen !!")
+q = query 
+                :LOKAL:RUEFEHL.DB |ArtNr
+ |RechNr |
+                             | _BSP01|  _BSP02|
+                 :LOKAL:POS.db 
+|ArtNr        |RechNr|
+                       LOESCHEN |_BSP01 |_BSP02|
+    endQuery                 
+ if not executeQBE(q,":LOKAL:Pos.DB") then
+   errorshow()
+else
+FehlTbl=":LOKAL:RuehFehl.db"
+   tbl.attach(FehlTbl)
+   tbl.delete()
+endIf
+endMethod
+FehlArt
+method AenderDate()
+T,M,J String
+Datum,T1,M1,J1 Number
+tbl Table
+q Query
+tc TCursor
+endVar
+tc.open(":LOKAL:kopf.DB")
+Datum= tc."RechDat"
+T1  =Datum.Day()
+M1  =Datum.Month()
+J1  = tc."JJJJ"
+T =format("w2.0",T1)
+M =format("w2.0",M1)
+J =format("w4.0",J1)
+tc.close()
+q = query 
+                                                                                                                                                                                                     
+                     :LOKAL:kopf.DB|RechDat           |
+                             |aendernzu ~T.~M.~J|
+    endQuery                 
+ if not executeQBE(q,":LOKAL:kopf.DB") then
+   errorshow()
+else
+tc.open(":LOKAL:pos.DB")
+Datum= tc."RechDat"
+T1  =Datum.Day()
+M1  =Datum.Month()
+J1  = tc."JJJJ"
+T =format("w2.0",T1)
+M =format("w2.0",M1)
+J =format("w4.0",J1)
+tc.close()
+q = query 
+                                                                                                                                                                                                     
+                  :LOKAL:pos.DB|RechDat           |
+                           |aendernzu ~T.~M.~J|
+    endQuery                 
+ if not executeQBE(q,":LOKAL:pos.DB") then
+   errorshow()
+else
+endIf
+endIf
+endmethod
+AenderDate
+method AddIn()
+q    Query
+tbl  Table
+endVar
+q = query 
+                                                                                                                                                                                                     
+                    :LOKAL:POS.DB |RechNr|Position|MarktNr|Lieferant|Rechdat|ArtNr |PosMen|IBAPreis|PosWert |ListWert|MM   |JJJJ |
+                             |_rg   |_pos    |_lg    |_lief    |_rgDat |_art  |_PMen |_IBA    |_PWert  |_list   |_mm  |_JJJJ|
+                                                                                                                                                                                                     
+:SERVERINFO:RUEPOS.DB |RechNr|Position|MarktNr|Lieferant|Rechdat|ArtNr |PosMen|IBAPreis|PosWert |ListWert|MM   |JJJJ |
+                    EINFUEGEN|_rg   |_pos    |_lg    |_lief    |_rgDat |_art  |_PMen |_IBA    |_PWert  |_list   |_mm  |_JJJJ|
+    endQuery                 
+ if not executeQBE(q,":SERVERINFO:RuePos.DB") then
+   errorshow()
+else
+q = query 
+                     :LOKAL:KOPF.DB|RechNr|Firma|Lieferant|MarktNr|Vorzeichen|BruttoDM|NettoDM|MWStP |MWStDM |RechDat|EingKto |ZahlZiel|RechnArt|Valutadat|KostStelle|MM   |JJJJ  |Land|BuchDat|MA|
+                             |_rg   |_Fa  |_Lief    |_fil   |_vz       |_brut   |_net   |_mwstp|_mwst  |_rgDat |_eingKto|_zZ     |_art    |_val     | _kst     |_mm  |_JJJJ |_land|_BuchD|_MA|
+:SERVERINFO:RUEKOPF.DB|RechNr|Firma|Lieferant|MarktNr|Vorzeichen|BruttoDM|NettoDM|MWStP |MWStDM |RechDat|EingKto |ZahlZiel|RechnArt|Valutadat|KostStelle|MM   |JJJJ  |Land|BuchDat|MA|
+                   EINFUEGEN |_rg   |_Fa  |_Lief    |_fil   |_vz       |_brut   |_net   |_mwstp|_mwst  |_rgDat |_eingKto|_zZ     |_art    |_val     | _kst     |_mm  |_JJJJ |_land|_BuchD|_MA|
+    endQuery                 
+ if not executeQBE(q,":SERVERINFO:RueKopf.DB") then
+   errorshow()
+else
+tbl.attach(":SERVERINFO:RuePos.db")
+  index tbl                 
+  primary
+    on "RechNr","Position"  
+    to "RechNrPos"            
+                            
+  endIndex
+tbl.attach(":SERVERINFO:RueKopf.db")
+  index tbl                 
+  primary
+    on "RechNr"  
+    to "RechNr"            
+                            
+  endIndex
+tbl.attach(":LOKAL:Pos.db")
+tbl.delete()
+tbl.attach(":LOKAL:Kopf.db")
+tbl.delete()
+endIf
+endIf
+endmethod
+AddIn
+Zahl
+I.B.A.-Diskette einspielen
+PB2GRP
+method pushButton(var eventInfo Event)
+query
+rg   AnyType
+tc   TCursor
+endvar
+zahl.Font.color=red
+self.name="RG_Storno"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB2"
+rg =0
+      rg.view("Bitte Rechnungs-Nr. eingeben")
+      
+if MsgQuestion("L
+schen","Rechnung l
+schen")="Yes" Then
+tc.open(":SERVERINFO:Ruekopf.DB")      
+if not tc.locate("RechNr",rg) then
+msgStop("Fehler","Rechnungs-Nr. nicht vorhanden")
+else
+if MsgQuestion("L
+schen","Rechnung "+rg+" wirklich l
+schen ???")="Yes" then
+       q = query
+ :SERVERINFO:Ruekopf|RechNr|
+            loeschen|~rg   |  
+endquery
+if not executeQBE(q,":SERVERINFO:RueKopf.db") then
+   errorshow()
+else
+       q = query
+:SERVERINFO:RuePos|RechNr|
+          loeschen|~rg   |  
+endquery
+if not executeQBE(q,":SERVERINFO:RuePos.db") then
+   errorshow()
+else
+MsgInfo("L
+schen","Rechnung "+rg+" ist gel
+scht !")
+endIf
+endIf
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+Storno komplette Rechnung
+PB3GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="WE_Zuordnung"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB3"
+form.open(":PRG:IBAkorr.fdl")
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+WE-Nummern zuordnen/Positionen korrigieren
+PB4GRP
+method pushButton(var eventInfo Event)
+   tc       TCursor
+rep 
+Report
+endvar
+zahl.Font.color=red
+self.name="Liste_offene_RG"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB4"
+if tc.open(":SERVERINFO:RUEKOPF.DB") then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("I.B.A.-Kontrolliste", "Keine offenen Rechnungen vorhanden !")
+   else
+tc.close()
+If MsgQuestion("I.B.A.-Kontrolliste","Liste ausdrucken")="Yes" then
+rep.open(":PRG:IBAOFFEN.RDL")
+rep.print()
+rep.close()
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+Liste offene Rechnungen
+PB5GRP
+bergabe in Rechnungsbearbeitung
+method pushButton(var eventInfo Event)
+var 
+q Query 
+tc TCursor
+endVar
+zahl.Font.color=red
+self.name="
+bergabe_in_Rechnungsbearbeitung"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB5"
+If MsgQuestion("
+bergabe","Daten an Rechnungsprogramm 
+bergeben") ="Yes" then
+q = query 
+:SERVERINFO:RUEKOPF.DB|WENummer|
+                      |check   |
+                                                                                                                                                                                           
+    endQuery                 
+ if not executeQBE(q,":PRIVAT:ANTWORT.DB") then
+   errorshow()
+else
+if tc.open(":PRIVAT:ANTWORT.DB") then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Fehler", "Keine Rechnungen freigegeben !")
+   else
+tc.close()
+lib.msg("einen Moment bitte...")
+berGab()
+lib.msgEnd()
+endIf
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endmethod
+pushButton
+method 
+berGab()
+q Query
+tbl Table
+tc TCursor
+EndVar                                                                                                                                                                                                     
+q = query 
+:SERVERINFO:RUEKOPF.DB|RechNr|WENummer|
+                      |_BSP01|_WE     |
+                                                                                                                                                                                                  
+:SERVERINFO:RUEPOS.DB |RechNr       |Position|MarktNr|Lieferant|Rechdat|ArtNr|PosMen|IBAPreis|PosWert|ListWert |WENummer                |MM   |JJJJ |
+                      |Check _BSP01 |check   |check  |check    |check  |check|check |check   |check  | check   |rechne _WE als WENummer |check|check|
+endQuery                 
+ if not executeQBE(q,":SERVERINFO:RuePos.DB") then
+   errorshow()
+else
+q = query 
+:SERVERINFO:RUEKOPF.DB|Firma|Lieferant|MarktNr|Vorzeichen|BruttoDM|NettoDM|MWStP  |MWStDM |RechDat|RechNr|EingKto|ZahlZiel|RechnArt|Valutadat|KostStelle|WENummer      |MM |JJJJ |Land      |BuchDat|MA|DskKz|
+                      |_FA  |_LIEF    |_FIL   |_VORZ     |_BRUT   |_NET   |_MWSTP |_MWSTDM|_RGDAT |_RGNR |_EKTO  |_ZZ     |_RGART  |_VALUTA  |_KOST     |_WE,nicht leer|_MM|_JJJJ|_Land|_BuchD|_MA|_DKZ|
+                 :LOKAL:ERFEINRE.DB|Firma|Lieferant|MarktNr|Vorzeichen|BruttoDM|NettoDM|MWStP  |MWStDM |RechDat|RechNr|EingKto|ZahlZiel|RechnArt|Valutadat|KostStelle|WENummer|MM |JJJJ |Land |BuchDat|MA|DskKz|
+                     EINFUEGEN|_FA  |_LIEF    |_FIL   |_VORZ     |_BRUT   |_NET   |_MWSTP |_MWSTDM|_RGDAT |_RGNR |_EKTO  |_ZZ     |_RGART  |_VALUTA  |_KOST     |_WE     |_MM|_JJJJ|_Land|_BuchD|_MA|_DKZ|
+  endQuery                 
+ if not executeQBE(q,":LOKAL:ERFEINRE.DB") then
+   errorshow()
+else
+q = query 
+                                                                                                                                                                                                     
+:SERVERINFO:RUEPOS.DB |RechNr|MarktNr|Lieferant|Rechdat|ArtNr|PosMen |PosWert |IBAPreis|WENummer      |MM |JJJJ |
+                      |_RGN  |_FIL   |_LIEF    |_RGDAT |_ART |_POSMEN|_POSWERT|_IBA    |_WE,nicht leer|_MM|_JJJJ|
+            :LOKAL:ERFEINPO.DB |RechnNr|MarktNr|Lieferant|Rechdat|ArtNr|PosMen |PosWert |EKPreis|WENummer|MM |JJJJ |
+                    EINFUEGEN  |_RGN   |_FIL   |_LIEF    |_RGDAT |_ART |_POSMEN|_POSWERT|_IBA   |_WE     |_MM|_JJJJ|
+    endQuery                 
+ if not executeQBE(q,":LOKAL:ERFEINPO.DB") then
+   errorshow()
+else
+q = query 
+                                                                                                                                                                                                     
+:SERVERINFO:RUEPOS.DB |WENummer  |
+             loeschen |nicht leer|
+    endQuery                 
+ if not executeQBE(q,":SERVERINFO:RUEPOS.DB") then
+   errorshow()
+else
+q = query 
+:SERVERINFO:RUEKOPF.DB|WENummer  |
+             loeschen |nicht leer|
+    endQuery                 
+ if not executeQBE(q,":SERVERINFO:RUEKOPF.DB") then
+   errorshow()
+else
+tbl.attach(":SERVERINFO:RuePos.db")
+  index tbl                 
+  primary
+    on "RechNr","Position"  
+    to "RechNrPos"            
+                            
+  endIndex
+tbl.attach(":SERVERINFO:RueKopf.db")
+  index tbl                 
+  primary
+    on "RechNr"  
+    to "RechNr"            
+                            
+  endIndex
+MsgInfo("
+bergabe","Daten sind 
+bergeben!")
+endIf
+endIf
+endIf
+endIf
+endIf
+endmethod
+berGab
+Zahl
+Arial
+Arial
+7#F_
+Arial
+Arial
+7#F_
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+:PRG:bbwy.ldl 
+bergabe_in_Rechnungsbearbeitung
+bergabe$Daten an Rechnungsprogramm 
+bergeben
+:PRIVAT:ANTWORT.DB
+Fehler
+Keine Rechnungen freigegeben !
+einen Moment bitte...
+:SERVERINFO:RuePos.DB
+:LOKAL:ERFEINRE.DB
+:LOKAL:ERFEINPO.DB
+:SERVERINFO:RUEPOS.DB
+:SERVERINFO:RUEKOPF.DB
+:SERVERINFO:RuePos.db
+RechNr
+Position
+RechNrPos
+:SERVERINFO:RueKopf.db
+Daten sind 
+bergeben!
+Liste_offene_RG
+I.B.A.-Kontrolliste$Keine offenen Rechnungen vorhanden !
+Liste ausdrucken
+:PRG:IBAOFFEN.RDLWE_Zuordnung
+:PRG:IBAkorr.fdl
+RG_Storno
+Bitte Rechnungs-Nr. eingeben
+schen
+Rechnung l
+schen
+:SERVERINFO:Ruekopf.DB
+Rechnungs-Nr. nicht vorhanden
+Rechnung 
+ wirklich l
+schen ???
+ ist gel
+scht !IBA_Diskette
+I N F O &Es existieren noch offene Rechnungen !
+I.B.A.-Diskette einspielen ???
+:LOKAL:Kopf.txt
+:LOKAL:Pos.txt
+I.B.A.- DISKETTE
+I.B.A.-Diskette einspielen
+I.B.A.-Diskette-Bitte I.B.A.-Diskette in Laufwerk A: einlegen
+a:\Kopf.dat
+a:\Pos.dat
+Datei(n) nicht gefunden
+ oder 
+Aufbereitung l
+uft...
+:LOKAL:Kopf.TXT
+:LOKAL:kopf.DB
+:PRG:RUEKOPL.DB
+:LOKAL:Pos.TXT
+:LOKAL:pos.DB
+:PRG:RUEPOSL.DB
+:LOKAL:Kopf.DB
+:LOKAL:Pos.DB"Vorbereitung I.B.A.-Daten erledigt
+Bitte WENummern erg
+nzen !
+:LOKAL:RUEFEHL.db
+berpr
+fung Artikel-Nr.
+Falsche Artikel-Nr. gefunden !
+Bitte Protokoll drucken !
+FEHLER-PROTOKOLL
+Protokoll ausdrucken
+:PRG:RUEFEHL.rdl
+Achtung)Die Falschen ArtikelNr. werden gel
+scht !
+hSollte die Rechnung nur aus falschen ArtikelNr. bestehen, bitte die Rechnung man. 
+ber Storno l
+schen !!
+:LOKAL:RuehFehl.db
+RechDat
+JJJJ
+w2.0
+w4.0
+:SERVERINFO:RueKopf.DB
+:LOKAL:Pos.db
+:LOKAL:Kopf.db
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : 

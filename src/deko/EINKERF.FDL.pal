@@ -1,0 +1,408 @@
+This program must be run under Microsoft Windows.
+EINKERF
+LIBENTRY
+RECHNUNGSBUCHUNG
+ACTIVE
+ENDE
+BBWY
+LEISTE
+BBWY
+STEUER
+LIEFERANT
+VAMSG
+BBWY
+?>-$
+VAMSG
+QUERY
+:LOKAL:ERFEINPO.DB | MarktNr      | Lieferant | RechnNr |
+Loeschen         | leer            |              |             |
+Loeschen         |                  | leer        |             |
+Loeschen         |                  |              | leer    |
+ENDQUERY
+QUERY
+:LOKAL:ERFEINRE.DB | MarktNr      | Lieferant | RechNr |
+Loeschen         | leer            |              |             |
+Loeschen         |                  | leer        |             |
+Loeschen         |                  |              | leer    |
+ENDQUERY
+DSKKZ
+VORZEICHEN
+RECHNR
+RECHNART
+LIEFERANT
+RECHNUNGSBUCHUNG
+VAMSG
+MWSTP1
+LIEFERANT
+RECHNUNGSBUCHUNG
+LAND
+ZAHLART
+MARKTNR
+VORZEICHEN
+RECHNUNGSBUCHUNG
+DSKKZ
+RECHNR
+RECHNUNGSBUCHUNG
+RECHDAT
+DSKKZ
+MONAT
+JAHR
+RECHDAT
+RECHNUNGSBUCHUNG
+VALUTADAT
+NETTODM
+MARKTNR
+VORZEICHEN
+SELF
+RECHNUNGSBUCHUNG
+VORZEICHEN
+NETTODM
+RECHNUNGSBUCHUNG
+VORZEICHEN
+CANCEL2
+CANCEL1
+VAMSG
+LIEFERANT
+POSITION
+WENUMMER
+MARKTNR
+RECHNUNGSBUCHUNG
+MARKTNR
+NETTODM
+BRUTTODM
+MWSTP
+VORZEICHEN
+MWSTDM
+RECHNUNGSBUCHUNG
+MWSTP1
+MWSTDM
+NETTODM
+VORZEICHEN
+BRUTTODM
+RECHNUNGSBUCHUNG
+WENUMMER
+MARKTNR
+LIEFERANT
+VORZEICHEN
+RECHNUNGSBUCHUNG
+MWSTDM
+MWSTP
+SUMME
+NETTODM
+VORZEICHEN
+POSMEN
+POSWERT
+EINKPRS
+RECHNUNGSBUCHUNG
+BRUTTODM
+POSMEN
+RECHNUNGSBUCHUNG
+VORZEICHEN
+WENUMMER
+RECHDAT
+ARTNR
+LIEFERANT
+MARKTNR
+RECHNUNGSBUCHUNG
+EINKPRS
+POSITION
+POSMEN
+RECHNUNGSBUCHUNG
+QBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Group
+Field
+TableFrame
+Header
+Text
+Record
+Line
+Button
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+loeschpos
+Warnmelo
+GENPROCXX2
+GENPROCXX3
+RECHNUNGSBUCHUNG
+keyPhysical
+Uses
+close
+open
+C:\PDOXWIN\DEFAULT.FT
+:LOKAL:ERFEINRE.DB
+Firma
+Lieferant
+Marktnr
+Vorzeichen
+BruttoDM
+NettoDM
+MWStP
+MWStDM
+RechDat
+RechNr
+Valutadat
+RechnArt
+WENummer
+DskKz
+PARADOX
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+MarktName
+KoStelle
+WarKto
+PARADOX
+intl
+:SERVER:DEKOLIF.DB
+LiefNr
+Name1
+Name2
+Land
+Zahlart
+PARADOX
+intl
+:SERVER:DEKOKON.DB
+ZalNr
+Kondit
+PARADOX
+intl
+:SERVER:DEKOVORZ.DB
+Vorzeichen
+Bezeichnung
+PARADOX
+intl
+:LOKAL:ERFEINPO.DB
+RechnNr
+Position
+ArtNr
+PosMen
+Poswert
+EKPreis
+PARADOX
+intl
+:SERVER:DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+PARADOX
+intl
+:SERVER:DEKOSTRG.DB
+Monat
+Jahr
+MwStP
+PARADOX
+intl
+Formular
+Datum_Zeit
+Nutzer
+Datei
+PosErfa
+ArtNr
+ArtikelBezeichnung
+PosMen
+Poswert
+EKPreis
+Position
+ArtNr
+depart
+arrive
+ArtikelBezeichnung
+PosMen
+depart
+Poswert
+EinkPrs
+depart
+F1 = Artikelstamm
+cancel2
+cancel1
+calcField
+VaMsg
+ALLEFELDER
+2 = Beskor-GS
+3 = Beskor-RG
+   * 0 = Rechnung
+      1 = Gutschrift
+Marktnr
+depart
+BruttoDM
+depart
+MWStP
+MWStDM
+depart
+Zahlart
+WENummer
+depart
+Warnmelo
+MarktName
+Kondit
+Netto
+MwSt
+MwSt%
+Brutto
+Fil.
+Zart
+WeNr
+WarKto
+KoStelle
+NettoDM
+depart
+DskKz
+depart
+DskKz.
+RechDat
+depart
+RechNr
+depart
+Valutadat
+depart
+RechNr
+RechDat
+Valuta
+Lieferant
+depart
+Vorzeichen
+depart
+Lief.
+Firma
+RechnArt
+Summe
+calcField
+Summe :
+Ende
+pushButton
+loeschpos
+ ENDE 
+pushButton
+  Neu  
+Name1
+Name2
+Jahr
+Monat
+MwStP1
+Land
+F3 = Lieferantenstamm
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+N(Windows Kurz),DWSMSDSYSOS
+VK_ADD
+VK_F1
+:PRG:Artstamm.fdl
+VK_F3
+:PRG:Dekolief.fdl
+:PRG:bbwy.ldl
+:PRIVAT:ANTWORT.DB
+Fehler
+ VZ mu
+ 0,1,2 oder 3 enthalten!
+:SERVER:DEKOFIL.DB
+KassNr<Nur bei Beskor darf Filiale als Lieferant eingegeben werden!7Bei Beskor mu
+ Filiale als Lieferant eingegeben werden!
+LiefNr. vergessen!
+:SERVER:dekolif.db
+LiefNr
+Lieferant-Nr. nicht Vorhanden!
+:LOKAL:Erfeinre
+MWSTP
+Land
+LAND
+ZahlZiel
+RechNr vergessen !
+RechDatum vergessen !
+Achtung
+Monat 
+ ist schon zu !
+%Bitte Disketten-kz. auf N setzten !!!
+ ist nicht m
+glich !
+Jahr 
+ falsch !
+Datum 
+ is nicht m
+glich !
+JJJJ
+cu- DskKz darf nur leer oder [N] beinhalten !!! 
+ Bitte DM Netto eingeben!
+ WE-Nr. vergessen !!
+WENummer mu
+ 6stellig sein !
+ Falscher Markt ???
+BuchDat
+:SERVER:invWE.db
+Erfassung
+      Eingabe o.k.
+Filiale
+WENUMMER
+ACHTUNG"Wareneingang ist nach Inventur !!!# Bitte andere Rechnung erfassen !!!
+Bitte MWSt DM eingeben !
+Bitte Brutto DM eingeben ! Abweichender Rechnungsbetrag !  
+MarktNr. vergessen !
+:SERVER:dekofil.db
+Filiale 
+ nicht existent!
+:SERVER:DEKOFIL.db" Filiale mu
+ auch Lieferant sein !
+KostStelle
+KOSTELLE
+EingKto
+WARKTO
+KASSNR) Filiale kann hier nicht Lieferant sein !
+ von 
+Preis vergessen !
+ Menge vergessen !
+:SERVER:dekoart.db
+ArtikelNrArtikel-Nr. 
+ nicht vorhanden!
+EKPREIS
+:LOKAL:Erfeinpo
+MarktNr
+Lieferant
+RechDat
+WENummer

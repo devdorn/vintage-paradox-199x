@@ -1,0 +1,467 @@
+This program must be run under Microsoft Windows.
+ALTNEU
+LIBENTRY
+-Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+init
+Uses
+Type
+Const
+Proc
+Feuer
+ALTNEU
+FS FileSystem
+Tabelle,Feld String
+SmallInt
+TC TCursor
+endVar
+Umsetzen Gro
+-/Kleinbuchstaben
+C:\PDOXWIN\DEFAULT.FT
+Ende
+method pushButton(var eventInfo Event)
+close()
+endMethod 
+pushButton
+method menuAction(var eventInfo MenuEvent)
+endMethod
+menuAction
+ENDE
+Pfeil
+Anzahl S
+tze     :
+GesSatz
+bisher
+tze bearbeitet :
+ Alt 
+ Neu 
+method pushButton(var eventInfo Event)
+printers Array[] String
+popUp PopUpMenu
+choice String
+rep Report
+endVar
+self.value =False 
+dodefault
+enumPrinters(Printers)
+popUp.addArray(Printers)
+choice =PopUp.show()
+if choice <> "" then
+printerSetCurrent(Choice)
+rep.print("Umsatz.rdl")
+endIf
+endmethod
+pushButton
+Drucker
+ Alt-Neu 
+Table
+method action(var eventInfo ActionEvent)
+var 
+Datei, Quelle, Ziel String
+gesucht FileBrowserInfo
+fs FileSystem
+fieldNames Array[] String
+endVar
+if  eventInfo.id()= FieldEnter
+ then
+If Table.value = BLANK() then
+if msgquestion("ANZEIGE","Inhaltsverzeichnis anzeigen")="No" then
+DisableDefault
+table.moveto()
+else
+gesucht.FileFilters = "*.db"
+gesucht.AllowableTypes = fbfiles
+if not fileBrowser(Datei, gesucht)then
+Tabelle="NoTbl"
+MsgStop("Fehler","Fehlende Auswahl")
+DisableDefault
+else
+if not fs.findfirst(Datei)then
+Tabelle="NoTbl"
+MsgStop("Fehler","Falsche Auswahl !")
+DisableDefault
+else
+Table.value=Datei
+Tabelle=Self.value
+Field.moveto()
+endIf
+endIf
+endIf
+else
+Datei=Table.value
+if not fs.findfirst(Datei)then
+Tabelle="NoTbl"
+DisableDefault
+Table.value=Blank()
+MsgStop("Fehler","Falsche Auswahl !")
+else
+Tabelle=Self.value
+DoDefault
+Field.moveto()
+endIf
+endIf
+endIf
+endmethod
+action
+*@[.DB]
+Tabelle
+Field
+method Feuer()
+EANX, tblName,Aender1,aender  String
+hler Number
+endVar
+if tabelle="NoTabelle" or
+feld
+="NoFeld"Then
+MsgStop("Fehler","Angaben Stimmen nicht") 
+else
+if msgQuestion("WEITER","  Wirklich abfeuern")= "Yes" then
+tc.open(Tabelle)
+hler = tc.nRecords()
+GesSatz.Value = Z
+hler 
+tc.edit()
+Pfeil.Color = Red
+for i from 1 to Z
+hler
+bisher.Value = i
+Alt.value =tc.(Feld)
+aender1=format("cl", alt.value)
+;   aender=format("cc", aender1)
+aender1 = alt.lTrim()    
+tc.(Feld)=aender1
+Neu.value =tc.(Feld)
+tc.nextRecord()
+endFor
+Pfeil.Color = Black
+Pfeil.LineEnds = ArrowOneEnd
+tc.endEdit()
+   tabelle="NoTabelle" 
+feld
+="NoFeld"
+msgInfo("FERTISCH", "Ich w
+dann fertisch !")
+endIf
+endIf
+endMethod
+Test
+EANX = EAN1.Value
+EANA.Value = EANX.substr(1, 2)
+EANB.Value = EANX.substr(3, 5)
+LiefArtNr.Value = EANX.substr(8, 5)
+---------------------------------
+fs = "\"cc\",\"hUND.\""
+formatField = format("cc","hUND.")                   
+ Anzeige: Hund.
+fs.view()
+Feuer
+method action(var eventInfo ActionEvent)
+tc1 TCursor
+fieldNames Array[] String
+endVar
+ if  eventInfo.id()= FieldEnter
+then
+if Table.value="" then
+field.value=blank()
+DisableDefault
+table.moveto()
+else
+feld =Self.value
+tc.open(Tabelle)
+tc.enumFieldNames(fieldNames)
+if FieldNames.contains(feld) =false then
+                             
+feld="NoFeld"
+Msgstop("Fehler","Feld nicht vorhanden in Tabelle " +Tabelle+ "")
+field.value=Blank()
+DisableDefault
+table.moveto()
+else
+if msgQuestion("Eingabe","Eingabe o.k.")="Yes" then
+feuer()
+else
+feld="NoFeld"
+Tabelle="NoTabelle"
+table.moveto()
+endIf
+endIf
+endIf
+endIf
+endmethod
+action
+FeldName
+method pushButton(var eventInfo Event)
+fs FileSystem
+tc TCursor
+fieldNames Array[] String
+endVar
+if Table.value="" or
+table.focus=true then
+table.moveto()
+else
+if fs.findfirst(tabelle)then
+tc.open(tabelle)
+tc.enumFieldNames(fieldNames)
+fieldNames.view("Feldnamen der Tabelle "+tabelle+"")
+endIf
+endIf
+endmethod
+pushButton
+method pushButton(var eventInfo Event)
+tabelle,EANX, tblName,Aender1,aender,feld  String
+hler Number
+endVar
+if msgQuestion("WEITER","  Wirklich abfeuern")= "Yes" then
+;tabelle="F:\\DEKODAT\\LISTUNG\\DUPLIC\\dcart.DB"
+tabelle="c:\\x\\kun08.db"
+;Feld="ArtikelBezeichnung"
+Feld="KUN-ORT"
+tc.open(Tabelle)
+hler = tc.nRecords()
+GesSatz.Value = Z
+hler
+tc.edit()
+Pfeil.Color = Red
+for i from 1 to Z
+hler
+bisher.Value = i
+   ;CU
+Konvertierung in Gro
+buchstaben.
+Konvertierung in Kleinbuchstaben.
+Erste Zeichen werden in Kapit
+lchen konvertiert.
+Alt.value =tc.(Feld)
+aender1=format("CL", alt.value)
+ ;  aender1=format("CU", alt.value)
+aender1 = alt.lTrim()
+   aender1=format("CC", alt.value)
+tc.(Feld)=aender1
+Neu.value =tc.(Feld)
+tc.nextRecord()
+endFor
+Pfeil.Color = Black
+Pfeil.LineEnds = ArrowOneEnd
+tc.endEdit()
+   tabelle="NoTabelle"
+feld
+="NoFeld"
+msgInfo("FERTISCH", "Ich w
+dann fertisch !")
+Test
+EANX = EAN1.Value
+EANA.Value = EANX.substr(1, 2)
+EANB.Value = EANX.substr(3, 5)
+LiefArtNr.Value = EANX.substr(8, 5)
+---------------------------------
+endIf
+endmethod
+pushButton
+LABEL
+method pushButton(var eventInfo Event)
+var MM,formatField string endvar
+mm=blank()
+MM.view("Bitte Wort eingeben")
+;   mm=format("Cl","hUND mm)
+;   msginfo("Test",mm)
+   mm = "hUnD"
+   mm=format("cc",mm)
+; Anzeige: Hund.
+msginfo("Test",mm)
+endMethod
+pushButton
+Test
+Arial
+Arial
+Times New Roman
+Arial
+N(Allgemein),W.2,ED,T
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+ALTNEU
+#SEITE2
+#SCHALTER23
+#TEXT24
+#SCHALTER21
+#TEXT22
+#SCHALTER17
+#TEXT11
+FIELD
+#TEXT6
+TABLE
+#TEXT5
+#SCHALTER18
+#TEXT19
+#RECHTECK13
+#TEXT16
+#TEXT14
+#TEXT9
+BISHER
+GESSATZ
+#TEXT12
+PFEIL
+ENDE
+#TEXT148
+#LINIE20
+#LINIE15
+TABELLE
+FELD
+PUSHBUTTON
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+PUSHBUTTON
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+PUSHBUTTON
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+FEUER
+METHOD_SELF
+METHOD_SELF
+ACTION
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+ACTION
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+PUSHBUTTON
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+PUSHBUTTON
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+MENUACTION
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+FORMATFIELD
+TABELLE
+EANX
+TBLNAME
+AENDER1
+AENDER
+FELD
+HLER
+FIELDNAMES
+EANX
+TBLNAME
+AENDER1
+AENDER
+HLER
+FIELDNAMES
+DATEI
+QUELLE
+ZIEL
+GESUCHT
+FIELDNAMES
+PRINTERS
+POPUP
+CHOICE
+T#6Y
+BISHER
+PFEIL
+GESSATZ
+TABLE
+BISHER
+PFEIL
+GESSATZ
+SELF
+FIELD
+TABLE
+SELF
+WINDOWSTYLE
+TITLE
+OPTIONS
+ALLOWABLETYPES
+SELECTEDTYPE
+FILEFILTERS
+CUSTOMFILTER
+ALIAS
+PATH
+DRIVE
+DEFAULTEXT
+PATHONLY
+NEWFILEONLY
+TABLE
+FIELD
+SELF
+hUnD
+Test
+WEITER
+  Wirklich abfeuern
+c:\x\kun08.db
+KUN-ORT
+NoTabelle
+NoFeld
+FERTISCH
+Ich w
+dann fertisch !
+Feldnamen der Tabelle 
+Fehler
+Angaben Stimmen nicht Feld nicht vorhanden in Tabelle 
+EingabeEingabe o.k.
+ANZEIGE
+Inhaltsverzeichnis anzeigen
+*.db
+NoTbl
+Fehlende Auswahl
+Falsche Auswahl !
+Umsatz.rdl

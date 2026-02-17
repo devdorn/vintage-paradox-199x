@@ -1,0 +1,115 @@
+This program must be run under Microsoft Windows.
+DIBACL
+LIBENTRY
+b*Borland Standard File
+Report
+Form
+UIManager
+UIContainer
+UIObject
+Band
+FormObj
+Text
+Field
+Line
+EditRegion
+Group
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+C:\PDOXWIN\DEFAULT.FP
+:WORK:DIBACL.DB
+Marktnr
+BruttoDM
+NettoDM
+MWStDM
+RechDat
+RechNr
+LiefNr
+Name1
+Name2
+Stra
+PlzStrasse
+Zahlart
+PARADOX
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+PARADOX
+intl
+#Report_Kopfbereich
+#Seite_Kopfbereich
+Seite *
+Seitennummer
+Heutiges_Datum
+Lieferantenanlage Deko in DIBAC
+#Datensatz_Abschnitt
+BruttoDM
+BruttoDM : 
+NettoDM
+NettoDM : 
+MWSTDM
+MWSTDM : 
+RechNr
+RechNr : 
+RechDat
+RechDat : 
+LiefNr
+LiefNr : 
+Angelegt:
+Datum :
+Zahlart
+ZA : 
+Name1
+Name1 : 
+Name2
+Name2 : 
+Stra
+Strasse : 
+PlzStrasse
+Plz : 
+Ort : 
+#Seite_Fu
+bereich
+#Report_Fu
+bereich
+Arial
+LoH,
+Arial
+Arial
+N(Integer),S-
+N(Windows Lang),DWLMLDLYLOL
+N(Windows Zahl),W.W,ENWDWLW
+N(Allgemein),W.2,ED,T
+N(Windows Kurz),DWSMSDSYSOS

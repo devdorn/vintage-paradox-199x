@@ -1,0 +1,25 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+ERFFILPO.DB | WENummerZu   | Position     | ZuFil        | RechDat      | 
+            | _Verbindung2 | _Verbindung3 | _Verbindung4 | _Verbindung5 | 
+
+ERFFILPO.DB | ArtNr        | PosMen       | Poswert      | MM           | 
+            | _Verbindung6 | _Verbindung7 | _Verbindung8 | _Verbindung9 | 
+
+ERFFILPO.DB | JJJJ          | EKPreis       | 
+            | _Verbindung10 | _Verbindung11 | 
+
+F:\PDOXDATA\SOPOFIL\SEKFPOSI.DB | RechnNr      | Position     | MarktNr      | 
+Einfuegen                       | _Verbindung2 | _Verbindung3 | _Verbindung4 | 
+
+F:\PDOXDATA\SOPOFIL\SEKFPOSI.DB | RechDat      | ArtNr        | PosMen       | 
+                                | _Verbindung5 | _Verbindung6 | _Verbindung7 | 
+
+F:\PDOXDATA\SOPOFIL\SEKFPOSI.DB | Poswert      | WENummer     | MM           | 
+                                | _Verbindung8 | _Verbindung2 | _Verbindung9 | 
+
+F:\PDOXDATA\SOPOFIL\SEKFPOSI.DB | JJJJ          | EKPreis       | 
+                                | _Verbindung10 | _Verbindung11 | 
+
+EndQuery

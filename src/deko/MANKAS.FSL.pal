@@ -1,0 +1,350 @@
+This program must be run under Microsoft Windows.
+MANKAS
+LIBENTRY
+ENDE
+BELEGNR
+VKDATUM
+MANKAS
+SELF
+KOPUMSATZ
+VKPREIS
+MENGE
+UMSATZ
+RABATT
+MANKAS
+SUMME
+VKPREIS
+MANKAS
+RABATT
+VKART2
+MANKAS
+MENGE
+MENGE
+MANKAS
+VKPREIS
+VKPREIS
+VKART2
+ARTIKELNR
+MANKAS
+BELEGNR
+LGNR
+VKDATUM
+KASSNR
+9Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+TableFrame
+Header
+Text
+Record
+Field
+Button
+Group
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+VarF
+ManKas
+method keyPhysical(var eventInfo KeyEvent)
+var form Form endvar
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+     if eventInfo.vChar() = "VK_F1" then
+        disableDefault
+        form.open("Artklein.fdl")
+else
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "N" then
+         disableDefault
+         pushButton(Neu)
+        else      
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+        else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endif
+endif
+endif
+endmethod
+keyPhysical
+Manuelle Erfassung Kassenumsatz
+C:\PDOXWIN\DEFAULT.FT
+:LOKAL:MANKAKO.DB
+BelegNr
+VKDatum
+LGNr
+PARADOX
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+MarktName
+KassNr
+PARADOX
+intl
+:LOKAL:MANKAPO.DB
+BelegNr
+ArtikelNr
+Menge
+VKPreis
+Umsatz
+VKArt2
+Rabatt
+PARADOX
+intl
+:SERVER:DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+Gebinde
+PARADOX
+intl
+MANKAPO
+ArtikelNr
+Menge
+VKPreis
+Umsatz
+Rabatt
+ArtikelBezeichnung
+Gebinde
+ArtikelNr
+method depart(var eventInfo MoveEvent)
+RG,GS,ArtNr String
+tc TCursor
+endVar
+if ManKas.editing=true then
+if ArtikelNr.value=Blank() then
+Pos.moveTo()
+else
+ArtNr = ArtikelNr.value
+tc.open("f:\\PDOXDATA\\DEKOART.DB")
+if not tc.locate("ArtikelNr",ArtNr) then
+if not tc.locate("EAN1",ArtNr) then
+disableDefault
+msgStop("Fehler","Artikel-Nr. " +ArtNr+ " nicht vorhanden !")
+tc.close()
+ArtikelNr.moveTo()
+else
+ArtikelNr=tc."ArtikelNr"
+VarF
+ll()
+VKArt2.moveTo()
+VKPreis= tc."VPreis0"
+endIf
+else
+ArtikelNr=tc."ArtikelNr"
+VarF
+ll()
+VKPreis= tc."VPreis0"
+VKArt2.moveTo()
+endIf
+endIf
+disableDefault
+endIf
+endmethod
+depart
+method VarF
+ll()
+std,min String
+zeit
+Anytype
+endVar
+zeit=time()
+Zeit = Zeit.substr(1, 5)
+Std = Zeit.substr(1, 2)
+Min = Zeit.substr(4, 2)
+Zeit=Std+Min
+dmput("ManKaPo", "MM", VKDatum.month())
+dmput("ManKaPo", "JJJJ", VKDatum.year())
+dmput("ManKaPo", "Uhrzeit", Zeit)
+dmput("ManKaPo", "LGNr", LGNr)
+dmput("ManKaPo", "BelegNr", BelegNr)
+dmput("ManKaPo", "VKDatum", VKDatum)
+dmput("ManKaPo", "Debitor", KassNr)
+endmethod
+VarF
+method arrive(var eventInfo MoveEvent)
+action (DataLockRecord)
+endmethod
+arrive
+Menge
+method removeFocus(var eventInfo Event)
+if ManKas.editing=true then
+if VkArt2 ="G" and Menge.Value > 0 then
+Menge.Value = Menge.Value * -1
+else
+if VkArt2 ="R" and Menge.Value < 0 then
+Menge.Value = Menge.Value / -1
+endIf
+endIf
+else
+endIf
+endmethod
+removeFocus
+method depart(var eventInfo MoveEvent)
+if ManKas.editing=true then
+   if Menge.Value = 0 then
+   DisableDefault
+   msgStop("FEHLER", "Keine Menge !")
+   Menge.moveTo()
+   else
+   VKPreis.moveTo()
+endif
+else
+disableDefault
+endIf
+endmethod
+depart
+VKPreis
+method depart(var eventInfo MoveEvent)
+Art String
+endVar
+if ManKas.editing=true then
+   if VKPreis.Value = 0 then
+  DisableDefault
+   msgStop("FEHLER", "Kein Preis !")
+   VKPreis.moveTo()
+   else  
+   Rabatt.moveTo()
+endif
+else
+DisableDefault
+endIf
+endmethod
+depart
+Umsatz
+Rabatt
+method depart(var eventInfo MoveEvent)
+brut Number
+endVar
+if ManKas.editing=true then
+if Rabatt.Value >0 then
+Rabatt.Value = Rabatt.Value * -1
+endIf
+Umsatz.Value =(Menge.Value*VKPreis.Value)+(Menge.Value*VKPreis.Value*Rabatt.Value/100) 
+Umsatz.Value=Umsatz.round(2)
+KopUmsatz.value=Summe.Value
+action(DataPostRecord)
+else
+DisableDefault
+endIf
+endMethod
+depart
+ArtikelBezeichnung
+Gebinde
+VKArt2
+method depart(var eventInfo MoveEvent)
+if ManKas.editing=true then
+self.value=format("cu",Self)
+if  self.value <> "R" and self.value <> "G"then
+self.value="G"
+endIf
+endIf
+endmethod
+depart
+method pushButton(var eventInfo Event)
+RechNrTbl Table
+tc TCursor
+endVar
+BelegNr.moveto()
+action(DataBeginEdit)
+action(DataInsertRecord)
+tc.open("BelegNr.db")
+tc.edit()
+tc.BelegNr = tc.BelegNr +1
+BelegNr.Value = tc.BelegNr 
+tc.endEdit()
+tc.close()
+action(DataPostRecord)
+VKDatum.moveto()
+endMethod
+pushButton
+Ende
+method pushButton(var eventInfo Event)
+close()
+endMethod 
+pushButton
+ENDE
+F1 = Artikelstamm
+KassNr
+MarktName
+Umsatz
+Umsatz aufgelaufen
+Summe
+Summe Beleg
+BelegNr
+BelegNr
+VKDatum
+VKDatum
+LGNr
+method depart(var eventInfo MoveEvent)
+pos.moveto()
+endmethod
+depart
+Filiale 
+KopUmsatz
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+N(Windows Kurz),DWSMSDSYSOS
+VK_F1Artklein.fdl
+BelegNr.db
+BELEGNR
+FEHLERKein Preis !
+Keine Menge !
+f:\PDOXDATA\DEKOART.DB
+ArtikelNr
+EAN1
+FehlerArtikel-Nr. 
+ nicht vorhanden !
+VPreis0
+ManKaPo
+JJJJ
+Uhrzeit
+LGNr
+BelegNr
+VKDatum
+Debitor

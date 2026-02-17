@@ -1,0 +1,180 @@
+This program must be run under Microsoft Windows.
+ARTDSK
+LIBENTRY
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+BBWY
+MSGEND
+ZAHL
+SELF
+QUERY
+:SERVER:DEKOART.DB | ArtikelNr | ArtikelBezeichnung | VPreis0 |
+                   | Check     | Check              | Check   |
+                   | Check     | Check              | Check   |
+:SERVER:DEKOART.DB | EkPreis | WG     |
+  | Check   | Check  |
+  | Check   | Check  |
+:SERVER:DEKOART.DB | Gebinde | Lieferant| EAN1   |
+                       | Check   | Check    | Check  |
+                       | Check   | Check    | Check  |
+:SERVER:DEKOART.DB | EAN2   | LiefArtNr |
+                       | Check  | Check     |
+                       | Check  | Check     |
+:SERVER:DEKOART.DB | ListFix         | ListVar | UWGP2  |EinlDatum     |AendDatum      |DskDatum|KZ   |
+                   | Check nicht "*" | Check   | Check  |check >-1 |check          |check   |check|
+                   | Check nicht "*" | Check   | Check  |check         |check >-1  |check   |check|
+ENDQUERY
+MSGEND
+QUERY
+:SERVER:DEKOART.DB |DskDatum       |
+                   |aendernzu today|
+ ENDQUERY
+MSGEND
+BBWY
+MSGEND
+SELF
+ZAHL
+QUERY
+:SERVER:DEKOART.DB |ArtikelNr|ArtikelBezeichnung|VPreis0|VPreis1|Preh |FMin |FMax |DatumAb|EkPreis|MWSt |WG   |X    |VPreis2|VPreis3|Gebinde|Lieferant|EAN1 |EAN2 |GGVS |Gewicht|
+                       |check    |check             |check  |check  |check|check|check|check  |check  |check|check|check|check  |check  |check  |check    |check|check|check|check  |   
+ ENDQUERY
+5>-$
+MSGEND
+BBWY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+Group
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+VerArb
+dskdat
+DskWdhlg
+DskAus
+ARTIKELDISKETTEN
+keyPhysical
+Uses
+open
+close
+C:\PDOXWIN\DEFAULT.FT
+Ende
+pushButton
+ENDE
+Formular
+Datum_Zeit
+Nutzer
+Datei
+ALLESCHALTER
+PB1Grp
+depart
+pushButton
+VerArb
+DskWdhlg
+DskAus
+zahl
+Artikel-Diskette (komplett) ausspielen
+PB2GRP
+pushButton
+VerArb
+dskdat
+Zahl
+nderungs-Protokoll drucken
+Auswahl :
+anwahl
+depart
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+G!<
+GG!GG!
+:PRG:bbwy.ldl
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : 
+ArtProt drucken
+nderungs-Protokoll 
+Artikel-Protokoll drucken ?
+einen Moment bitte...
+DskDatum%Update Ausspieldatum im Artikel-Stamm
+:SERVER:DEKOART.DB
+:LOKAL:AendArt.db
+:PRG:Aendart.rdl
+write
+Halt!)Ein anderer Benutzer bearbeitet Tabelle  
+ !!!
+buffer
+:SERVER:DEKOART.db
+ArtDisk ausspielen
+Artikel-Diskette ? 
+Artikel-Stamm ausspielen ?
+einen Momemt bitte...
+ARTIKEL-STAMM
+bertragung beendet
+:SERVERINFO:Arttemp.db
+:SERVERINFO:ARTTEMP.DB
+:LOKAL:ARTIKELA.TXT
+:PRG:DEKOARTC.DB
+C:\PDOXWIN\DEKO\ARTIKAUS.PIF
+:LOKAL:D-PR-MC.ZIP
+C:\PDOXwin\DEKO\ARTIKZIP.PIF
+Diskette!Bitte Artikel-Diskette einlegen !
+Weiter ? 
+Weitere Diskette ausspielen ?
+:LOKAL:d-pr-mc.zip
+a:\d-pr-mc.zip
+Datei(n) nicht gefunden
+ oder 

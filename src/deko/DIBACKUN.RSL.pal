@@ -1,0 +1,114 @@
+This program must be run under Microsoft Windows.
+DIBACKUN
+LIBENTRY
+\0Borland Standard File
+Report
+Form
+UIManager
+UIContainer
+UIObject
+Band
+FormObj
+Text
+Field
+Group
+EditRegion
+Line
+PageBreak
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+C:\PDOXWIN\DEFAULT.FP
+:SERVER:DIBACKUN.DB
+KundNr
+Name1
+Name2
+Name3
+Strasse
+KoStelle
+UmsKto
+InlandKz
+MwstKz
+Sammelkto
+PARADOX
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+MarktName
+PARADOX
+intl
+#Report_Kopfbereich
+#Seite_Kopfbereich
+Seite *
+Seitennummer
+Heutiges_Datum
+Tabellenname
+Fil : 
+MarktName
+#Datensatz_Abschnitt
+ZA : 
+KoStelle
+KoStelle : 
+UmsKto
+UmsKto : 
+InlandKz
+InlandKz : 
+MwstKz
+MwstKz : 
+Sammelkto
+Sammelkto : 
+KundNr
+KundNr : 
+Name1
+Name1 : 
+Name2
+Name2 : 
+Name3
+Name3 : 
+Strasse
+Strasse : 
+Plz : 
+Ort : 
+#Seite_Fu
+bereich
+#Report_Fu
+bereich
+Arial
+Arial
+P/J,
+Times New Roman
+Times New Roman
+N(Integer),S-
+N(Windows Lang),DWLMLDLYLOL
+N(Allgemein),W.2,ED,T

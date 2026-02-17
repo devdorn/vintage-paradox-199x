@@ -1,0 +1,53 @@
+This program must be run under Microsoft Windows.
+START
+LIBENTRY
+Borland Standard File
+Script
+FormData
+Form
+UIManager
+UIContainer
+UIObject
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+method run(var eventInfo Event)
+form
+endvar
+   addPassword("sopo")
+fm.open("start.fdl")
+endmethod
+D:\PDOX50\connect\PXTOOLS.FT
+sopo
+start.fdl

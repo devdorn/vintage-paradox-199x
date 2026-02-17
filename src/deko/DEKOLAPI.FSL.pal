@@ -1,0 +1,347 @@
+This program must be run under Microsoft Windows.
+^P^
+DEKOLAPI
+LIBENTRY
+UEBERGB
+IERFALIST
+INVERFA
+ENDE
+MOMENTMSG
+'Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Text
+Line
+Button
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+Uebergab
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endmethod
+open
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+ if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "I" then
+         disableDefault
+         pushButton(InvErfa) 
+        else 
+    if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "L" then
+         disableDefault
+         pushButton(IerfaList) 
+        else 
+    if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "U" then
+         disableDefault
+         pushButton(Uebergb) 
+        else 
+    if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endif
+endif
+endif
+endif
+endmethod
+keyPhysical
+C:\PDOXWIN\DEFAULT.FT
+Inventur - Programme
+(manuelle Erfassung Laptop)
+MomentMsg
+Einen Moment bitte...
+InvErfa
+method pushButton(var eventInfo Event)
+var 
+form Form 
+tc1,tc2
+TCursor
+InvTbl, fil,EANTbl,InvEnde String 
+Markt
+Number
+endVar
+   tc1.open("invstatu.db")
+if not tc1.isempty() then
+ form.open("lapInver.fdl")
+else
+   Markt = 0
+   Markt.view("Bitte Filial-Nr. eingeben:")
+   Fil   = format("W2", markt)
+;   InvEnde="F:\\PDOXDATA\\INVENTUR\\Inv"+fil+"End.DB"
+;   InvTbl="F:\\PDOXDATA\\INVENTUR\\inv"+fil+".DB"
+;   MANEnde="F:\\PDOXDATA\\INVENTUR\\Man"+fil+"End.DB"
+    tc2.open("F:\\PDOXDATA\\DEKOFIL")
+  if not tc2.locate("Filiale",Markt) then
+     tc2.close()
+   MsgStop("Fehler","Filiale "+fil+" nicht vorhanden")   
+   else
+   tc2.close()
+  if istable(InvEnde)
+ then
+   msgstop("Inventur", "Inventur f
+r Filiale "+String(Format("w2",Fil))+" ist schon beendet!")
+    else
+  if not istable(InvTbl)then
+   msgstop("Inventur", "Bitte erst Inventur-Datei f
+r Filiale "+String(Format("w2",Fil))+" aufbauen !")
+  else
+ if istable(ManEnde)
+ then
+    msgstop("Inventur", "MAN/EAN-Dateien f
+r Filiale "+String(Format("w2",Fil))+" sind schon zusammengefasst!")
+    else   
+  tc1.edit()
+      tc1.insertRecord()
+    tc1.Filiale=Markt
+  form.open("LapInver.fdl")
+endIf    
+endIf
+    
+    
+endmethod
+pushButton
+InvErfa
+Direkte Inventur-Erfassung
+IerfaList
+method pushButton(var eventInfo Event)
+ErfaTbl String
+tc     TCursor
+rep    Report
+endvar
+ErfaTbl="Invkopf.db"
+if tc.open(ErfaTbl) then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Inventur-Erfassung", "Keine Daten erfasst !")
+   else
+tc.close()
+if MsgQuestion("Inventur-Erfassung","Liste ausdrucken") = "Yes" then
+rep.open("inverfa.rdl")
+rep.print()
+rep.close()
+endIf
+endIf
+endIf
+endmethod
+pushButton
+IerfaList
+Liste Inventur-Erfassung
+bergabe in vorl
+ufige Bestandsdatei
+Uebergb
+method pushButton(var eventInfo Event)
+ErfaTbl String
+tc     TCursor
+rep    Report
+String
+endvar
+ErfaTbl="Invkopf.db"
+if tc.open(ErfaTbl) then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("
+bergabe", "Keine Daten erfasst !")
+   else
+Fil   = format("W2", tc.filiale)
+tc.close()
+if MsgQuestion("
+bergabe Filiale "+Fil+"","Daten in vorl
+ufige Bestandsdatei 
+bergeben") = "Yes" then
+MomentMsg.visible =true
+Uebergab()
+MomentMsg.visible =false
+else
+endIf
+endIf
+endIf
+endmethod
+pushButton
+method Uebergab()
+  Ziel,Quelle, fil String
+  tc
+TCursor 
+  Tbl
+Table
+endVar
+tc.open("Invpos.db") 
+Fil   = format("W2", tc.filiale)
+tc.close()
+Quelle ="Invpos.db" 
+Ziel="LapMAN"+fil+".DB"
+if not Quelle.add(Ziel) then
+   msgStop("Fehler", "Kann Schreibsperre auf Tabelle " +
+                      Ziel + " nicht setzen.")
+else
+tbl.attach(Quelle)
+tbl.empty()
+tbl.attach("Invkopf.db")
+tbl.empty()
+tbl.attach("InvStatu.db")
+tbl.empty()
+endif
+msgInfo("
+bergabe","
+bergabe Filiale "+Fil+" in Datei "+Ziel+" beendet!")
+endMethod
+Uebergab
+Uebergb
+ENDE
+method pushButton(var eventInfo Event)
+close()
+endMethod 
+pushButton
+method menuAction(var eventInfo MenuEvent)
+endMethod
+menuAction
+ENDE
+InvMan
+method pushButton(var eventInfo Event)
+var 
+form Form 
+tc1,tc2
+TCursor
+InvTbl, fil,EANTbl,InvEnde String 
+Markt
+Number
+endVar
+   tc1.open("invstatu.db")
+if not tc1.isempty() then
+ form.open("Inverfa.fdl")
+else
+   Markt = 0
+   Markt.view("Bitte Filial-Nr. eingeben:")
+   Fil   = format("W2", markt)
+   InvEnde="F:\\PDOXDATA\\INVENTUR\\Inv"+fil+"End.DB"
+   InvTbl="F:\\PDOXDATA\\INVENTUR\\inv"+fil+".DB"
+   MANEnde="F:\\PDOXDATA\\INVENTUR\\Man"+fil+"End.DB"
+    tc2.open("F:\\PDOXDATA\\DEKOFIL")
+  if not tc2.locate("Filiale",Markt) then
+     tc2.close()
+   MsgStop("Fehler","Filiale "+fil+" nicht vorhanden")   
+   else
+   tc2.close()
+  if istable(InvEnde)
+ then
+    msgstop("Inventur", "Inventur f
+r Filiale "+String(Format("w2",Fil))+" ist schon beendet!")
+    else
+  if not istable(InvTbl)then
+   msgstop("Inventur", "Bitte erst Inventur-Datei f
+r Filiale "+String(Format("w2",Fil))+" aufbauen !")
+  else
+ if istable(ManEnde)
+ then
+    msgstop("Inventur", "MAN/EAN-Dateien f
+r Filiale "+String(Format("w2",Fil))+" sind schon zusammengefasst!")
+    else   
+  tc1.edit()
+      tc1.insertRecord()
+    tc1.Filiale=Markt
+  form.open("Inverfa.fdl")
+endIf    
+endIf
+endIf    
+endIf
+endIf    
+endmethod
+pushButton
+InvMan
+Inventur-Erfassung Beleg
+Arial
+Arial
+Arial
+Arial
+invstatu.db
+Inverfa.fdl
+Bitte Filial-Nr. eingeben:
+F:\PDOXDATA\INVENTUR\Inv
+End.DB
+F:\PDOXDATA\INVENTUR\inv
+F:\PDOXDATA\INVENTUR\Man
+F:\PDOXDATA\DEKOFIL
+Filiale
+Fehler
+Filiale 
+ nicht vorhanden
+Inventur
+Inventur f
+r Filiale 
+ ist schon beendet!&Bitte erst Inventur-Datei f
+r Filiale 
+ aufbauen !
+MAN/EAN-Dateien f
+r Filiale 
+ sind schon zusammengefasst!
+FILIALE
+Invkopf.db
+bergabe
+Keine Daten erfasst !
+bergabe Filiale 
++Daten in vorl
+ufige Bestandsdatei 
+bergeben
+Invpos.db
+LapMAN
+Kann Schreibsperre auf Tabelle 
+ nicht setzen.
+InvStatu.db
+ in Datei 
+ beendet!
+Inventur-Erfassung
+Liste ausdrucken
+inverfa.rdllapInver.fdlLapInver.fdl

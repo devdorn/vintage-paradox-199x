@@ -1,0 +1,123 @@
+This program must be run under Microsoft Windows.
+BINTEC
+LIBENTRY
+%Borland Standard File
+Report
+Form
+UIManager
+UIContainer
+UIObject
+Band
+FormObj
+Text
+Field
+Line
+Group
+TableFrame
+Header
+Record
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX6
+GENPROCXX7
+GENPROCXX8
+GENPROCXX9
+GENPROCXX10
+GENPROCXX11
+C:\PDOXWIN\DEFAULT.FP
+:INTERNET:AUSWERT.DB
+Datum
+Uhrzeit
+Dest_IP
+ANWENDER
+Duration
+Outoctets
+Inoctets
+PARADOX
+intl
+#Report_Kopfbereich
+#Seite_Kopfbereich
+Seite *
+Seitennummer
+Heutiges_Datum
+Auswertung Internet-Zugang
+Anwender
+iif(Anwender = blank(), "*** Kein lokaler Anwender ***",Anwender)
+calcField
+Anwender :
+#Datensatz_Abschnitt
+AUSWERT
+Datum
+Uhrzeit
+Dest_IP
+Duration
+Outoctets
+Inoctets
+Byte Ges
+Datum
+Uhrzeit
+Dest_IP
+Duration
+Outoctets
+Inoctets
+Byte_Ges
+[:INTERNET:AUSWERT.Outoctets]+[:INTERNET:AUSWERT.Inoctets]
+calcField
+Summe1
+Summe([:INTERNET:AUSWERT.Outoctets])+Summe([:INTERNET:AUSWERT.Inoctets])
+calcField
+(summe1/1024)/1024
+calcField
+Megabyte :
+#Seite_Fu
+bereich
+#Report_Fu
+bereich
+Summe2
+Summe([:INTERNET:AUSWERT.Outoctets])+Summe([:INTERNET:AUSWERT.Inoctets])
+calcField
+(summe2/1024)/1024
+calcField
+Megabyte :
+Arial
+Arial
+=W6,
+Arial
+N(Integer),S-
+N(Windows Lang),DWLMLDLYLOL
+N(Windows Kurz),DWSMSDSYSOS
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+*** Kein lokaler Anwender ***

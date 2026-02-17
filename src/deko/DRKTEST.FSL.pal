@@ -1,0 +1,218 @@
+This program must be run under Microsoft Windows.
+DRKTEST
+LIBENTRY
+ORIENTATION
+PAPERSIZE
+PAPERWIDTH
+PAPERLENGTH
+SCALE
+COPIES
+DEFAULTSOURCE
+PRINTQUALITY
+COLOR
+DUPLEX
+DRIVERNAME
+DEVICENAME
+PORTNAME
+DEFAULTPRINTER
+DRIVERNAME
+DEVICENAME
+PORTNAME
+DEFAULTPRINTER
+ORIENTATION
+PAPERSIZE
+PAPERWIDTH
+PAPERLENGTH
+SCALE
+COPIES
+DEFAULTSOURCE
+PRINTQUALITY
+COLOR
+DUPLEX
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+Print2
+print
+print3
+C:\PDOXWIN\DEFAULT.FT
+RGdrck
+method pushButton(var eventInfo Event)
+;Print()
+Print2()
+endMethod
+pushButton
+method Print2()
+printers                           Array[] String
+choice,Treiber,Typ,Port,PrintInfo  String
+popUp                              PopUpMenu
+rep                                Report
+Paper,Qualy,Track                  LongInt
+drucker                            PrinterInfo
+prnOptions
+                       PrinterOptionInfo
+endVar
+printerGetInfo(drucker)
+Treiber = drucker.DriverName
+Typ =drucker.DeviceName
+Port =drucker.PortName
+enumPrinters(Printers)
+popUp.addArray(Printers)
+choice =PopUp.show()
+if choice <> "" then
+printerSetCurrent(Choice)
+;PrintInfo=("HP LaserJet 5P/5MP,hppcl5g,LPT1:,true")
+;PrintInfo=("Epson LQ-870 ESC/P 2,escp2,LPT2:,true")
+;PrinterSetCurrent(PrintInfo)
+Paper=prnFanfoldStandardGerman
+Qualy=prnLow
+track=prnTractor
+prnOptions.DefaultSource=Track
+prnOptions.PrintQuality=Qualy
+prnOptions.PaperSize=Paper
+if printerSetOptions(prnOptions) then
+SendKeys("~",false)
+MenuAction(MenuFilePrinterSetup)
+rep.open("c:\\save\\rechnung.RDL")
+rep.print()
+rep.close()
+PrintInfo=(""+Typ+","+Treiber+","+Port+"")
+PrinterSetCurrent(PrintInfo)
+SendKeys("~",false)
+MenuAction(MenuFilePrinterSetup)
+ else
+errorShow("Konnte Druckereinstellungen nicht vornehmen.")
+endIf
+endIf
+endMethod
+Print2
+method print()
+rep Report
+endVar
+rep.open("RECHNUNG.RDL")
+rep.print()
+rep.close()
+endmethod
+print
+method print3()
+printers                           Array[] String
+choice,Treiber,Typ,Port,PrintInfo  String
+popUp                              PopUpMenu
+rep                                Report
+Paper,Qualy,Track                  LongInt
+drucker                            PrinterInfo
+prnOptions
+                       PrinterOptionInfo
+endVar
+printerGetInfo(drucker)
+Treiber = drucker.DriverName
+Typ =drucker.DeviceName
+Port =drucker.PortName
+;enumPrinters(Printers)
+;popUp.addArray(Printers)
+;choice =PopUp.show()
+;if choice <> "" then
+printerSetCurrent(Choice)
+;Paper=prnFanfoldStandardGerman
+;Qualy=prnHigh
+;track=prnTractor
+;prnOptions.DefaultSource=Track
+;prnOptions.PrintQuality=Qualy
+prnOptions.PaperSize=Paper
+;if printerSetOptions(prnOptions) then
+;rep.open("c:\\save\\Rechnung.RDL")
+;rep.print()
+;rep.close()
+;PrintInfo=(""+Typ+","+Treiber+","+Port+"")
+;PrinterSetCurrent(PrintInfo)
+ else
+errorShow("Konnte Druckereinstellungen nicht vornehmen.")
+endIf
+;endIf
+endMethod
+print3
+RGdrck
+ENDE
+method pushButton(var eventInfo Event)
+close()
+endMethod 
+pushButton
+method menuAction(var eventInfo MenuEvent)
+endMethod
+menuAction
+ENDE
+RGdrck1
+method pushButton(var eventInfo Event)
+;Print()
+Print2()
+endMethod
+pushButton
+method Print2()
+printers                           Array[] String
+choice,Treiber,Typ,Port,PrintInfo  String
+popUp                              PopUpMenu
+rep                                Report
+Paper,Qualy,Track                  LongInt
+drucker                            PrinterInfo
+prnOptions
+                       PrinterOptionInfo
+endVar
+;printergetInfo(drucker)
+;drucker.view()
+;PrintInfo=("HP LaserJet 5P/5MP,hppcl5g,LPT1:,true")
+PrintInfo=("Epson LQ-870 ESC/P 2,escp2,LPT2:,true")
+PrinterSetCurrent(PrintInfo)
+SendKeys("~",false)
+MenuAction(MenuFilePrinterSetup)
+rep.open("c:\\save\\Rechnung.rdl")
+rep.print()
+rep.close()
+endMethod
+Print2
+RGdrck
+Arial
+Arial
+0%Epson LQ-870 ESC/P 2,escp2,LPT2:,true
+c:\save\Rechnung.rdl
+c:\save\rechnung.RDL
+,,Konnte Druckereinstellungen nicht vornehmen.RECHNUNG.RDL

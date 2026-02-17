@@ -1,0 +1,100 @@
+This program must be run under Microsoft Windows.
+EZG07
+LIBENTRY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+TableFrame
+Header
+Text
+Record
+Field
+Button
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX16
+C:\PDOXWIN\DEFAULT.FT
+:PRIV:ANTWORT.DB
+JJJJ
+Umsatz
+PARADOX
+intl
+:PRIV:ANTWORT1.DB
+JJJJ
+Umsatz
+PARADOX
+intl
+ANTWORT
+JJJJ
+Umsatz
+JJJJ
+Umsatz
+ANTWORT1
+JJJJ
+Umsatz
+JJJJ
+Umsatz
+Monatssummen
+Jahressummen
+method pushButton(var eventInfo Event)
+report
+endvar
+msgInfo("Achtung"," Bitte auf den Laser umschalten! ")
+rep.print("ezg07.rdl")
+rep.print("ezg07a.rdl")
+endMethod
+pushButton
+DRUCK
+method pushButton(var eventInfo Event)
+close()
+endMethod
+pushButton
+ ENDE 
+Einkaufsvolumen  DEKO  Gesamt
+Summe([:PRIVAT:ANTWORT1.Umsatz]) 
+calcField
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+Achtung! Bitte auf den Laser umschalten! 
+ezg07.rdl
+ezg07a.rdl

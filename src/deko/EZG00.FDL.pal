@@ -1,0 +1,240 @@
+This program must be run under Microsoft Windows.
+` P` 
+EZG00
+LIBENTRY
+QUERY
+f:\pdoxdata\infodb\EWG.DB | HWG          |UWG|LGNr   | Umsatz                  | MM       | JJJJ  |
+           
+               | Check  |check|check  | rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | HWG   |UWG|LGNr  | Umsatz                  | JJJJ  |
+     
+                     | Check |check|check | rechne Summe als Umsatz | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB| HWG  |LGNr   | Umsatz                  | MM       | JJJJ  |
+           
+         | Check |check  | rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | HWG  |LGNr  | Umsatz                  | JJJJ  |
+     
+                    | Check |check | rechne Summe als Umsatz | Check |
+ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\EWG.DB | HWG        |UWG| Umsatz                  | MM       | JJJJ  |
+           
+              | Check  |check| rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | HWG   | Umsatz                             | JJJJ  |
+           
+          | Check | rechne Summe als Umsatz | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | UWG  | Umsatz                             | JJJJ  |
+           
+          | Check | rechne Summe als Umsatz | Check |
+ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\EART.DB | ArtNr 
+|MarktNr| Umsatz                  | MM       | JJJJ  |
+                  | Check  |check  | rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | ArtNr |MarktNr  | Umsatz                  | JJJJ  |
+          | Check |check    | rechne Summe als Umsatz | Check |
+ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\ELief.DB | Fil   | LifNr          | Umsatz                  | MM       | JJJJ  |
+                   | Check | Check   | rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | Fil         | LifNr        | JJJJ   | Umsatz                  |
+                   | Check   | Check     | Check  | rechne Summe als Umsatz |
+ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\ELief.DB | Umsatz                  | MM       | JJJJ  |
+                   | rechne Summe als Umsatz | Check    | Check |
+  ENDQUERY
+QUERY
+ :PRIVAT:ANTWORT.DB | JJJJ     | Umsatz                                 |
+                    | Check  | rechne summe  als Umsatz    |
+ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\ELief.DB | Fil    | Umsatz                  | MM       | JJJJ  |
+                   | Check   | rechne Summe als Umsatz | Check    | Check |
+     ENDQUERY
+QUERY
+ :PRIVAT:ANTWORT.DB | Fil | JJJJ   | Umsatz |
+                    | Check   | Check  | rechne summe als Umsatz     |
+     ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\ELief.DB | LifNr  
+  | Umsatz                  | MM       | JJJJ  |
+                   | Check   | rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+ :PRIVAT:ANTWORT.DB | LifNr        | JJJJ      | Umsatz                                 |
+                    | Check     | Check  | rechne summe  als Umsatz    |
+ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\EART.DB | ArtNr 
+ | Umsatz                  | MM       | JJJJ  |
+                  | Check   | rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | ArtNr | Umsatz                  | JJJJ  |
+          | Check | rechne Summe als Umsatz | Check |
+ENDQUERY
+MOMENTMSG
++Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+inekf02
+inekf01
+C:\PDOXWIN\DEFAULT.FT
+F:\PDOXDATA\INFODB\UPDTIME.DB
+EKDatum
+EKZeit
+PARADOX
+intl
+pushButton
+inekf02
+inekf01
+EZG01
+pushButton
+EZG05
+EinkVol Artikel
+pushButton
+EZG08
+pushButton
+EZG07
+pushButton
+EZG06
+EinkVol Artikel / Filiale
+EinkVol WG
+EinkVol WG/ Filiale
+EinkVol Lieferant
+EinkVol Lieferant / Filiale
+EinkVol Gesamt
+EinkVol Filiale
+pushButton
+EZG09
+pushButton
+EZG10
+Suche in Kopfdaten-Ablage
+Suche in Positions-Ablage
+pushButton
+inekf02
+inekf01
+EZG02
+Einkaufsinformation
+Ende2
+pushButton
+menuAction
+ENDE
+MomentMsg
+Einen Moment bitte...
+pushButton
+EZG03
+pushButton
+EZG04
+Datum letztes Update :
+EKZeit
+EKDatum
+Arial
+Arial
+Arial
+Arial
+N(Windows Zeit),THWMWSWNWOW
+N(Windows Kurz),DWSMSDSYSOS
+Bitte HWG eingeben 
+F:\PDOXDATA\DEKOHWG.DB
+:Privat:ANTWORT.DB
+:Privat:Antwort1.DB
+:Privat:ANTWORT2.DB
+:Privat:Antwort3.DB
+EZG04.fdl
+Fehler
+WG nicht vorhanden
+:Privat:Antwort2.DB
+EZG03.fdl
+Bitte Art.-Nr. eingeben
+F:\PDOXDATA\DEKOART.DB
+ArtikelNr
+ezg02.fdl
+Artikel-Nr. nicht vorhanden
+:PRIVAT:ANTWORT.DB
+Full
+Halt!
+Kann Tabelle 
+ nicht sperren.
+ArtNr
+ArtnrMM
+ nicht finden.
+:PRIVAT:ANTWORT1.DB
+JJJJ
+ArtnrJJJJ
+ezg10.fdl
+ezg09.fdl
+Bitte Lief.-Nr. eingeben
+F:\PDOXDATA\DEKOLIF.DB
+LiefNr
+:Privat:ANTWORT1.DB
+ezg06.fdl
+Lieferant nicht vorhanden
+ezg07.fdl
+ezg08.fdl
+ezg05.fdl
+ezg01.fdl

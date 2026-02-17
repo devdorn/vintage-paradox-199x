@@ -1,0 +1,797 @@
+This program must be run under Microsoft Windows.
+ZEITZONE
+LIBENTRY
+FILZEIT
+ENDE
+MOMENTMSG
+ZEITZMSGGRP
+ZEITZMSG
+FILMSGGRP
+SADAT
+FILNAME
+FILMSG
+QUERY
+:SERVER:UMSARCH.DB | LGNr  
+|VKDatum| Umsatz
+                        | Uhrzeit                      |BelegNr
+   |
+                   | Check  |  check   |rechne summe als    | check, als Uhrzeit |check rechne anzahl als Kunden|
+ENDQUERY
+QUERY
+         | LGNr|
+loeschen   | leer  |
+ENDQUERY
+ZEITZMSGGRP
+ZEITZMSG
+MOMENTMSG
+QUERY
+F:\PDOXDATA\UMSARCH.DB | LGNr         |  MM   | Umsatz
+                        | Uhrzeit  |BelegNr|
+                                             | Check  |Check | rechne summe als   | 
+ |rechne anzahl als Kunden|
+ENDQUERY
+QUERY
+ | LGNr   |ZeitZone | Umsatz
+                     | Kunden |
+                                           | Check |Check | rechne summe als Umsatz  |rechne summe als Kunden|
+ENDQUERY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+Group
+Field
+Bitmap
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+PosSum
+PosLoe
+Umssum
+Umssumges
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "Z" then
+         disableDefault
+         pushButton(FilZeit)
+        else      
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende)
+        else      
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+EndIf
+endIf
+endmethod
+keyPhysical
+C:\PDOXWIN\DEFAULT.FT
+Filzeitalt
+method pushButton(var eventInfo Event)
+if msgQuestion("Zeitzonenbericht","Bericht starten")="Yes" then
+Fil=0
+      Fil.view("Bitte Filial-Nr. eingeben")
+x  = String(Fil)
+      if X <> "0" then
+    
+tc.open("F:\\PDOXDATA\\DEKOFIL.DB")      
+if not tc.locate("Filiale",Fil) then
+msgStop("Fehler","Filiale nicht vorhanden")
+else
+Filzeit=("F:\\PDOXDATA\\INFODB\\ZeitFili.db")
+Zeit=("F:\\PDOXDATA\\INFODB\\ZeitGes.db")
+momentMsg.visible=true
+tbl.attach(Filzeit)
+tbl.empty()
+tbl.attach(Zeit)
+tbl.empty()
+einTC.open("F:\\PDOXDATA\\INFODB\\ZEITZONE.DB")
+scan einTc:
+Uhr=einTC.("Uhr")
+ZeitZ=einTC.("ZeitZ")
+ZeitZmsg=ZeitZ
+ZeitZmsgGrp.visible=true
+Umssum()
+tc.open(":PRIVAT:ANTWORT.DB")
+if not tc.isempty()  then
+tc2.open(Filzeit)
+tc2.edit()
+scan tc:
+tc2.insertRecord()
+tc2."LGNr"=tc."LGNr"
+tc2."MM" =tc."MM"
+tc2."ZeitZone" =ZeitZ
+tc2."Umsatz" =tc.(ZeitZ)
+tc2."Kunden" =tc."kunden"
+endScan
+endIf
+endscan
+eintc.close()
+tc2.close()
+Umssumges()
+ZeitZmsgGrp.visible=False
+momentMsg.visible=false
+if Msgquestion("Liste","Zeitzonenbericht ausdrucken")="Yes" then
+rep.open("ZeitZone.rdl")
+rep.Print()
+rep.close()
+endIf
+endIf
+endIf
+endIf
+endMethod
+pushButton
+filzeit,filKund,Zeit,Umsa,ZeitZ,Uhr,x
+String
+Fil AnyType
+Table
+Query
+tc1,tc2,tc3,tc, eintc TCursor
+Report
+endVar
+method Umssum()
+if  tc.isAssigned() then 
+tc.close()
+endIf
+q= Query
+F:\PDOXDATA\UMSARCH.DB | LGNr         |  MM   | Umsatz
+                        | Uhrzeit  |BelegNr|
+                                             | Check ~Fil |Check | rechne summe als ~ZeitZ  | ~Uhr
+ |rechne anzahl als Kunden|
+EndQuery
+if not executeqbe(q,":PRIVAT:ANTWORT.DB")then
+errorshow()
+return
+else
+endIf
+endmethod
+Umssum
+method Umssumges()
+q= Query
+~Filzeit
+ | LGNr   |ZeitZone | Umsatz
+                     | Kunden |
+                                           | Check |Check | rechne summe als Umsatz  |rechne summe als Kunden|
+EndQuery
+if not executeqbe(q,Zeit)then
+errorshow()
+return
+else
+endIf
+endmethod
+Umssumges
+FilZeitAlt
+Ende
+method pushButton(var eventInfo Event)
+close()
+endMethod 
+pushButton
+method menuAction(var eventInfo MenuEvent)
+endMethod
+menuAction
+ENDE
+MomentMsg
+Einen Moment bitte...
+FilMsgGrp
+FilMsg
+Filiale :
+Filname
+Zeitzonen
+SaDat
+FilZeit
+method pushButton(var eventInfo Event)
+if msgQuestion("Zeitzonenbericht","Zusammenfassung starten")="Yes" then
+momentMsg.visible=true
+Zeit=(":SERVERINFO:ZeitGes.db")
+ZeitFil=(":SERVERINFO:ZeitFil.db")
+einTC.open(":SERVERINFO:ZEITZONE.DB")
+FilTC.open(ZeitFil)
+tbl.attach(Zeit)
+tbl.empty()
+scan FilTC:
+Filiale =FilTC."LGNr"
+FilMsg = format("W2", Filiale)
+FilName=FilTC."MarktName"
+FilMsggrp.visible =true
+scan einTc:
+Uhr=einTC.("Uhr")
+ZeitZ=einTC.("ZeitZ")
+ZeitZmsg=ZeitZ
+ZeitZmsgGrp.visible=true
+ZeitZ1=ZeitZ.substr(1,2)
+PosSum()
+tc.open(":PRIVAT:ANTWORT.DB")
+if not tc.isempty()  then
+tc1.open(zeit)
+tc1.edit()
+tc1.insertRecord()
+scan tc for dow(tc."VKDatum") ="Sa" and ZeitZ1<"15":
+Sadat.visible=true
+Sadat=tc."VKDatum"
+tc1."LGNr"=tc."LGNr"
+tc1."ZeitZone" =ZeitZ
+tc1."SaUms" =(tc1."SaUms")+ tc.(ZeitZ)
+tc1."SaKund" =(tc1."SaKund")+ tc.("kunden")
+endScan
+Sadat.visible=false
+Kundsum=tc.csum("kunden")
+UmsSum=tc.csum(ZeitZ)
+if tc1.locate("LGNr",tc.LGNr,"ZeitZone",ZeitZ)
+then
+tc1."Umsatz" =Umssum
+tc1."Kunden" =KundSum
+else
+tc1.insertRecord()
+tc1."LGNr" =tc."LGNr"
+tc1."ZeitZone" =ZeitZ
+tc1."Umsatz" =Umssum
+tc1."Kunden" =KundSum
+endIf
+tc1.close()
+endIf
+endScan
+posLoe()
+endScan
+TC.Close()
+Eintc.Close()
+FilTC.Close()
+momentMsg.visible=false
+FilMsggrp.visible =False
+ZeitZmsgGrp.visible=false
+if msgQuestion("Zeitzonenbericht","Bericht starten")="Yes" then
+rep.open(":PRG:ZeitZone.rdl")
+rep.Print()
+rep.close()
+endIf
+endIf
+endmethod
+pushButton
+Filiale,ZeitFil,filzeit,Zeit,ZeitZ,ZeitZ1,Uhr 
+String
+Table
+Kundsum,Umssum 
+Number
+Query
+FilTC,tc,tc1,eintc
+TCursor
+Report
+endVar
+method PosSum()
+if  tc.isAssigned() then 
+tc.close()
+endIf
+q= Query
+:SERVER:UMSARCH.DB | LGNr  
+|VKDatum| Umsatz
+                        | Uhrzeit                      |BelegNr
+   |
+                   | Check~Filiale  |  check   |rechne summe als ~ZeitZ   | check~Uhr, als Uhrzeit |check rechne anzahl als Kunden|
+EndQuery
+if not executeqbe(q,":PRIVAT:ANTWORT.DB")then
+errorshow()
+return
+else
+endIf
+endmethod
+PosSum
+method PosLoe()
+q= Query
+~Zeit         | LGNr|
+loeschen   | leer  |
+EndQuery
+if not executeqbe(q,Zeit)then
+errorshow()
+return
+else
+endIf
+endmethod
+PosLoe
+FilZeit
+Auswertung Zeitzone
+ZeitZmsgGrp
+Bild
+RSRSRSRSRSRSRSRSRSRSRSRSRSR
+RRSRRRS
+RRSRRRS
+RRSRRRS
+RRSRRRS
+RRSRRRS
+SRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSR
+RSRSRSRSRSRRRRRSRRRRRRRRRR
+RRRRRRR
+RRRRSRRRSRSRSRSRSRSRS
+RSRSRSRSRSRRRR
+RRRRSRSRSRSRSRSR
+SRSRSRSRSRRRR
+RRRRSRSRSRSRSRS
+RRRS
+RRSRR
+RRSRRRS
+RRSRRRS
+RRSRRRR
+RRSRRRS
+RRSR
+SRSRSRSRSRR
+RRRRRRSRRRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRRRRRRRR
+RRRRSRSRSRSRS
+SRSRSRSRRRR
+RRRRRRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRRRRRR
+RRRRSRSRSRSR
+SRSRSRSRSRR
+RRRRSRSRSRSRSRSRSR
+RSRSRSRSRSRSRRRSRR
+RRRRSRSRSRS
+RRRR
+SRSRSRSRR
+RRRRSRSRSRSRSRSRSZ
+ZSRSRSRSRSRSRSRRRR
+RRSRSRSRSR
+RRSRRRR
+RRSRRRS
+RRSR
+ddd\ddd\ddd\d
+ZSRRRS
+RRSRRRS
+RRSRRRS
+RSRSRSRSRR
+RRRRSRSRSRSRSRSR
+RSRSRSRSRSRSRRRR
+RRSRSRSRSRS
+RRRc
+\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\
+RSRSRSRR
+RRSRSRSRSRSRS
+SRSRSRSRSRSRR
+RRSRSRSRS
+\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd
+RSRSRSRRRRRRRSRSRSRSRSRS
+SRSRSRSRSRSRRRRRSRSRSRSRSR
+d\d\d\d\d\d\dd
+ddddddd
+\ddd\d\d\d\d\d\d\d\d
+SRSRSRSRRRRRRRSRSRSRSRS[
+[SRSRSRSRSRSRRRRRSRSRSRSR
+RRSRRRR
+RRSRRRS
+d\ddd\ddd\dd
+dddd\ddd\ddd\d
+RRRS
+RRSRRRR
+RRSRRRS
+SRSRSRSRRRSRSRSRSRSRSZ
+[SRSRSRSRSRRRSRSRSRSRS
+d\d\d\d\dddddd
+dddd\ddd\d\d\d\
+ZRRR
+SRSRSRSRSRSRSRSRSRSRS
+SRSRSRSRSRSRSRSRSRSRS
+d\ddd\dddddd
+dddd\ddd\ddd\
+RSRSRSRSRSRSRSRSRSR
+RSRSRSRSRSRSRSRSRSRS
+d\d\d\dddd
+\d\d\d\d\d
+RSRSRSRSRSRSRSRSRSR
+RSRSRSRSRSRSRSRSRSRS
+RRSRRRS
+RRSRRRS
+dd\dddddd
+dddd\ddd\d
+RRSRRRS
+RRSRRRS
+RSRSRSRSRSRSRSRSRS
+SRSRSRSRSRSRSRSRSR
+RRRZ
+\d\d\dddd
+dddd\d\d\d
+SRSRSRSRSRSRSRSRS
+SRSRSRSRSRSRSRSRSR
+RRSZ
+dd\dd
+dddd\ddd\d
+SRSRSRSRSRSRSRSRSR
+RSRSRSRSRSRSRSRSRSR
+\d\d\
+dddd\d\d\d
+RSRSRSRSRSRSRSRSR
+RSRSRSRSRSRSRSRSRS
+RRSRRRS
+RRSRRRS
+d\dd
+dddd\d
+RRSRRRS
+RRSRRR
+SRSRSRSRSRSRSRSR
+RSRSRSRSRSRSRSRSR
+d\dddddd
+dddd\d\d\
+RSRSRSRSRSRSRSRS
+SRSRSRSRSRSRSRSRS
+d\dddddd
+dddd\ddd\
+[RRS
+SRSRSRSRSRSRSRS[
+[SRSRSRSRSRSRSRSR
+\ddd\dd
+dddd\d\d
+ZRRR
+RSRSRSRSRSRSRSR
+RSRSRSRSRSRSRSRS
+RRRS
+RRSRRRS
+dddd\dd
+RRRS
+RRSRRRS
+SRSRSRSRSRSRSRS
+SRSRSRSRSRSRSRSR
+RRRZ
+d\d\dd
+dddd\d\
+RSRSRSRSRSRSRSR
+RSRSRSRSRSRSRSRS
+ddddd
+ddd\d
+SRSRSRSRSRSRSRS
+SRSRSRSRSRSRSRSR
+d\ddd
+ddddddd
+dddddddd\ddddddd\dddddd
+ddddddd
+\d\d\
+ZRRR
+RSRSRSRSRSRSRSR
+RSRSRSRSRSRSRSRS
+RRSRRRS
+RRSRRR
+\dddddd
+dddd\ddd\ddd\ddd\ddd\ddd\ddd\dd
+ddddddd
+dddd\ddd\
+RRSRRRS
+RRSRRRS
+RSRSRSRSRSRSRS
+SRSRSRSRSRSRSRSR
+RRRZ
+d\d\dd
+dddddddd\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\ddd\dddddd
+dddd\d\
+SRSRSRSRSRSRSR
+RSRSRSRSRSRSRSRS
+dd\dd
+dddddddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\dddddd
+dddd\d
+RSRSRSRSRSRSRS
+SRSRSRSRSRSRSRS
+d\d\d\dddddd
+dddddddd\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\dddddd
+dddd\d\d\
+RSRSRSRSRSRSRS
+SRSRSRSRSRSRSRSR
+RRSRRRS
+RRSZ
+dddddddddd
+\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\dddddddddd
+dddd\ddd
+ZSRRRS
+RRSRRRS
+SRSRSRSRSRSRSR
+RSRSRSRSRSRSRSR
+\d\d\d\ddddddddddd\ddd\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\ddd\ddddddddddddddd\d\d\d
+cRRR
+SRSRSRSRSRSRSR
+RSRSRSRSRSRSRSRS
+d\ddd\ddddddddddddddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\dddddddddd
+dddddddd\ddd\
+RSRSRSRSRSRSRS
+SRSRSRSRSRSRSRS
+d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\ddddddd\ddd\d\d\d\
+RSRSRSRSRSRSR
+RSRSRSRSRSRSRSR
+RRSRRRS
+dd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\\S[\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\d
+RRSRRRS
+RSRSRSRSRSRSR
+[[[d
+RSRSRSRSRSRSRSR
+RRRc
+\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\T
+[\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d
+SRSRSRSRSRSRSR
+[[[d
+RSRSRSRSRSRSRSR
+dd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\d
+[dd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\dd
+SRSRSRSRSRSRS
+SRSRSRSRSRSRSRS
+d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d
+[\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\
+SRSRSRSRSRSRS
+\[[d
+SRSRSRSRSRSRSRS
+RRRS
+RRSRRRS
+ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\d
+\\dd\
+[Sd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\dd
+RRSRRRS
+RRSR
+SRSRSRSRSRSRS
+d\d[[
+SRSRSRSRSRSRSRS
+d\d\d\d
+\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d
+\\[Sd\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\
+\d\d\d\
+RSRSRSRSRSRSRS
+SRSRSRSRSRSRSRS
+RRSRRRSRRRSR
+\ddd\dd
+d\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd
+[Sd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd
+ddd\dd
+RSRRRS
+RSRSRSRSRSRSR
+RSRSRSRSRSRSRS
+RRSRRRSRRRSRR
+\d\d\d\d\d\d
+\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d
+T\d\d\d\d\d\d\d\d\d\d\
+\d\d\d\d
+cRRSRRRS
+RSRSRSRSRSRSR
+RSRSRSRSRSRSRS
+SRSRSRSRSRSRS
+\ddd\dd
+\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd
+\ddd\ddd\ddd\ddd\ddd
+\ddd\ddd
+SRSRSRSRSRRRSR
+RSRSRSRSRS
+RRSRSRSRSRSRS
+\d\d\d\
+d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\[
+\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d
+\d\d\d\d
+ZSRSRRRSRRRSRRR
+RSRSR
+ddd[d\
+RSRSRSRSRSRS
+RSRSRSRSRSRSR
+ddd\ddd\
+ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\dd[\d
+ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd
+dd\ddd\dd
+RSRSRSRSRSRSRS
+RSRSRSRSRSRSR
+d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\[\d\d
+d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\
+RSRSRSRSRSRSRR
+RSRSRSRSRSRSR
+ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\dddSddd\d
+ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\dd
+ZSRSRSRSRSRSRSRS
+RSRSRSRSRSRSRSZ
+d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d
+d\d\d\d
+d\d\d\d\d\d\d\d\d\ddd\ddd\ddd\ddd\ddd\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\
+RRRSRSRSRSRSRSRR
+RSRSRSRSRSR
+dd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd
+ddd\ddd\d
+dddddddddddddddddd
+dddd\ddd\ddd\ddd\ddd\d
+RSRSRSRSRSRS
+SRSRSRSRSRSRSR[R
+\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\[\d\d\d\ddd
+dddddddd
+ddddddd
+dddddddd\d\d\d\d\d\d
+RSRSRSRSRSRS
+d\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\[ddddd
+dddddd
+dddd\ddd\ddd\
+RSRSS
+RSRSRSR
+RRSR
+RRRS
+d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\ddd\[dd\ddddddddddd
+dddd\d\d\d\
+RSRSRSRR
+RSRSR
+\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\dddddddddS
+dddd\ddd
+R[RSR
+\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\dddddd
+ddSdddd
+dddd\d\d\d
+RSRR
+SSRSR
+RSRS
+ddd\ddd\ddd\ddd\ddd\ddd\ddd\ddd\dd
+ddddddd
+dddd\dd
+R[RRRRR
+\d\d\d
+\d\d\d\d\ddd\dddddddddd[ddd
+dddd\d\d
+RRRR[R
+RSRS
+d\ddd
+d\ddd\dddddd
+ddd[d
+dddd\
+[SRSR
+RRRSR
+\d\d
+d\d\ddd\dddddd
+dddd\d
+RSRS
+d\dd
+SRSR
+\dddddd
+dd\d
+RRRR
+RSRSR
+SRS[
+RSRR
+d\ddd\ddd\ddd\dddddd
+dddd\
+[SRSRS
+ZRRRR
+\d\d\d\d\d\d\d\dddddd
+dd\d
+[SRSR
+SRS[
+RRRSR
+dd\ddd\ddd\dd
+RSRSR
+d\d\d\d\d\d\dd
+SRSRS
+ddd\ddd\dd
+RRS[
+SRSRS
+d\d\d\d\dd
+dd\d
+RRRZ
+RSRSRS
+RSRRR
+\ddd\dddddd
+dddd
+RRS[
+RSRSR
+\d\d\dddddd
+dd\d\
+RSRSR
+\dddddd
+dddd
+RSRSR
+SRSR
+d\dddd
+dd\d
+SRSRS
+SRSR
+SRRRS
+ddd\dd
+dddd
+RRSR
+SRSRS
+SRSR
+d\d\dd
+RRRZ
+SRSRS
+RSRS
+d\dd
+dddd\
+RRS[
+SRSRSRS
+RSRSRS
+d\dddd
+dd\d
+RRRZ
+RSRSRSRS
+RSRSRSR
+[RRS
+RRSR
+d\dd
+SRRRS
+SRSRSRS
+RSRSRSR
+\d\dd
+RRRZ
+SRSRSRSR
+SRSRSRSR
+ddddd
+SRSRSRSRSR
+RSRSRSRS
+d\d\ddddd\d\d\
+RSRSRSRSRSRSRSRS
+RSRSRSRSRSRSRS
+RRSRRRS
+RRSRRRS
+RRSRRRS
+RRSRRRS
+RRSRRR
+SRSRSRSRSRSRSRSRSRSRSRSRSRSRSRS
+ZeitZMsg
+ZeitZone :
+Arial Rounded MT Bold
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T2
+N(s:m:s am t/m/j),DO(%D/%M/%Y),TO(%H:%M:%S %N, %D)
+Zeitzonenbericht
+Zusammenfassung starten
+:SERVERINFO:ZeitGes.db
+:SERVERINFO:ZeitFil.db
+:SERVERINFO:ZEITZONE.DB
+LGNr
+MarktName
+ZeitZ
+:PRIVAT:ANTWORT.DB
+VKDatum
+ZeitZone
+SaUms
+SaKund
+kunden
+LGNR
+Umsatz
+Kunden
+Bericht starten
+:PRG:ZeitZone.rdl
+Bitte Filial-Nr. eingeben
+F:\PDOXDATA\DEKOFIL.DB
+Filiale
+Fehler
+Filiale nicht vorhanden
+F:\PDOXDATA\INFODB\ZeitFili.db
+F:\PDOXDATA\INFODB\ZeitGes.db
+F:\PDOXDATA\INFODB\ZEITZONE.DB
+Liste
+Zeitzonenbericht ausdruckenZeitZone.rdl

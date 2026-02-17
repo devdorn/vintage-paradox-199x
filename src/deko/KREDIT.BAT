@@ -1,4 +1,9 @@
 @echo off
+cd\
+cls
+echo                       ************ Bitte Diskette einlegen ************
+echo                       ************ Beliebige Taste drcken ************
+PAUSE >NUL
 cd\kasse1
 copy a:\d-mc-kr 
 run kas0762  >NUL

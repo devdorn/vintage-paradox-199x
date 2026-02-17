@@ -1,0 +1,674 @@
+This program must be run under Microsoft Windows.
+TEST1
+LIBENTRY
+ENDE
+FELD
+SELF
+DSEARCH
+TSEARCH
+SELF
+DSEARCH
+SELF
+BSEARCH
+TSEARCH
+SELF
+BSEARCH
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+TableFrame
+Header
+Text
+Record
+Field
+Button
+Bitmap
+Group
+List
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+test
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+    ;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endIf
+endmethod
+keyPhysical
+C:\PDOXWIN\DEFAULT.FT
+TITTEMP.DB
+Titel
+Darsteller
+Anfang
+Ende
+Laenge
+Bereich
+Datum
+PARADOX
+thai
+seite1
+TITTEMP
+Titel
+Anfang
+Ende
+Bereich
+Darsteller
+Datum
+Titel
+Anfang
+Ende
+Laenge
+Bereich
+Darsteller
+Datum
+Ende
+method pushButton(var eventInfo Event)
+;var
+;Form Form
+;endVar
+close()
+;Form.open("Suchen.fdl")
+endMethod 
+pushButton
+method menuAction(var eventInfo MenuEvent)
+endMethod
+menuAction
+ENDE
+dsearch
+method keyPhysical(var eventInfo KeyEvent)
+tbl,search
+String
+TCursor
+DynArray[] AnyType
+endVar
+dodefault
+search=self.value
+ignoreCaseInLocate(Yes)
+tbl="Tittemp.db"
+if search.isblank() =false then
+tc.open(tbl)
+if tc.locatePattern("darsteller",search+"..")
+then
+dyn["darsteller"] =search+".."
+tc.setGenFilter(dyn)
+dmResync(tbl,tc)
+else
+action(EditDeleteLeft)
+endIf
+else
+if tsearch.isblank() =true and
+bsearch.isblank()
+=true
+then
+tc.open(tbl)
+dyn["darsteller"] =""
+tc.setGenFilter(dyn)
+dmResync(tbl,tc)
+endIF
+endIF
+endmethod
+keyPhysical
+Darsteller
+tsearch
+method keyPhysical(var eventInfo KeyEvent)
+tbl,search
+String
+TCursor
+DynArray[] AnyType
+endVar
+dodefault
+search=self.value
+ignoreCaseInLocate(Yes)
+tbl="Tittemp.db"
+if search.isblank() =false then
+tc.open(tbl)
+if tc.locatePattern("titel", search+"..")
+then
+dyn["titel"] =search+".."
+tc.setGenFilter(dyn)
+dmResync(tbl,tc)
+else
+action(EditDeleteLeft)
+endIf
+else
+if dsearch.isblank() =true and
+bsearch.isblank()
+=true
+then
+tc.open(tbl)
+dyn["titel"] =""
+tc.setGenFilter(dyn)
+dmResync(tbl,tc)
+endIF
+endIF
+endmethod
+keyPhysical
+Titel
+bsearch
+method keyPhysical(var eventInfo KeyEvent)
+tbl,search
+String
+TCursor
+DynArray[] AnyType
+endVar
+dodefault
+search=self.value
+ignoreCaseInLocate(Yes)
+tbl="Tittemp.db"
+if search.isblank() =false then
+tc.open(tbl)
+if tc.locatePattern("bereich", search+"..")
+then
+dyn["bereich"] =search+".."
+tc.setGenFilter(dyn)
+dmResync(tbl,tc)
+else
+action(EditDeleteLeft)
+endIf
+else
+if tsearch.isblank() =true and
+dsearch.isblank()
+=true
+then
+tc.open(tbl)
+dyn["bereich"] =""
+tc.setGenFilter(dyn)
+dmResync(tbl,tc)
+endIF
+endIF
+endmethod
+keyPhysical
+Bereich
+feld
+method depart(var eventInfo MoveEvent)
+ tc TCursor 
+String
+endvar
+tbl="Tittemp"
+tc.dmattach(tbl)
+tc.locate("Titel",feld)
+dmResync(tbl,tc)
+endmethod
+depart
+liste
+method open(var eventInfo Event)
+  doDefault
+  self.DataSource = "[tittemp.titel]"
+endmethod
+open
+1492 - Conquest of Paradiese
+2 Mio $ Trinkgeld
+A Star is born
+Abgespritzt
+Action Jackson
+Against all odds - Gegen jede Chance
+Air Amerika
+Aladdin 'x
+Alarmstufe Rot
+Alarmstufe: Rot 2
+Aliens
+Am wilden Flu
+Angelica Bella - My way
+Angelica Bella -Bar Jobs
+Angelica Bella is Fisherman's wife
+Arachnophobia
+Arnold Schwarzenegger in fr
+heren Jahren
+Asia Fuck
+Assassins
+Auf brennendem Eis
+Auf der Flucht
+Aus Mangel an Beweisen
+Ausschnitte
+Backdraft
+Bad Girl
+Bangkok Triole - Miss Butterfly 2
+Basic Instinkt
+Batman - Forever
+Beverly Hills Cop 1
+Beverly Hills Cop 2
+Beverly Hills Cop 3
+Bildnis der Leidenschaft
+Bloodsport
+Blow Job Betty
+Blutjunge Nymphen(gek
+rzt)
+Bodyguard
+Boomerang
+Brainded - Der ZombieRasenm
+hermann
+Buster Booster
+Buttheads 1
+Casper
+City Cobra
+City Hai
+City Hunter
+Cliffhanger
+Color of Night
+Conan der Barbar
+Conan der Zerst
+Congo
+Cool Runnings
+Cool Water
+Coolfire 1 - Rendezvous mit einem Killer
+Coolfire 2 - Sterben im Paradies
+Coolfire 3 - Flucht in den Tod
+Cosmic Clinic
+Crimson Tide
+Crocodile Dundee 1
+Crocodile Dundee 2
+Cum Shots
+Cum all over
+Darkman
+Das Geheimnis meines Erfolges
+Das Kartell
+Das Leben des Brian
+Das Netz
+Das Schweigen der Hammel
+Das Schweigen der L
+mmer
+Das Super Dong Dong
+Das zweite Gesicht
+Delta Force 1
+Delta Force 2
+Demolition Man
+Der 1. Ritter
+Der Feind in meinem Bett
+Der Klient
+Der Prinz aus Zamunda
+Der Schlafwandler
+Der Sprung nach oben
+Der bewegte Mann
+Der mit dem Wolf tanzt
+Die Akte
+Die Armee der Finsternis
+Die Coneheads
+Die Firma
+Die Fliege 1
+Die Fliege 2
+Die Gl
+cksritter
+Die G
+tter m
+ssen verr
+ckt  sein 2
+Die G
+tter m
+ssen verr
+ckt sein
+Die Hand an der Wiege
+Die Hexen von Eastwick
+Die Maske
+Die Nackte Kanone
+Die Nackte Kanone 2 1/2
+Die Nackte Kanone 33 1/3
+Die Suche nach dem goldenen Kind
+Die Waffen der Frauen
+Die Wiege der Sonne
+Die drei Musketiere
+Die mit den Schw
+nzen tanzen
+Die unglaub.Reise in e. verr. Raumschiff
+Die unglaub.Reise in einem verr.Flugzeug
+Don Juan de Marco
+Doppel
+Double Impact - Geballte Ladung
+Dracula
+Drei M
+nner & eine kleine Lady
+Drop Zone
+mm und D
+mmer
+E.T. - Der Ausserirdische
+Ein Fisch namens Wanda
+Ein tierischer Detektiv - Ace Ventura
+Ein unmoralisches Angebot
+Eine Frage der Ehre
+Eine verh
+ngnisvolle Affaire
+Eine versaute Familie(Ausschnitt)
+Eiskalte Leidenschaften
+Enth
+llung
+Entscheidung aus Liebe
+Explosiv - Blown away
+FIBO ' 91
+FIBO '92 Essen
+FIBO '93 Essen
+Falling down
+Fegefeuer der Eitelkeiten
+Femme Fatale
+Filofax
+Flatliners
+Flucht aus Absolom
+Forever Young
+Forrest Gump
+Fortress - Die Festung
+Frankenstein
+Free Willy
+Freitag der 13. - Ein neuer Anfang
+Friedhof der Kuscheltiere 1
+Friedhof der Kuscheltiere 2
+nfhundert Oral C Shot Nr. 2
+Getaway
+Ghost - Nachricht von Sam
+Girls who suck cook & eat cum 2
+Gremlins - Kleine Monster
+Gremlins 2
+nemeyer live '91
+Gun Men
+Gypsy
+Happy Birthday Dolly
+Happy Video Privat No. 65 +Scheue Talente
+Harte Jungs - Bad Boys
+Harte Ziele
+Highlander 1
+Highlander 2
+Highlander 3
+Himmel und H
+Hook
+Hot Inspiration - Sp...a Exzesse
+Hot Season
+Hot Shots
+Hot Shots - Der 2. Versuch
+Housewarming Party
+Hudson Hawk
+Huren au
+er Rand und Band
+Hydrotoxin
+I love trouble - Nichts als 
+rger
+I.Q.
+Im Sumpf des Verbrechens
+Immer 
+rger um Dojo
+In einem fernen Land
+In the Army now
+Indiana Jones - Der letzte Kreuzzug
+Indiana Jones - J
+ger des verlorene Schatzes
+Indiana Jones - Tempel des Todes
+Innocent Babysitter
+Inside Gabriella Dari 1
+Interview mit einem Vampir
+J.F.K.
+Jason go to Hell - The Final Friday
+Joannas Dreams
+Judge Dredd
+Junior
+Juniors freier Tag
+Jurassic Park
+Kap der Angst
+Karate Tiger 1
+Karate Tiger 2
+Karate Tiger 3 - Der Kickboxer
+Kevin - Allein in New York
+Kevin - Allein zu Haus
+Kindergartencop
+King Ralph
+Knight Moves - Ein m
+rderisches Spiel
+Kuck mal wer da jetzt spricht
+Kuck mal wer da spricht
+Kuck mal wer da spricht 2
+L.A. - Story
+Last Action Hero
+Last Boy Scout
+Legenden der Leidenschaft
+Leon
+Leon - der Profi
+Lethal Weapon 1
+Lethal Weapon 2
+Lethal Weapon 3
+Lions '94 (Die Cannes Rolle'94 )
+Loaded Weapon
+Lock up
+Lolita Special 1
+Lolita Special 2
+Lolita Special 3
+Lolita Special 4
+Lolita Special 5
+Lolita Special 7
+Lolita Special 9
+Major Payne
+Malice
+Mamba
+Maverick
+Mein Partner mit der kalten Schnauze
+Meine Stiefmutter ist ein Alien
+Men 's best friend
+Men of War
+Miss Italy
+Mister Cool
+Mit st
+hlerner Faust
+Money Hunting
+Mr. Bill
+Mr. Universum
+Muscle Mass mit Frank Richards
+Muskelfieber
+Nasse F... und Sp...spiele
+Nasse Sexspiele
+Nell
+Neuneinhalb Wochen
+Nightmare 1 - M
+rderischeTr
+Nightmare 2 - Die Rache
+Nightmare 4
+Nightmare 5
+Nightmare 6 - Freddys Finale
+Noch drei M
+nner & noch ein Baby
+Nostradamus
+Nur 48 Stunden
+Och Joh ! Teil 1
+Och Joh ! Teil 2
+Ohne Ausweg
+Oral Madness 1
+Oral Madness 2
+Otto der Ausserfriesische
+Outbreak
+Over the Top
+Party Dolls
+Party Extrem
+Perfect World
+Phantom Commando
+Philadelphia
+Piss off
+Poetic Justice
+Poltergeist 1
+Poltergeist 2
+Poltergeist 3 -Die dunkle Seite des B
+Posing
+Posing
+Posing
+Posing 08.09.92
+Predator
+Predator 2
+Pret-a-Porter
+Pretty Woman
+Private Affairs Volume 1
+Private Affairs Volume 3
+Private Affairs Volume 4
+Privatparty bei einer Domina
+Pump it up
+Pumping Flesh
+Pumping Iron
+Pusta Teenies
+Rain Man
+Rambo 1
+Rambo 2
+Rambo 3
+Rapa Nui
+Red Heat
+Red Scorpion
+Rent a Kid
+Return of the living death 3
+Revenge - Eine gef
+hrliche Affaire
+Ride me crazy
+Rob Roy
+Robin Hood - K
+nig der Diebe
+Rocky 1
+Rocky 2
+Rocky 3
+Rocky 4
+Rocky 5
+Rotz mir die Augen voll(Ausschnitte)
+Rowan Atkinson Live
+Running Man
+Sarah Louise Young -Private Moments 1
+Schenk uns Sp...a
+Schlappe Bullen beissen nicht
+Schwanz im Gl
+Schwanzgeil
+ne Bescherung
+Sckluck alles Baby
+Scott & Huutch
+Se m
+sse entschuldige
+Shrinker Woman
+Sieben
+Sister Act
+Sister Act 2
+Sliver
+Species
+Speed
+Speed Rage
+Stargate
+Stirb Langsam -Jetzt erst recht
+Stirb langsam - Die Hard
+Stirb langsam 2 - Die Hard 2
+Stop ! Oder meine Mama schie
+Streetfighter
+Superfeuchte Liebesgr
+e - P... - Parade 3
+Tage des Donners
+Tango & Cash
+Tanz der Teufel 1
+Tanz der Teufel 2
+Taschengeld
+Teenies allein zu haus
+Teeny Spiele
+Teeny Treff No. ?
+Teeny Treff No.1
+Terminator
+Terminator 2
+The Addams Family
+The Amazing Adventures of Mr. Bean
+The Babysitters
+The Crow
+The Exciting Escapes of Mr. Bean
+The Final Cut
+The Flintstones
+The Hunted
+The Merry Mishapes of Mr. Bean
+The Periolus Pursuits of Mr.Bean
+The Specialist
+The Terrible Tales of Mr. Bean
+Timecop
+Top Dog
+Top Gun
+Top Secret
+Total Recall
+Toys
+True Lies
+Twins - Zwillinge
+dliche Geschwindigkeit
+dliche N
+Und t
+gl. gr
+t das Murmeltier
+Und wieder 48 Stunden
+Universal Soldier
+Venecia Calling
+Vernetzt
+Video Clip Gr
+nemeyer "Halt mich"
+Video Clips,obere Wohnung
+Video Clips;Cleo;Posing;25,birth
+Villa der Perversionen
+Voll Draufgespritzt
+Von allen Geistern besessen
+War Games
+Waterworld
+Weiblich,ledig,jung,sucht...
+Werner
+Wet & Wicked
+Wet Girls
+Wetten da
+.?Autos umwerfen
+When a man loves a woman
+Wie ein warmer Regen
+Wilder Sattel
+Willie - Sein bester Freund
+Wolf
+hrend du schliefst
+ck in die Zukunft 1
+ck in die Zukunft 2
+ck in die Zukunft 3
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+N(Windows Zeit),THWMWSWNWOW
+N(Windows Kurz),DWSMSDSYSOS
+Tittemp
+Titel
+[tittemp.titel]
+Tittemp.db
+bereich
+titel
+darsteller

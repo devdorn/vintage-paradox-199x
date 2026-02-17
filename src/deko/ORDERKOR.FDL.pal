@@ -1,0 +1,418 @@
+This program must be run under Microsoft Windows.
+ORDERKOR
+LIBENTRY
+LEISTE
+BBWY
+STEUER
+DRUCKEN
+AENDERN
+POSZUFG
+POSL
+ACTIVE
+ENDE
+BBWY
+SCHALTER
+BESTELLERFASSUNG_KORREKTUR
+ORDERNR
+BESTELLERFASSUNG_KORREKTUR
+ORDERNR
+ORDERNR1
+SELF
+ORDERNR1
+BBWY
+EKPREIS
+TABELLE
+BBWY
+TABELLE
+BBWY
+QUERY
+:LOKAL:ORDERKOP.DB | OrderNr | Firma  | Filiale | Lieferant | Vorzeichen | BruttoDM |
+          
+ | Check   | Check  | Check   | Check     | Check      | Check    |
+:LOKAL:ORDERKOP.DB | NettoDM | MWStP  | MWStDM | OrderDat | LiefDat | Bemerkung |
+            | Check   | Check  | Check  | Check    | Check   | Check     |
+:LOKAL:ORDERKOP.DB | MM     | JJJJ   | Land   | User   | BuchDat | KZ     | WENummer |
+            | Check  | Check  | Check  | Check  | Check   | Check  | Check    |
+:LOKAL:ORDERKOP.DB | RGNummer |
+            
+| Check    |
+ENDQUERY
+MSGEND
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+PRINTBACKWARDS
+MAKECOPIES
+PANELOPTIONS
+NCOPIES
+STARTPAGE
+ENDPAGE
+STARTPAGENUM
+PAGEINCREMENT
+XOFFSET
+YOFFSET
+ORIENT
+ORDERNR
+BBWY
+MSGEND
+ORDERNR
+FILIALE
+BESTELLERFASSUNG_KORREKTUR
+ORDERNR
+MARKTNAME
+LIEFERANT
+LIEFERANT
+LAND
+BESTELLERFASSUNG_KORREKTUR
+SELF
+MSGEND
+SELF
+ORDERNR
+ORDERNR
+BBWY
+ARTIKELNR
+VEANZ
+BESTELLERFASSUNG_KORREKTUR
+BESTMENGE
+VEFAKT
+VEANZ
+BESTMENGE
+BESTELLERFASSUNG_KORREKTUR
+VEFAKT
+ARTIKELNR
+BESTELLERFASSUNG_KORREKTUR
+BESTMENGE
+VEANZ
+ARTIKELNR
+BESTMENGE
+BESTELLERFASSUNG_KORREKTUR
+VEANZ
+VEFAKT
+MWSTP
+SUMME
+NETTODM
+ORDERNR
+BESTMENGE
+POSWERT
+EKPREIS
+ARTIKELNR
+BESTELLERFASSUNG_KORREKTUR
+VEANZ
+VEFAKT
+BESTMENGE
+ARTIKELNR
+EKPREIS
+VEANZ
+LIEFERANT
+VEFAKTTEXT
+VETEXT
+BESTELLERFASSUNG_KORREKTUR
+ARTIKELBEZEICHNUNG
+FILIALE
+EKPREIS
+BESTMENGE
+ARTIKELNR
+VEFAKT
+BESTELLERFASSUNG_KORREKTUR
+MWSTP
+ORDERNR
+NETTODM
+BESTELLERFASSUNG_KORREKTUR
+BEMERKUNG
+VORZMELD
+ORDERNR
+FILIALE
+BESTELLERFASSUNG_KORREKTUR
+CBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Group
+Field
+Line
+Text
+TableFrame
+Header
+Record
+Button
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX11
+BESTELLERFASSUNG_KORREKTUR
+open
+keyPhysical
+close
+Uses
+action
+C:\PDOXWIN\DORN.FT
+:LOKAL:ORDERKOP.DB
+OrderNr
+Filiale
+Lieferant
+Vorzeichen
+NettoDM
+MWStP
+LiefDat
+Bemerkung
+PARADOX
+intl
+:SERVER:DEKOLIF.DB
+LiefNr
+Name1
+Name2
+Land
+PARADOX
+intl
+:SERVER:DEKOVORZ.DB
+Vorzeichen
+Bezeichnung
+PARADOX
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+MarktName
+PARADOX
+intl
+:LOKAL:ORDERPOS.DB
+OrderNr
+ArtikelNr
+ArtikelBezeichnung
+VEAnz
+VEFakt
+BestMenge
+EKPreis
+PosWert
+PARADOX
+intl
+:SERVER:DEKOART.DB
+ArtikelNr
+PARADOX
+intl
+Seite1
+Formular
+Datum_Zeit
+Nutzer
+Datei
+MarktName
+F1 = Artikelstamm
+calcField
+Name1
+Name2
+Land
+MWStP
+Summe
+Bemerkung
+depart
+Bemerkung
+VorzMeld
+NettoDM
+depart
+Warenwert :
+( aktivieren / deaktivieren: [SHIFT][F2] / [F2] ) 
+TABELLE
+ArtikelNr
+Menge
+ArtikelBezeichnung
+VEText
+VEFaktText
+VEFakt
+PosWert
+VEAnz
+ArtikelNr
+depart
+arrive
+BestMenge
+depart
+EKPreis
+depart
+ArtikelBezeichnung
+depart
+depart
+VEFakt
+depart
+PosWert
+VEAnz
+depart
+Ende
+pushButton
+ENDE
+Schalter
+pushButton
+depart
+deaktiviert
+LiefDat
+keyPhysical
+Liefer-Datum
+Lieferant
+depart
+Lieferant
+Filiale
+depart
+Filiale
+ALLLESCHALTER
+Aendern
+pushButton
+Aendern 
+drucken
+pushButton
+Drucken 
+PosZufg
+pushButton
+PosZufug
+PosL
+pushButton
+PosL
+OrderNr
+arrive
+action
+depart
+open
+setFocus
+OrderNr1
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+N(Integer),S-
+N(Windows Kurz),DWSMSDSYSOS
+buffer
+:PRG:bbwy.ldl
+VK_ADD
+VK_NEXT
+VK_PRIOR
+VK_F1
+:PRG:Artstamm.fdl
+aktiviert
+deaktiviert
+:LOKAL:ORDERKOP.DB
+OrderNr
+nicht vorhanden!
+SCHEN
+Position wirklich l
+schen
+Fehler"Bitte erst in die Positionen gehen
+:PRG:Orderdrk.rdl
+:PRIVAT:ANTWORT.DB
+Kann Bestellung 
+ nicht drucken
+Bitte BestellNr eingeben:
+:LOKAL:OrderKop
+User
+Bitte erst Eingabe beenden
+Filiale. vergessen!
+:SERVER:dekofil.db
+Filiale
+Filiale nicht vorhanden!
+:SERVER:DEKOSTRG.DB
+BestNr
+:SERVER:DEKOFIL.DB
+FILIALE
+BESTNR
+Filiale >> 
+ << 
+"hat einen andern Nummernkreis !!! 
+Wenn Sie die Bestellung 
+ nicht f
+r die
+MARKTNAME
+,verwenden k
+nnen, mu
+ sie storniert werden !
+Lieferant vergessen!
+:SERVER:dekolif.db
+LiefNr
+Lieferant-Nr. nicht vorhanden!
+:LOKAL:ORDERKOP
+Land
+LAND
+MWSTP
+VK_DOWN
+sofort 
+OrderNR
+ ???
+VE vergessen !
+:SERVER:DEKOART.DB
+ArtikelNr
+MENGEKZ
+ Preis vergessen !
+MwstDM
+BruttoDM
+:LOKAL:ORDERPOS
+VEEinheit
+Menge vergessen !
+UWGP2
+LiefMenge
+ Keine Menge ohne Artikel-Nr. !!!
+:SERVER:dekoart.db
+LiefArtNrArtikel-Nr. 
+ nicht vorhanden!
+LIEFERANT
+Lieferant
+:SERVER:DEKOLIF.DB
+Artikel : 
+ARTIKELBEZEICHNUNG
+wird von Lieferant : 
+NAME1
+geliefert!
+ARTIKELNR
+EKPREIS
+OrderDat
+JJJJ
+Breite
+VEFakt
+ Bitte DM Netto eingeben!
+MWSTDM
+BRUTTODM
+:SERVER:Dekostrg.db
+EingabeEingabe o.k.
+write
+Halt!)Ein anderer Benutzer bearbeitet Tabelle  
+ !!!
+Vorzeichen
+Filiale 
+ hat keinen Nummernkreis
+ von 

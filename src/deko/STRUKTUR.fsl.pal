@@ -1,0 +1,178 @@
+This program must be run under Microsoft Windows.
+STRUKTUR
+LIBENTRY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+init
+Uses
+Type
+Const
+Proc
+Struktur
+Datei  String
+gesucht FileBrowserInfo
+tbl Table
+tb TableView
+tc TCursor
+rep Report
+hler
+AnyType
+endVar
+Struktur
+C:\PDOXWIN\DEFAULT.FT
+method pushButton(var eventInfo Event)
+Close()
+endmethod
+pushButton
+method pushButton(var eventInfo Event)
+if msgQuestion("Struktur","Tabellenstruktur von "+datei+" drucken")="Yes" then
+rep.open("Struktur.rdl")
+rep.print()
+rep.close()
+endIf
+endmethod
+pushButton
+method pushButton(var eventInfo Event)
+gesucht.AllowableTypes = fbtable
+gesucht.ALIAS="ARBEIT"
+Datei=Blank()
+if not fileBrowser(Datei, gesucht)then
+MsgStop("Fehler","Fehlende Auswahl")
+else
+tbl.attach(Datei)
+if not tbl.isTable()then
+   msgStop("Fehler","Tabelle nicht gefunden "+Datei+"")
+else
+  if tbl.enumFieldStruct(":PRIVAT:Structur.db") then
+  tc.open(":PRIVAT:Structur.db")
+  tc.edit()
+  tc."_Table Lookup" = datei
+hler = tc.nRecords()
+  scan tc :
+  for i from 1 to Z
+hler
+    if tc."Type" = "NUMBER"then
+    tc."Size" =20
+    else
+     if tc."Type" ="DATE" then
+      tc."Size" =10
+    tc.nextRecord()
+endIf
+endIf
+endFor  
+endScan
+  endIf
+tc.home()
+   for i from 1 to Z
+hler
+     if tc."Type" ="DATE" then
+        tc."Size" =10
+        tc.nextRecord()
+        tc.close()
+     endIf
+endFor
+tb.open(":PRIVAT:Structur.db")
+endIf
+endIf
+endIf
+endmethod
+pushButton
+ START 
+Arial
+Arial
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+STRUKTUR
+#SEITE2
+#SCHALTER8
+#TEXT9
+#SCHALTER4
+#TEXT5
+#SCHALTER7
+#TEXT6
+DATEI
+GESUCHT
+HLER
+PUSHBUTTON
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+PUSHBUTTON
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+PUSHBUTTON
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+WINDOWSTYLE
+TITLE
+OPTIONS
+ALLOWABLETYPES
+SELECTEDTYPE
+FILEFILTERS
+CUSTOMFILTER
+ALIAS
+PATH
+DRIVE
+DEFAULTEXT
+PATHONLY
+NEWFILEONLY
+ARBEIT
+Fehler
+Fehlende Auswahl
+Tabelle nicht gefunden 
+:PRIVAT:Structur.db
+_Table Lookup
+Type
+NUMBER
+Size
+DATE
+Struktur
+Tabellenstruktur von 
+ drucken
+Struktur.rdl

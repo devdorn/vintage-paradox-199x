@@ -1,0 +1,874 @@
+This program must be run under Microsoft Windows.
+n6Pn6
+UMSATZDK
+LIBENTRY
+QUERY
+   :ARBEIT:d-mc-pr.db |ART_NR            |MENGE   |VERKART      | EINZELP                           |GESP |LAGER |ZAHLKZ  |T    |M    |J    |DEBITOR|BON_RG_NR|
+        
+   |checkPlus _BSP01  |_menge  | @r ODER @R  |RECHNE (_EK * _menge)/100 ALS EKGES|check| check|B ODER S|check|check|check|check  |check    |
+                            
+                                                      
+   :ARBEIT:dekoofs.db |Artikel-Nr|EK |
+                           |_BSP01    |_EK|
+     ENDQUERY
+QUERY
+   :ARBEIT:d-mc-pr.db |DEBITOR|BON_RG_NR|T    |M    |J    |ART_NR             |MENGE   |VERKART      |EINZELP                            |GESP |LAGER |ZAHLKZ|
+   |check  |check    |check|check|check|checkPlus _BSP01  |_menge  | @r ODER @R  |RECHNE (_EK * _menge)/100 ALS EKGES|check| check| K    |
+                            
+   :ARBEIT:dekoofs.db |Artikel-Nr|EK      |
+                      |_BSP01    |check_EK|
+                                                      
+     ENDQUERY
+QUERY
+   :ARBEIT:EKKred.db |DEBITOR|BON_RG_NR|T    |M    |J    |LAGER |GESP               |EKGES                 |
+                     |check  |check    |check|check|check|check|RECHNE SUMME ALS VR|RECHNE SUMME ALS EKGES|
+                          
+                                                  
+     ENDQUERY
+QUERY
+   :ARBEIT:d-mc-kr.db |DEBITOR|BON_RG_NR|T    |M    |J    |ART_NR             |MENGE   |VERKART      |EINZELP                            |GESP  |LAGER |ZAHLKZ|
+           |check  |check    |check|check|check|checkPlus _BSP01  |_menge  | @r ODER @R  |RECHNE (_EK * _menge)/100 ALS EKGES|check | check| K    |
+                            
+                                                      
+   :ARBEIT:dekoofs.db |Artikel-Nr|EK      |
+                      |_BSP01    |check_EK|
+     ENDQUERY
+QUERY
+   :ARBEIT:EKKred.db |DEBITOR|BON_RG_NR|T    |M    |J    |LAGER |GESP               |EKGES                 |
+                     |check  |check    |check|check|check|check|RECHNE SUMME ALS VR|RECHNE SUMME ALS EKGES|
+                          
+                                                  
+     ENDQUERY
+QUERY
+   :ARBEIT:d-mc-pr.db |DEBITOR|BON_RG_NR|T    |M    |J    |GESP               |VERKART      |ZAHLKZ  |LAGER|
+   |check  |check    |check|check|check|RECHNE SUMME ALS VG|@g ODER @G   |B ODER S|check|
+                            
+     ENDQUERY
+QUERY
+   :ARBEIT:d-mc-pr.db |DEBITOR|BON_RG_NR|T    |M    |J    |VERKART     |GESP                |LAGER |ZAHLKZ|
+                      |check  |check    |check|check|check| @g ODER @G |RECHNE SUMME ALS VG |check |  K   |
+                           
+     ENDQUERY
+QUERY
+   :ARBEIT:d-mc-kr.db |DEBITOR|BON_RG_NR|T    |M    |J    |VERKART     |GESP                |LAGER |ZAHLKZ|
+                      |check  |check    |check|check|check| @g ODER @G |RECHNE SUMME ALS VG |check |  K   |
+                           
+     ENDQUERY
+QUERY
+   :ARBEIT:d-mc-pr.db |ART_NR |GESP               |ZAHLKZ   |LAGER|
+                      |150   |RECHNE SUMME ALS RAB| B ODER S|check|
+                          
+     ENDQUERY
+QUERY
+   :ARBEIT:EKKRED.db |DEBITOR |BON_RG_NR|T  |M    |J   |LAGER|VR |EKGES|
+                     |_DEBI   |_BON     |_t |_m   |_J  |_LG  |_VR|_EKGES|  
+                            
+                                                      
+   :ARBEIT:UMSKRED1.db |DEBITOR |BON_RG_NR|T |M |J |LAGER|VR |EKGES|
+            EINFUEGEN  |_DEBI   |_BON     |_t|_m|_J|_LG  |_VR|_EKGES|  
+                         
+     ENDQUERY
+QUERY
+   :ARBEIT:VGKRED.db |DEBITOR |BON_RG_NR|T |M |J |LAGER|VG | 
+                     |_DEBI   |_BON     |_t|_m|_J|_LG  |_VG|  
+                            
+                                                      
+   :ARBEIT:UMSKRED1.db |DEBITOR |BON_RG_NR|T |M |J |LAGER|VG | 
+            EINFUEGEN  |_DEBI   |_BON     |_t|_m|_J|_LG  |_VG| 
+                         
+     ENDQUERY
+QUERY
+   :ARBEIT:UMSKRED1.db |DEBITOR |BON_RG_NR|T     |M    |J    |LAGER |VG       |VR       |EKGES    |BRUTTOKRED                           |NETTOKRED                   |RE                           |REPROZ                                             |
+                       |check   |check    |check |check|check|check |check _VG|check _VR|check _EK| RECHNE (_VR-_VG)*1,15 als BRUTTOKRED|RECHNE _VR-_VG als NETTOKRED|RECHNE ((_VR-_VG)-_EK) als RE|RECHNE 100*((_VR-_VG)-_EK)/(_VR-_VG)*100 als REPROZ|                           
+                        
+     ENDQUERY
+QUERY
+   :ARBEIT:UMSKRED1.db |DEBITOR |BON_RG_NR|T |M |J |LAGER |EKGES|BRUTTOKRED|NETTOKRED|RE |REPROZ|
+                       |_DEBI   |_BON     |_t|_m|_j|_LG   |_EK  | _BKRED   |_NKRED   |_RE|_REP|                           
+   :ARBEIT:UMSKRED.db |DEBITOR |BON_RG_NR|T |M |J |LAGER |EKGES|BRUTTOKRED|NETTOKRED|RE |REPROZ|
+           EINFUEGEN  |_DEBI   |_BON     |_t|_m|_j|_LG   |_EK  |_BKRED    |_NKRED   |_RE|_REP |                           
+     ENDQUERY
+QUERY
+   :ARBEIT:EKKRED.db |DEBITOR |BON_RG_NR|T |M |J |LAGER|VR |EKGES|
+                     |_DEBI   |_BON     |_t|_m|_J|_LG  |_VR|_EKGES|  
+                            
+                                                      
+   :ARBEIT:UMSKRED1.db |DEBITOR |BON_RG_NR|T |M |J |LAGER|VR |EKGES|
+            EINFUEGEN  |_DEBI   |_BON     |_t|_m|_J|_LG  |_VR|_EKGES|  
+                         
+     ENDQUERY
+QUERY
+   :ARBEIT:VGKRED.db |DEBITOR |BON_RG_NR|T |M |J |LAGER|VG |                           
+                     |_DEBI   |_BON     |_t|_m|_J|_LG  |_VG|                          
+                                                      
+   :ARBEIT:UMSKRED1.db |DEBITOR |BON_RG_NR|T |M |J |LAGER|VG | 
+            EINFUEGEN  |_DEBI   |_BON     |_t|_m|_J|_LG  |_VG| 
+                         
+     ENDQUERY
+QUERY
+   :ARBEIT:UMSKRED1.db |DEBITOR |BON_RG_NR|T     |M    |J    |LAGER |VG       |VR       |EKGES    |BRUTTOKRED                           |NETTOKRED                   |RE                           |REPROZ                                             |
+                       |check   |check    |check |check|check|check |check _VG|check _VR|check _EK| RECHNE (_VR-_VG)*1,15 als BRUTTOKRED|RECHNE _VR-_VG als NETTOKRED|RECHNE ((_VR-_VG)-_EK) als RE|RECHNE 100*((_VR-_VG)-_EK)/(_VR-_VG)*100 als REPROZ|                           
+                         
+     ENDQUERY
+QUERY
+   :ARBEIT:UMSKRED1.db |DEBITOR |BON_RG_NR|T |M  |J |LAGER |EKGES|BRUTTOKRED|NETTOKRED|RE |REPROZ|
+                       |_DEBI   |_BON     |_t|_m |_j|_LG   |_EK  | _BKRED   |_NKRED   |_RE|_REP|                           
+   :ARBEIT:UMSKRED.db |DEBITOR |BON_RG_NR|T |M |J |LAGER |EKGES|BRUTTOKRED|NETTOKRED|RE |REPROZ|
+           EINFUEGEN  |_DEBI   |_BON     |_t|_m|_j|_LG   |_EK  |_BKRED    |_NKRED   |_RE|_REP |                           
+     ENDQUERY
+UMSBTTN
+^Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Group
+Ellipse
+Button
+Bitmap
+Text
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+UmsImp
+marktInfo
+weiter
+dskTest
+marktInfoKred
+UmsImpKred
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter()
+then
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "U" then
+         disableDefault
+         pushButton(Umsbttn) 
+    
+; Anweisungen f
+r jedes Objekt im Formular.
+      
+  endIf
+else
+; Anweisungen nur f
+r das Formular.
+endIf
+endMethod
+keyPhysical
+C:\PDOXWIN\DEFAULT.FT
+Proc GetEK()
+var EK Query endVar
+EK = query
+   :ARBEIT:d-mc-pr.db |ART_NR            |MENGE   |VERKART      | EINZELP                           |GESP |LAGER |ZAHLKZ  |T    |M    |J    |DEBITOR|BON_RG_NR|
+        
+   |checkPlus _BSP01  |_menge  | @r ODER @R  |RECHNE (_EK * _menge)/100 ALS EKGES|check| check|B ODER S|check|check|check|check  |check    |
+                            
+                                                      
+   :ARBEIT:dekoofs.db |Artikel-Nr|EK |
+                           |_BSP01    |_EK|
+     endQuery
+   if not executeQBE(EK,":ARBEIT:EK.db") then
+      errorshow() 
+   else
+      message("Abfrage erledigt")
+   endIF
+EK= query
+   :ARBEIT:d-mc-pr.db |DEBITOR|BON_RG_NR|T    |M    |J    |ART_NR             |MENGE   |VERKART      |EINZELP                            |GESP |LAGER |ZAHLKZ|
+   |check  |check    |check|check|check|checkPlus _BSP01  |_menge  | @r ODER @R  |RECHNE (_EK * _menge)/100 ALS EKGES|check| check| K    |
+                            
+   :ARBEIT:dekoofs.db |Artikel-Nr|EK      |
+                      |_BSP01    |check_EK|
+                                                      
+     endQuery
+   if not executeQBE(EK,":ARBEIT:EKKred.db") then
+      errorshow() 
+   else
+      message("Abfrage erledigt")
+   endIF
+EK = query
+   :ARBEIT:EKKred.db |DEBITOR|BON_RG_NR|T    |M    |J    |LAGER |GESP               |EKGES                 |
+                     |check  |check    |check|check|check|check|RECHNE SUMME ALS VR|RECHNE SUMME ALS EKGES|
+                          
+                                                  
+     endQuery
+   if not executeQBE(EK,":ARBEIT:EKKred.db") then
+      errorshow() 
+   else
+      message("Abfrage erledigt")
+   endIF
+endProc
+Proc GetEKKred()
+var EK Query endVar
+EK = query
+   :ARBEIT:d-mc-kr.db |DEBITOR|BON_RG_NR|T    |M    |J    |ART_NR             |MENGE   |VERKART      |EINZELP                            |GESP  |LAGER |ZAHLKZ|
+           |check  |check    |check|check|check|checkPlus _BSP01  |_menge  | @r ODER @R  |RECHNE (_EK * _menge)/100 ALS EKGES|check | check| K    |
+                            
+                                                      
+   :ARBEIT:dekoofs.db |Artikel-Nr|EK      |
+                      |_BSP01    |check_EK|
+     endQuery
+   if not executeQBE(EK,":ARBEIT:EKKred.db") then
+      errorshow() 
+   else
+      message("Abfrage erledigt")
+   endIF
+EK = query
+   :ARBEIT:EKKred.db |DEBITOR|BON_RG_NR|T    |M    |J    |LAGER |GESP               |EKGES                 |
+                     |check  |check    |check|check|check|check|RECHNE SUMME ALS VR|RECHNE SUMME ALS EKGES|
+                          
+                                                  
+     endQuery
+   if not executeQBE(EK,":ARBEIT:EKKred.db") then
+      errorshow() 
+   else
+      message("Abfrage erledigt")
+   endIF
+endProc
+proc GetVG()
+var 
+VG Query 
+endVar
+VG = query
+   :ARBEIT:d-mc-pr.db |DEBITOR|BON_RG_NR|T    |M    |J    |GESP               |VERKART      |ZAHLKZ  |LAGER|
+   |check  |check    |check|check|check|RECHNE SUMME ALS VG|@g ODER @G   |B ODER S|check|
+                            
+     endQuery
+     if not executeQBE(VG,":ARBEIT:VG.db") then
+        errorshow() 
+     else
+        message("Abfrage erledigt")
+     endIF
+VG = query
+   :ARBEIT:d-mc-pr.db |DEBITOR|BON_RG_NR|T    |M    |J    |VERKART     |GESP                |LAGER |ZAHLKZ|
+                      |check  |check    |check|check|check| @g ODER @G |RECHNE SUMME ALS VG |check |  K   |
+                           
+     endQuery
+     if not executeQBE(VG,":ARBEIT:VGKred.db") then
+        errorshow() 
+     else
+        message("Abfrage erledigt")
+     endIF
+endproc
+proc GetVGKred()
+var 
+VG Query 
+endVar
+VG = query
+   :ARBEIT:d-mc-kr.db |DEBITOR|BON_RG_NR|T    |M    |J    |VERKART     |GESP                |LAGER |ZAHLKZ|
+                      |check  |check    |check|check|check| @g ODER @G |RECHNE SUMME ALS VG |check |  K   |
+                           
+     endQuery
+     if not executeQBE(VG,":ARBEIT:VGKred.db") then
+        errorshow() 
+     else
+        message("Abfrage erledigt")
+     endIF
+endproc
+proc GetRab()
+var 
+RAB Query 
+endVar
+RAB = query
+   :ARBEIT:d-mc-pr.db |ART_NR |GESP               |ZAHLKZ   |LAGER|
+                      |150   |RECHNE SUMME ALS RAB| B ODER S|check|
+                          
+     endQuery
+     if not executeQBE(RAB,":ARBEIT:RAB.db") then
+        errorshow() 
+     else
+        message("Abfrage erledigt")
+                
+     endIF
+endproc
+Proc machUms()
+   TCDSK, TCEK, TCVR, TCVG, TCRAB,TCEKKred, TCVGKred, TC TCursor
+   LAGER, T, M, J, Debi, gesEK, gesVK,gesVKKred, brutKredVK,brutKasVK, netVK, netEK, RE, REProz    Number
+   tblDSK, tblEK, tblVG ,VR, VG, RAB, tblEKKred, tblVGKred , VRKred, VGKred  String
+   VRGes,EKGes, VGGes,EKKredGes, VRKredGes, VGKredGes, RabGes  AnyType
+   umsatz   TextStream
+   firstChar, lastChar LongInt
+   VREKQ, VGQ, KREDQ Query
+   show DynArray [] AnyType
+endvar
+tblEK =":ARBEIT:EK.DB"
+tblVG =":ARBEIT:VG.DB"
+tblRAB =":ARBEIT:Rab.DB"
+tblDSK =":ARBEIT:d-mc-pr.db"
+tblVGKred =":ARBEIT:VGKred.DB"
+tblEKKred =":ARBEIT:EKKred.db"
+ if TCDSK.open(tblDSK) then
+        T = TCDSK."T"
+        M = TCDSK."M"
+        J = TCDSK."J"
+     LAGER =TCDSK."LAGER"     
+     Debi = TCDSK."DEBITOR"
+  if TCEK.open(tblEK) then
+     if TCEK.isEmpty() then
+        EKGes = 0.00      
+        VRGes = 0.00      
+     else
+     VRGes =TCEK.cSum("GESP")
+     EKGes =TCEK.cSum("EKGES")
+    endIF
+   if TCEKKred.open(tblEKKred) then
+     if TCEKKred.isEmpty() then
+        VRKredGes = 0.00      
+        EKKredGes = 0.00
+     else
+     VRKredGes =TCEKKred.cSum("VR")
+     EKKredGes =TCEKKred.cSum("EKGES") 
+     endIF
+     if TCVG.open(tblVG) then
+       if TCVG.isEmpty() then
+        VGGes = 0.00      
+       else
+        VGGes =TCVG.("VG") 
+       endIF
+     if TCVGKred.open(tblVGKred) then
+       if TCVGKred.isEmpty() then
+        VGKredGes = 0.00      
+       else
+        VGKredGes =TCVGKred.("VG") 
+       endIF
+    if TCRAB.open(tblRAB) then
+      if TCRAB.isEmpty() then
+       RabGes =0.00
+       else          
+       RabGes =TCRAB.("RAB")
+      endIf          
+    gesVKKred=(VRKredGes - VGKredGes)
+    brutKredVK= gesVKKred*115/100
+    brutKasVK =(VRGes-VGGes)    
+    gesVK = (brutKasVK+brutKredVK)
+    netVK =  gesVK*100/115 
+    netEK =  EKGes
+    RE    =  netVK - netEK
+    REProz= (RE*100/netVK)*100
+    show["GESAMT BRUTTO :"] = gesVK/100
+    show["GESAMT NETTO  :"] = netVK/100
+    show["ROHERTRAG     :"] = RE/100
+    show["ROHERTRAG %   :"] = REProz/100
+    show["RABATT / DM   :"] = RabGes/100
+    show["BRUTTO BAR    :"] = brutKasVK/100
+    show["BRUTTO KRED   :"] = brutKredVK/100
+    show.view("TAGESUMSATZ")
+   if tc.open(":ARBEIT:UMSBAR.db") then
+      tc.edit()
+      tc.insertRecord()
+      tc."DEBITOR"=Debi
+      tc."T"=T 
+      tc."M"=M 
+      tc."J"=J 
+      tc."BRUTTOBAR"=brutKasVK
+      tc."NETTOBAR"=netVK
+      tc."RE"=RE
+      tc."REPROZ"=REproz
+      tc."RAB"=RabGes
+   if not tc.postRecord() then
+      msgStop("Umsatz existiert bereits", 
+             "BITTE PR
+FEN WAS DA LOS IST !!!")
+        tc.endEdit()
+        return
+   else
+  if umsatz.open(":ARBEIT:d-mc-pr","r") then
+    if umsatz.advMatch(firstChar, lastChar,"[K]")then
+    message("Kredite gefunden !")
+    umsatz.close()
+VREKQ = query
+   :ARBEIT:EKKRED.db |DEBITOR |BON_RG_NR|T  |M    |J   |LAGER|VR |EKGES|
+                     |_DEBI   |_BON     |_t |_m   |_J  |_LG  |_VR|_EKGES|  
+                            
+                                                      
+   :ARBEIT:UMSKRED1.db |DEBITOR |BON_RG_NR|T |M |J |LAGER|VR |EKGES|
+            EINFUEGEN  |_DEBI   |_BON     |_t|_m|_J|_LG  |_VR|_EKGES|  
+                         
+     endQuery
+   if not executeQBE(VREKQ,":ARBEIT:UMSKRED1.db") then
+      errorshow() 
+   else
+      message("Abfrage erledigt")
+   endIF
+VGQ = query
+   :ARBEIT:VGKRED.db |DEBITOR |BON_RG_NR|T |M |J |LAGER|VG | 
+                     |_DEBI   |_BON     |_t|_m|_J|_LG  |_VG|  
+                            
+                                                      
+   :ARBEIT:UMSKRED1.db |DEBITOR |BON_RG_NR|T |M |J |LAGER|VG | 
+            EINFUEGEN  |_DEBI   |_BON     |_t|_m|_J|_LG  |_VG| 
+                         
+     endQuery
+   if not executeQBE(VGQ,":ARBEIT:UMSKRED1.db") then
+      errorshow() 
+   else
+      message("Abfrage erledigt")
+   endIF
+KREDQ = query
+   :ARBEIT:UMSKRED1.db |DEBITOR |BON_RG_NR|T     |M    |J    |LAGER |VG       |VR       |EKGES    |BRUTTOKRED                           |NETTOKRED                   |RE                           |REPROZ                                             |
+                       |check   |check    |check |check|check|check |check _VG|check _VR|check _EK| RECHNE (_VR-_VG)*1,15 als BRUTTOKRED|RECHNE _VR-_VG als NETTOKRED|RECHNE ((_VR-_VG)-_EK) als RE|RECHNE 100*((_VR-_VG)-_EK)/(_VR-_VG)*100 als REPROZ|                           
+                        
+     endQuery
+   if not executeQBE(KREDQ,":ARBEIT:UMSKRED1.db") then
+      errorshow() 
+   else
+      message("Abfrage erledigt")
+   endIF
+KREDQ = query
+   :ARBEIT:UMSKRED1.db |DEBITOR |BON_RG_NR|T |M |J |LAGER |EKGES|BRUTTOKRED|NETTOKRED|RE |REPROZ|
+                       |_DEBI   |_BON     |_t|_m|_j|_LG   |_EK  | _BKRED   |_NKRED   |_RE|_REP|                           
+   :ARBEIT:UMSKRED.db |DEBITOR |BON_RG_NR|T |M |J |LAGER |EKGES|BRUTTOKRED|NETTOKRED|RE |REPROZ|
+           EINFUEGEN  |_DEBI   |_BON     |_t|_m|_j|_LG   |_EK  |_BKRED    |_NKRED   |_RE|_REP |                           
+     endQuery
+   if not executeQBE(KREDQ,":ARBEIT:UMSKRED.db") then
+      errorshow() 
+   else
+      message("Abfrage erledigt")
+   endIF
+ endIf
+endIf       
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endProc
+Proc machUmsKred()
+   TCDSK,TCEKKred, TCVRKred, TCVGKred, TC TCursor
+   LAGER, T, M, J, Debi, EKKredGes,brutKredVK, netKredVK, RE, REProz    Number
+   tblDSK, tblEKKred,tblVRKred, tblVGKred , VRKred, VGKred  String
+   VRKredGes, VGKredGes  AnyType
+   VREKQ,VGQ, KREDQ Query 
+   show DynArray [] AnyType
+endvar
+tblEKKred =":ARBEIT:EKKred.DB"
+tblVRKred =":ARBEIT:VRKred.DB"
+tblVGKred =":ARBEIT:VGKred.DB"
+tblDSK    =":ARBEIT:d-mc-kr.db"
+if TCDSK.open(tblDSK) then
+        T = TCDSK."T"
+        M = TCDSK."M"
+        J = TCDSK."J"
+     LAGER =TCDSK."LAGER"     
+     Debi = TCDSK."DEBITOR"
+ if TCEKKred.open(tblEKKred) then
+   if TCEKKred.isEmpty() then
+     EKKredGes = 0.00
+     VRKredGes = 0.00      
+     else
+     EKKredGes =TCEKKred.cSum("EKGES")
+     VRKredGes =TCEKKred.cSum("VR")
+     endIF
+    if TCVGKred.open(tblVGKred) then
+       if TCVGKred.isEmpty() then
+        VGKredGes = 0.00      
+        else
+     VGKredGes =TCVGKred.cSum("VG")   
+       endIF
+    netKredVK=(VRKredGes - VGKredGes)
+    brutKredVK= netKredVK*115/100
+    RE    =  netKredVK - EKKredGes
+    REProz= (RE*100/netKredVK)*100
+    show["GESAMT BRUTTO :"] = brutKredVK/100
+    show["GESAMT NETTO  :"] = netKredVK/100
+    show["ROHERTRAG     :"] = RE/100
+    show["ROHERTRAG %   :"] = REProz/100
+    show.view("KREDITUMSATZ")
+VREKQ = query
+   :ARBEIT:EKKRED.db |DEBITOR |BON_RG_NR|T |M |J |LAGER|VR |EKGES|
+                     |_DEBI   |_BON     |_t|_m|_J|_LG  |_VR|_EKGES|  
+                            
+                                                      
+   :ARBEIT:UMSKRED1.db |DEBITOR |BON_RG_NR|T |M |J |LAGER|VR |EKGES|
+            EINFUEGEN  |_DEBI   |_BON     |_t|_m|_J|_LG  |_VR|_EKGES|  
+                         
+     endQuery
+   if not executeQBE(VREKQ,":ARBEIT:UMSKRED1.db") then
+      errorshow() 
+   else
+      message("Abfrage erledigt")
+   endIF
+VGQ = query
+   :ARBEIT:VGKRED.db |DEBITOR |BON_RG_NR|T |M |J |LAGER|VG |                           
+                     |_DEBI   |_BON     |_t|_m|_J|_LG  |_VG|                          
+                                                      
+   :ARBEIT:UMSKRED1.db |DEBITOR |BON_RG_NR|T |M |J |LAGER|VG | 
+            EINFUEGEN  |_DEBI   |_BON     |_t|_m|_J|_LG  |_VG| 
+                         
+     endQuery
+   if not executeQBE(VGQ,":ARBEIT:UMSKRED1.db") then
+      errorshow() 
+   else
+      message("Abfrage erledigt")
+   endIF
+KREDQ = query
+   :ARBEIT:UMSKRED1.db |DEBITOR |BON_RG_NR|T     |M    |J    |LAGER |VG       |VR       |EKGES    |BRUTTOKRED                           |NETTOKRED                   |RE                           |REPROZ                                             |
+                       |check   |check    |check |check|check|check |check _VG|check _VR|check _EK| RECHNE (_VR-_VG)*1,15 als BRUTTOKRED|RECHNE _VR-_VG als NETTOKRED|RECHNE ((_VR-_VG)-_EK) als RE|RECHNE 100*((_VR-_VG)-_EK)/(_VR-_VG)*100 als REPROZ|                           
+                         
+     endQuery
+   if not executeQBE(KREDQ,":ARBEIT:UMSKRED1.db") then
+      errorshow() 
+   else
+      message("Abfrage erledigt")
+   endIF
+KREDQ = query
+   :ARBEIT:UMSKRED1.db |DEBITOR |BON_RG_NR|T |M  |J |LAGER |EKGES|BRUTTOKRED|NETTOKRED|RE |REPROZ|
+                       |_DEBI   |_BON     |_t|_m |_j|_LG   |_EK  | _BKRED   |_NKRED   |_RE|_REP|                           
+   :ARBEIT:UMSKRED.db |DEBITOR |BON_RG_NR|T |M |J |LAGER |EKGES|BRUTTOKRED|NETTOKRED|RE |REPROZ|
+           EINFUEGEN  |_DEBI   |_BON     |_t|_m|_j|_LG   |_EK  |_BKRED    |_NKRED   |_RE|_REP |                           
+     endQuery
+   if not executeQBE(KREDQ,":ARBEIT:UMSKRED.db") then
+      errorshow() 
+   else
+      message("Abfrage erledigt")
+   endIF
+  endIF
+ endIf
+endIf       
+endProc
+proc
+Umsbttn
+method pushButton(var eventInfo Event)
+dskTest()  
+endMethod
+pushButton
+method UmsImp()
+   fs        FileSystem
+   Quelle, Ziel, tblEK, tblVR, tblVG, tblRAB   String
+   tbl       Table  
+ endvar
+   tblEK =":ARBEIT:EK.DB"
+   tblVR =":ARBEIT:VR.DB"
+   tblVG =":ARBEIT:VG.DB"
+   tblRAB =":ARBEIT:Rab.DB" 
+   Quelle = "a:\\d-mc-pr"
+   Ziel = ":ARBEIT:d-mc-pr" 
+  if fs.findFirst(Quelle) then
+  if fs.copy(Quelle, Ziel) then
+  message(Quelle+ " nach " + Ziel + " kopiert")
+  importASCIIFix(":ARBEIT:d-mc-pr", ":ARBEIT:d-mc-pr.db", ":DEKOIMPORT:umsimp.db", False)
+  message(Ziel+ " IMPORTIERT " )
+  GetEK()
+  GetVG()
+  GetRAB()
+  machUms()
+ ; tbl.attach(tblEK)
+ ; tbl.delete()
+ ; tbl.attach(tblVG)
+ ; tbl.delete()
+ ; tbl.attach(tblRAB) 
+ ; tbl.delete()
+  weiter()
+  else
+  beep()  
+  msgStop(Ziel,"Verzeichnis existiert nicht")  
+  endIf
+  else
+  beep()
+  msgStop(Quelle, "Datei nicht gefunden.")  
+endIF
+endMethod
+UmsImp
+method marktInfo()
+   umsatz, Date TextStream
+   Day ,Monat ,Jahr , MarktNum, Frage String
+endVar
+umsatz.open("a:\\d-mc-pr","r")
+umsatz.setPosition(11)
+umsatz.readChars(Day,2)
+umsatz.setPosition(13)
+umsatz.readChars(Monat,2)
+umsatz.setPosition(15)
+umsatz.readChars(Jahr,2)
+umsatz.setPosition(57)
+umsatz.readChars(MarktNum,2)
+Datum = (Day+"."+Monat+"."+Jahr)
+umsatz.close()
+Frage = msgQuestion("WEITER ???", "Die Markt-Nr. ist  : "+">> "  + MarktNum + " <<" + "\n"+
+                   " "+"\n"+ 
+                   "Umsatzdatum   : " +  ">> " +Datum+ " <<" )
+                    
+switch
+case Frage = "No" : 
+msgInfo("Na gut", "Anwendung wurde nicht ausgef
+hrt")
+case Frage = "Yes" : UmsImp()
+endSwitch
+onFail
+msgInfo("SCHADE", "IRGENDETWAS l
+uft schief ")
+endTry
+endMethod
+marktInfo
+method weiter()
+var Frage String endVar
+ if msgQuestion("Programm ENDE","Weiter Diskette einspielen ???")= "Yes" then
+ DskTest()
+endIf
+endMethod
+weiter
+method dskTest()
+ var
+    wahl,tblUMS1,tblUMS2,tblUMS3    String
+    fs
+      FileSystem 
+endvar
+ wahl = msgQuestion ("Umsatzdiskette", "M
+chten Sie die Umsatz-Diskette einspielen ???" + "\n"+
+                    "  "+"\n"+   
+                     "(Bitte Umsatzdiskette in Laufwerk A: einlegen !!!)")   
+  switch
+   case wahl = "No" : msgInfo("Umsatzdiskette einspielen", "Sie hatten die Wahl...")
+   case wahl = "Yes" : 
+   tblUMS1 =":ARBEIT:UmsBAR.db"
+   tblUMS2 =":ARBEIT:UmsKred1.db"
+   tblUMS3 =":ARBEIT:UmsKred.db"
+   if not isTable(tblUMS1) then
+   msgStop("WICHTIGE TABELLE","Tabelle UMSBAR.DB nicht vorhanden !!"+"\n"+
+           "Ausf
+hrung angehalten !!!")
+   else
+   if not isTable(tblUMS2) then
+   msgStop("WICHTIGE TABELLE","Tabelle UMSKRED1.DB nicht vorhanden !!"+"\n"+
+           "Ausf
+hrung angehalten !!!")
+   else
+   if not isTable(tblUMS3) then
+   msgStop("WICHTIGE TABELLE","Tabelle UMSKRED.DB nicht vorhanden !!"+"\n"+
+           "Ausf
+hrung angehalten !!!")
+   else 
+   if fs.findFirst("A:\\d-mc-pr") then 
+   message("d-mc-pr gefunden")
+   MarktInfo()
+   else
+   if fs.findFirst("A:\\d-mc-kr") then 
+   message("d-mc-kr gefunden")
+   MarktInfoKred()
+   else
+   msgStop("Fehler","KEINE DATEI GEFUNDEN!!!")
+   endIf
+   endIf
+   endIF 
+   endIF 
+   endIF 
+   endSwitch
+endMethod
+dskTest
+method marktInfoKred()
+   umsatz, Date TextStream
+   Day ,Monat ,Jahr , MarktNum, Frage String
+endVar
+umsatz.open("a:\\d-mc-kr","r")
+umsatz.setPosition(11)
+umsatz.readChars(Day,2)
+umsatz.setPosition(13)
+umsatz.readChars(Monat,2)
+umsatz.setPosition(15)
+umsatz.readChars(Jahr,2)
+umsatz.setPosition(57)
+umsatz.readChars(MarktNum,2)
+Datum = (Day+"."+Monat+"."+Jahr)
+umsatz.close()
+Frage = msgQuestion("WEITER ???", "Die Markt-Nr. ist  : "+">> "  + MarktNum + " <<" + "\n"+
+                   " "+"\n"+ 
+                   "Umsatzdatum   : " +  ">> " +Datum+ " <<" )
+                    
+switch
+case Frage = "No" : 
+msgInfo("Na gut", "Anwendung wurde nicht ausgef
+hrt")
+case Frage = "Yes" : UmsImpKred()
+endSwitch
+onFail
+msgInfo("SCHADE", "IRGENDETWAS l
+uft schief !!!")
+endTry
+endMethod
+marktInfoKred
+method UmsImpKred()
+   fs        FileSystem
+   Quelle, Ziel, tblEK, tblVR, tblVG, tblRAB   String
+   tbl       Table  
+ endvar
+   tblEKKred =":ARBEIT:EKKred.DB"
+   tblVRKred =":ARBEIT:VRKred.DB"
+   tblVGKred =":ARBEIT:VGKred.DB"
+   Quelle = "a:\\d-mc-kr"
+   Ziel = ":ARBEIT:d-mc-kr" 
+  if fs.findFirst(Quelle) then
+  if fs.copy(Quelle, Ziel) then
+  message(Quelle+ " nach " + Ziel + " kopiert")
+  importASCIIFix(":ARBEIT:d-mc-kr", ":ARBEIT:d-mc-kr.db", ":DEKOIMPORT:umsimp.db", False)
+  message(Ziel+ " IMPORTIERT " )
+  GetEKKred()
+;  GetVRKred()
+  GetVGKred()
+  machUmsKred()
+ ; tbl.attach(tblEKKred)
+ ; tbl.delete()
+ ; tbl.attach(tblVRKred)
+ ; tbl.delete()
+ ; tbl.attach(tblVGKred)
+ ; tbl.delete()
+  weiter()
+  else
+  beep()  
+  msgStop(Ziel,"Verzeichnis existiert nicht")  
+  endIf
+  else
+  beep()
+  msgStop(Quelle, "Datei nicht gefunden.")  
+endIF
+endMethod
+UmsImpKred
+7777777777777777
+877777777777sss
+xsssssssssss777
+877777777777sss
+xsssssssssss
+ssssssss877
+77777777xss
+8777777
+xssssss
+8777777
+xssssss
+ssssxss
+7777877
+8777777
+xssssss
+8777777
+xssssss
+ssssssssxss
+77777777877
+877777777777777
+xssssssssssssss
+877777777777777
+xssssssssssssss
+ssssssssssssssssd
+  Umsatz-Diskette einspielen !!!  
+method pushButton(var eventInfo Event)
+close()
+endmethod
+pushButton
+ENDE
+Arial
+Arial
+Arial
+Arial
+a3/Tw3/Tr
+7)/T7)/T
+:*/T:*/TB
+|*/T|*/TT
+-/TW
++./T+./T
+2/TW
+)/TA
+:ARBEIT:EK.db
+Abfrage erledigt
+:ARBEIT:EKKred.db
+:ARBEIT:VG.db
+:ARBEIT:VGKred.db
+:ARBEIT:RAB.db
+:ARBEIT:EK.DB
+:ARBEIT:VG.DB
+:ARBEIT:Rab.DB
+:ARBEIT:d-mc-pr.db
+:ARBEIT:VGKred.DB
+LAGER
+DEBITOR
+GESP
+EKGES
+GESAMT BRUTTO :
+GESAMT NETTO  :
+ROHERTRAG     :
+ROHERTRAG %   :
+RABATT / DM   :
+BRUTTO BAR    :
+BRUTTO KRED   :
+TAGESUMSATZ
+:ARBEIT:UMSBAR.db
+BRUTTOBAR
+NETTOBAR
+REPROZ
+Umsatz existiert bereits
+BITTE PR
+FEN WAS DA LOS IST !!!
+:ARBEIT:d-mc-pr
+Kredite gefunden !
+:ARBEIT:UMSKRED1.db
+:ARBEIT:UMSKRED.db
+:ARBEIT:EKKred.DB
+:ARBEIT:VRKred.DB
+:ARBEIT:d-mc-kr.dbKREDITUMSATZ
+:ARBEIT:VR.DB
+a:\d-mc-pr
+ nach 
+ kopiert
+:DEKOIMPORT:umsimp.db IMPORTIERT 
+Verzeichnis existiert nicht
+Datei nicht gefunden.
+WEITER ???
+Die Markt-Nr. ist  : 
+Umsatzdatum   : 
+Na gut Anwendung wurde nicht ausgef
+SCHADE
+IRGENDETWAS l
+uft schief 
+Programm ENDE
+Weiter Diskette einspielen ???
+Umsatzdiskette.M
+chten Sie die Umsatz-Diskette einspielen ???
+  2(Bitte Umsatzdiskette in Laufwerk A: einlegen !!!)
+Umsatzdiskette einspielen
+Sie hatten die Wahl...
+:ARBEIT:UmsBAR.db
+:ARBEIT:UmsKred1.db
+:ARBEIT:UmsKred.db
+WICHTIGE TABELLE$Tabelle UMSBAR.DB nicht vorhanden !!
+Ausf
+hrung angehalten !!!&Tabelle UMSKRED1.DB nicht vorhanden !!%Tabelle UMSKRED.DB nicht vorhanden !!
+A:\d-mc-pr
+d-mc-pr gefunden
+A:\d-mc-kr
+d-mc-kr gefunden
+Fehler
+KEINE DATEI GEFUNDEN!!!
+a:\d-mc-kr
+IRGENDETWAS l
+uft schief !!!
+:ARBEIT:d-mc-kr

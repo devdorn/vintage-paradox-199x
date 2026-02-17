@@ -1,0 +1,127 @@
+This program must be run under Microsoft Windows.
+STRUKTUR
+LIBENTRY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+init
+Uses
+Type
+Const
+Proc
+Struktur
+|/-\
+Type 
+     FileBrowserInfo = Record   
+     x, y, w, h      LongInt 
+     WindowStylVar
+Struktur
+C:\PDOXWIN\DEFAULT.FT
+|/-\
+Type 
+     FileBrowserInfopushButton
+|/-\
+Type 
+     FileBrowserInfo = Record   
+     x, y, w, h      LongInt 
+     WindowStyle     LongInt 
+ Title           String  
+ Options
+     LongInt 
+  AllpushButton
+|/-\
+Type 
+     FileBrowserInfo = Record   
+     x, y, w, h      LongInt 
+     WindowStyle     LongInt 
+ Title           String  
+ Options
+     LongInt 
+  AllowableTypes  LongInt 
+  SelectedType    LongInt 
+  FileFilters     String  
+  CustomFilter
+  String  
+  Alias           String  
+  Path            String  
+  Drive
+  String  
+  DefaultExt
+  String  
+  PathOnly        Logical 
+  EndRecord
+                                
+ReportOpenInfo = Record      
+      x, y, w, h           LongInt 
+   name                 String   ; name of report to open (preView)     
+   masterTable          String   ; master table name                    
+   queryString          String   ; run this query (actual query string) 
+   restartOptions       SmallInt ; restart Options                      
+winStyle             LongInt  ; style of form 
+   enpushButton
+ START 
+Arial
+Arial
+WINDOWSTYLE
+TITLE
+OPTIONS
+ALLOWABLETYPES
+SELECTEDTYPE
+FILEFILTERS
+CUSTOMFILTER
+ALIAS
+PATH
+DRIVE
+DEFAULTEXT
+PATHONLY
+NEWFILEONLY
+ARBEIT
+Fehler
+Fehlende Auswahl
+Tabelle nicht gefunden 
+:PRIVAT:Structur.db
+_Table Lookup
+Type
+NUMBER
+Size
+DATE
+Struktur
+Tabellenstruktur von 
+ drucken
+Struktur.rdl

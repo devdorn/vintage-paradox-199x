@@ -1,0 +1,1839 @@
+This program must be run under Microsoft Windows.
+RABPR
+LIBENTRY
+UMSDSK
+UMSUM
+MOMENTMSG
+DIFFZ
+HLER
+QUERY 
+                                                                                                                                                                                                       
+                 ums.db      |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|Rabatt|Konst |Kurzel|Debitor|MM |JJJJ |
+                             |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab  |_konst|_kurz |_debi  |_MM|_JJJJ|
+                 umsvor.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|Rabatt|Konst |Kurzel|Debitor|MM |JJJJ |
+                 EINFUEGEN |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab  |_konst|_kurz |_debi  |_MM|_JJJJ|
+    ENDQUERY
+MOMENTMSG
+QUERY 
+                      umsvor.db |BelegNr|VerkNr|VKDatum|ArtikelNr |Menge |VKPreis|Umsatz|Kennz |KassNr|VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse |Uhrzeit|Rabatt     |RabB                |RabK |Konst |Kurzel|Debitor|UNetto|EKGes|UNutzen|UNutzenProz|ListDiff|MM   |JJJJ |
+                                |check  |check |check  |checkPlus |check |check  |check |check |check |check |check |check|check |check   |check |check |check  |check _rab |Rechne _rab als RabB|check|check |check |check  |check |check|check  |check      |check   |check|check|
+   ENDQUERY
+QUERY 
+           :PRIVAT:ANTWORT.db |BelegNr|VerkNr|VKDatum|ArtikelNr                    |Menge       |VKPreis  |Umsatz    |Kennz        |KassNr|VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse |Uhrzeit|Rabatt|RabB      |RabK |Konst|Kurzel|Debitor|UNetto                            |EKGes                      |UNutzen                                              |UNutzenProz                                                                      | ListDiff                      |MM   |JJJJ |
+                              |check  |check |check  |checkPlus _BSP01, nicht 150 |check _menge|check _vk|check _ums|check nicht K|check |check |check |check|check |check   |check |check |check  | check |check _rab|check|check|check |check  |RECHNE (_ums +_rab)/1,15 als UNetto|RECHNE _ek*_menge als EKGes|RECHNE ((_ums +_rab)/1,15)-(_ek*_menge) als UNutzen|RECHNE 100*(((_ums +_rab)/1,15)-(_ek*_menge))/((_ums +_rab)/1,15) als UnutzenProz |  RECHNE _vk -_vkl als ListDiff|check|check| 
+        F:\PDOXDATA\dekoart.db|ArtikelNr|VPreis0|EkPreis|
+                              |_BSP01   |_vkl   | _ek   |
+    ENDQUERY
+QUERY 
+                      umsvor.db |BelegNr|VerkNr|VKDatum|ArtikelNr |Menge |VKPreis|Umsatz|Kennz |KassNr|VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse |Uhrzeit|Rabatt     |RabB |RabK                |Konst |Kurzel|Debitor|UNetto|EKGes|UNutzen|UNutzenProz|ListDiff|MM   |JJJJ |
+                                |check  |check |check  |checkPlus |check |check  |check |check |check |check |check |check|check |check   |check |check |check  |check _rab |check|Rechne _rab als RabK|check |check |check  |check |check|check  |check      |check   |check|check|
+   ENDQUERY
+QUERY 
+             :PRIVAT:ANTWORT.db |BelegNr|VerkNr|VKDatum|ArtikelNr                  |Menge       |VKPreis  |Umsatz    |Kennz   |KassNr|VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|Rabatt|RabB |RabK      |Konst|Kurzel|Debitor|UNetto                     |EKGes                      |UNutzen                                    |UNutzenProz                                                         |ListDiff                           |MM   |JJJJ |
+                                |check  |check |check  |checkPlus _BSP01, nicht 150 |check _menge|check _vk|check _ums|check K |check |check |check |check|check |check   |check |check|check  |check |check|check _rab|check|check |check  |RECHNE _ums+_rab als UNetto|RECHNE _ek*_menge als EKGes|RECHNE (_ums+_rab)-(_ek*_menge) als UNutzen|RECHNE 100*((_ums +_rab)-(_ek*_menge))/(_ums +_rab) als UnutzenProz |RECHNE (_vk*1,15)-_vkl als ListDiff|check|check| 
+          F:\PDOXDATA\dekoart.DB|ArtikelNr|VPreis0|EkPreis|
+                                |_BSP01   |_vkl   |_ek    |
+   ENDQUERY
+QUERY 
+                    umskred.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|RabK |Konst |Kurzel|Debitor|UNetto |EKGes  |UNutzen |UNutzenProz|ListDiff |MM |JJJJ |
+                               |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab |_konst|_kurz |_debi  |_UNetto|_EKK   |_UNutzen|_UNPROZ    |_ListDiff|_MM|_JJJJ|
+                    umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|RabK|Konst |Kurzel|Debitor|UKNetto |EKK   |UKNutzen|UKNutzenProz|ListDiff  |MM |JJJJ|
+                    EINFUEGEN |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab|_konst|_kurz |_debi  |_UNetto |_EKK  |_UNutzen|_UNPROZ     | _ListDiff|_MM|_JJJJ|
+    ENDQUERY
+QUERY 
+                    umsbar.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|RabB |Konst |Kurzel|Debitor|UNetto |EKGes |UNutzen |UNutzenProz|ListDiff |MM |JJJJ |
+                              |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab |_konst|_kurz |_debi  |_UNetto|_EKB  |_UNutzen|_UNPROZ    |_ListDiff|_MM|_JJJJ|
+                                                                                                                                                                                                       
+                    umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|RabB|Konst |Kurzel|Debitor|UBNetto |EKB |UBNutzen|UBNutzenProz|ListDiff |MM |JJJJ |
+                    EINFUEGEN |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab|_konst|_kurz |_debi  |_UNetto |_EKB|_UNutzen|_UNPROZ     |_ListDiff|_MM|_JJJJ|
+    ENDQUERY
+QUERY 
+                                                                                                                                                                                                       
+                    umsatz.db |ArtikelNr|UBNetto |EKB                                         |UBNutzen                                 |UBNutzenProz               |UKNetto |EKK                                          |UKNutzen                                |UKNutzenProz                |
+                                    |_BSP01   |_UBNetto|_EKB,aendernzu _UBNetto-(_UBNetto * 20 /100)| _UBNutzen, aendernzu _UBNetto * 20 /100 |_UBNutzenProz, aendernzu 20|_UKNetto|_EKK,aendernzu _UKNetto-(_UKNetto * 20 /100) |_UKNutzen, aendernzu _UKNetto * 20 /100 |_UKNutzenProz, aendernzu 20 |
+          F:\PDOXDATA\dekoart.DB|ArtikelNr |WG|UWGP2|
+                                                 |_BSP01 |5    |11        |
+    ENDQUERY
+QUERY 
+                                                                                                                                                                                                       
+                    umsatz.db |ArtikelNr|LGNr    |UBNetto |EKB                                         |UBNutzen                                 |UBNutzenProz                |UKNetto |EKK                                          |UKNutzen                                |UKNutzenProz                |
+                                    |_BSP01 |nicht 73|_UBNetto|_EKB,aendernzu _UBNetto-(_UBNetto *_RE /100)| _UBNutzen, aendernzu _UBNetto *_RE /100 |_UBNutzenProz, aendernzu _RE|_UKNetto|_EKK,aendernzu _UKNetto-(_UKNetto *_RE /100) |_UKNutzen, aendernzu _UKNetto *_RE /100 |_UKNutzenProz, aendernzu _RE|
+          F:\PDOXDATA\dekoart.DB|ArtikelNr|WG|UWGP2|ListVar|
+                                                |_BSP01 |5    |11        |_RE    |
+    ENDQUERY
+QUERY 
+                                                                                                                                                                                                       
+                    umsatz.db |ArtikelNr|UBNetto |EKB                                         |UBNutzen                                 |UBNutzenProz                |UKNetto |EKK                                          |UKNutzen                                |UKNutzenProz                |
+                              |_BSP01   |_UBNetto|_EKB,aendernzu _UBNetto-(_UBNetto *_RE /100)| _UBNutzen, aendernzu _UBNetto *_RE /100 |_UBNutzenProz, aendernzu _RE|_UKNetto|_EKK,aendernzu _UKNetto-(_UKNetto *_RE /100) |_UKNutzen, aendernzu _UKNetto *_RE /100 |_UKNutzenProz, aendernzu _RE|
+          F:\PDOXDATA\dekoart.DB|ArtikelNr|WG|UWGP2|ListVar|
+                                                |_BSP01 |5    |11
+       |_RE    |
+    ENDQUERY
+QUERY 
+                      umsvor.db |BelegNr|VerkNr|VKDatum|ArtikelNr |Menge |VKPreis|Umsatz|Kennz|KassNr|VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse |Uhrzeit|Rabatt     |RabB                |RabK  |Konst |Kurzel|Debitor|UNetto|EKGes|UNutzen|UNutzenProz|ListDiff|MM   |JJJJ |
+                                |check  |check |check  |checkPlus |check |check  |check |check|check |check |check |check|check |check   |check |check |check  |check _rab |Rechne _rab als RabB|check |check |check |check  |check |check|check  |check      |check   |check|check|
+    ENDQUERY
+QUERY 
+          :PRIVAT:ANTWORT.db    |BelegNr|VerkNr|VKDatum|ArtikelNr                    |Menge       |VKPreis  |Umsatz    |Kennz |KassNr|VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse |Uhrzeit|Rabatt|RabB      |RabK |Konst|Kurzel|Debitor|UNetto                            |EKGes                      |UNutzen                                              |UNutzenProz                                                                      | ListDiff                     |MM   |JJJJ |
+                                |check  |check |check  |checkPlus _BSP01, nicht 150 |check _menge|check _vk|check _ums |check |check |check |check |check|check |check   |check |check |check   |check |check _rab|check|check|check |check  |RECHNE (_ums +_rab)/1,15 als UNetto|RECHNE _ek*_menge als EKGes|RECHNE ((_ums +_rab)/1,15)-(_ek*_menge) als UNutzen|RECHNE 100*(((_ums +_rab)/1,15)-(_ek*_menge))/((_ums +_rab)/1,15) als UnutzenProz |  RECHNE _vk -_vkl als ListDiff|check|check| 
+          F:\PDOXDATA\dekoart.db|ArtikelNr|VPreis0|EkPreis|
+                                |_BSP01   |_vkl   |_ek   |
+    ENDQUERY
+QUERY 
+                    umsbar.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|RabB|Konst |Kurzel|Debitor|UNetto |EKGES |UNutzen |UNutzenProz|ListDiff |MM |JJJJ |
+                              |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab|_konst|_kurz |_debi  |_UNetto|_EKB  |_UNutzen|_UNPROZ    |_ListDiff|_MM|_JJJJ|
+                                                                                                                                                                                                       
+                    umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|RabB|Konst |Kurzel|Debitor|UBNetto |EKB |UBNutzen|UBNutzenProz|ListDiff |MM |JJJJ |
+                    EINFUEGEN |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab|_konst|_kurz |_debi  |_UNetto |_EKB|_UNutzen|_UNPROZ     |_ListDiff|_MM|_JJJJ|
+    ENDQUERY
+QUERY 
+                                                                                                                                                                                                       
+                    Umsatz.db |ArtikelNr|UBNetto |EKB                                         |UBNutzen                                 |UBNutzenProz                |
+                              |_BSP01   |_UBNetto|_EKB,aendernzu _UBNetto-(_UBNetto * 20 /100)| _UBNutzen, aendernzu _UBNetto * 20 /100 |_UBNutzenProz, aendernzu 20 |
+          F:\PDOXDATA\dekoart.DB|ArtikelNr|WG|UWGP2|
+                                                |_BSP01 |5   |11
+    ENDQUERY
+QUERY 
+                    umsatz.db |ArtikelNr|LGNr    |UBNetto |EKB                                         |UBNutzen                                 |UBNutzenProz                |
+                              |_BSP01   |nicht 73|_UBNetto|_EKB,aendernzu _UBNetto-(_UBNetto *_RE /100)| _UBNutzen, aendernzu _UBNetto *_RE /100 |_UBNutzenProz, aendernzu _RE|
+        F:\PDOXDATA\dekoart.DB|ArtikelNr|WG|UWGP2|ListVar|
+                                              |_BSP01 |5    |11       |_RE    |
+    ENDQUERY
+QUERY 
+                                                                                                                                                                                                       
+                    umsatz.db |ArtikelNr|UBNetto |EKB                                         |UBNutzen                                 |UBNutzenProz                |
+                              |_BSP01   |_UBNetto|_EKB,aendernzu _UBNetto-(_UBNetto *_RE /100)| _UBNutzen, aendernzu _UBNetto *_RE /100 |_UBNutzenProz, aendernzu _RE|
+        F:\PDOXDATA\dekoart.DB|ArtikelNr|WG|UWGP2|ListVar|
+                                              |_BSP01 |5    |11
+      |_RE    |
+    ENDQUERY
+MOMENTMSG
+WINDOWSTYLE
+ALLOWABLETYPES
+SELECTEDTYPE
+FILEFILTERS
+ALIAS
+PATH
+PATHONLY
+QUERY
+  Umsatz.dbf |BEWDatum|
+  LOESCHEN   |nicht |
+ENDQUERY
+MOMENTMSG
+QUERY
+STUER.DBF | ANR          | VKPREIS      | VKMENGE      | FIL          |     
+          | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+STUER.DBF | BEWDATUM     | UMSUMVK      | ZEIT         |BELEGNR     |VKNR|
+          | _Verbindung5 | _Verbindung6 | _Verbindung7 |_Verbindung8|_Verbindung9|
+UMSVOR.DB | VKDatum      | ArtikelNr    | Menge        | VkPreis      |
+Einfuegen | _Verbindung5 | _Verbindung1 | _Verbindung3 | _Verbindung2 |
+UMSVOR.DB | Umsatz       | LGNr         | Uhrzeit      |BelegNr     |VerkNr|
+          | _Verbindung6 | _Verbindung4 | _Verbindung7 |_Verbindung8|_Verbindung9|
+ENDQUERY
+MOMENTMSG
+QUERY 
+                 umsvor.db |BelegNr|VKDatum|ArtikelNr   |
+                           |check  |check  |check_BSP01!|
+       F:\PDOXDATA\dekoart.db|ArtikelNr       |
+                             |_BSP01, ANZAHL=0|
+    ENDQUERY
+QUERY 
+UMS.DB | BelegNr            |VKDatum| ArtikelNr                   |  Umsatz | Rabatt |
+         | Check    |check    | CheckPlus _Verbindung1,nicht 150 | Check    | Check  |
+F:\PDOXDATA\DEKOART.DB | ArtikelNr    | EkPreis |
+                       | _Verbindung1 | Check   |
+    ENDQUERY
+QUERY 
+:PRIVAT:ANTWORT.DB| BelegNr | VKDatum|ArtikelNr     |  Umsatz | Rabatt |  EkPreis |
+                | Check | check|CheckPlus nicht 150| Check    | Check 0 |check<=0,10 |
+       
+    ENDQUERY
+DIFFZ
+HLER
+MOMENTMSG
+MOMENTMSG
+QUERY 
+UMS.DB | BelegNr            |VKDatum| ArtikelNr                   |  Umsatz | Rabatt |
+         | Check    |check    | CheckPlus _Verbindung1,nicht 150 | Check    | Check  |
+F:\PDOXDATA\DEKOART.DB | ArtikelNr    | EkPreis |
+                       | _Verbindung1 | Check   |
+    ENDQUERY
+QUERY 
+:PRIVAT:ANTWORT.DB| BelegNr | VKDatum|ArtikelNr     |  Umsatz | Rabatt |  EkPreis |
+                | Check | check|CheckPlus nicht 150| Check    | Check 0 |check<=0,10 |
+       
+    ENDQUERY
+XDIFF2
+TESTVKTAG
+XDIFF
+X2DIFF
+X1DIFF
+MOMENTMSG
+MOMENTMSG
+DIFFZ
+HLER
+3333333
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Field
+Group
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+DskEin
+DskWdhlg
+VerArb
+BarKred
+LocateK
+Stuer
+StuerGo
+StuerVer
+LocateArt
+RabPr
+SkontPr
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "U" then
+         disableDefault
+         pushButton(UmsDsk)
+        else      
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endif
+endmethod
+keyPhysical
+C:\PDOXWIN\DEFAULT.FT
+Ende
+method pushButton(var eventInfo Event)
+close()
+endMethod 
+pushButton
+method menuAction(var eventInfo MenuEvent)
+endMethod
+menuAction
+ENDE
+MomentMsg
+Einen Moment bitte...
+Differenz
+Differenz1
+Test1
+method pushButton(var eventInfo Event)
+fs FileSystem
+endVar
+ if MsgQuestion("UMSATZDISKETTE","Umsatzdiskette einspielen") = "Yes" then
+fs.delete("ARCHIVK.TXT")
+fs.delete("D-MC-PR.KAS")
+fs.delete("D-MC-PR")
+fs.delete("Umsatz.DBF")
+DskEin()
+MomentMsg.visible=false
+endIf
+endMethod
+pushButton
+method DskEin()
+var 
+fs FileSystem
+QuelleA,QuelleB,Ziel,DMCPR String
+endVar
+QuelleA ="a:\\d-mc-pr"
+QuelleB ="a:\\d-mc-kr"
+Ziel    ="d-mc-pr"
+if fs.findfirst("A:\\x??????.??")then
+ if not fs.findfirst("d-mc-pr.kas")then
+;   stuer()
+   else
+   msgStop("Fehler","Bitte Duhm-Diskette einlegen")
+   dskWdhlg()
+ endIf
+ else
+if fs.findFirst(QuelleB) then
+   if not fs.findfirst("Stuer.dbf")then
+   fs.copy(QuelleB, Ziel)
+   Execute("C:\\PDOXWIN\\DEKO\\LADKAS.PIF",Yes,WinStyleDefault)
+   DskWdhlg()
+  else
+  msgStop("Fehler","Bitte Stuer-Diskette einlegen")
+  DskWdhlg()
+  endIf
+  else
+if fs.findFirst(QuelleA) then
+   if not fs.findfirst("Stuer.dbf")then
+   fs.copy(QuelleA, Ziel) 
+   execute("C:\\PDOXWIN\\DEKO\\LADKAS.PIF",Yes,WinStyleDefault)
+   DskWdhlg()
+   else
+   msgStop("Fehler","Bitte Stuer-Diskette einlegen")
+   DskWdhlg()
+   endIf
+   else
+MsgStop("Datei(n) nicht gefunden", QuelleA +" oder "+QuelleB)
+DMCPR="d-mc-pr.kas"
+if fs.findFirst(DMCPR) then
+   DskWdhlg()
+else
+ if fs.findFirst("Stuer.DBF") then
+    DskWdhlg()
+else
+MsgStop("Fehler","Keine Ums
+tze zum Verarbeiten gefunden")
+endIf
+endIf
+endIf
+endIf
+endIf
+endMethod
+DskEin
+method DskWdhlg()
+VAR 
+Frage,StuerTbl String 
+fs FileSystem
+ENDVAR
+Frage=msgQuestion("Weiter ? ","Weitere Diskette einlesen ?")
+StuerTbl="STUER.DBF"
+if Fs.FindFirst(StuerTbl) then
+switch
+case Frage ="No": StuerVer()
+case Frage ="Yes":  DskEin()
+endSwitch
+else
+switch
+case Frage ="No": VerArb()
+case Frage ="Yes":  DskEin()
+endSwitch
+endIf
+endMethod
+DskWdhlg
+method VerArb()
+QuellTbl String
+Tbl Table
+fs  FileSystem
+q Query
+tc TCursor
+ENDVAR
+if not fs.findFirst("D-MC-PR.Kas") then
+MsgStop("Kasse01","Keine Ums
+tze eingespielt")
+else
+execute("C:\\PDOXWIN\\DEKO\\KASSE01.PIF",Yes,WinStyleDefault)
+MomentMsg.visible=true
+importASCIIFix("ARCHIVK.TXT","UMS.DB","DEKOKASL.DB",False)
+fs.delete("ARCHIVK.TXT")
+fs.delete("D-MC-PR.KAS")
+fs.delete("D-MC-PR")
+Skontpr
+q = query 
+                                                                                                                                                                                                       
+                 ums.db      |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|Rabatt|Konst |Kurzel|Debitor|MM |JJJJ |
+                             |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab  |_konst|_kurz |_debi  |_MM|_JJJJ|
+                 umsvor.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|Rabatt|Konst |Kurzel|Debitor|MM |JJJJ |
+                 EINFUEGEN |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab  |_konst|_kurz |_debi  |_MM|_JJJJ|
+    endQuery
+ if not executeQBE(q,"Umsvor.db") then
+   errorshow()
+else
+QuellTbl ="UMS.DB"
+tbl.attach(QuellTbl)
+tbl.delete()
+;LocateArt()
+;LocateK()
+endIf
+endIf
+endIf
+endMethod
+VerArb
+method SkontPr
+Query
+tc1,tc2 TCursor
+rab,rab1,rab2 Number
+NegaPr
+f,Beleg 
+String
+endVar
+tc1.open("ums.db")
+tc2.open("ums.db")
+if tc1.locate("ArtikelNr",150) then
+diffZ
+hler=0
+scan tc1 for tc1."ArtikelNr"= 150  :
+if tc1.Menge > -5 and tc1.Menge < 5
+then
+rab =tc1.Menge
+negapr
+f=String(rab)
+negapr
+f=negapr
+f.substr(1,1)
+if negapr
+f<>"-" then
+rab=rab*-1
+endIf
+rab1=tc1.Umsatz.round(2)
+Beleg=tc1.BelegNr
+diffZ
+hler.visible=true
+scan tc2 for tc2.BelegNr=Beleg and tc2."ArtikelNr"<> 150:
+diffZ
+hler=diffZ
+hler+1
+Rab2 =(tc2.Umsatz*rab)/100
+tc2.edit()
+tc2."Rabatt"=Rab2
+endscan
+endIf
+endScan
+tc1.close()
+tc2.close()
+endIf
+endmethod
+SkontPr
+Skonto
+Test2
+method pushButton(var eventInfo Event)
+fs FileSystem
+endVar
+ if MsgQuestion("UMSATZDISKETTE","Umsatzdiskette einspielen") = "Yes" then
+fs.delete("ARCHIVK.TXT")
+fs.delete("D-MC-PR.KAS")
+fs.delete("D-MC-PR")
+fs.delete("Umsatz.DBF")
+DskEin()
+MomentMsg.visible=false
+endIf
+endMethod
+pushButton
+method DskEin()
+var 
+fs FileSystem
+QuelleA,QuelleB,Ziel,DMCPR String
+endVar
+QuelleA ="a:\\d-mc-pr"
+QuelleB ="a:\\d-mc-kr"
+Ziel    ="d-mc-pr"
+if fs.findfirst("A:\\x??????.??")then
+ if not fs.findfirst("d-mc-pr.kas")then
+;   stuer()
+   else
+   msgStop("Fehler","Bitte Duhm-Diskette einlegen")
+   dskWdhlg()
+ endIf
+ else
+if fs.findFirst(QuelleB) then
+   if not fs.findfirst("Stuer.dbf")then
+   fs.copy(QuelleB, Ziel)
+   Execute("C:\\PDOXWIN\\DEKO\\LADKAS.PIF",Yes,WinStyleDefault)
+   DskWdhlg()
+  else
+  msgStop("Fehler","Bitte Stuer-Diskette einlegen")
+  DskWdhlg()
+  endIf
+  else
+if fs.findFirst(QuelleA) then
+   if not fs.findfirst("Stuer.dbf")then
+   fs.copy(QuelleA, Ziel) 
+   execute("C:\\PDOXWIN\\DEKO\\LADKAS.PIF",Yes,WinStyleDefault)
+   DskWdhlg()
+   else
+   msgStop("Fehler","Bitte Stuer-Diskette einlegen")
+   DskWdhlg()
+   endIf
+   else
+MsgStop("Datei(n) nicht gefunden", QuelleA +" oder "+QuelleB)
+DMCPR="d-mc-pr.kas"
+if fs.findFirst(DMCPR) then
+   DskWdhlg()
+else
+ if fs.findFirst("Stuer.DBF") then
+    DskWdhlg()
+else
+MsgStop("Fehler","Keine Ums
+tze zum Verarbeiten gefunden")
+endIf
+endIf
+endIf
+endIf
+endIf
+endMethod
+DskEin
+method DskWdhlg()
+VAR 
+Frage,StuerTbl String 
+fs FileSystem
+ENDVAR
+Frage=msgQuestion("Weiter ? ","Weitere Diskette einlesen ?")
+StuerTbl="STUER.DBF"
+if Fs.FindFirst(StuerTbl) then
+switch
+case Frage ="No": StuerVer()
+case Frage ="Yes":  DskEin()
+endSwitch
+else
+switch
+case Frage ="No": VerArb()
+case Frage ="Yes":  DskEin()
+endSwitch
+endIf
+endMethod
+DskWdhlg
+method VerArb()
+QuellTbl String
+Tbl Table
+fs  FileSystem
+q Query
+tc TCursor
+ENDVAR
+if not fs.findFirst("D-MC-PR.Kas") then
+MsgStop("Kasse01","Keine Ums
+tze eingespielt")
+else
+execute("C:\\PDOXWIN\\DEKO\\KASSE01.PIF",Yes,WinStyleDefault)
+MomentMsg.visible=true
+importASCIIFix("ARCHIVK.TXT","UMS.DB","DEKOKASL.DB",False)
+fs.delete("ARCHIVK.TXT")
+fs.delete("D-MC-PR.KAS")
+fs.delete("D-MC-PR")
+rabpr
+q = query 
+                                                                                                                                                                                                       
+                 ums.db      |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|Rabatt|Konst |Kurzel|Debitor|MM |JJJJ |
+                             |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab  |_konst|_kurz |_debi  |_MM|_JJJJ|
+                 umsvor.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|Rabatt|Konst |Kurzel|Debitor|MM |JJJJ |
+                 EINFUEGEN |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab  |_konst|_kurz |_debi  |_MM|_JJJJ|
+    endQuery
+ if not executeQBE(q,"Umsvor.db") then
+   errorshow()
+else
+QuellTbl ="UMS.DB"
+tbl.attach(QuellTbl)
+tbl.delete()
+;LocateArt()
+;LocateK()
+endIf
+endIf
+endIf
+endMethod
+VerArb
+method rabpr
+Query
+tc1,tc2,tc3 TCursor
+Beleg1,Diff,Diff1,Diff2,ekmin ,rabsum,Ums,rabProz Number
+Beleg,VKTag String
+endVar
+tc1.open("ums.db")
+tc2.open("ums.db")
+scan tc1 for tc1."ArtikelNr"= 150 :
+if tc1.Menge > 5 or tc1.Menge < -5
+then
+rabProz =tc1.Menge
+ums=tc1.Umsatz.round(2)
+x1diff=ums
+Beleg1=tc1.BelegNr
+Beleg = subStr(Beleg1, 1, SmallInt(Beleg1.size()-3))
+q = query 
+UMS.DB | BelegNr            |VKDatum| ArtikelNr                   |  Umsatz | Rabatt |
+         | Check  ~Beleg  |check    | CheckPlus _Verbindung1,nicht 150 | Check    | Check  |
+F:\PDOXDATA\DEKOART.DB | ArtikelNr    | EkPreis |
+                       | _Verbindung1 | Check   |
+    endQuery
+ if not executeQBE(q,":PRIVAT:ANTWORT.DB") then
+errorshow()
+return
+else
+tc3.open(":PRIVAT:ANTWORT.DB")
+if not tc3.isempty()
+then
+rabsum=tc3.csum("Rabatt")
+x2diff=rabsum
+if ums<>rabsum
+  then
+  if  ums < rabsum 
+then
+Diff=ums-rabsum
+xdiff.value=diff
+else
+if  ums >rabsum 
+  then
+ Diff=rabsum-ums
+xdiff.value=diff
+endIf
+  endIf 
+     endIf
+     tc3.close()
+q = query 
+:PRIVAT:ANTWORT.DB| BelegNr | VKDatum|ArtikelNr     |  Umsatz | Rabatt |  EkPreis |
+                | Check | check|CheckPlus nicht 150| Check    | Check 0 |check<=0,10 |
+       
+    endQuery
+ if not executeQBE(q,":PRIVAT:ANTWORT1.DB") then
+   errorshow()
+return
+else
+tc3.open(":PRIVAT:ANTWORT1.DB")
+if not tc3.isempty()
+then
+Diff1 = tc3.csum("Umsatz")
+TestVKTag.value=tc3.("VKDatum")
+VKTag=tc3.("VKDatum")
+Diff1=(Diff1*rabProz)/100
+xdiff2.value=diff1
+Diff2=Diff.round(2)-Diff1.round(2)
+if Diff2 <0.03 or Diff2 <-0.03 or Diff.round(2)=Diff1.round(2)
+then
+ekmin =0.10
+tc2.locate("BelegNr",Beleg)
+x.value=tc2.BelegNr
+y.value=Beleg1
+scan tc2 for tc2."BelegNr"=Beleg1 and tc2."ArtikelNr"<> 150 :
+If tc3.locate("ArtikelNr",tc2.ArtikelNr)
+then
+if tc3.EkPreis <=ekmin
+then
+Diff =(tc2.Umsatz*-rabProz)/100
+tc2.edit()
+tc2."Rabatt"=Diff
+endIf
+endIf
+endscan
+else
+msgStop("RabattDiff : DM "+ String(diff1),"Differenz mu
+ manuell korrigiert werden !"+"\n"+
+ "Datum   : "+String(VKTag)+"\n"+
+ "BelegNr : "+ Beleg)
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endScan
+tc1.close()
+tc2.close()
+tc3.close()
+endmethod
+rabpr
+alles au
+er Skonto korr.
+TestVKTag
+xdiff
+x1diff
+DiffZ
+hler
+UmsDsk
+method pushButton(var eventInfo Event)
+fs FileSystem
+endVar
+ if MsgQuestion("UMSATZDISKETTE","Umsatzdiskette einspielen") = "Yes" then
+fs.delete("ARCHIVK.TXT")
+fs.delete("D-MC-PR.KAS")
+fs.delete("D-MC-PR")
+fs.delete("Umsatz.DBF")
+DskEin()
+MomentMsg.visible=false
+diffZ
+hler.visible=false
+endIf
+endMethod
+pushButton
+method DskEin()
+var 
+fs FileSystem
+QuelleA,QuelleB,Ziel,DMCPR String
+endVar
+QuelleA ="a:\\d-mc-pr"
+QuelleB ="a:\\d-mc-kr"
+Ziel    ="d-mc-pr"
+if fs.findfirst("A:\\x??????.??")then
+ if not fs.findfirst("d-mc-pr.kas")then
+   stuer()
+   else
+   msgStop("Fehler","Bitte Duhm-Diskette einlegen")
+   dskWdhlg()
+ endIf
+ else
+if fs.findFirst(QuelleB) then
+   if not fs.findfirst("Stuer.dbf")then
+   fs.copy(QuelleB, Ziel)
+   Execute("C:\\PDOXWIN\\DEKO\\LADKAS.PIF",Yes,WinStyleDefault)
+   DskWdhlg()
+  else
+  msgStop("Fehler","Bitte Stuer-Diskette einlegen")
+  DskWdhlg()
+  endIf
+  else
+if fs.findFirst(QuelleA) then
+   if not fs.findfirst("Stuer.dbf")then
+   fs.copy(QuelleA, Ziel) 
+   execute("C:\\PDOXWIN\\DEKO\\LADKAS.PIF",Yes,WinStyleDefault)
+   DskWdhlg()
+   else
+   msgStop("Fehler","Bitte Stuer-Diskette einlegen")
+   DskWdhlg()
+   endIf
+   else
+MsgStop("Datei(n) nicht gefunden", QuelleA +" oder "+QuelleB)
+DMCPR="d-mc-pr.kas"
+if fs.findFirst(DMCPR) then
+   DskWdhlg()
+else
+ if fs.findFirst("Stuer.DBF") then
+    DskWdhlg()
+else
+MsgStop("Fehler","Keine Ums
+tze zum Verarbeiten gefunden")
+endIf
+endIf
+endIf
+endIf
+endIf
+endMethod
+DskEin
+method DskWdhlg()
+VAR 
+Frage,StuerTbl String 
+fs FileSystem
+ENDVAR
+Frage=msgQuestion("Weiter ? ","Weitere Diskette einlesen ?")
+StuerTbl="STUER.DBF"
+if Fs.FindFirst(StuerTbl) then
+switch
+case Frage ="No": StuerVer()
+case Frage ="Yes":  DskEin()
+endSwitch
+else
+switch
+case Frage ="No": VerArb()
+case Frage ="Yes":  DskEin()
+endSwitch
+endIf
+endMethod
+DskWdhlg
+method VerArb()
+QuellTbl String
+Tbl Table
+fs  FileSystem
+q Query
+tc TCursor
+ENDVAR
+if not fs.findFirst("D-MC-PR.Kas") then
+MsgStop("Kasse01","Keine Ums
+tze eingespielt")
+else
+execute("C:\\PDOXWIN\\DEKO\\KASSE01.PIF",Yes,WinStyleDefault)
+MomentMsg.visible=true
+importASCIIFix("ARCHIVK.TXT","UMS.DB","DEKOKASL.DB",False)
+fs.delete("ARCHIVK.TXT")
+fs.delete("D-MC-PR.KAS")
+fs.delete("D-MC-PR")
+SkontPr
+RabPr
+tc.open("ums.db")
+q = query 
+                                                                                                                                                                                                       
+                 ums.db      |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|Rabatt|Konst |Kurzel|Debitor|MM |JJJJ |
+                             |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab  |_konst|_kurz |_debi  |_MM|_JJJJ|
+                 umsvor.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|Rabatt|Konst |Kurzel|Debitor|MM |JJJJ |
+                 EINFUEGEN |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab  |_konst|_kurz |_debi  |_MM|_JJJJ|
+    endQuery
+ if not executeQBE(q,"Umsvor.db") then
+   errorshow()
+else
+QuellTbl ="UMS.DB"
+tbl.attach(QuellTbl)
+tbl.delete()
+LocateArt()
+LocateK()
+endIf
+endIf
+endMethod
+VerArb
+method BarKred()
+QuellTbl1, QuellTbl2,QuellTbl3 String
+tbl Table
+q Query
+TCursor
+ENDVAR
+q = query 
+                      umsvor.db |BelegNr|VerkNr|VKDatum|ArtikelNr |Menge |VKPreis|Umsatz|Kennz |KassNr|VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse |Uhrzeit|Rabatt     |RabB                |RabK |Konst |Kurzel|Debitor|UNetto|EKGes|UNutzen|UNutzenProz|ListDiff|MM   |JJJJ |
+                                |check  |check |check  |checkPlus |check |check  |check |check |check |check |check |check|check |check   |check |check |check  |check _rab |Rechne _rab als RabB|check|check |check |check  |check |check|check  |check      |check   |check|check|
+   endQuery
+ if not executeQBE(q,":PRIVAT:ANTWORT.db") then
+   errorshow()
+ else
+q = query 
+           :PRIVAT:ANTWORT.db |BelegNr|VerkNr|VKDatum|ArtikelNr                    |Menge       |VKPreis  |Umsatz    |Kennz        |KassNr|VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse |Uhrzeit|Rabatt|RabB      |RabK |Konst|Kurzel|Debitor|UNetto                            |EKGes                      |UNutzen                                              |UNutzenProz                                                                      | ListDiff                      |MM   |JJJJ |
+                              |check  |check |check  |checkPlus _BSP01, nicht 150 |check _menge|check _vk|check _ums|check nicht K|check |check |check |check|check |check   |check |check |check  | check |check _rab|check|check|check |check  |RECHNE (_ums +_rab)/1,15 als UNetto|RECHNE _ek*_menge als EKGes|RECHNE ((_ums +_rab)/1,15)-(_ek*_menge) als UNutzen|RECHNE 100*(((_ums +_rab)/1,15)-(_ek*_menge))/((_ums +_rab)/1,15) als UnutzenProz |  RECHNE _vk -_vkl als ListDiff|check|check| 
+        F:\PDOXDATA\dekoart.db|ArtikelNr|VPreis0|EkPreis|
+                              |_BSP01   |_vkl   | _ek   |
+    endQuery
+ if not executeQBE(q,"Umsbar.db") then
+   errorshow()
+ else
+q = query 
+                      umsvor.db |BelegNr|VerkNr|VKDatum|ArtikelNr |Menge |VKPreis|Umsatz|Kennz |KassNr|VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse |Uhrzeit|Rabatt     |RabB |RabK                |Konst |Kurzel|Debitor|UNetto|EKGes|UNutzen|UNutzenProz|ListDiff|MM   |JJJJ |
+                                |check  |check |check  |checkPlus |check |check  |check |check |check |check |check |check|check |check   |check |check |check  |check _rab |check|Rechne _rab als RabK|check |check |check  |check |check|check  |check      |check   |check|check|
+   endQuery
+ if not executeQBE(q,":PRIVAT:ANTWORT.db") then
+   errorshow()
+ else
+q = query 
+             :PRIVAT:ANTWORT.db |BelegNr|VerkNr|VKDatum|ArtikelNr                  |Menge       |VKPreis  |Umsatz    |Kennz   |KassNr|VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|Rabatt|RabB |RabK      |Konst|Kurzel|Debitor|UNetto                     |EKGes                      |UNutzen                                    |UNutzenProz                                                         |ListDiff                           |MM   |JJJJ |
+                                |check  |check |check  |checkPlus _BSP01, nicht 150 |check _menge|check _vk|check _ums|check K |check |check |check |check|check |check   |check |check|check  |check |check|check _rab|check|check |check  |RECHNE _ums+_rab als UNetto|RECHNE _ek*_menge als EKGes|RECHNE (_ums+_rab)-(_ek*_menge) als UNutzen|RECHNE 100*((_ums +_rab)-(_ek*_menge))/(_ums +_rab) als UnutzenProz |RECHNE (_vk*1,15)-_vkl als ListDiff|check|check| 
+          F:\PDOXDATA\dekoart.DB|ArtikelNr|VPreis0|EkPreis|
+                                |_BSP01   |_vkl   |_ek    |
+   endQuery
+ if not executeQBE(q,"Umskred.db") then
+    errorshow()   
+ else
+q = query 
+                    umskred.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|RabK |Konst |Kurzel|Debitor|UNetto |EKGes  |UNutzen |UNutzenProz|ListDiff |MM |JJJJ |
+                               |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab |_konst|_kurz |_debi  |_UNetto|_EKK   |_UNutzen|_UNPROZ    |_ListDiff|_MM|_JJJJ|
+                    umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|RabK|Konst |Kurzel|Debitor|UKNetto |EKK   |UKNutzen|UKNutzenProz|ListDiff  |MM |JJJJ|
+                    EINFUEGEN |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab|_konst|_kurz |_debi  |_UNetto |_EKK  |_UNutzen|_UNPROZ     | _ListDiff|_MM|_JJJJ|
+    endQuery
+ if not executeQBE(q,"Umsatz.db") then
+   errorshow()
+else
+q = query 
+                    umsbar.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|RabB |Konst |Kurzel|Debitor|UNetto |EKGes |UNutzen |UNutzenProz|ListDiff |MM |JJJJ |
+                              |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab |_konst|_kurz |_debi  |_UNetto|_EKB  |_UNutzen|_UNPROZ    |_ListDiff|_MM|_JJJJ|
+                                                                                                                                                                                                       
+                    umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|RabB|Konst |Kurzel|Debitor|UBNetto |EKB |UBNutzen|UBNutzenProz|ListDiff |MM |JJJJ |
+                    EINFUEGEN |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab|_konst|_kurz |_debi  |_UNetto |_EKB|_UNutzen|_UNPROZ     |_ListDiff|_MM|_JJJJ|
+    endQuery
+ if not executeQBE(q,"Umsatz.db") then
+   errorshow()
+else
+;*********** Automatische RE-Berechnung bei Frankfurt/Oder WG 5.11 , auf 20 % !
+;*********** WG 5.11 sind alle diversen Artikel !
+;*********** 
+nderung am 19.03.1996 nach Anforderung v. Hr.Meier erfolgt !
+;*********** Anpassung an neue Warengruppe am 06.05.1996 erfolgt !
+tc.open("UMSATZ.DB")
+if tc.locate("LGNr","73")then
+tc.close()
+q = query 
+                                                                                                                                                                                                       
+                    umsatz.db |ArtikelNr|UBNetto |EKB                                         |UBNutzen                                 |UBNutzenProz               |UKNetto |EKK                                          |UKNutzen                                |UKNutzenProz                |
+                                    |_BSP01   |_UBNetto|_EKB,aendernzu _UBNetto-(_UBNetto * 20 /100)| _UBNutzen, aendernzu _UBNetto * 20 /100 |_UBNutzenProz, aendernzu 20|_UKNetto|_EKK,aendernzu _UKNetto-(_UKNetto * 20 /100) |_UKNutzen, aendernzu _UKNetto * 20 /100 |_UKNutzenProz, aendernzu 20 |
+          F:\PDOXDATA\dekoart.DB|ArtikelNr |WG|UWGP2|
+                                                 |_BSP01 |5    |11        |
+    endQuery
+ if not executeQBE(q,"Umsatz.db") then
+   errorshow()
+else
+q = query 
+                                                                                                                                                                                                       
+                    umsatz.db |ArtikelNr|LGNr    |UBNetto |EKB                                         |UBNutzen                                 |UBNutzenProz                |UKNetto |EKK                                          |UKNutzen                                |UKNutzenProz                |
+                                    |_BSP01 |nicht 73|_UBNetto|_EKB,aendernzu _UBNetto-(_UBNetto *_RE /100)| _UBNutzen, aendernzu _UBNetto *_RE /100 |_UBNutzenProz, aendernzu _RE|_UKNetto|_EKK,aendernzu _UKNetto-(_UKNetto *_RE /100) |_UKNutzen, aendernzu _UKNetto *_RE /100 |_UKNutzenProz, aendernzu _RE|
+          F:\PDOXDATA\dekoart.DB|ArtikelNr|WG|UWGP2|ListVar|
+                                                |_BSP01 |5    |11        |_RE    |
+    endQuery
+ if not executeQBE(q,"Umsatz.db") then
+   errorshow()
+else
+endIf
+endIf
+else
+;*********** Automatische RE-Berechnung bei WG 5.11 ,aus Feld ListVar im Artikel-Stamm!
+;*********** WG 5.11 sind alle diversen Artikel !
+;*********** 
+nderung am 22.03.1995 nach Anforderung v. Hr.Schnur und Hr. Kirsch erfolgt !
+;*********** Anpassung am 06.05.1996 Haupt-/Unterwarengruppe erfolgt !
+q = query 
+                                                                                                                                                                                                       
+                    umsatz.db |ArtikelNr|UBNetto |EKB                                         |UBNutzen                                 |UBNutzenProz                |UKNetto |EKK                                          |UKNutzen                                |UKNutzenProz                |
+                              |_BSP01   |_UBNetto|_EKB,aendernzu _UBNetto-(_UBNetto *_RE /100)| _UBNutzen, aendernzu _UBNetto *_RE /100 |_UBNutzenProz, aendernzu _RE|_UKNetto|_EKK,aendernzu _UKNetto-(_UKNetto *_RE /100) |_UKNutzen, aendernzu _UKNetto *_RE /100 |_UKNutzenProz, aendernzu _RE|
+          F:\PDOXDATA\dekoart.DB|ArtikelNr|WG|UWGP2|ListVar|
+                                                |_BSP01 |5    |11
+       |_RE    |
+    endQuery
+ if not executeQBE(q,"Umsatz.db") then
+   errorshow()
+else
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+QuellTbl1="umsbar.db"
+QuellTbl2="umskred.db"
+QuellTbl3="umsvor.db"
+tbl.attach(QuellTbl1)
+tbl.delete()
+tbl.attach(QuellTbl2)
+tbl.delete()
+tbl.attach(QuellTbl3)
+tbl.empty()
+endMethod
+BarKred
+method LocateK()
+tc TCursor
+ENDVAR
+tc.open("UMSVOR.DB")
+if tc.locate("Kennz","K")then
+tc.close()
+BarKred()
+else
+tc.close()
+Bar()
+endIf
+endMethod
+LocateK
+method Bar()
+QuellTbl1,QuellTbl2 String
+tbl Table
+q Query
+tc TCursor
+ENDVAR
+q = query 
+                      umsvor.db |BelegNr|VerkNr|VKDatum|ArtikelNr |Menge |VKPreis|Umsatz|Kennz|KassNr|VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse |Uhrzeit|Rabatt     |RabB                |RabK  |Konst |Kurzel|Debitor|UNetto|EKGes|UNutzen|UNutzenProz|ListDiff|MM   |JJJJ |
+                                |check  |check |check  |checkPlus |check |check  |check |check|check |check |check |check|check |check   |check |check |check  |check _rab |Rechne _rab als RabB|check |check |check |check  |check |check|check  |check      |check   |check|check|
+    endQuery
+ if not executeQBE(q,":PRIVAT:ANTWORT.db") then
+   errorshow()
+ else
+q = query 
+          :PRIVAT:ANTWORT.db    |BelegNr|VerkNr|VKDatum|ArtikelNr                    |Menge       |VKPreis  |Umsatz    |Kennz |KassNr|VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse |Uhrzeit|Rabatt|RabB      |RabK |Konst|Kurzel|Debitor|UNetto                            |EKGes                      |UNutzen                                              |UNutzenProz                                                                      | ListDiff                     |MM   |JJJJ |
+                                |check  |check |check  |checkPlus _BSP01, nicht 150 |check _menge|check _vk|check _ums |check |check |check |check |check|check |check   |check |check |check   |check |check _rab|check|check|check |check  |RECHNE (_ums +_rab)/1,15 als UNetto|RECHNE _ek*_menge als EKGes|RECHNE ((_ums +_rab)/1,15)-(_ek*_menge) als UNutzen|RECHNE 100*(((_ums +_rab)/1,15)-(_ek*_menge))/((_ums +_rab)/1,15) als UnutzenProz |  RECHNE _vk -_vkl als ListDiff|check|check| 
+          F:\PDOXDATA\dekoart.db|ArtikelNr|VPreis0|EkPreis|
+                                |_BSP01   |_vkl   |_ek   |
+    endQuery
+ if not executeQBE(q,"Umsbar.db") then
+   errorshow()
+ else
+q = query 
+                    umsbar.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|RabB|Konst |Kurzel|Debitor|UNetto |EKGES |UNutzen |UNutzenProz|ListDiff |MM |JJJJ |
+                              |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab|_konst|_kurz |_debi  |_UNetto|_EKB  |_UNutzen|_UNPROZ    |_ListDiff|_MM|_JJJJ|
+                                                                                                                                                                                                       
+                    umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|RabB|Konst |Kurzel|Debitor|UBNetto |EKB |UBNutzen|UBNutzenProz|ListDiff |MM |JJJJ |
+                    EINFUEGEN |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab|_konst|_kurz |_debi  |_UNetto |_EKB|_UNutzen|_UNPROZ     |_ListDiff|_MM|_JJJJ|
+    endQuery
+ if not executeQBE(q,"Umsatz.db") then
+   errorshow()
+else
+;*********** Automatische RE-Berechnung bei Frankfurt/Oder WG 5.11 , auf 20 % !
+;*********** WG 5.11 sind alle diversen Artikel !
+;*********** 
+nderung am 19.03.1996 nach Anforderung v. Hr.Meier erfolgt !
+;*********** Anpassung an neue Warengruppe am 06.05.1996 erfolgt !
+tc.open("UMSATZ.DB")
+if tc.locate("LGNr","73")then
+tc.close()
+q = query 
+                                                                                                                                                                                                       
+        
+:            Umsatz.db |ArtikelNr|UBNetto |EKB                                         |UBNutzen                                 |UBNutzenProz                |
+                              |_BSP01   |_UBNetto|_EKB,aendernzu _UBNetto-(_UBNetto * 20 /100)| _UBNutzen, aendernzu _UBNetto * 20 /100 |_UBNutzenProz, aendernzu 20 |
+          F:\PDOXDATA\dekoart.DB|ArtikelNr|WG|UWGP2|
+                                                |_BSP01 |5   |11
+    endQuery
+ if not executeQBE(q,"Umsatz.db") then
+   errorshow()
+else
+q = query 
+                    umsatz.db |ArtikelNr|LGNr    |UBNetto |EKB                                         |UBNutzen                                 |UBNutzenProz                |
+                              |_BSP01   |nicht 73|_UBNetto|_EKB,aendernzu _UBNetto-(_UBNetto *_RE /100)| _UBNutzen, aendernzu _UBNetto *_RE /100 |_UBNutzenProz, aendernzu _RE|
+        F:\PDOXDATA\dekoart.DB|ArtikelNr|WG|UWGP2|ListVar|
+                                              |_BSP01 |5    |11       |_RE    |
+    endQuery
+if not executeQBE(q,"Umsatz.db") then
+   errorshow()
+else
+endIf
+endIf
+else
+;*********** Automatische RE-Berechnung bei WG 5.11 ,aus Feld ListVar im Artikel-Stamm!
+;*********** WG 5.11 sind alle diversen Artikel !
+;*********** 
+nderung am 22.03.1995 nach Anforderung v. Hr.Schnur und Hr. Kirsch erfolgt !
+;*********** Anpassung am 06.05.1996 Haupt-/Unterwarengruppe erfolgt !
+q = query 
+                                                                                                                                                                                                       
+                    umsatz.db |ArtikelNr|UBNetto |EKB                                         |UBNutzen                                 |UBNutzenProz                |
+                              |_BSP01   |_UBNetto|_EKB,aendernzu _UBNetto-(_UBNetto *_RE /100)| _UBNutzen, aendernzu _UBNetto *_RE /100 |_UBNutzenProz, aendernzu _RE|
+        F:\PDOXDATA\dekoart.DB|ArtikelNr|WG|UWGP2|ListVar|
+                                              |_BSP01 |5    |11
+      |_RE    |
+    endQuery
+ if not executeQBE(q,"Umsatz.db") then
+   errorshow()
+else
+endIf
+endIf
+endIf
+endIf
+endIf
+QuellTbl1="umsbar.db"
+QuellTbl2="umsvor.db"
+tbl.attach(QuellTbl1)
+tbl.delete()
+tbl.attach(QuellTbl2)
+tbl.empty()
+endMethod
+method Stuer()
+Datei, Quelle, Ziel  String
+gesucht FileBrowserInfo
+fs FileSystem
+endVar
+gesucht.Path = "a:\\"
+gesucht.FileFilters = "x??????.??"
+gesucht.AllowableTypes = fbfiles
+if not fileBrowser(Datei, gesucht)then
+MsgStop("Fehler","Fehlende Auswahl")
+DskWdhlg()
+else
+Ziel  =("C:\\PDOXWIN\\DEKO\\"+datei)
+Datei=("A:\\"+datei)
+if not fs.findfirst(Datei)then
+MsgStop("Fehler","Falsche Auswahl !")
+DskWdhlg()
+else
+MomentMsg.visible =true
+if not fs.copy(Datei, Ziel) then
+MsgStop("Fehler","Diskette defekt, Kopieren fehlgeschlagen !")
+DskWdhlg()
+MomentMsg.visible =false
+else
+execute("C:\\PDOXWIN\\DEKO\\STUERZIP.PIF",Yes,WinStyleDefault)
+if fs.findFirst("UMSATZ.DBF")then
+stuerGo()
+else
+msgStop("Fehler","Entpacken der Datei fehlgeschlagen!")
+DskWdhlg()
+endIf
+endIf
+endIf
+endIf
+endmethod
+Stuer
+method StuerGo()
+var 
+fs FileSystem
+Quelle,Ziel,Datum, AktuDat String
+tc TCursor 
+q query
+endVar
+Quelle = "Umsatz.dbf"
+Ziel = "Stuer.dbf"
+tc.open("Umsatz.dbf")
+tc.end()
+Datum = tc."BEWDatum"
+AktuDat  = datum
+AktuDat.view("Geben Sie das gew
+nschte Datum ein.")
+tc.home()
+if not tc.locate("BEWDatum",AktuDat)
+then
+msgStop("Fehler","Datum "+AktuDat+" nicht gefunden !")
+tc.close()
+fs.delete(Quelle)
+dskWdhlg()
+else
+tc.close()
+MomentMsg.visible = true
+q = query
+  Umsatz.dbf |BEWDatum|
+  LOESCHEN   |nicht ~ AktuDat|
+endQuery
+if not executeQBE(q,"Umsatz.dbf") then
+errorshow()
+else
+Quelle.add(Ziel, true, false)
+fs.delete(Quelle)
+MomentMsg.visible = false
+dskWdhlg()
+endIf
+endIf
+endmethod
+StuerGo
+method StuerVer()
+tbl,newtb Table
+tc, tc2 TCursor
+q Query
+fs FileSystem
+Stuer,Zeit,Std,Min,Beleg String
+hler Number
+i SmallInt
+endVar
+MomentMsg.visible=true
+Stuer = "Stuer.DBF"
+tc.open(Stuer)
+tc.edit()
+hler = tc.nRecords()
+for i from 1 to Z
+hler
+Beleg = tc."BELEGNR"
+Beleg = subStr(Beleg, 1, SmallInt(Beleg.size()-2))
+tc."BELEGNR"=Beleg
+tc.NextRecord()
+endFor
+tc.home()
+for i from 1 to Z
+hler
+Zeit = tc."Zeit".substr(1, 5)
+Std = Zeit.substr(1, 2)
+Min = Zeit.substr(4, 2)
+tc."ZEIT"=Std+Min
+tc.NextRecord()
+endFor
+tc.close()
+tbl.attach("Stuer.dbf")
+if tbl.isTable()then
+  if tbl.enumFieldStruct("Stuerfld.db") then
+     tc.open("Stuerfld.db")
+     tc.edit()
+     scan tc :
+if tc."Field Name"="BELEGNR" then
+               tc."Type" = "NUMERIC" 
+             endif
+            if tc."Field Name"="VKNR" then
+               tc."Type" = "NUMERIC"
+            endif 
+            endscan
+     tc. EndEdit()
+     tc.close()
+     
+   newtb=create "NewStuer.DBF" AS "DBase"
+         struct "Stuerfld.db"
+         endCreate
+     tc.open("Stuer.DBF")
+        tc2.open("NewStuer.DBF")
+        tc2.edit()
+        tc2.insertrecord()
+        scan tc:
+                tc2."BELEGNR"=number(tc."BELEGNR")
+ tc2."ANR"=tc."ANR"  
+ tc2."VKPREIS"=tc."VKPREIS"
+ tc2."VKMENGE"=tc."VKMENGE"
+ tc2."VKNR"=number(tc."VKNR")
+ tc2."FIL"=tc."FIL"
+ tc2."BEWDATUM"=tc."BEWDATUM"
+ tc2."UMSUMVK"=tc."UMSUMVK"
+ tc2."ZEIT"=tc."ZEIT"
+                tc2.insertrecord()
+        endscan
+        tc.close()
+  tc2.EndEdit()
+        tc2.close()
+   else
+     msgStop("Fehler","Kann Struktur nicht einlesen")
+   endIf
+   tbl.delete()
+   fs.delete("Stuerfld.db")
+   newtb.rename("Stuer.DBF")
+q=Query
+STUER.DBF | ANR          | VKPREIS      | VKMENGE      | FIL          |     
+          | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+STUER.DBF | BEWDATUM     | UMSUMVK      | ZEIT         |BELEGNR     |VKNR|
+          | _Verbindung5 | _Verbindung6 | _Verbindung7 |_Verbindung8|_Verbindung9|
+UMSVOR.DB | VKDatum      | ArtikelNr    | Menge        | VkPreis      |
+Einfuegen | _Verbindung5 | _Verbindung1 | _Verbindung3 | _Verbindung2 |
+UMSVOR.DB | Umsatz       | LGNr         | Uhrzeit      |BelegNr     |VerkNr|
+          | _Verbindung6 | _Verbindung4 | _Verbindung7 |_Verbindung8|_Verbindung9|
+EndQuery
+if not executeQBE(q,"Umsvor.db") then
+errorshow()
+else
+fs.delete(Stuer)
+tc.open("Umsvor.DB")
+tc.edit()
+hler = tc.nRecords()
+for i from 1 to Z
+hler
+tc."mm" = tc."VKDatum".month()
+tc."JJJJ" = tc."VKDatum".Year()
+tc.NextRecord()
+endFor
+endIf
+  else
+    msgStop("Fehler","Kann Tabelle nicht finden")
+  endIf
+LocateArt()
+Bar()
+MomentMsg.visible=false
+endMethod
+StuerVer
+method LocateArt()
+FehlTbl,dlgReturn String
+tbl Table
+q Query
+tc  TCursor
+form Form
+ENDVAR
+q = query 
+                 umsvor.db |BelegNr|VKDatum|ArtikelNr   |
+                           |check  |check  |check_BSP01!|
+       F:\PDOXDATA\dekoart.db|ArtikelNr       |
+                             |_BSP01, ANZAHL=0|
+    endQuery
+ if not executeQBE(q,":PRIVAT:Antwort.db") then
+   errorshow()
+ else
+FehlTbl=":PRIVAT:ANTWORT.DB"
+if tc.open(FehlTbl) then
+   if not tc.isEmpty() then
+     ;msgstop("
+berpr
+fung Artikel-Nr.", "Falsche Artikel-Nr.!")
+form.open("FehlArt.fdl")
+dlgReturn = form.wait()
+if dlgReturn ="OK" then
+return
+form.close()
+tc.close()
+endIf
+endIf
+endIf
+endIf
+endmethod
+LocateArt
+method RabPr
+Query
+tc1,tc2,tc3 TCursor
+Beleg1,Diff,Diff1,Diff2,ekmin ,rabsum,Ums,rabProz Number
+Beleg,VKTag,NegaPr
+f String
+endVar
+tc1.open("ums.db")
+tc2.open("ums.db")
+if tc1.locate("ArtikelNr",150) then
+scan tc1 for tc1."ArtikelNr"= 150 :
+if tc1.Menge > 5 or tc1.Menge < -5
+then
+rabProz =tc1.Menge
+negapr
+f=String(rabProz)
+negapr
+f=negapr
+f.substr(1,1)
+if negapr
+f<>"-" then
+rabProz=rabProz*-1
+endIf
+ums=tc1.Umsatz.round(2)
+Beleg1=tc1.BelegNr
+Beleg = subStr(Beleg1, 1, SmallInt(Beleg1.size()-3))
+q = query 
+UMS.DB | BelegNr            |VKDatum| ArtikelNr                   |  Umsatz | Rabatt |
+         | Check  ~Beleg  |check    | CheckPlus _Verbindung1,nicht 150 | Check    | Check  |
+F:\PDOXDATA\DEKOART.DB | ArtikelNr    | EkPreis |
+                       | _Verbindung1 | Check   |
+    endQuery
+ if not executeQBE(q,":PRIVAT:ANTWORT.DB") then
+errorshow()
+return
+else
+tc3.open(":PRIVAT:ANTWORT.DB")
+if not tc3.isempty()
+then
+rabsum=tc3.csum("Rabatt")
+if ums<>rabsum
+  then
+  if  ums < rabsum 
+then
+Diff=ums-rabsum
+else
+if  ums >rabsum 
+  then
+ Diff=rabsum-ums
+endIf
+  endIf 
+     endIf
+     tc3.close()
+q = query 
+:PRIVAT:ANTWORT.DB| BelegNr | VKDatum|ArtikelNr     |  Umsatz | Rabatt |  EkPreis |
+                | Check | check|CheckPlus nicht 150| Check    | Check 0 |check<=0,10 |
+       
+    endQuery
+ if not executeQBE(q,":PRIVAT:ANTWORT1.DB") then
+   errorshow()
+return
+else
+tc3.open(":PRIVAT:ANTWORT1.DB")
+if not tc3.isempty()
+then
+Diff1 = tc3.csum("Umsatz")
+VKTag=tc3.("VKDatum")
+Diff1=(Diff1*rabProz)/100
+Diff2=Diff.round(2)-Diff1.round(2)
+if Diff2 <0.03 or Diff2 <-0.03 or Diff.round(2)=Diff1.round(2)
+then
+ekmin =0.10
+tc2.locate("BelegNr",Beleg)
+scan tc2 for tc2."BelegNr"=Beleg1 and tc2."ArtikelNr"<> 150 :
+If tc3.locate("ArtikelNr",tc2.ArtikelNr)
+then
+if tc3.EkPreis <=ekmin
+then
+Diff =(tc2.Umsatz*rabProz)/100
+tc2.edit()
+tc2."Rabatt"=Diff
+endIf
+endIf
+endscan
+else
+msgStop("RabattDiff : DM "+ String(diff1),"Differenz mu
+ manuell korrigiert werden !"+"\n"+
+ "Datum   : "+String(VKTag)+"\n"+
+ "BelegNr : "+ Beleg)
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endScan
+tc1.close()
+tc2.close()
+tc3.close()
+endIf
+endMethod
+RabPr
+method SkontPr
+Query
+tc1,tc2 TCursor
+rab,rab1,rab2 Number
+Beleg,negapr
+String
+endVar
+diffZ
+hler=0
+tc1.open("ums.db")
+tc2.open("ums.db")
+if tc1.locate("ArtikelNr",150) then
+scan tc1 for tc1."ArtikelNr"= 150  :
+if tc1.Menge > -5 and tc1.Menge < 5
+then
+rab =tc1.Menge
+negapr
+f=String(rab)
+negapr
+f=negapr
+f.substr(1,1)
+if negapr
+f<>"-" then
+rab=rab*-1
+endIf
+rab1=tc1.Umsatz.round(2)
+Beleg=tc1.BelegNr
+diffZ
+hler.visible=true
+scan tc2 for tc2.BelegNr=Beleg and tc2."ArtikelNr"<> 150:
+diffZ
+hler=diffZ
+hler+1
+Rab2 =(tc2.Umsatz*rab)/100
+tc2.edit()
+tc2."Rabatt"=Rab2
+endscan
+endIf
+endScan
+tc1.close()
+tc2.close()
+endIf
+endmethod
+SkontPr
+UmsDsk
+UmsProt
+method pushButton(var eventInfo Event)
+UmsTbl String
+tc     TCursor
+rep    Report
+endvar
+UmsTbl="UMSATZ.db"
+if tc.open(UmsTbl) then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Umsatzprotokoll", "Keine Ums
+tze eingespielt !")
+   else
+UmSum=tc.csum("UBNetto")*1.15
+tc.close()
+endIf
+endIf
+endMethod
+pushButton
+UmsProt
+UmsEmptyGrp
+UmsEmpty
+method pushButton(var eventInfo Event)
+Tbl Table
+UmsTbl String
+endVar
+if msgQuestion("Umsatztabelle", "Umsatzdatei wirklich leeren")="Yes" then
+UmsTbl="umsatz.db"
+tbl.attach(UmsTbl)
+tbl.empty()
+MsgInfo("Umsatztabelle","Umsatztabelle wurde geleert !")
+endIf
+endmethod
+pushButton
+UmsLeer
+Umsatztabelle leeren
+Umsum
+Rabatt aus Ums
+Rabatt aus Antwort
+xdiff2
+Rabatt aus  
+     Antwort 0,10Art
+x2diff
+Rabatt aus Antwort 
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+#FORMULAR1
+#SEITE2
+#TEXT25
+X2DIFF
+#TEXT11
+XDIFF2
+#TEXT22
+#TEXT23
+UMSUM
+UMSEMPTYGRP
+#TEXT6
+UMSEMPTY
+#TEXT37
+UMSPROT
+#TEXT26
+UMSDSK
+#TEXT20
+DIFFZ
+HLER
+X1DIFF
+XDIFF
+TESTVKTAG
+TEST2
+#TEXT14
+TEST1
+#TEXT10
+DIFFERENZ1
+DIFFERENZ
+MOMENTMSG
+#TEXT7
+ENDE
+#TEXT148
+#LINIE17
+#LINIE16
+FILEBROWSERINFO
+zk
+WINDOWSTYLE
+ALLOWABLETYPES
+SELECTEDTYPE
+FILEFILTERS
+ALIAS
+PATH
+PATHONLY
+WINDOWSTYLE
+ALLOWABLETYPES
+SELECTEDTYPE
+FILEFILTERS
+ALIAS
+PATH
+PATHONLY
+REPORTOPENINFO
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+WINSTYLE
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+WINSTYLE
+REPORTPRINTINFO
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+PRINTBACKWARDS
+MAKECOPIES
+PANELOPTIONS
+NCOPIES
+STARTPAGE
+ENDPAGE
+STARTPAGENUM
+PAGEINCREMENT
+XOFFSET
+YOFFSET
+ORIENT
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+PRINTBACKWARDS
+MAKECOPIES
+PANELOPTIONS
+NCOPIES
+STARTPAGE
+ENDPAGE
+STARTPAGENUM
+PAGEINCREMENT
+XOFFSET
+YOFFSET
+ORIENT
+FORMOPENINFO
+NAME
+MASTERTABLE
+QUERYSTRING
+WINSTYLE
+NAME
+MASTERTABLE
+QUERYSTRING
+WINSTYLE
+PRINTEROPTIONINFO
+ORIENTATION
+PAPERSIZE
+PAPERLENGTH
+PAPERWIDTH
+SCALE
+COPIES
+DEFAULTSOURCE
+PRINTQUALITY
+COLOR
+DUPLEX
+ORIENTATION
+PAPERSIZE
+PAPERWIDTH
+PAPERLENGTH
+SCALE
+COPIES
+DEFAULTSOURCE
+PRINTQUALITY
+COLOR
+DUPLEX
+PRINTERINFO
+DRIVERNAME
+DEVICENAME
+PORTNAME
+DEFAULTPRINTER
+DRIVERNAME
+DEVICENAME
+PORTNAME
+DEFAULTPRINTER
+KEYPHYSICAL
+METHOD_SELFq
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+PUSHBUTTON
+METHOD_SELFI
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+PUSHBUTTON
+METHOD_SELFI
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+PUSHBUTTON
+METHOD_SELFI
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+DSKEIN
+METHOD_SELF
+METHOD_SELF
+DSKWDHLG
+METHOD_SELF
+METHOD_SELF
+VERARB
+METHOD_SELF
+METHOD_SELF
+BARKRED
+METHOD_SELF
+METHOD_SELF
+LOCATEK
+METHOD_SELF
+METHOD_SELF
+METHOD_SELF
+METHOD_SELF
+STUER
+METHOD_SELF
+b%P% %
+METHOD_SELF
+STUERGO
+METHOD_SELF
+METHOD_SELF
+STUERVER
+METHOD_SELF
+V&H&
+METHOD_SELF
+LOCATEART
+METHOD_SELF
+METHOD_SELF
+RABPR
+METHOD_SELF
+METHOD_SELF
+SKONTPR
+METHOD_SELF
+METHOD_SELF
+PUSHBUTTON
+METHOD_SELFI
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+DSKEIN
+METHOD_SELF
+METHOD_SELF
+DSKWDHLG
+METHOD_SELF
+METHOD_SELF
+VERARB
+METHOD_SELF
+METHOD_SELF
+RABPR
+METHOD_SELF
+).)i)
+METHOD_SELF
+PUSHBUTTON
+METHOD_SELFI
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+DSKEIN
+METHOD_SELF
+METHOD_SELF
+DSKWDHLG
+METHOD_SELF
+METHOD_SELF
+VERARB
+METHOD_SELF
+METHOD_SELF
+SKONTPR
+METHOD_SELF
+METHOD_SELF
+PUSHBUTTON
+METHOD_SELFI
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+MENUACTION
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+UMSTBL
+UMSTBL
+QUELLEA
+QUELLEB
+ZIEL
+DMCPR
+FRAGE
+STUERTBL
+QUELLTBL
+QUELLTBL1
+QUELLTBL2
+QUELLTBL3
+QUELLTBL1
+QUELLTBL2
+DATEI
+QUELLE
+ZIEL
+GESUCHT
+QUELLE
+ZIEL
+DATUM
+AKTUDAT
+NEWTB
+STUER
+ZEIT
+BELEG
+HLER
+FEHLTBL
+DLGRETURN
+FORM
+BELEG1
+DIFF
+DIFF1
+DIFF2
+EKMIN
+RABSUM
+RABPROZ
+BELEG
+VKTAG
+NEGAPR
+RAB1
+RAB2
+BELEG
+NEGAPR
+QUELLEA
+QUELLEB
+ZIEL
+DMCPR
+FRAGE
+STUERTBL
+QUELLTBL
+BELEG1
+DIFF
+DIFF1
+DIFF2
+EKMIN
+RABSUM
+RABPROZ
+BELEG
+VKTAG
+QUELLEA
+QUELLEB
+ZIEL
+DMCPR
+FRAGE
+STUERTBL
+QUELLTBL
+RAB1
+RAB2
+NEGAPR
+BELEG
+Umsatztabelle
+Umsatzdatei wirklich leeren
+umsatz.db
+Umsatztabelle wurde geleert !
+UMSATZ.db
+Umsatzprotokoll
+Keine Ums
+tze eingespielt !
+UBNetto
+UMSATZDISKETTE
+Umsatzdiskette einspielen
+ARCHIVK.TXT
+D-MC-PR.KAS
+D-MC-PR
+Umsatz.DBF
+a:\d-mc-pr
+a:\d-mc-kr
+d-mc-pr
+A:\x??????.??
+d-mc-pr.kas
+Fehler
+Bitte Duhm-Diskette einlegen
+Stuer.dbf
+C:\PDOXWIN\DEKO\LADKAS.PIF
+Bitte Stuer-Diskette einlegen
+Datei(n) nicht gefunden
+ oder 
+Stuer.DBF&Keine Ums
+tze zum Verarbeiten gefunden
+Weiter ? 
+Weitere Diskette einlesen ?
+STUER.DBF
+D-MC-PR.Kas
+Kasse01
+Keine Ums
+tze eingespielt
+C:\PDOXWIN\DEKO\KASSE01.PIF
+UMS.DB
+DEKOKASL.DB
+ums.db
+Umsvor.db
+:PRIVAT:ANTWORT.db
+Umsbar.db
+Umskred.db
+Umsatz.db
+UMSATZ.DB
+LGNr
+umsbar.db
+umskred.db
+umsvor.db
+UMSVOR.DB
+Kennz
+x??????.??
+Fehlende Auswahl
+C:\PDOXWIN\DEKO\
+Falsche Auswahl !*Diskette defekt, Kopieren fehlgeschlagen !
+C:\PDOXWIN\DEKO\STUERZIP.PIF
+UMSATZ.DBF#Entpacken der Datei fehlgeschlagen!
+Umsatz.dbf
+BEWDatum#Geben Sie das gew
+nschte Datum ein.
+Datum 
+ nicht gefunden !
+BELEGNR
+Zeit
+ZEIT
+Stuerfld.db
+Field Name
+Type
+NUMERIC
+VKNRNewStuer.DBF
+DBase
+VKPREIS
+VKMENGE
+BEWDATUM
+UMSUMVK
+Kann Struktur nicht einlesen
+Umsvor.DB
+VKDatum
+JJJJ
+Kann Tabelle nicht finden
+:PRIVAT:Antwort.db
+:PRIVAT:ANTWORT.DB
+FehlArt.fdl
+ArtikelNr
+MENGE
+UMSATZ
+Rabatt
+:PRIVAT:ANTWORT1.DB
+Umsatz
+BelegNr
+ARTIKELNR
+EKPREIS
+RabattDiff : DM )Differenz mu
+ manuell korrigiert werden !
+Datum   : 
+BelegNr : 

@@ -1,0 +1,67 @@
+This program must be run under Microsoft Windows.
+LOSE
+LIBENTRY
+Borland Standard File
+Report
+Form
+UIManager
+UIContainer
+UIObject
+Band
+FormObj
+Multirecord
+Record
+Text
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+C:\PDOXWIN\EXPERTS\LABELS.FP
+:WORK:LOSE.DB
+PARADOX
+MASTER
+intl
+#Report_Kopfbereich
+#Seite_Kopfbereich
+#Datensatz_Abschnitt
+    
+    
+      *
+Name1
+#Seite_Fu
+bereich
+#Report_Fu
+bereich
+EPSON Sans Serif H PS
+EPSON Sans Serif H PS

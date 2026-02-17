@@ -1,0 +1,355 @@
+This program must be run under Microsoft Windows.
+^-P^-
+ORDERERF
+LIBENTRY
+LEISTE
+BBWY
+STEUER
+ACTIVE
+ENDE
+BBWY
+SCHALTER
+MSGEND
+SELF
+ORDERNR
+FILIALE
+BBWY
+FILIALE
+BBWY
+QUERY
+:LOKAL:ORDERKOP.DB | OrderNr |
+Loeschen    | leer    |
+ENDQUERY
+FILIALE
+ORDERNR
+MARKTNAME
+BESTELLERFASSUNG
+LIEFERANT
+LIEFERANT
+LAND
+BESTELLERFASSUNG
+SELF
+BEMERKUNG
+ARTIKELNR
+VEANZ
+BESTELLERFASSUNG
+BESTMENGE
+VEFAKT
+VEANZ
+BESTMENGE
+BESTELLERFASSUNG
+VEFAKT
+ARTIKELNR
+BESTELLERFASSUNG
+BESTMENGE
+VEANZ
+ARTIKELNR
+BESTMENGE
+VEANZ
+VEFAKT
+BESTELLERFASSUNG
+MWSTP
+SUMME
+NETTODM
+ORDERNR
+BESTMENGE
+POSWERT
+EKPREIS
+ARTIKELNR
+EKPREIS
+VEANZ
+VEFAKT
+BESTMENGE
+ARTIKELNR
+BESTELLERFASSUNG
+MSGEND
+VEANZ
+LIEFERANT
+BESTELLERFASSUNG
+VEFAKTTEXT
+VETEXT
+ARTIKELBEZEICHNUNG
+FILIALE
+EKPREIS
+BESTMENGE
+ARTIKELNR
+VEFAKT
+BESTELLERFASSUNG
+MWSTP
+ORDERNR
+NETTODM
+BESTELLERFASSUNG
+BEMERKUNG
+VORZMELD
+ORDERNR
+FILIALE
+BESTELLERFASSUNG
+=Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Group
+Field
+Line
+Text
+TableFrame
+Header
+Record
+Button
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX7
+BESTELLERFASSUNG
+open
+keyPhysical
+close
+Uses
+action
+C:\PDOXWIN\DORN.FT
+:LOKAL:ORDERKOP.DB
+OrderNr
+Filiale
+Lieferant
+Vorzeichen
+NettoDM
+MWStP
+LiefDat
+Bemerkung
+PARADOX
+intl
+:SERVER:DEKOLIF.DB
+LiefNr
+Name1
+Name2
+Land
+PARADOX
+intl
+:SERVER:DEKOVORZ.DB
+Vorzeichen
+Bezeichnung
+PARADOX
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+MarktName
+PARADOX
+intl
+:LOKAL:ORDERPOS.DB
+OrderNr
+ArtikelNr
+ArtikelBezeichnung
+VEAnz
+VEFakt
+BestMenge
+EKPreis
+PosWert
+PARADOX
+intl
+:SERVER:DEKOART.DB
+ArtikelNr
+PARADOX
+intl
+Seite1
+Formular
+Datum_Zeit
+Nutzer
+Datei
+MarktName
+F1 = Artikelstamm
+calcField
+Name1
+Name2
+Land
+MWStP
+Summe
+OrderNr
+action
+Bemerkung
+depart
+action
+Bemerkung
+VorzMeld
+NettoDM
+depart
+Warenwert :
+( aktivieren / deaktivieren: [SHIFT][F2] / [F2] ) 
+TABELLE
+ArtikelNr
+Menge
+ArtikelBezeichnung
+VEText
+VEFaktText
+VEFakt
+PosWert
+VEAnz
+ArtikelNr
+depart
+arrive
+BestMenge
+depart
+EKPreis
+depart
+ArtikelBezeichnung
+depart
+depart
+VEFakt
+depart
+PosWert
+VEAnz
+depart
+LiefDat
+keyPhysical
+action
+depart
+Liefer-Datum
+Lieferant
+depart
+action
+Lieferant
+Filiale
+depart
+action
+Filiale
+Ende
+pushButton
+ENDE
+pushButton
+Schalter
+pushButton
+depart
+deaktiviert
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+N(Integer),S-
+N(Windows Kurz),DWSMSDSYSOS
+buffer
+:PRG:bbwy.ldl
+VK_ADD
+VK_NEXT
+VK_PRIOR
+VK_F1
+:PRG:Artstamm.fdl
+aktiviert
+deaktiviert
+:LOKAL:ORDERKOP
+OrderNR
+ ???
+:LOKAL:OrderKop
+BuchDat
+OrderDat
+JJJJ
+User
+:PRIVAT:ANTWORT.DB
+Fehler
+Filiale. vergessen!
+:SERVER:dekofil.db
+Filiale
+Filiale nicht vorhanden!
+:SERVER:DEKOSTRG.DB
+BestNr
+:SERVER:DEKOFIL.DB
+FILIALE
+BESTNR
+Filiale >> 
+ << 
+"hat einen andern Nummernkreis !!! 
+Wenn Sie die Bestellung 
+ nicht f
+r die
+MARKTNAME,verwenden k
+nnen, mu
+ sie storniert werden !
+Lieferant vergessen!
+:SERVER:dekolif.db
+LiefNr
+Lieferant-Nr. nicht vorhanden!
+Land
+LAND
+MWSTP
+VK_DOWN
+sofort 
+VE vergessen !
+:SERVER:DEKOART.DB
+ArtikelNr
+MENGEKZ
+ Preis vergessen !
+:LOKAL:ORDERKOP.DB
+OrderNr
+MwstDM
+BruttoDM
+:LOKAL:ORDERPOS
+VEEinheit
+Menge vergessen !
+UWGP2
+LiefMenge Keine Menge ohne Artikel-Nr. !!!
+:SERVER:dekoart.db
+LiefArtNrArtikel-Nr. 
+ nicht vorhanden!
+LIEFERANT?erste Suche gescheitert, Suche nach weiterem Vorkommen l
+uft...
+Lieferant
+:SERVER:DEKOLIF.DB
+Artikel : 
+ARTIKELBEZEICHNUNG
+wird von Lieferant : 
+NAME1
+geliefert!
+ARTIKELNR
+EKPREIS
+Breite
+VEFakt
+ Bitte DM Netto eingeben!
+MWSTDM
+BRUTTODM
+:SERVER:Dekostrg.db
+EingabeEingabe o.k.
+write
+Halt!)Ein anderer Benutzer bearbeitet Tabelle  
+ !!!
+Vorzeichen
+Filiale 
+ hat keinen Nummernkreis
+ von 

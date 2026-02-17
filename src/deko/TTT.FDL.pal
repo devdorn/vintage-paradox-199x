@@ -1,0 +1,488 @@
+This program must be run under Microsoft Windows.
+LIBENTRY
+WINDOWSTYLE
+ALLOWABLETYPES
+SELECTEDTYPE
+FILEFILTERS
+ALIAS
+PATH
+PATHONLY
+TABINFOM
+TABINFOM
+TABINFOM
+QUERY
+       OPTIONS: NO AUXILIARY TABLES
+       :PRIV:TABINFOM.DB | TableName   | 
+                      Delete            |                  | 
+       ENDQUERY
+TABINFOM
+QUERY
+       OPTIONS: NO AUXILIARY TABLES
+       :PRIV:TABINFOM.DB | Field Name | 
+                                              | Check      | 
+        ENDQUERY
+TABINFOM
+TABLENAME
+FIELD_NAME
+TABINFOM
+TABINFOM
+GETALIAS
+SELF
+SELF
+c2Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Field
+List
+Text
+TableFrame
+Header
+Record
+EditRegion
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+opalCreate
+popTabinfos
+filterTable
+filterField
+filterClear
+removeTable
+exportTblDictionary
+exportFldDictionary
+appMenu
+arrayPrint
+appHelp
+getWinPrinter
+showRTLinfo
+tblCompact
+appInstall
+getFormDir
+Form
+proc
+mouseRightUp
+action
+Uses
+open
+Const
+opalCreate
+popTabinfos
+filterTable
+filterField
+filterClear
+removeTable
+exportTblDictionary
+exportFldDictionary
+menuAction
+appMenu
+arrayPrint
+Type
+appHelp
+getWinPrinter
+showRTLinfo
+tblCompact
+appInstall
+getFormDir
+close
+Trev's Table Tools
+C:\APPS\PDOXWIN\DEFAULT.FT
+:PRIV:TABINFOM.DB
+DBName
+TableName
+Field Name
+Type
+Size
+_Required Value
+_Min Value
+_Max Value
+_Default Value
+_Picture Value
+_Table Lookup
+_Table Lookup Type
+_Invariant Field ID
+PARADOX
+"DUMMY.DB" 
+ascii
+page
+getAlias
+newValue
+open
+DBDEMOS
+farm
+IBLOCAL
+nfl01
+originalBMS
+PRIV
+trev
+trm01
+WORK
+WORK
+New Alias:
+TABINFOM
+mouseEnter
+mouseExit
+TableName
+Field Name
+Type
+Size
+_Required Value
+_Min Value
+_Max Value
+_Default Value
+_Table Lookup
+_Table Lookup Type
+_Picture Value
+recTabinfom
+TableName
+Field_Name
+Type
+Size
+_Required_Value
+_Min_Value
+_Max_Value
+_Default_Value
+_Picture_Value
+_Table_Lookup
+_Table_Lookup_Type
+_Invariant_Field_ID
+DBName
+Current_Alias
+Current Alias : 
+Trev's Table Tools
+Arial
+Arial
+Bembo
+N(Integer),S-
+DELETEDC
+GDIl/
+ENDDOC
+GDIY/
+ENDPAGE
+GDIF/
+TEXTOUT
+GDI*/
+STARTPAGE
+STARTDOC
+CREATEDC
+GDIc.
+DRAWMENUBAR
+USER
+SETMENU
+USER
+APPENDMENU
+USER
+APPENDMENU
+USERY,
+APPENDMENU
+USER),
+APPENDMENU
+USER
+APPENDMENU
+USER
+APPENDMENU
+USER
+APPENDMENU
+USERq+
+APPENDMENU
+USERA+
+APPENDMENU
+USER
+APPENDMENU
+USER
+APPENDMENU
+USER
+APPENDMENU
+USER
+APPENDMENU
+USERY*
+APPENDMENU
+USER1*
+APPENDMENU
+USER
+APPENDMENU
+USER
+APPENDMENU
+USER
+APPENDMENU
+USERy)
+APPENDMENU
+USERQ)
+APPENDMENU
+USER!)
+APPENDMENU
+USER
+APPENDMENU
+USER
+APPENDMENU
+USER
+APPENDMENU
+USERi(
+APPENDMENU
+USERA(
+APPENDMENU
+USER
+CREATEPOPUPMENU
+USER
+CREATEPOPUPMENU
+USER
+CREATEPOPUPMENU
+USER
+CREATEPOPUPMENU
+USER
+CREATEPOPUPMENU
+USER
+CREATEPOPUPMENU
+USER
+CREATEPOPUPMENU
+USER
+CREATEPOPUPMENU
+USERp'
+CREATEMENU
+USER_'
+DRAWMENUBAR
+USERT'
+CLOSECLIPBOARD
+USERf
+GLOBALUNLOCK
+KERNELN
+LSTRCPY
+KERNEL;
+LSTRLEN
+KERNEL
+GLOBALLOCK
+KERNEL
+GETCLIPBOARDDATA
+USER
+OPENCLIPBOARD
+USER
+CLOSECLIPBOARD
+USER
+SETCLIPBOARDDATA
+USER
+EMPTYCLIPBOARD
+USER
+OPENCLIPBOARD
+USER
+GLOBALUNLOCK
+KERNEL
+LSTRCPY
+KERNEL
+GLOBALLOCK
+KERNEL|
+GLOBALALLOC
+KERNELV
+Clipboard is in use
+Unable to lock memory
+Unable to allocate memory
+TTT.FSL:Form:mouseRightUp
+TableName
+Table: Filter with 
+Clear All FiltersRemove Table
+Export Table Dictionary
+Print Table Dictionary
+file
+printer
+Field_Name
+Field: 
+Export Field Dictionary
+Print Field Dictionary
+TTT.FSL: Form: action()
+nonecCan not find help file ttt.hlp.
+ Make sure this file is in the same directiry as Trev's Table Tools
+getAlias
+DBName
+:PRIV:TABINFOM.DB
+A128
+Field Name
+Type
+Size
+_Required Value
+_Min Value
+A255
+_Max Value
+_Default Value
+_Picture Value
+A175
+_Table Lookup
+_Table Lookup Type
+_Invariant Field ID"Failed to create :PRIV:TABINFOM.DB
+Retry
+A#MFGOBY
+ALPHA
+NUMBER
+MONEY
+SHORT
+LONG
+DATE
+TIME
+TIMESTAMP
+MEMO
+FMTMEMO
+GRAPHIC
+LOGICAL
+AUTOINCREMENT
+BINARY
+BYTES
+ttt.hlp
+TTT.FSL:opalCreate()
+WORK
+:PRIV:
+:priv:tabinfos.db$Can't open tcursor :priv:tabinfos.db
+\tblstrct.txt
+Cant open textStream tblstrct.txt
+     var
+        tblVar         Table
+     endvar!                 if not isTable("
+") then
+                     try+                          tblVar = create "
+"                             with
+                             
+ :  "                             key %                          endcreate
+9                          if not tblVar.isAssigned() then
+$                              fail()!                          endif
+                     onFailB                          if msgRetryCancel("", "Failed to create 
+") = "Retry" then"                             retry
+                          else*                              close(false)
+                          endif
+                     endtry
+                 endifnotepad.exe 
+ObjectPal Create for 
+ in tblstrct.txt,  written to: 
+:PRIV
+ in tblstrct.txt,  written to:
+Can't open binary file 
+CF_TEXT
+Can't write to clipboard
+Extracting field information 
+Can't open tcursor 
+ Insufficient Rights
+Require Password
+Enter Password
+Header Corrupt
+Val File InvalidTable Locked
+Open Lookup Failed 
+TTT.FSL:filterField
+Operation not applicable.
+This could mean that '
+' is a reserved word or method
+Invalid Filter Expression.
+' contains illegal characters
+Error 
+Can not execute delete query
+TTT.FSL:exportTblDictionary()
+\tbldict.txt
+Type [Length][Key]
+Picture
+Analysing 
+ ...
+Table dictionary printed to 
++Table dictionary tbldict.txt,  written to: +Table dictionary tbldict.txt,  written to:
+TTT.FSL:exportFldDictionary()
+Clearing Filters
+Can not execure query\flddict.txt
+Field dictionary printed to +Table dictionary flddict.txt,  written to: +Table dictionary flddict.txt,  written to:
+rtlmethd
+rtlconst
+rtlerror
+About Trev's Table Tools
+Created Summer 1995, V1.01
+    (c) Trevor Smeaton
+100013.1460@compuserve.com
+trev@cix.compulink.co.uk
+&Print
+&Exit
+&File
+&Export
+&Report
+&Table
+&Field
+&Document
+&Clear
+&Filter&Opal Create
+&Methods
+&Constants
+&Errors
+&Enum RTL
+&Compact Tables
+&Toggle Toolbar
+&Add to Paradox Menu
+&Utils
+&Contents
+&About
+&Help
+WM_NCPAINT
+Trev's Table Tools
+\win.ini
+windows
+device
+TTT.FSL: appHelp()
+TTT.FSL: showRTLinfo()
+:priv:
+Update existing table
+:priv:RTLmethd.db
+:priv:RTLconst.db
+:priv:RTLerror.db
+TTT.FSL: tblCompact()
+Exclusive
+Compacting 
+Could not lock
+Finished Compacting. 
+ bytes
+Print Results
+Compact Tables
+==============\pxdlite.ini
+Tools
+&Trev's Table Tools
+Menu Option Exists
+'Trev's Table Tools = 
+Update 
+ttt.fdl
+Menu Option Added
+ttt.fdl'
+has been added to 
+DRIVE
+PATH
+Current Tables
+TTT.FSL:getAlias:newValue
+Update :priv:tabinfom.db
+Select an alias
+:priv:dblist.db
+*.db"Problem writing to :priv:dblist.db!Cant open tcursor :priv:dblist.db
+:priv:tabinfom.db#Cant open tcursor :priv:tabinfom.db#Cant open tcursor :priv:tabinfos.db#Finished updating table information
+Update Table Information
+========================

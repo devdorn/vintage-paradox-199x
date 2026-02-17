@@ -1,0 +1,752 @@
+This program must be run under Microsoft Windows.
+~(P~(
+UMSCHLAG
+LIBENTRY
+LEISTE
+BBWY
+STEUER
+ENDE
+BBWY
+QUERY
+               |ArtikelNr           |Best                                              |WW                                              |
+                       | _Verbindung1   |nicht leer, rechne summe als BestMeng|nicht leer, rechne summe als BestWert |
+:SERVER:DEKOART.DB | ArtikelNr       |VPreis2|
+                   | check_Verbindung1 |check als Fil|
+ENDQUERY
+QUERY
+               |Fil                         |
+                          |aendernzu        |
+ENDQUERY
+MSGEND
+QUERY
+  | LGNr       | ArtikelNr    | Menge                  |
+           | Check     |check  | rechne summe als Menge |
+  | UBNetto                  | EKB                  |
+           | rechne summe als UBNetto | rechne summe als EKB |
+  | UKNetto                  | EKK                  |
+           | rechne summe als UKNetto | rechne Summe als EKK |
+ENDQUERY
+QUERY
+ | ArtikelNr | LGNr   | Menge | UBNetto | EKB |
+          | Check  | Check   | check   | _ub     | _eb |
+ | UKNetto                    | EKK                        |
+          | _uk, rechne _ub+_uk als VK | _ek, rechne _ek+_eb als EK |
+ENDQUERY
+MSGEND
+QUERY
+  | ArtikelNr| LGNr   | Menge                                                     |
+          | Check  | Check  |check _m, rechne _m/ *12 als MengeJ |
+   | VK                                            | EK                         |
+           |check _v, rechne _v/*12 als VKJ |check _e, rechne _e/*12 als EKJ |
+ENDQUERY
+MSGEND
+BBWY
+ZAHL
+FILNR
+SELF
+QUERY
+|ArtikelNr | Fil                 |
+           | Check _Verbindung1! | Check _Verbindung3! |
+| BestMeng     | BestWert     |
+           | Check _best | Check _bestw |
+ |ArtikelNr
+ | LGNr             | Menge  |MengeJ|  VK        |EK|
+           | _Verbindung1 | _Verbindung3 | Check  | Check  | Check  |check|
+ | EKJ                                                         | VKJ |
+          | Check _e, rechne _e/_bestw als Umschlag |check|
+ENDQUERY
+MSGEND
+QUERY
+               |ArtikelNr           |Best                                              |WW                                              |
+                       | _Verbindung1   |nicht leer, rechne summe als BestMeng|nicht leer, rechne summe als BestWert |
+:SERVER:DEKOART.DB | ArtikelNr    | WG     | UWGP2    |VPreis2|
+                                            | _Verbindung1 | Check  | Check  |check als Fil|
+ENDQUERY
+QUERY
+               |Fil                         |
+                          |aendernzu        |
+ENDQUERY
+MSGEND
+QUERY
+  | LGNr       | ArtikelNr    | Menge                  |
+           | Check     | _Verbindung1 | rechne summe als Menge |
+  | UBNetto                  | EKB                  |
+           | rechne summe als UBNetto | rechne summe als EKB |
+  | UKNetto                  | EKK                  |
+           | rechne summe als UKNetto | rechne Summe als EKK |
+:SERVER:DEKOART.DB | ArtikelNr    | WG     | UWGP2  |
+                                            | _Verbindung1 | Check  | Check  |
+ENDQUERY
+QUERY
+ | WG     | UWGP2  | LGNr   | Menge | UBNetto | EKB |
+           | Check  | Check  | Check   | check   | _ub     | _eb |
+ | UKNetto                    | EKK                        |
+          | _uk, rechne _ub+_uk als VK | _ek, rechne _ek+_eb als EK |
+ENDQUERY
+MSGEND
+QUERY
+  | WG     | UWGP2  | LGNr   | Menge                                                     |
+          | Check  | Check    | Check  |check _m, rechne _m/ *12 als MengeJ |
+   | VK                                            | EK                         |
+           |check _v, rechne _v/*12 als VKJ |check _e, rechne _e/*12 als EKJ |
+ENDQUERY
+MSGEND
+BBWY
+SELF
+ZAHL
+FILNR
+QUERY
+| WG                  | UWGP2               | Fil                 |
+           | Check _Verbindung1! | Check _Verbindung2! | Check _Verbindung3! |
+| BestMeng     | BestWert     |
+           | Check _best | Check _bestw |
+ | WG                | UWGP2         | LGNr             | Menge  |MengeJ|  VK        |EK|
+           | _Verbindung1 | _Verbindung2 | _Verbindung3 | Check  | Check  | Check  |check|
+ | EKJ                                                         | VKJ |
+          | Check _e, rechne _e/_bestw als Umschlag |check|
+ENDQUERY
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+BBWY
+JBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Field
+Group
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+Bestand
+Verkauf
+Report
+HochRG
+Umschlag
+UMSCHLAGSH
+UFIGKEIT
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+     else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endif
+endmethod
+keyPhysical
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+Library
+Form
+Form
+endVar
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+C:\PDOXWIN\DEFAULT.FT
+einTc,tc
+TCursor
+x,Best,FilBest,UBest,Umsa,UVK, Fil,Umschl String
+table
+Query
+Monat
+Date
+mm,mm1,Jahr, Jahr1
+   anytype
+Report
+endVar
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+close()
+endMethod 
+pushButton
+ENDE
+FilNr
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Auswahl :
+anwahl
+method depart(var eventInfo MoveEvent)
+nummer String
+knopf,knopfGruppe
+UIOBJECT
+form Form
+ALLE,gruppe,formular string
+FileSystem
+endVar
+if Anwahl.value=Blank()
+then
+else
+nummer ="PB"+anwahl.value
+Gruppe="PB"+anwahl.value+"GRP"
+Alle
+="ALLESCHALTER"
+if knopf.attach(nummer)
+then
+knopfGruppe.attach(ALLE)
+if KnopfGruppe.visible=true
+  then
+knopfGruppe.attach(Gruppe)
+if KnopfGruppe.visible=true
+then
+knopf.pushButton()
+else
+lib.msg("Programm gesperrt : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+else
+lib.msg("Alle Programme gesperrt ! ")
+sleep(500)
+lib.msgEnd()
+endIf
+else
+formular=":PRG:"+self.value+".FDL"
+if fs.findfirst(formular)then
+form.open(formular)
+else
+lib.msg("Programm nicht existent : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+endIf
+endIf
+disableDefault
+anwahl.moveto()
+anwahl=blank()
+endmethod
+depart
+ALLESCHALTER
+PB1GRP
+method Bestand()
+lib.msg("Bestand...")
+q= Query
+              ~Best |ArtikelNr           |Best~Fil                                              |WW~Fil                                              |
+                       | _Verbindung1   |nicht leer, rechne summe als BestMeng|nicht leer, rechne summe als BestWert |
+:SERVER:DEKOART.DB | ArtikelNr    | WG     | UWGP2    |VPreis2|
+                                            | _Verbindung1 | Check  | Check  |check als Fil|
+endQuery
+if not executeqbe(q,Filbest)then
+errorshow()
+else
+q= Query
+              ~Filbest |Fil                         |
+                          |aendernzu ~Fil       |
+endQuery
+if not executeqbe(q,Filbest)then
+errorshow()
+else
+tbl.attach(FilBest)
+tbl.add(UBest)
+tbl.attach(FilBest)
+tbl.delete()
+Lib.msgEnd()
+endIf
+endIf
+endmethod
+Bestand
+method Verkauf()
+Lib.msg("Verkauf...")
+q= Query
+  ~Umsa| LGNr       | ArtikelNr    | Menge                  |
+           | Check     | _Verbindung1 | rechne summe als Menge |
+  ~Umsa| UBNetto                  | EKB                  |
+           | rechne summe als UBNetto | rechne summe als EKB |
+  ~Umsa| UKNetto                  | EKK                  |
+           | rechne summe als UKNetto | rechne Summe als EKK |
+:SERVER:DEKOART.DB | ArtikelNr    | WG     | UWGP2  |
+                                            | _Verbindung1 | Check  | Check  |
+endQuery
+if not executeqbe(q,UVK)then
+errorshow()
+else
+;********************Sonderbehandlung Erfurt !!
+q= Query
+~UVK| LGNr                  | 
+         | 52, aendernzu 11 |
+endQuery
+if not executeqbe(q,UVK)then
+errorshow()
+else
+q= Query
+  ~UVK| LGNr       | Menge                  |
+            | Check     | rechne summe als Menge |
+  ~UVK| UBNetto                  | EKB                  |
+            | rechne summe als UBNetto | rechne summe als EKB |
+  ~UVK| UKNetto                  | EKK                  |
+           | rechne summe als UKNetto | rechne Summe als EKK |
+  ~UVK | WG     | UWGP2  |
+            | Check  | Check  |
+endQuery
+if not executeqbe(q,UVK)then
+errorshow()
+else
+;******************** ENDE Sonderbehandlung Erfurt !!
+q= Query
+~UVK | WG     | UWGP2  | LGNr   | Menge | UBNetto | EKB |
+           | Check  | Check  | Check   | check   | _ub     | _eb |
+~UVK | UKNetto                    | EKK                        |
+          | _uk, rechne _ub+_uk als VK | _ek, rechne _ek+_eb als EK |
+endQuery
+if not executeqbe(q,UVK)then
+errorshow()
+else
+  tbl.attach(UVK)
+  if not tbl.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + UVK + 
+                     " nicht sperren.")
+    return
+ else
+ index tbl
+  primary                              
+  on"WG","UWGP2","LGNr"
+ endIndex
+tbl.unlock("Full")
+lib.msgEnd()
+endIf
+endIf
+endIf
+;endIf
+;endIf
+endmethod
+Verkauf
+method Report()
+if MsgQuestion("Ausdruck","Umschlagsliste ausdrucken")="Yes" then 
+rep.open(":PRG:Umschlag.rdl")
+rep.Datum=String(mm)+" / "+String(Jahr)
+rep.print()
+rep.close()
+endIf
+endmethod
+Report
+method HochRG()
+lib.msg("Hochrechnung...")
+q= Query
+  ~UVK| WG     | UWGP2  | LGNr   | Menge                                                     |
+          | Check  | Check    | Check  |check _m, rechne _m/~mm *12 als MengeJ |
+  ~UVK | VK                                            | EK                         |
+           |check _v, rechne _v/~mm*12 als VKJ |check _e, rechne _e/~mm*12 als EKJ |
+endQuery
+if not executeqbe(q,UVK)then
+errorshow()
+else
+  tbl.attach(UVK)
+  if not tbl.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + UVK + 
+                     " nicht sperren.")
+    return
+ else
+ index tbl
+  primary                              
+  on"WG","UWGP2","LGNr"
+ endIndex
+tbl.unlock("Full")
+Lib.msgEnd()
+endIf
+endIf
+endmethod
+HochRG
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Lagerumschlag_WG"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB1"
+Jahr1=Today()
+Jahr=Jahr1.year()
+Monat=Today()
+mm1=monat
+mm1=mm1.month()-1
+mm= 0
+     mm.view("Monat f
+r Hochrechnung eingeben :")
+x  = String(mm)
+     if x =String(mm1) or x =String(mm1+1)then
+   UVK=":SERVERINFO:UVK.DB"
+   UBest=":SERVERINFO:UBest.DB"
+   Best=":SERVER:Bestand.DB" 
+   Umsa=":SERVER:Umsarch.DB"
+   Umschl=":SERVERINFO:UMSCHLAG.DB"
+tbl.attach(Ubest)
+tbl.empty()
+einTC.open(":SERVERINFO:UFIL.DB")
+scan einTc:
+Fil=einTC.("Filiale")
+  Fil   = format("W2", Fil)
+  FilNr=Fil
+  FilNr.visible=true
+  FilBest=":LOKAL:"+fil+"Best.DB"
+  Bestand()
+   FilNr.visible=false
+endscan
+eintc.close()
+Verkauf()
+HochRG()
+Umschlag()
+Report()
+else
+MsgStop("Fehler","Monat falsch !!!")
+endIf
+zahl.Font.color=black
+endmethod
+pushButton
+method Umschlag()
+Lib.msg("Umschlag...")
+q=Query
+~UBest| WG                  | UWGP2               | Fil                 |
+           | Check _Verbindung1! | Check _Verbindung2! | Check _Verbindung3! |
+~UBest| BestMeng     | BestWert     |
+           | Check _best | Check _bestw |
+~UVK | WG                | UWGP2         | LGNr             | Menge  |MengeJ|  VK        |EK|
+           | _Verbindung1 | _Verbindung2 | _Verbindung3 | Check  | Check  | Check  |check|
+~UVK | EKJ                                                         | VKJ |
+          | Check _e, rechne _e/_bestw als Umschlag |check|
+endQuery
+if not executeqbe(q,Umschl)then
+errorshow()
+else
+  tbl.attach(Umschl)
+  if not tbl.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + Umschl + 
+                     " nicht sperren.")
+    return
+ else
+ index tbl
+  primary                              
+  on"WG","UWGP2","LGNr"
+ endIndex
+tbl.unlock("Full")
+lib.msgEnd()
+endIf
+endIf
+endmethod
+Umschlag
+Zahl
+Berechnung des Lagerumschlags pro Warengruppe
+PB2GRP
+method Bestand()
+lib.msg("Bestand...")
+q= Query
+              ~Best |ArtikelNr           |Best~Fil                                              |WW~Fil                                              |
+                       | _Verbindung1   |nicht leer, rechne summe als BestMeng|nicht leer, rechne summe als BestWert |
+:SERVER:DEKOART.DB | ArtikelNr       |VPreis2|
+                   | check_Verbindung1 |check als Fil|
+endQuery
+if not executeqbe(q,Filbest)then
+errorshow()
+else
+q= Query
+              ~Filbest |Fil                         |
+                          |aendernzu ~Fil       |
+endQuery
+if not executeqbe(q,Filbest)then
+errorshow()
+else
+tbl.attach(FilBest)
+tbl.add(UBest)
+;tbl.attach(FilBest)
+;tbl.delete()
+Lib.msgEnd()
+endIf
+endIf
+endmethod
+Bestand
+method Verkauf()
+Lib.msg("Verkauf...")
+q= Query
+  ~Umsa| LGNr       | ArtikelNr    | Menge                  |
+           | Check  ~Fil   |check  | rechne summe als Menge |
+  ~Umsa| UBNetto                  | EKB                  |
+           | rechne summe als UBNetto | rechne summe als EKB |
+  ~Umsa| UKNetto                  | EKK                  |
+           | rechne summe als UKNetto | rechne Summe als EKK |
+endQuery
+if not executeqbe(q,UVK)then
+errorshow()
+else
+q= Query
+~UVK | ArtikelNr | LGNr   | Menge | UBNetto | EKB |
+          | Check  | Check   | check   | _ub     | _eb |
+~UVK | UKNetto                    | EKK                        |
+          | _uk, rechne _ub+_uk als VK | _ek, rechne _ek+_eb als EK |
+endQuery
+if not executeqbe(q,UVK)then
+errorshow()
+else
+  tbl.attach(UVK)
+  if not tbl.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + UVK + 
+                     " nicht sperren.")
+    return
+ else
+ index tbl
+  primary                              
+  on"ArtikelNr","LGNr"
+ endIndex
+tbl.unlock("Full")
+lib.msgEnd()
+endIf
+endIf
+endIf
+endmethod
+Verkauf
+method Report()
+if MsgQuestion("Ausdruck","Umschlagsliste ausdrucken")="Yes" then 
+rep.open(":PRG:sikktest.rsl")
+rep.print()
+rep.close()
+endIf
+endmethod
+Report
+method HochRG()
+lib.msg("Hochrechnung...")
+q= Query
+  ~UVK| ArtikelNr| LGNr   | Menge                                                     |
+          | Check  | Check  |check _m, rechne _m/~mm *12 als MengeJ |
+  ~UVK | VK                                            | EK                         |
+           |check _v, rechne _v/~mm*12 als VKJ |check _e, rechne _e/~mm*12 als EKJ |
+endQuery
+if not executeqbe(q,UVK)then
+errorshow()
+else
+  tbl.attach(UVK)
+  if not tbl.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + UVK + 
+                     " nicht sperren.")
+    return
+ else
+ index tbl
+  primary                              
+  on"ArtikelNr","LGNr"
+ endIndex
+tbl.unlock("Full")
+Lib.msgEnd()
+endIf
+endIf
+endmethod
+HochRG
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Lagerumschlag_Artikel"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB2"
+Monat=Today()
+mm1=monat
+mm1=mm1.month()-1
+mm= 0
+     mm.view("Monat f
+r Hochrechnung eingeben :")
+x  = String(mm)
+     if x =String(mm1) or x =String(mm1+1)then
+   UVK=":SERVERINFO:UVK2.DB"
+   UBest=":SERVERINFO:UBest2.DB"
+   Best=":SERVER:Bestand.DB" 
+   Umsa=":SERVER:Umsarch.DB"
+   Umschl=":SERVERINFO:UMSCHLA2.DB"
+tbl.attach(Ubest)
+tbl.empty()
+einTC.open(":SERVERINFO:UFIL2.DB")
+scan einTc:
+Fil=einTC.("Filiale")
+  Fil   = format("W2", Fil)
+  FilNr=Fil
+  FilNr.visible=true
+  FilBest=":LOKAL:"+fil+"Best.DB"
+  Bestand()
+   FilNr.visible=false
+endscan
+eintc.close()
+Verkauf()
+HochRG()
+Umschlag()
+Report()
+else
+MsgStop("Fehler","Monat falsch !!!")
+endIf
+zahl.Font.color=black
+endmethod
+pushButton
+method Umschlag()
+Lib.msg("Umschlag...")
+q=Query
+~UBest|ArtikelNr | Fil                 |
+           | Check _Verbindung1! | Check _Verbindung3! |
+~UBest| BestMeng     | BestWert     |
+           | Check _best | Check _bestw |
+~UVK |ArtikelNr
+ | LGNr             | Menge  |MengeJ|  VK        |EK|
+           | _Verbindung1 | _Verbindung3 | Check  | Check  | Check  |check|
+~UVK | EKJ                                                         | VKJ |
+          | Check _e, rechne _e/_bestw als Umschlag |check|
+endQuery
+if not executeqbe(q,Umschl)then
+errorshow()
+else
+  tbl.attach(Umschl)
+  if not tbl.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + Umschl + 
+                     " nicht sperren.")
+    return
+ else
+ index tbl
+  primary                              
+  on"ArtikelNr","LGNr"
+ endIndex
+tbl.unlock("Full")
+lib.msgEnd()
+endIf
+endIf
+endmethod
+Umschlag
+Zahl
+Berechnung des Lagerumschlags pro Artikel
+Achtung [2] ist noch in Arbeit !!!
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T)
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+:PRG:bbwy.ldl
+Bestand...
+Verkauf...
+Full
+Halt!
+Kann Tabelle 
+ nicht sperren.
+ArtikelNr
+LGNr
+Ausdruck
+Umschlagsliste ausdrucken
+:PRG:sikktest.rsl
+Hochrechnung...
+Lagerumschlag_Artikel
+PB2!Monat f
+r Hochrechnung eingeben :
+:SERVERINFO:UVK2.DB
+:SERVERINFO:UBest2.DB
+:SERVER:Bestand.DB
+:SERVER:Umsarch.DB
+:SERVERINFO:UMSCHLA2.DB
+:SERVERINFO:UFIL2.DB
+Filiale
+:LOKAL:
+Best.DB
+Fehler
+Monat falsch !!!
+Umschlag...
+UWGP2
+:PRG:Umschlag.rdl
+DATUM
+Lagerumschlag_WG
+:SERVERINFO:UVK.DB
+:SERVERINFO:UBest.DB
+:SERVERINFO:UMSCHLAG.DB
+:SERVERINFO:UFIL.DB
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : 

@@ -1,0 +1,118 @@
+This program must be run under Microsoft Windows.
+KIRSCH
+LIBENTRY
+BISHER
+PFEIL
+GESSATZ
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Field
+Line
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+Name
+Name ---> Anfangsbuchstabe
+C:\PDOXWIN\DEFAULT.FT
+DEKOLIF.DB
+PARADOX
+intl
+Feuerbttn
+method pushButton(var eventInfo Event)
+Name, tblName  String
+tbl Table
+hler Number
+i SmallInt
+endVar
+if msgQuestion("WEITER","  Wirklich abfeuern")= "Yes" then
+tblName = "Dekolif.DB"
+tbl.attach(tblName)
+hler = tbl.nRecords()
+GesSatz.Value = Z
+hler 
+action(DataBeginEdit)
+Pfeil.Color = Red
+for i from 1 to Z
+hler
+bisher.Value = i
+Name = MC.Value
+KZ.Value = Name.substr(1, 1)
+KZ.value=format("cu",KZ.value)
+action(DataNextRecord)
+endFor
+Pfeil.Color = Black
+Pfeil.LineEnds = ArrowOneEnd
+msgInfo("FERTISCH", "Ich w
+dann fertisch !")
+else
+endIf
+endMethod
+pushButton
+Feuer
+EANA
+EANB
+Ende
+method pushButton(var eventInfo Event)
+close()
+endMethod 
+pushButton
+method menuAction(var eventInfo MenuEvent)
+endMethod
+menuAction
+ENDE
+Pfeil
+Anzahl S
+tze     :
+GesSatz
+bisher
+tze bearbeitet :
+Wide Latin
+oman
+ Capitals
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+WEITER
+  Wirklich abfeuern
+Dekolif.DB
+FERTISCH
+Ich w
+dann fertisch !

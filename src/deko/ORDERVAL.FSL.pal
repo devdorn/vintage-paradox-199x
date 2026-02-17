@@ -1,0 +1,222 @@
+This program must be run under Microsoft Windows.
+ORDERVAL
+LIBENTRY
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+ARTNUM
+MENGE
+SELF
+MENGE
+KUMWERT
+EKPREIS
+KUMWERT
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Group
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+ORDERVAL
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter()
+then
+     if eventInfo.vChar() = "VK_F1" then
+        disableDefault
+        form.open(":PRG:Artstamm.fdl")
+        else   
+      if eventInfo.isAltKeyDown() and
+eventInfo.vChar() = "E" then
+disableDefault
+         pushButton(Ende) 
+else
+      If eventInfo.vchar() ="VK_DECIMAL" then
+         eventInfo.setChar (".")
+   ; Anweisungen f
+r jedes Objekt im Formular.
+; Anweisungen nur f
+r das Formular.
+endIf
+endIf
+endIf
+endIf
+endMethod
+keyPhysical
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+removePassword("buffer")
+addPassword("buffer")
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+removePassword("buffer")
+addPassword("deko")
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+Library
+Form
+Form
+endVar
+C:\PDOXWIN\DEFAULT.FT
+:SERVER:DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+EkPreis
+PARADOX
+intl
+Ende
+method pushButton(var eventInfo Event)
+close()
+endMethod 
+pushButton
+ENDE
+Formular
+Datum_Zeit
+Nutzer
+Datei
+KumWert
+ArtikelNr
+method pushButton(var eventInfo Event)
+Kumwert=blank()
+endmethod
+pushButton
+Summe auf  0  setzten
+Menge
+ArtikelNr
+Menge
+method depart(var eventInfo MoveEvent)
+MWStDMx,nettx String
+endVar
+KumWert=KumWert+(Number(Menge)*EkPreis)
+endmethod
+depart
+ArtNum
+method depart(var eventInfo MoveEvent)
+TCursor
+Artx
+String
+endVar
+Artx=ArtNum
+if ArtNum<> blank() then
+tc.open(":SERVER:DEKOART.DB")
+if not tc.locate("ArtikelNr",Artx) 
+then
+msgStop( Artx, "nicht vorhanden!")
+DisableDefault
+ArtNum.moveto()
+else
+Menge.moveto()
+movetoRecord(tc)
+endif
+else
+DisableDefault
+ArtNum.moveto()
+endif
+endmethod
+depart
+method open(var eventInfo Event)
+Self.value=blank()
+endmethod
+open
+ArtikelBezeichnung
+EkPreis
+F1 = Artikelstamm
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Windows Zahl),W.W,ENWDWLW
+N(Allgemein),W.2,ED,T
+VK_F1
+:PRG:Artstamm.fdl
+VK_DECIMAL
+buffer
+:PRG:bbwy.ldl
+deko
+:SERVER:DEKOART.DB
+ArtikelNr
+nicht vorhanden!

@@ -1,0 +1,158 @@
+This program must be run under Microsoft Windows.
+EANLIF
+LIBENTRY
+SELF
+ARTIKELBEZEICHNUNG
+BEZALT
+BISHER
+PFEIL
+GESSATZ
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Field
+Button
+Text
+Line
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+EANLif
+EAN ---> LiefArtNr
+C:\PDOXWIN\DEFAULT.FT
+LIEFART.DB
+ArtikelNr
+ArtikelBezeichnung
+Lieferant
+PARADOX
+intl
+ArtikelNr
+ArtikelBezeichnung
+Feuerbttn
+method pushButton(var eventInfo Event)
+EANX, tblName  String
+tbl Table
+hler Number
+i SmallInt
+endVar
+if msgQuestion("WEITER","  Wirklich abfeuern")= "Yes" then
+tblName = "test.DB"
+;tblName = "liefart.DB"
+tbl.attach(tblName)
+hler = tbl.nRecords()
+GesSatz.Value = Z
+hler 
+action(DataBeginEdit)
+Pfeil.Color = Red
+for i from 1 to Z
+hler
+bisher.Value = i
+;EANX = EAN1.Value
+;EANA.Value = EANX.substr(1, 2)
+;EANB.Value = EANX.substr(3, 5)
+;LiefArtNr.Value = EANX.substr(8, 5)
+;fs = "\"cc\",\"hUND.\""
+;formatField = format("cc","hUND.")                   
+; Anzeige: Hund.
+;fs.view()
+BezAlt =ArtikelBezeichnung.value
+ArtikelBezeichnung.value=format("cc", ArtikelBezeichnung.value)
+action(DataNextRecord)
+;endIf
+endFor
+Pfeil.Color = Black
+Pfeil.LineEnds = ArrowOneEnd
+msgInfo("FERTISCH", "Ich w
+dann fertisch !")
+else
+;msgInfo("Achtung","EAN-NR bei Satz"+String("i")+"lautet"+EAN1.Value+"WEITER ?")
+endIf
+endMethod
+pushButton
+Feuer
+EANA
+EANB
+Lieferant
+Lieferant-Nr
+Ende
+method pushButton(var eventInfo Event)
+close()
+endMethod 
+pushButton
+method menuAction(var eventInfo MenuEvent)
+endMethod
+menuAction
+ENDE
+ArtikelBezeichnung1
+Bezalt
+Pfeil
+Anzahl S
+tze     :
+GesSatz
+bisher
+tze bearbeitet :
+method pushButton(var eventInfo Event)
+printers Array[] String
+popUp PopUpMenu
+choice String
+rep Report
+endVar
+self.value =False 
+dodefault
+enumPrinters(Printers)
+popUp.addArray(Printers)
+choice =PopUp.show()
+if choice <> "" then
+printerSetCurrent(Choice)
+rep.print("Umsatz.rdl")
+endIf
+endmethod
+pushButton
+Drucker
+Algerian
+nded MT Bold
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+Umsatz.rdl
+WEITER
+  Wirklich abfeuern
+test.DB
+FERTISCH
+Ich w
+dann fertisch !

@@ -1,0 +1,280 @@
+This program must be run under Microsoft Windows.
+DEKOFIL
+LIBENTRY
+NDERN
+WEITERSUCHEN
+SUCHEN
+ENDE
+BBWY
+LEISTE
+BBWY
+STEUER
+BBWY
+BBWY
+BBWY
+FILIALE
+BBWY
+FILIALE
+KOSTELLE
+BBWY
+-Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Group
+Field
+Text
+Button
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX22
+FILIALSTAMM
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+; Anweisungen f
+r jedes Objekt im Formular.
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "N" then
+         disableDefault
+         pushButton(Neu)
+        else      
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "S" then
+         disableDefault
+         pushButton(SUCHEN) 
+        else
+    if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "W" then
+         disableDefault
+         pushButton(WeiterSuchen) 
+        else 
+    if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "D" then
+         disableDefault
+         pushButton(
+ndern) 
+        else 
+ if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+     else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+   endIf
+endIf
+endIf
+endIf
+endIf
+endmethod
+keyPhysical
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+Library
+endVar
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+D:\PDOX50\DEFAULT.FT
+:SERVER:DEKOFIL.DB
+Filiale
+MarktName
+Stra
+KoStelle
+KassNr
+UmsKto
+WarKto
+PARADOX
+intl
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Filiale.recno+" von "+Filiale.nrecords
+calcField
+Filiale
+KoStelle
+KassNr
+MarktName
+UmsKto
+WarKto
+Name
+Filiale
+KassenNr
+KostenStelle
+UmsatzErl
+sKto
+WarenEinggKto
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+close()
+endMethod 
+pushButton
+ENDE
+ALLESCHALTER
+ndern
+method pushButton(var eventInfo Event)
+var 
+neueNr  Number
+endvar
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+neueNr = 0
+neueNr.view("Bitte Filiale eingeben:")
+if neueNr <> 0 then
+if not Filiale.locate("Filiale", neueNr)
+then
+msgStop(neueNr, "nicht vorhanden!")
+endif
+action(DataBeginEdit)
+moveto(Kostelle)
+endif
+endMethod
+pushButton
+ndern
+method pushButton(var eventInfo Event)
+neueNr
+Number
+endvar
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+neueNr = 0
+neueNr.view("Bitte Markt-Nr eingeben!")
+if neueNr <> 0 then
+if Filiale.locate("Filiale", neueNr)
+then
+msgStop(neueNr, " Filiale bereits vorhanden!")
+else
+action(DataBeginEdit)
+action(DataInsertRecord)
+doDefault
+Filiale.Value = neueNr
+endif
+endif
+endMethod
+pushButton
+   Neu   
+SearchGRP
+Suchen
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+action(DataSearch)
+endMethod
+pushButton
+Suchen
+WeiterSuchen
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+action(DataSearchNext)
+endMethod
+pushButton
+Stra
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Windows Zahl),W.W,ENWDWLW
+N(Allgemein),W.2,ED,T
+:PRG:bbwy.ldl
+Bitte Markt-Nr eingeben!
+Filiale
+ Filiale bereits vorhanden!
+Bitte Filiale eingeben:
+nicht vorhanden!
+ von 

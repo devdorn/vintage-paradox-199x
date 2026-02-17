@@ -1,0 +1,424 @@
+This program must be run under Microsoft Windows.
+BTNDISK
+LIBENTRY
+QUERY
+   c:\deko\test\d-mc-pr.db |ART_NR            |MENGE       | EINZELP                           |GESP |
+    |checkPlus _BSP01  |_menge      |RECHNE (_EK * _menge)/100 ALS EKGES|check| 
+                            
+                                                      
+   c:\deko\test\dekoofs.db |Artikel-Nr|EK |
+                           |_BSP01    |_EK|
+     ENDQUERY
+QUERY
+   c:\deko\test\d-mc-pr.db |GESP               |VERKART      |
+    |RECHNE SUMME ALS VR|@r ODER @R   | 
+                            
+     ENDQUERY
+QUERY
+   c:\deko\test\d-mc-pr.db |GESP               |VERKART      |
+    |RECHNE SUMME ALS VG|@g ODER @G   | 
+                            
+     ENDQUERY
+QUERY
+   c:\deko\test\d-mc-pr.db |ART_NR |GESP               |
+    |150   |RECHNE SUMME ALS RAB| 
+                            
+     ENDQUERY
+UMSBTTN
+KREDBTN
+K'Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+UmsImp
+marktInfo
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter()
+then
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "U" then
+         disableDefault
+         pushButton(Umsbttn) else
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "K" then
+         disableDefault
+         pushButton(KredBtn)
+; Anweisungen f
+r jedes Objekt im Formular.
+      endIf
+  endIf
+else
+; Anweisungen nur f
+r das Formular.
+endIf
+endMethod
+keyPhysical
+C:\PDOXWIN\DEFAULT.FT
+Proc GetEK()
+var EK Query endVar
+EK = query
+   c:\deko\test\d-mc-pr.db |ART_NR            |MENGE       | EINZELP                           |GESP |
+    |checkPlus _BSP01  |_menge      |RECHNE (_EK * _menge)/100 ALS EKGES|check| 
+                            
+                                                      
+   c:\deko\test\dekoofs.db |Artikel-Nr|EK |
+                           |_BSP01    |_EK|
+     endQuery
+   if not executeQBE(EK,"c:\\Deko\\Test\\EK.db") then
+      errorshow() 
+   else
+      message("Abfrage erledigt")
+   endIF
+endProc
+proc GetVR()
+var 
+VR Query 
+endVar
+VR = query
+   c:\deko\test\d-mc-pr.db |GESP               |VERKART      |
+    |RECHNE SUMME ALS VR|@r ODER @R   | 
+                            
+     endQuery
+     if not executeQBE(VR,"c:\\Deko\\Test\\VR.db") then
+        errorshow() 
+     else
+        message("Abfrage erledigt")
+     endIF
+endproc
+proc GetVG()
+var 
+VG Query 
+endVar
+VG = query
+   c:\deko\test\d-mc-pr.db |GESP               |VERKART      |
+    |RECHNE SUMME ALS VG|@g ODER @G   | 
+                            
+     endQuery
+     if not executeQBE(VG,"c:\\Deko\\Test\\VG.db") then
+        errorshow() 
+     else
+        message("Abfrage erledigt")
+     endIF
+endproc
+proc GetRab()
+var 
+RAB Query 
+endVar
+RAB = query
+   c:\deko\test\d-mc-pr.db |ART_NR |GESP               |
+    |150   |RECHNE SUMME ALS RAB| 
+                            
+     endQuery
+     if not executeQBE(RAB,"c:\\Deko\\Test\\RAB.db") then
+        errorshow() 
+     else
+        message("Abfrage erledigt")
+                
+     endIF
+endproc
+Proc machUms()
+   TCDSK, TCEK, TCVR, TCVG, TCRAB, TC, originalRecTC TCursor
+   T, M, J, Debi, gesEK, gesVK, netVK, netEK, RE, REProz    Number
+   tblDSK, tblEK, tblVR, tblVG ,tblRAB, VR, VG, RAB  String
+   VRGes, VGGes, RabGes  AnyType
+   rec DynArray[] AnyType
+endvar
+tblEK =":DEKO_TEST:EK.DB"
+tblVR =":DEKO_TEST:VR.DB"
+tblVG =":DEKO_TEST:VG.DB"
+tblRAB =":DEKO_TEST:Rab.DB"
+tblDSK =":DEKO_TEST:d-mc-pr.db"
+if TCDSK.open(tblDSK) then
+T = TCDSK."TAG"
+M = TCDSK."MONAT"
+J = TCDSK."JAHR"
+Debi = TCDSK."DEBITOR"
+if TCEK.open(tblEK) then
+gesEK = TCEK.cSum("EKGES")/100
+TCEK.Close()
+if TCVR.open(tblVR) then
+VR = "VR"
+VRGes =TCVR.(VR)
+if TCVG.open(tblVG) then
+VG = "VG"
+VGGes =TCVG.(VG) 
+if TCRAB.open(tblRAB) then
+RAB = "RAB"
+RabGes =TCRAB.(RAB)
+RabGes = RabGes/100 
+gesVK = (VRGes - VGGes)/100
+netVK =  gesVK*100/115 
+netEK =  gesEK*100/115  
+RE    =  netVK - netEK
+REProz= RE*100/netVK
+msgInfo("Umsatz","Brutto              :  "  + String(gesVK)+"\n"+ 
+                 "Netto               :  "  + String(netVK)+"\n"+ 
+                 "RE                   :  "  + String(RE)+"\n"+ 
+                 "RE %               :  "  + String(REProz)+"\n"+ 
+                 "Rabatte/DM   :  "  + String(RabGes)) 
+if tc.open(":DEKO_TEST:UMSATZ.db") then
+   tc.edit()
+   tc.insertRecord()
+   tc."DEBITOR"=Debi
+   tc."T"=T 
+   tc."M"=M 
+   tc."J"=J 
+   tc."BRUTTOVK"=gesVK
+   tc."NETTOVK"=netVK
+   tc."RE"=RE
+   tc."REPROZ"=REproz
+   tc."RAB"=RabGes
+if not tc.postRecord() then
+   originalRecTC.attachToKeyViol(tc)
+    if msgQuestion("Umsatz existiert bereits", 
+      "m
+chten Sie sehen ???")="Yes"then   
+      originalRecTC.copyToArray(rec)
+      rec.view("Original-Datensatz")
+      tc.endEdit()
+    endIF
+endIf
+else
+msgInfo("SCHEISSE", "Kann Tabbelle" + 
+        " nicht 
+ffnen.")
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endProc
+proc
+Umsbttn
+method pushButton(var eventInfo Event)
+ var
+   dsk       LongInt
+   wahl      String
+ endvar
+ wahl = msgQuestion ("Umsatzdiskette", "Umsatzdiskette von Laufwerk A: einspielen ?    ")   
+  switch
+    case wahl = "Yes" : MarktInfo()
+    case wahl = "No" : msgInfo("Umsatzdiskette einspielen", "Sie hatten die Wahl...")
+  endSwitch
+  GetEK()
+  GetVR()
+  GetVG()
+  GetRAB()
+  machUms()
+endMethod
+pushButton
+method UmsImp()
+   fs        FileSystem
+   Quelle, Ziel   String
+ endvar
+   Quelle = "a:\\d-mc-pr"
+   Ziel = "c:\\x\\d-mc-pr" 
+  if fs.findFirst(Quelle) then
+  if fs.copy(Quelle, Ziel) then
+  message(Quelle+ " nach " + Ziel + " kopiert")
+  importASCIIFix("c:\\x\\d-mc-pr", ":DEKO_TEST:d-mc-pr.db", ":DEKOIMPORT:umsimp.db", False)
+  message(Ziel+ " IMPORTIERT " )
+  else
+  beep()  
+  msgStop(Ziel,"Verzeichnis existiert nicht")  
+  endIf
+  else
+  beep()
+  msgStop(Quelle, "Datei nicht gefunden.")  
+endIF
+endMethod
+UmsImp
+method marktInfo()
+   umsatz, Date TextStream
+   Day ,Monat ,Jahr , MarktNum, Frage String
+ endVar
+umsatz.open("a:\\d-mc-pr","r")
+umsatz.setPosition(11)
+umsatz.readChars(Day,2)
+umsatz.setPosition(13)
+umsatz.readChars(Monat,2)
+umsatz.setPosition(15)
+umsatz.readChars(Jahr,2)
+umsatz.setPosition(57)
+umsatz.readChars(MarktNum,2)
+Datum = (Day+"."+Monat+"."+Jahr)
+umsatz.close()
+Frage = msgQuestion("WEITER ???", "Die Markt-Nr. ist  : "+"                                  >> "  + MarktNum + " <<" +
+"                        " +
+"Umsatzdatum   : " + "                                 >> " +Datum+ " <<" )
+switch
+case Frage = "Yes" : UmsImp()
+case Frage = "No" : 
+msgInfo("Na gut", "Anwendung wurde nicht ausgef
+hrt")
+endSwitch
+onFail
+msgInfo("SCHADE", "Die Umsatzdiskette war wohl nicht eingelegt ")
+endTry
+endMethod
+marktInfo
+Umsatz-Diskette einspielen !!!
+KredBtn
+method pushButton(var eventInfo Event)
+ var
+   dsk       LongInt
+   wahl      String
+ endvar
+ wahl = msgQuestion ("Kreditdiskette", "Kreditdiskette von Laufwerk A: einspielen ?    ")   
+  switch
+    case wahl = "Yes" : MarktInfo()
+    case wahl = "No" : msgInfo("Kreditdiskette einspielen", "Sie hatten die Wahl...")
+  endSwitch
+endMethod
+pushButton
+method UmsImp()
+   fs        FileSystem
+   Quelle, Ziel   String
+ endvar
+   Quelle = "a:\\d-mc-Kr"
+   Ziel = "c:\\x\\d-mc-Kr" 
+  if fs.findFirst(Quelle) then
+  if fs.copy(Quelle, Ziel) then
+  message(Quelle+ " nach " + Ziel + " kopiert")
+  importASCIIFix("c:\\x\\d-mc-kr", ":DEKO_TEST:d-mc-kr.db", ":DEKOIMPORT:umsimp.db", False)
+  message(Ziel+ " IMPORTIERT " )
+  ;musik()
+  else
+  beep()  
+  msgStop(Ziel,"Verzeichnis existiert nicht")  
+  endIf
+  else
+  beep()
+  msgStop(Quelle, "Datei nicht gefunden.")  
+endIF
+endMethod
+UmsImp
+method marktInfo()
+   umsatz, Date TextStream
+   Day ,Monat ,Jahr , MarktNum, Frage String
+ endVar
+umsatz.open("a:\\d-mc-kr","r")
+umsatz.setPosition(11)
+umsatz.readChars(Day,2)
+umsatz.setPosition(13)
+umsatz.readChars(Monat,2)
+umsatz.setPosition(15)
+umsatz.readChars(Jahr,2)
+umsatz.setPosition(57)
+umsatz.readChars(MarktNum,2)
+Datum = (Day+"."+Monat+"."+Jahr)
+umsatz.close()
+Frage = msgQuestion(" WEITER ??? ", "Die Markt-Nr. ist  : "+"                                      >> "  + MarktNum + " <<" +
+"                        " +
+"Kreditumsatz ab Datum   : " + "                     >> " +Datum+ " <<" )
+                                                                       
+switch
+case Frage = "Yes" : UmsImp()
+case Frage = "No" : 
+msgInfo("Na gut", "Anwendung wurde nicht ausgef
+hrt")
+endSwitch
+onFail
+msgInfo("SCHADE", "Die Kreditdiskette war wohl nicht eingelegt ")
+endTry
+endMethod
+marktInfo
+Kredit-Diskette einspielen !!!
+Arial
+Arial
+c:\Deko\Test\EK.db
+Abfrage erledigt
+c:\Deko\Test\VR.db
+c:\Deko\Test\VG.db
+c:\Deko\Test\RAB.db
+:DEKO_TEST:EK.DB
+:DEKO_TEST:VR.DB
+:DEKO_TEST:VG.DB
+:DEKO_TEST:Rab.DB
+:DEKO_TEST:d-mc-pr.db
+MONAT
+JAHR
+DEBITOR
+EKGES
+Umsatz
+Brutto              :  
+Netto               :  
+RE                   :  
+RE %               :  
+Rabatte/DM   :  
+:DEKO_TEST:UMSATZ.db
+BRUTTOVK
+NETTOVK
+REPROZ
+Umsatz existiert bereits
+chten Sie sehen ???
+Original-Datensatz
+SCHEISSE
+Kann Tabbelle
+ nicht 
+ffnen.
+Kreditdiskette/Kreditdiskette von Laufwerk A: einspielen ?    
+Kreditdiskette einspielen
+Sie hatten die Wahl...
+a:\d-mc-Krc:\x\d-mc-Kr
+ nach 
+ kopiertc:\x\d-mc-kr
+:DEKO_TEST:d-mc-kr.db
+:DEKOIMPORT:umsimp.db IMPORTIERT 
+Verzeichnis existiert nicht
+Datei nicht gefunden.
+a:\d-mc-kr
+. WEITER ??? 
+Die Markt-Nr. ist  : )                                      >> 
+                        
+Kreditumsatz ab Datum   : 
+                     >> 
+Na gut Anwendung wurde nicht ausgef
+SCHADE,Die Kreditdiskette war wohl nicht eingelegt 
+Umsatzdiskette/Umsatzdiskette von Laufwerk A: einspielen ?    
+Umsatzdiskette einspielen
+a:\d-mc-prc:\x\d-mc-pr
+WEITER ???%                                  >> 
+Umsatzdatum   : 
+$                                 >> ,Die Umsatzdiskette war wohl nicht eingelegt 

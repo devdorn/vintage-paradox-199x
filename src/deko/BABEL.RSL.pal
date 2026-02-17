@@ -1,0 +1,171 @@
+This program must be run under Microsoft Windows.
+BABEL
+LIBENTRY
+>Borland Standard File
+Report
+Form
+UIManager
+UIContainer
+UIObject
+Band
+FormObj
+Field
+Text
+Group
+Line
+PageBreak
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX18
+GENPROCXX19
+GENPROCXX20
+GENPROCXX21
+GENPROCXX22
+GENPROCXX23
+C:\PDOXWIN\DEFAULT.FP
+:LOKAL:BAKOP.DB
+Lieferant
+Filiale
+BANr
+Vorzeichen
+BruttoDM
+NettoDM
+MWStP
+MWStDM
+RGNr
+RGDatum
+Begr
+ndung
+BuchDat
+PARADOX
+"6" oder "7" 
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+MarktName
+PARADOX
+intl
+:SERVER:DEKOLIF.DB
+LiefNr
+Name1
+Name2
+Stra
+Land
+PlzStrasse
+PARADOX
+intl
+:SERVER:DEKOMA.DB
+Name
+Zeichen
+PARADOX
+intl
+:SERVER:DEKOVORZ.DB
+Vorzeichen
+Bezeichnung
+PARADOX
+intl
+#Report_Kopfbereich
+#Seite_Kopfbereich
+#Datensatz_Abschnitt
+PlzStrasse
+Bitte nehmen Sie zur Kenntnis, da
+ wir bei der vorgenannten Rechnung
+Begr
+ndung :
+RGDatum
+vom :
+Unsere Filiale :
+MarktName
+RGNr
+Ihre Beleg-Nr.:
+Begr
+ndung
+iif(Vorzeichen=6,"in Abzug gebracht haben.","gutgeschrieben haben.") 
+calcField
+Bezeichnung
+BANr
+Name
+Es korrespondiert mit Ihnen :
+Telefon :
+Zeichen
+Unser Zeichen :
+BuchDat
+Datum :
+Vorzeichen
+MwSt
+MWStP
+BruttoDM
+iif(Vorzeichen=6,[BAKOP.BruttoDM]*-1,[BAKOP.BruttoDM]) 
+calcField
+NettoDM
+iif(Vorzeichen=6,[BAKOP.NettoDM]*-1,[BAKOP.NettoDM]) 
+calcField
+MWStDM
+iif(Vorzeichen=6,[BAKOP.MWStDM]*-1,[BAKOP.MWStDM]) 
+calcField
+Land
+Name1
+Name2
+Stra
+LandX
+iif(Land="D",PlzStrasse,Land+"-"+PlzStrasse) 
+calcField
+Bitte erstellen Sie nur eine interne *, da der Betrag von R
+hl verrechnet wird.
+iif(Vorzeichen=6,"Gutschrift","Belastung") 
+calcField
+Mit freundlichen Gr
+hl Deko Fachmarkt GmbH
+i.A.
+Name3
+#Seite_Fu
+bereich
+#Report_Fu
+bereich
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Windows Kurz),DWSMSDSYSOS
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+N(banr),W.2,ED,L5T#
+N(Windows DM),W.$,E$WNWDWLWPW,S+W-W
+Gutschrift
+Belastung
+in Abzug gebracht haben.
+gutgeschrieben haben.

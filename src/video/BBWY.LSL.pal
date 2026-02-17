@@ -1,0 +1,76 @@
+This program must be run under Microsoft Windows.
+BBWY
+LIBENTRY
+SELF
+SELF
+Borland Standard File
+Library
+Form
+UIManager
+UIContainer
+UIObject
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+BBWY
+blinker
+method BBWY(ProtDat String)
+TCursor
+endVar
+tc.open(ProtDat)
+tc.edit()
+tc.insertRecord()
+tc.User="BD"
+tc.Objekt=self.name
+tc.datum=Today()
+tc.Zeit=time()
+endmethod
+BBWY
+method blinker()
+uiobject
+endvar
+obj.attach(Self.manager)
+obj.Test="Bitte Warten"
+obj.Test.font.color=red      
+obj.Test.setTimer(1500)
+obj.Test.font.color=black
+;obj.test.killTimer()
+endmethod
+blinker
+C:\PDOXWIN\DEKOPRG\PXTOOLS.FT
+USER
+OBJEKT
+DATUM
+ZEIT
+TESTBitte Warten

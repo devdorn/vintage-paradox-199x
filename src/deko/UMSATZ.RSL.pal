@@ -1,0 +1,108 @@
+This program must be run under Microsoft Windows.
+UMSATZ
+LIBENTRY
+Q"Borland Standard File
+Report
+Form
+UIManager
+UIContainer
+UIObject
+Band
+FormObj
+Text
+Field
+EditRegion
+Line
+PageBreak
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX13
+GENPROCXX14
+GENPROCXX15
+C:\PDOXWIN\DEFAULT.FP
+UMSATZ.DB
+VKDatum
+LGNr
+Kasse
+Rabatt
+UBNetto
+UBNutzen
+PARADOX
+intl
+F:\PDOXDATA\SOPOFIL\SOPOFIL.DB
+Filiale
+MarktName
+PARADOX
+intl
+#Report_Kopfbereich
+#Seite_Kopfbereich
+Seite *
+Seitennummer
+Kassen-Umsatz-Protokoll
+Heutiges_Datum
+LGNr
+MarktName
+Datum : 
+Kasse
+Kasse : 
+#Datensatz_Abschnitt
+Rabatt
+Bar-Umsatz netto
+ges. Rabatte/DM
+UBNutzen
+Rohertrag/DM
+Summe([UMSATZ.UBNutzen])*100/Summe([UMSATZ.UBNetto])
+calcField
+Rohertrag/%
+Summe([UMSATZ.UBNetto])*115/100
+calcField
+Bar-Umsatz brutto
+UBNetto
+Summe([UMSATZ.EKB])
+calcField
+Ges. EK netto
+#Seite_Fu
+bereich
+#Report_Fu
+bereich
+Arial
+Arial
+ 6 x"D
+Arial
+Arial
+N(Integer),S-
+N(tt/mm/jj),DO(%D/%M/%Y)
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW

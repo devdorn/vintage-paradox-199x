@@ -1,0 +1,414 @@
+This program must be run under Microsoft Windows.
+AUTOUPD
+LIBENTRY
+BBWY
+SELF
+QUERY
+:SERVER:EKFPOSI.DB | ArtNr                     | MarktNr             |PosMen                           |  JJJJ | MM |Poswert                             |
+                                    | Check als ArtikelNr | Check als LGNr | rechne summe als Menge | Check  | Check  | rechne Summe als Umsatz|
+ENDQUERY
+QUERY
+:SERVER:DEKOART.DB | WG                   | UWGP2          | ArtikelNr        |
+| check als HWG  |check als UWG| _Verbindung1 |
+:SERVER:EKFPOSI.DB | MarktNr              | ArtNr              | Poswert                           | JJJJ | MM  |
+                                    | Check als LGNr   | _Verbindung1 | rechne summe als Umsatz | Check  | Check  |
+                    
+ENDQUERY
+QUERY
+:SERVER:EKFRECH.DB | LifNr| Fil   | Netto      | JJJJ | MM |
+                       | Check als Lieferant| Check als LGNr | rechne summe als Umsatz |Check  | Check  |
+ENDQUERY
+QUERY
+:SERVERINFO:EART.DB | ArtikelNr | MM   | JJJJ     | Menge                  | Umsatz                  |
+                    | Check     | Check  | Check  | rechne summe als Menge | rechne summe als Umsatz |
+ENDQUERY
+QUERY
+:SERVERINFO:EART1.DB | ArtikelNr | JJJJ   | Menge                  | Umsatz                  |
+                     | Check     | Check|rechne summe als Menge | rechne summe als Umsatz |
+ENDQUERY
+QUERY
+:SERVERINFO:EART.DB | ArtikelNr | LGNr   | JJJJ   |Menge                  | Umsatz                  |
+                    | Check     | Check  | Check  | rechne summe als Menge | rechne summe als Umsatz |
+ENDQUERY
+QUERY
+:SERVERINFO:ELIEF.DB | Lieferant | MM   | JJJJ    | Umsatz                  |
+                   | Check     | Check  | Check  | rechne summe als Umsatz |
+ENDQUERY
+QUERY
+:SERVERINFO:ELIEF1.DB | Lieferant | JJJJ   | Umsatz                  |
+                      | Check     | Check  | rechne summe als Umsatz |
+ENDQUERY
+QUERY
+:SERVERINFO:ELIEF.DB | Lieferant | LGNr   | JJJJ   | Umsatz                  |
+                     | Check     | Check  | Check  | rechne summe als Umsatz |
+ENDQUERY
+QUERY
+:SERVERINFO:EWG.DB | HWG    |LGNr| MM   | JJJJ    | Umsatz                  |
+                    | Check  |check| Check  | Check  | rechne summe als Umsatz |
+ENDQUERY
+QUERY
+:SERVERINFO:EWG1.DB | HWG    |MM   |JJJJ   | Umsatz                  |
+                    | Check  |check| Check  | rechne summe als Umsatz |
+ENDQUERY
+QUERY
+:SERVERINFO:EWG2.DB | HWG    | JJJJ   | Umsatz                  |
+                    | Check  | Check  | rechne summe als Umsatz |
+ENDQUERY
+QUERY
+:SERVERINFO:EWG1.DB | HWG    | LGNr   | JJJJ   | Umsatz                  |
+                    | Check  | Check  | Check  | rechne summe als Umsatz |
+ENDQUERY
+QUERY
+:PRIVAT:EINUPDE.db |ArtikelNr|Menge                 |EK                     |LGNr |MM   |JJJJ |
+                   |check    |rechne summe als Menge|rechne summe als WWert |check|check|check|
+    ENDQUERY
+QUERY
+:PRIVAT:EINUPD.db |ArtikelNr|Menge                 |EK                     |LGNr |MM   |JJJJ |
+                  |check    |rechne summe als Menge|rechne summe als WWert |check|check|check|
+    ENDQUERY
+QUERY
+:SERVER:UMSARCH.DB | ArtikelNr |Menge                               | LGNr   | UBNetto                             | UKNetto                             |  JJJJ    |  MM     |EKB                             |EKK                              |
+                                      | Check     | rechne Summe als Menge |Check  | Rechne Summe als UBUms | Rechne Summe als UKums | Check  | Check  |Rechne Summe als EKB|Rechne Summe als EKK| 
+ENDQUERY
+QUERY
+:SERVERINFO:VART1.DB | ArtikelNr |LGNr   | JJJJ     | MM      | Menge                             | UBUms                                     | UKums |EKB|EKK                                   |
+                   | Check    |Check  | Check  | Check  | rechne summe als Menge| _ub, rechne _ub+_uk als umsatz | _uk      |_EB|_EK, rechne _EB+_EK als EK|
+ENDQUERY
+QUERY
+:SERVER:DEKOART.DB  |WG                   | UWGP2           | ArtikelNr        |
+       | check als HWG |check als UWG | _Verbindung1 |
+:SERVERINFO:VART1.DB | ArtikelNr       | LGNr    | JJJJ       |MM  | Umsatz                           | EK                            |
+                    | _Verbindung1| check | check  |Check |rechne Summe als Umsatz| rechne Summe als EK|
+ENDQUERY
+QUERY
+:SERVER:DEKOART.DB | Lieferant| ArtikelNr        |
+      |check     | _Verbindung1 | 
+:SERVERINFO:VART1.DB | ArtikelNr       | LGNr    | JJJJ      | MM     | Umsatz                      |    
+                    | _Verbindung1    |  check  |Check  |check  |rechne Summe als Umsatz| 
+ENDQUERY
+QUERY
+:SERVER:FIBARCH.DB | KundenNr | Filiale                  | NettoDM                 | JJJJ   | MM     |
+               | Check       | Check als LGNr  | rechne summe als Umsatz | Check  | Check  |
+ENDQUERY
+QUERY
+:SERVERINFO:VART.DB | ArtikelNr | MM   | JJJJ     | Menge                  |
+                    | Check     | Check  | Check  | rechne summe als Menge |
+:SERVERINFO:VART.DB | Umsatz                  | EK                    |
+                    | rechne summe als Umsatz | rechne summe als WEVK |
+ENDQUERY
+QUERY
+:SERVERINFO:VART1.DB | ArtikelNr | JJJJ   | Menge                  |
+                     | Check     | Check  | rechne summe als Menge |
+:SERVERINFO:VART1.DB | Umsatz                  | WEVK                  |
+                     | rechne summe als Umsatz | rechne summe als WEVK |
+ENDQUERY
+QUERY
+:SERVERINFO:VART.DB | ArtikelNr | LGNr   | JJJJ   | Menge                  |
+                    | Check     | Check  | Check  | rechne summe als Menge |
+:SERVERINFO:VART.DB | Umsatz                  | EK                    |
+                    | rechne summe als Umsatz | rechne summe als WEVK |
+ENDQUERY
+QUERY
+:SERVERINFO:VLIEF.DB | Lieferant |MM   | JJJJ   | Umsatz                  |
+                                       | Check     | Check  | Check  | rechne summe als Umsatz |
+ENDQUERY
+QUERY
+:SERVERINFO:VLIEF1.DB | Lieferant | JJJJ   | Umsatz                  |
+                      | Check     | Check  | rechne summe als Umsatz |
+ENDQUERY
+QUERY
+:SERVERINFO:VLIEF.DB | Lieferant | LGNr   | JJJJ   | Umsatz                  |
+                     | Check     | Check  | Check  | rechne summe als Umsatz |
+ENDQUERY
+QUERY
+:SERVERINFO:VWG.DB | HWG    |LGNr| MM   | JJJJ    | Umsatz                  |
+                    | Check  |check| Check  | Check  | rechne summe als Umsatz |
+:SERVERINFO:VWG.DB | EK                  |
+                    | rechne summe als WEVK |
+ENDQUERY
+QUERY
+:SERVERINFO:VWG1.DB | HWG    |MM   |JJJJ   | Umsatz                  |
+                    | Check  |check| Check  | rechne summe als Umsatz |
+:SERVERINFO:VWG1.DB | WEVK                  |
+                    | rechne summe als WEVK |
+ENDQUERY
+QUERY
+:SERVERINFO:VWG2.DB | HWG    | JJJJ   | Umsatz                  |
+                    | Check  | Check  | rechne summe als Umsatz |
+:SERVERINFO:VWG2.DB | WEVK                  |
+                    | rechne summe als WEVK |
+ENDQUERY
+QUERY
+:SERVERINFO:VWG1.DB | HWG    | LGNr   | JJJJ   | Umsatz                  |
+                    | Check  | Check  | Check  | rechne summe als Umsatz |
+:SERVERINFO:VWG1.DB | WEVK                  |
+                    | rechne summe als WEVK |
+ENDQUERY
+QUERY
+               |ArtikelNr           |Best                                              |WW                                              |
+                       | _Verbindung1   |nicht leer, rechne summe als BestMeng|nicht leer, rechne summe als BestWert |
+:SERVER:DEKOART.DB | ArtikelNr        | WG                    | UWGP2            |VPreis2|
+                                      | _Verbindung1 | Check als HWG  | Check als UWG |check als LGNr|
+ENDQUERY
+QUERY
+               |LGNr                     |
+                           |aendernzu        |
+ENDQUERY
+QUERY
+:SERVERINFO:VWG.DB| HWG     | UWG  | LGNr    | Umsatz                      | EK                            |JJJJ|
+                                     | Check  | Check | Check   | rechne Summe als VK |rechne summe als EK |check|
+ENDQUERY
+QUERY
+| HWG     | UWG  | LGNr    | VK                             | EK                           |JJJJ|
+         | Check  | Check | Check  | rechne Summe als VK |rechne summe als EK |check|
+ENDQUERY
+QUERY
+               |ArtikelNr           |Best                                              |WW                                              |
+                       | _Verbindung1   |nicht leer, rechne summe als BestMeng|nicht leer, rechne summe als BestWert |
+:SERVER:DEKOART.DB | ArtikelNr    | WG     | UWGP2    |VPreis2|
+                                            | _Verbindung1 | Check  | Check  |check als Fil|
+ENDQUERY
+QUERY
+               |Fil                         |
+                          |aendernzu        |
+ENDQUERY
+QUERY
+| WG                  | UWGP2               | Fil                 |
+           | Check _Verbindung1! | Check _Verbindung2! | Check _Verbindung3! |
+| BestMeng     | BestWert     |
+           | Check _best | Check _bestw |
+ | WG                | UWGP2         | LGNr             | Menge  |MengeJ|  VK        |EK|
+           | _Verbindung1 | _Verbindung2 | _Verbindung3 | Check  | Check  | Check_VK  |check _EK, rechne (_VK-_EK)*100/_VK als RE|
+ | EKJ                                                         | VKJ |
+          | Check _e, rechne _e/_bestw als Umschlag |check|
+ENDQUERY
+QUERY
+  | LGNr       | ArtikelNr    | Menge                  |
+           | Check     | _Verbindung1 | rechne summe als Menge |
+  | UBNetto                  | EKB                  |
+           | rechne summe als UBNetto | rechne summe als EKB |
+  | UKNetto                  | EKK                  |
+           | rechne summe als UKNetto | rechne Summe als EKK |
+:SERVER:DEKOART.DB | ArtikelNr    | WG     | UWGP2  |
+                                            | _Verbindung1 | Check  | Check  |
+ENDQUERY
+QUERY
+ | WG     | UWGP2  | LGNr   | Menge | UBNetto | EKB |
+           | Check  | Check  | Check   | check   | _ub     | _eb |
+ | UKNetto                    | EKK                        |
+          | _uk, rechne _ub+_uk als VK | _ek, rechne _ek+_eb als EK |
+ENDQUERY
+QUERY
+  | WG     | UWGP2  | LGNr   | Menge                                                     |
+          | Check  | Check    | Check  |check _m, rechne _m/ *12 als MengeJ |
+   | VK                                            | EK                         |
+           |check _v, rechne _v/*12 als VKJ |check _e, rechne _e/*12 als EKJ |
+ENDQUERY
+Borland Standard File
+Script
+FormData
+Form
+UIManager
+UIContainer
+UIObject
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+EKUPDATE
+EZufueg
+EUpdZeit
+EKBEST
+EBestUpd
+VKBEST
+VBestUpd
+VKUPDATE
+VZufueg
+VUpdZeit
+VUBest
+UMSCHLAGVL
+VUBestVL
+UMSCHLAG
+Bestand
+Umschlag2
+Verkauf
+HochRG
+DEKOSICH
+Nachtjob_Update
+EKUPDATE
+EZufueg
+EUpdZeit
+Uses
+EKBEST
+EBestUpd
+VKBEST
+VBestUpd
+VKUPDATE
+VZufueg
+VUpdZeit
+VUBest
+UMSCHLAGVL
+VUBestVL
+UMSCHLAG
+Bestand
+Umschlag2
+Verkauf
+HochRG
+DEKOSICH
+C:\PDOXWIN\DEKO\PXTOOLS.FT
+buffer
+:PRG:bbwy.ldl
+Nachtjob_Update
+:PRG:NACHTJOB.FDL
+:SERVER:Nachtjob.db
+EKUPDATE
+Verdichtung Artikel Einkauf...
+:SERVERINFO:EART1.DB
+PROGRAMM
+STATUS(Fehler aufgetreten, bitte 
+berpr
+fen !!!
+DATUM
+ENDE
+BEGINN#Verdichtung Warengruppen Einkauf...
+:SERVERINFO:EWG1.DBFVerdichtung Lieferant Einkauf nach Filialen auf Monats-/Jahresebene...
+:SERVERINFO:ELief1.DB#Aktualisierung Statistik Einkauf....Verdichtung Artikel Einkauf auf Monatsebene...
+:SERVERINFO:EArt1.DB
+ArtikelNr
+JJJJ.Verdichtung Artikel Einkauf auf Jahresebene...
+:SERVERINFO:EArt2.DB<Verdichtung Artikel Einkauf nach Filialen auf Jahresebene...
+:SERVERINFO:EArt3.DB
+LGNr0Verdichtung Lieferant Einkauf auf Monatsebene...
+Lieferant
+0Verdichtung Lieferant Einkauf auf Jahresebene...
+:SERVERINFO:ELief2.DB>Verdichtung Lieferant Einkauf nach Filialen auf Jahresebene...
+:SERVERINFO:ELief3.DB;Verdichtung Warengruppe Einkauf Filialen auf Monatsebene...<Verdichtung Warengruppe Einkauf Filialen  auf Monatsebene...
+HWG7Verdichtung Hauptwarengruppe Einkauf auf Monatsebene...
+:SERVERINFO:EWG2.DB7Verdichtung Hauptwarengruppe Einkauf auf Jahresebene...
+:SERVERINFO:EWG3.DB@Verdichtung Hauptwarengruppe Einkauf Filialen auf Jahresebene...
+:SERVERINFO:EWG4.DB
+O.K.
+:SERVERINFO:EART.DB
+:SERVERINFO:EWG.DB
+:SERVERINFO:ELIEF1.DB
+:SERVERINFO:ELIEF.DB
+:SERVERINFO:UPDTime.db
+EKDATUM
+EKZEIT
+:SERVERINFO:VorbestE.db
+:SERVER:Bestand.db
+EKBEST
+Bestand Einkauf ...
+Tabelle 
+ nicht ge
+ffnet2Bestand Einkauf : keine Best
+nde zu aktualisieren 
+write
+ nicht gesperrt
+Full
+O.K. : 
+  Positionen gebucht
+:PRIVAT:EINUPDE.DB
+:SERVERINFO:VORBESTE.DB
+:PRIVAT:EINUPDE.db
+Tabelle
+ArtLgnr
+:SERVER:BESTAND.DB
+ARTIKELNR
+Best
+LGNR
+MENGE
+WWERT
+Datei(n) 
+ nicht gefunden
+:SERVERINFO:Vorbesta.db
+VKBEST
+Bestand Verkauf ...2Bestand Verkauf : keine Best
+nde zu aktualisieren 
+FULL
+:PRIVAT:EINUPD.DB
+:SERVERINFO:VORBESTA.DB
+:PRIVAT:EINUPD.db
+VKUPDATE
+Verdichtung Artikel Verkauf...
+:SERVERINFO:VART1.DB#Verdichtung Warengruppen Verkauf...
+:SERVERINFO:VWG1.DB Verdichtung Lieferant Verkauf...
+:SERVERINFO:VLief1.DB
+Verdichtung Kunde...
+:SERVERINFO:VKund1.DB#Aktualisierung Statistik Verkauf....Verdichtung Artikel Verkauf auf Monatsebene...
+:SERVERINFO:VArt1.DB.Verdichtung Artikel Verkauf auf Jahresebene...
+:SERVERINFO:VArt2.DB<Verdichtung Artikel Verkauf nach Filialen auf Jahresebene...
+:SERVERINFO:VArt3.DB0Verdichtung Lieferant Verkauf auf Monatsebene...
+:SERVERINFO:VLIEF1.DB0Verdichtung Lieferant Verkauf auf Jahresebene...
+:SERVERINFO:VLief2.DB>Verdichtung Lieferant Verkauf nach Filialen auf Jahresebene...
+:SERVERINFO:VLief3.DB;Verdichtung Warengruppe Verkauf Filialen auf Monatsebene...<Verdichtung Warengruppe Verkauf Filialen  auf Monatsebene...
+7Verdichtung Hauptwarengruppe Verkauf auf Monatsebene...
+:SERVERINFO:VWG2.DB7Verdichtung Hauptwarengruppe Verkauf auf Jahresebene...
+:SERVERINFO:VWG3.DB@Verdichtung Hauptwarengruppe Verkauf Filialen auf Jahresebene...
+:SERVERINFO:VWG4.DB
+:SERVERINFO:VART.DB
+:SERVERINFO:VWG.DB
+:SERVERINFO:VLIEF.DB
+:SERVERINFO:VKund.DB
+VKDATUM
+VKZEIT
+Bestand...
+UMSCHLAGVL
+:SERVERINFO:VUBest.DB
+:SERVER:Bestand.DB
+:SERVERINFO:VUVK.DB
+Verdichtung l
+uft...
+:SERVERINFO:UFIL.DB
+Filiale
+:LOKAL:
+Best.DB
+UMSCHLAG#Vorbereitung Umschlagsh
+ufigkeit...
+:SERVERINFO:UVK.DB
+:SERVERINFO:UBest.DB
+:SERVER:Umsarch.DB
+:SERVERINFO:UMSCHLAG.DB
+:SERVERINFO:Umschlag.DB
+UWGP2
+UMSCHLAG BESTAND 
+UMSCHLAG2Umschlag2...
+ nicht gesperrt.
+UMSCHLAG VERKAUF 
+Verkauf...
+UMSCHLAG HOCHRECHNUNG 
+Hochrechnung...
+DEKOSICH
+DEKOSICHERUNG ...
+C:\PDOXWIN\DEKO\DEKOSICH.pif
+Sicherung Deko beendet 

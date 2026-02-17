@@ -1,0 +1,348 @@
+This program must be run under Microsoft Windows.
+ARTSTAMN
+LIBENTRY
+ENDE
+LIEFERANT
+MWST
+LISTVAR
+LISTFIX
+ARTIKELNR
+GEWICHT
+EAN2
+LIEFARTNR
+VKPREIS
+GGVS
+EAN1
+EKPREIS
+GEBINDE
+ARTSTAMMNEU
+ARTIKELNR
+NBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Field
+EditRegion
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+ArtStammNeu
+method action(var eventInfo ActionEvent)
+if eventInfo.isPreFilter()
+then
+; Anweisungen f
+r jedes Objekt im Formular.
+else
+; Anweisungen nur f
+r das Formular.
+endIf
+endMethod
+action
+method open(var eventInfo Event)
+if eventInfo.isPreFilter()
+then
+; Anweisungen f
+r jedes Objekt im Formular.
+else
+; Anweisungen nur f
+r das Formular.
+endIf
+endMethod
+open
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter()
+then
+; Anweisungen f
+r jedes Objekt im Formular.
+if eventInfo.vChar() = "VK_PRIOR"or
+      eventInfo.vChar() = "VK_NEXT"
+  then
+   disableDefault
+else
+ if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+else
+; Anweisungen nur f
+r das Formular.
+endIf
+endIf
+endIf
+endMethod
+keyPhysical
+Artikelstamm Neuanlage
+C:\PDOXWIN\DEFAULT.FT
+F:\PDOXDATA\SOPOFIL\SOPOART.DB
+ArtikelNr
+ArtikelBezeichnung
+VPreis0
+VPreis1
+Preh
+FMin
+FMax
+DatumAb
+EkPreis
+MWSt
+VPreis2
+VPreis3
+Gebinde
+Lieferant
+EAN1
+EAN2
+GGVS
+Gewicht
+LiefArtNr
+ListFix
+ListVar
+UWGP2
+PARADOX
+intl
+Seite
+Ende
+method pushButton(var eventInfo Event)
+close()
+endMethod 
+pushButton
+method menuAction(var eventInfo MenuEvent)
+endMethod
+menuAction
+ENDE
+Neuanlage Artikel-Stamm Sopo-Filiale
+ArtikelNr
+method action(var eventInfo ActionEvent)
+endMethod
+action
+method removeFocus(var eventInfo Event)
+ArtNr String
+tc TCursor
+endVar
+ArtNr = ArtikelNr.value
+tc.attach(ArtStammNeu)
+if tc.locate("ArtikelNr",ArtNr) then
+disableDefault
+msgStop("ACHTUNG","Artikel-Nr. existiert bereits !")
+ArtStammNeu."ArtikelNr".moveTo()
+;ArtStammNeu.action(DataInsertRecord)
+else
+;ArtStammNeu.moveToRecord(tc)
+ArtStammNeu."Bezeichnung".moveTo()
+doDefault
+endIf
+endMethod
+removeFocus
+ArtikelNr : 
+Bezeichnung
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+Gebinde.moveTo()
+endIf
+endMethod
+action
+Bezeichnung : 
+VKPreis
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+EKPreis.moveTo() 
+endIf
+endMethod
+action
+VKPreis : 
+EkPreis
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+EAN1.moveTo() 
+endIf
+endMethod
+action
+EKPreis : 
+MWSt
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+GGVS.moveTo() 
+endIf
+endMethod
+action
+MWSt : 
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+UWG.moveTo() 
+endIf
+endMethod
+action
+HWG : 
+Gebinde
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+VKPreis.moveTo()  
+endIf
+endMethod
+action
+Gebinde : 
+Lieferant
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+LiefArtNr.moveTo() 
+endIf
+endMethod
+action
+Lieferant : 
+EAN1
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+EAN2.moveTo() 
+endIf
+endMethod
+action
+EAN1 : 
+EAN2
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+HWG.moveTo() 
+endIf
+endMethod
+action
+EAN2 : 
+GGVS
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+Gewicht.moveTo() 
+endIf
+endMethod
+action
+GGVS : 
+Gewicht
+method action(var eventInfo ActionEvent)
+tc TCursor
+endVar
+if eventInfo.id() = FieldForward then
+disableDefault
+tc.open("F:\\PDOXDATA\\BESTAND.DB")
+tc.Edit()
+tc.InsertRecord()
+tc.ArtikelNr=ArtikelNr.Value
+tc.EndEdit()
+;dmput ("F:\\PDOXDATA\\BESTAND", "ArtikelNr", ArtikelNr)
+action(DataPostRecord)
+action(DataInsertRecord)
+ArtikelNr.moveTo() 
+endIf
+endMethod
+action
+method removeFocus(var eventInfo Event)
+endMethod
+removeFocus
+Gewicht : 
+LiefArtNr
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+ListFix.moveTo() 
+endIf
+endMethod
+action
+LiefArtNr : 
+ListFix
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+ListVar.moveTo() 
+endIf
+endMethod
+action
+ListFix : 
+ListVar
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+MWST.moveTo() 
+endIf
+endMethod
+action
+ListVar : 
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+Lieferant.moveTo() 
+endIf
+endMethod
+action
+UWG : 
+VPreis1
+VPreis1 : 
+Preh
+Preh : 
+FMin
+FMin : 
+FMax
+FMax : 
+X : 
+VPreis2
+VPreis2 : 
+VPreis3
+VPreis3 : 
+DatumAb
+DatumAb : 
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+VK_PRIOR
+VK_NEXT
+F:\PDOXDATA\BESTAND.DB
+ARTIKELNR
+ArtikelNr
+ACHTUNG
+Artikel-Nr. existiert bereits !
+Bezeichnung

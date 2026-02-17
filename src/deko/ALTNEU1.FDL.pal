@@ -1,0 +1,79 @@
+This program must be run under Microsoft Windows.
+ALTNEU1
+LIBENTRY
+EKNEU
+BISHER
+PFEIL
+GESSATZ
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Field
+Line
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+C:\PDOXWIN\DORN.FT
+F:\DEKODAT\LISTUNG\IBA\IBA1.DB
+Art.Nr
+EKNeu
+PARADOX
+intl
+pushButton
+LABEL
+Box1
+EKNeu
+Pfeil
+Anzahl S
+tze     :
+GesSatz
+bisher
+tze bearbeitet :
+ Alt 
+ Neu 
+Art_Nr
+Arial
+Arial
+Arial
+N(Windows Zahl),W.W,ENWDWLW
+N(Allgemein),W.2,ED,T
+WEITER
+  Wirklich abfeuern
+F:\DEKODAT\LISTUNG\IBA\IBA1.DB

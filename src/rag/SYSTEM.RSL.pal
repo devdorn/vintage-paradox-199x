@@ -1,0 +1,132 @@
+This program must be run under Microsoft Windows.
+SYSTEM
+LIBENTRY
+9Borland Standard File
+Report
+Form
+UIManager
+UIContainer
+UIObject
+Band
+FormObj
+Text
+Line
+Field
+EditRegion
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+C:\PDOXWIN\DEFAULT.FP
+USRNAME.DB
+ANWENDER
+USRNT
+RECHNAME
+DOSE
+HUBSW
+TCPIP
+ANLNR
+STORT
+BTSYS
+SERBS
+DIBAC
+ERFDAT
+DATAND
+PARADOX
+ascii
+HARDW.DB
+GNUMMER
+SNPC
+SNMONI
+WIN95
+OFFICE
+SONSTSW
+PARADOX
+ascii
+#Report_Kopfbereich
+#Seite_Kopfbereich
+Datenblatt DV-Umgebung
+Heutiges_Datum
+Seite *
+Seitennummer
+#Datensatz_Abschnitt
+ANWENDER
+ANWENDER : 
+USRNT
+USRNT : 
+RECHNAME
+RECHNAME : 
+DOSE
+DOSE : 
+HUBSW
+HUBSW : 
+TCPIP
+TCPIP : 
+FA : 
+ANLNR
+ANLNR : 
+STORT
+STORT : 
+BTSYS
+BTSYS : 
+SERBS
+SERBS : 
+DIBAC
+DIBAC : 
+NT : 
+ERFDAT
+ERFDAT : 
+DATAND
+DATAND : 
+SNPC
+SNPC : 
+SNMONI
+SNMONI : 
+WIN95
+WIN95 : 
+OFFICE
+OFFICE : 
+SONSTSW
+SONSTSW : 
+#Seite_Fu
+bereich
+#Report_Fu
+bereich
+Arial
+;?>,
+Arial
+P7J,
+N(Windows Lang),DWLMLDLYLOL
+N(Integer),S-
+N(Allgemein),W.2,ED,T
+N(Windows Kurz),DWSMSDSYSOS

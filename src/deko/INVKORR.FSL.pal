@@ -1,0 +1,159 @@
+This program must be run under Microsoft Windows.
+INVKORR
+LIBENTRY
+ARTIKELNR
+BEST99
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Text
+TableFrame
+Header
+Record
+Field
+Button
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+bestneurec
+GENPROCXX3
+C:\PDOXWIN\DEFAULT.FT
+:PRIV:INVTXX.DB
+ArtikelNr
+Best99
+Mon99
+Mktnr
+EkPreis
+PARADOX
+intl
+DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+PARADOX
+intl
+Korrektur Inventur-S
+tze   DEKO
+ArtikelNr
+Best99
+Mon99
+WWert
+Mktnr
+ArtikelNr
+Best99
+Mon99
+WWert
+[:PRIVAT:INVTXX.Best99] * [:PRIVAT:INVTXX.EkPreis]
+calcField
+Mktnr
+method pushButton(var eventInfo Event)
+artikelnr.moveto()
+action(DataSearch)
+action(DataBeginEdit)
+best99.moveto()
+endmethod
+pushButton
+NDERN
+method pushButton(var eventInfo Event)
+bestneurec()
+close()
+endmethod
+pushButton
+method bestneurec()
+ausTc
+TCursor
+ausnr
+number
+endvar
+msginfo("Inv.-Korrektur", "Warenwert der Inventur wird neu errechnet" +
+        " und die Mengendifferenzen neu ermittelt")
+ausTc.open(":PRIVAT:invtxx.db")
+ausTc.edit()
+ausnr =austc."Mktnr"
+scan ausTc:
+switch
+case ausnr = 50: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+   case ausnr = 52: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+case ausnr = 54: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+case ausnr = 56: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+case ausnr = 60: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+   case ausnr = 61: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+case ausnr = 63: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+case ausnr = 70: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+case ausnr = 72: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+case ausnr = 73: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+   case ausnr = 74: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+case ausnr = 79: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+case ausnr = 85: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+case ausnr = 86: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+case ausnr = 87: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+endswitch
+endscan
+austc.endedit()
+austc.close()
+endmethod
+bestneurec
+ ENDE 
+ArtikelBezeichnung
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+Inv.-Korrektur)Warenwert der Inventur wird neu errechnet( und die Mengendifferenzen neu ermittelt
+:PRIVAT:invtxx.db
+Mktnr
+WWERT
+BEST99
+EKPREIS
+MEDIFF
+BEST

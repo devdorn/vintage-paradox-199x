@@ -28,8 +28,29 @@ The codebase was found to be a massive collection of Paradox for Windows (Borlan
 - **Encoding:** Text scripts and batch files appear to be in 8-bit extended ASCII.
 
 ### Platform & Versions
-- **Environment:** Paradox for Windows 7.0 (likely Borland era).
-- **Languages:** ObjectPAL (Paradox's scripting language), Pascal (integrated via .INC/.PAS files in the `lotto` project), and legacy DOS batch scripts.
+- **Environment:** Paradox for Windows 7.0 (Borland era).
+- **Languages:** 
+    - **ObjectPAL:** The primary scripting language, embedded within binary UI files.
+    - **Pascal:** Integrated via `.INC` and `.PAS` files (mostly found in the `lotto` project).
+    - **DOS Scripts:** Legacy `.BAT` files for environment setup.
+
+---
+
+## Technical Context: Paradox "Binary Containers"
+
+### The Challenge of Paradox Archaeology
+Unlike modern environments where source code and UI definitions are separate (e.g., .pas and .dfm), Borland Paradox used a "Container" approach. Most source logic is **embedded** within the binary UI and report files:
+
+- **.FSL (Forms):** Contains UI design AND embedded ObjectPAL methods.
+- **.RSL (Reports):** Contains report layouts AND embedded logic.
+- **.SSL (Scripts):** Standalone binary scripts.
+- **.LSL (Libraries):** Binary code libraries.
+
+### Source Extraction Strategy
+Since original Paradox development environments are obsolete, we apply a "Linguistic Restoration" technique:
+1. **Scanning:** We treat the binary files as text-containing containers.
+2. **Heuristics:** We look for typical ObjectPAL markers like `method`, `endMethod`, `var`, `proc`, and comments (`//`, `;`).
+3. **Co-location:** Extracted code is saved as `.pal` files directly alongside the source binary (e.g., `video.fsl` -> `video.fsl.pal`) to preserve the architectural context.
 
 ---
 

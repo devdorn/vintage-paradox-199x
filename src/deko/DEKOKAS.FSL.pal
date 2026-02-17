@@ -1,0 +1,267 @@
+This program must be run under Microsoft Windows.
+DEKOKAS
+LIBENTRY
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+BBWY
+SELF
+ZAHL
+BBWY
+ZAHL
+SELF
+BBWY
+ZAHL
+SELF
+BBWY
+"Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Group
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+KASSENDISKETTEN
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter()
+then
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+      else  
+   ; Anweisungen f
+r jedes Objekt im Formular.
+; Anweisungen nur f
+r das Formular.
+endIf
+endIf
+endMethod
+keyPhysical
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+Library
+Form
+Form
+endVar
+C:\PDOXWIN\DEFAULT.FT
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+close()
+endMethod 
+pushButton
+ENDE
+ALLESCHALTER
+PB1GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Umsatz-Diskette"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB1"
+Form.open(":PRG:DEKOVK.FDL")
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+Umsatz-Diskette 
+PB2GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="FIBU-Diskette"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB2"
+Form.open(":PRG:DEKOFIB.FDL")
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+FIBU-Diskette 
+PB3GRP
+Artikel-Diskette 
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Artikel-Disketten"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB3"
+form.open(":PRG:Artdsk.fdl")
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Auswahl :
+anwahl
+method depart(var eventInfo MoveEvent)
+nummer String
+knopf,knopfGruppe
+UIOBJECT
+form Form
+ALLE,gruppe,formular string
+FileSystem
+endVar
+if Anwahl.value=Blank()
+then
+else
+nummer ="PB"+anwahl.value
+Gruppe="PB"+anwahl.value+"GRP"
+Alle
+="ALLESCHALTER"
+if knopf.attach(nummer)
+then
+knopfGruppe.attach(ALLE)
+if KnopfGruppe.visible=true
+  then
+knopfGruppe.attach(Gruppe)
+if KnopfGruppe.visible=true
+then
+knopf.pushButton()
+else
+lib.msg("Programm gesperrt : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+else
+lib.msg("Alle Programme gesperrt ! ")
+sleep(500)
+lib.msgEnd()
+endIf
+else
+formular=":PRG:"+self.value+".FDL"
+if fs.findfirst(formular)then
+form.open(formular)
+else
+lib.msg("Programm nicht existent : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+endIf
+endIf
+disableDefault
+anwahl.moveto()
+anwahl=blank()
+endmethod
+depart
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+:PRG:bbwy.ldl
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : 
+Artikel-Disketten
+:PRG:Artdsk.fdl
+FIBU-Diskette
+:PRG:DEKOFIB.FDL
+Umsatz-Diskette
+:PRG:DEKOVK.FDL

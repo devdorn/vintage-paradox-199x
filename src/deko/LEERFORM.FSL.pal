@@ -1,0 +1,190 @@
+This program must be run under Microsoft Windows.
+PX0882E4
+LIBENTRY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+LeerForm
+method action(var eventInfo ActionEvent)
+if eventInfo.isPreFilter()
+then
+; Anweisungen f
+r jedes Objekt im Formular.
+else
+; Anweisungen nur f
+r das Formular.
+if eventInfo.id() = DataUnlockRecord or
+      eventInfo.id() = DataPostRecord then
+       doDefault
+    if errorCode() = peKeyViol then
+       msgStop("Problem", "Artikel-Nr. existiert bereits")
+    endIf
+   endIf
+endIf
+endMethod
+action
+method open(var eventInfo Event)
+if eventInfo.isPreFilter()
+then
+; Anweisungen f
+r jedes Objekt im Formular.
+else
+; Anweisungen nur f
+r das Formular.
+endIf
+endMethod
+open
+Leer-Form
+F:\PDOXDATA\DEKOART.DB
+PARADOX
+Seite
+Ende
+method pushButton(var eventInfo Event)
+close()
+endMethod 
+pushButton
+method menuAction(var eventInfo MenuEvent)
+endMethod
+menuAction
+ENDE
+Leer-Form
+Arial
+Arial
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+LEERFORM
+SEITE
+#LINIE27
+#LINIE10
+#TEXT9
+ENDE
+#TEXT18
+FILEBROWSERINFO
+WINDOWSTYLE
+ALLOWABLETYPES
+SELECTEDTYPE
+FILEFILTERS
+ALIAS
+PATH
+PATHONLY
+WINDOWSTYLE
+ALLOWABLETYPES
+SELECTEDTYPE
+FILEFILTERS
+ALIAS
+PATH
+PATHONLY
+REPORTOPENINFO
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+REPORTPRINTINFO
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+PRINTBACKWARDS
+MAKECOPIES
+PANELOPTIONS
+NCOPIES
+STARTPAGE
+ENDPAGE
+PAGEINCREMENT
+XOFFSET
+YOFFSET
+ORIENT
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+PRINTBACKWARDS
+MAKECOPIES
+PANELOPTIONS
+NCOPIES
+STARTPAGE
+ENDPAGE
+PAGEINCREMENT
+XOFFSET
+YOFFSET
+ORIENT
+FORMOPENINFO
+NAME
+MASTERTABLE
+QUERYSTRING
+WINSTYLE
+NAME
+MASTERTABLE
+QUERYSTRING
+WINSTYLE
+ACTION
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+OPEN
+METHOD_SELFE
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+PUSHBUTTON
+METHOD_SELFE
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+MENUACTION
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+Problem
+Artikel-Nr. existiert bereits

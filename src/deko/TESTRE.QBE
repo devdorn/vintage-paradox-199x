@@ -1,0 +1,37 @@
+Query
+ANSWER: :PRIVAT:ANTWORT.DB
+
+ERFFILRE.DB | Firma        | ZuFil        | Vorzeichen   | BruttoDM     | 
+            | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 | 
+
+ERFFILRE.DB | NettoDM      | MWStP        | MWStDM       | RechDat      | 
+            | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 | 
+
+ERFFILRE.DB | EingKto      | ZahlZiel      | Valutadat     | RechnArt      | 
+            | _Verbindung9 | _Verbindung10 | _Verbindung11 | _Verbindung12 | 
+
+ERFFILRE.DB | KostStelle    | WENummerZu    | MM            | JJJJ          | 
+            | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 | 
+
+ERFFILRE.DB | Land          | 
+            | _Verbindung17 | 
+
+:SERVER:SOPOFIL\SEKFRECH.DB | Firma        | Fil          | VZ           | 
+Einfuegen                   | _Verbindung1 | _Verbindung2 | _Verbindung3 | 
+
+:SERVER:SOPOFIL\SEKFRECH.DB | Brutto       | Netto        | MProz        | 
+                            | _Verbindung4 | _Verbindung5 | _Verbindung6 | 
+
+:SERVER:SOPOFIL\SEKFRECH.DB | MWSt         | RechDat      | RechNr        | 
+                            | _Verbindung7 | _Verbindung8 | _Verbindung14 | 
+
+:SERVER:SOPOFIL\SEKFRECH.DB | WarKto       | Zs            | Valuta        | 
+                            | _Verbindung9 | _Verbindung10 | _Verbindung11 | 
+
+:SERVER:SOPOFIL\SEKFRECH.DB | Ra            | Kostel        | WeNum         | 
+                            | _Verbindung12 | _Verbindung13 | _Verbindung14 | 
+
+:SERVER:SOPOFIL\SEKFRECH.DB | MM            | JJJJ          | Land          | 
+                            | _Verbindung15 | _Verbindung16 | _Verbindung17 | 
+
+EndQuery

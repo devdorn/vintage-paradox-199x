@@ -1,0 +1,178 @@
+This program must be run under Microsoft Windows.
+ARTKLEIN
+LIBENTRY
+ARTNUM
+ARTIKELNR
+WEITERSUCHEN
+SUCHEN
+ENDE
+ARTNUM
+ARTIKELNR
+GGVS
+LIEFARTNR
+GEWICHT
+LISTFIX
+LISTVAR
+MWST
+MWST
+SELF
+LISTVAR
+LISTVAR
+ARTIKELNR
+ARTFELD
+ARTIKELSTAMMANZEIGE
+BEZEICHNUNG
+SELF
+ARTNUM
+ARTIKELNR
+ARTNUM
+ARTFELD
+LIEFERANT
+EAN2
+VKPREIS
+EAN1
+EKPREIS
+GEBINDE
+2Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Field
+EditRegion
+Group
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+ArtikelStammAnzeige
+action
+keyPhysical
+open
+Artikelstamm
+C:\PDOXWIN\DEFAULT.FT
+:WORK:DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+VPreis0
+EkPreis
+MWSt
+Gebinde
+Lieferant
+EAN1
+EAN2
+GGVS
+Gewicht
+LiefArtNr
+ListFix
+ListVar
+UWGP2
+PARADOX
+intl
+Seite
+SUCHEN
+pushButton
+Suchen
+WeiterSuchen
+pushButton
+Ende
+pushButton
+menuAction
+ENDE
+Artikel-Stamm
+Bezeichnung
+action
+Bezeichnung : 
+VKPreis
+action
+VKPreis : 
+EkPreis
+action
+EKPreis : 
+action
+HWG : 
+Gebinde
+action
+Gebinde : 
+EAN1
+action
+EAN1 : 
+EAN2
+action
+EAN2 : 
+action
+UWG : 
+artikelgrp
+artNum
+removeFocus
+setFocus
+artfeld
+ArtikelNr :
+ArtikelNr
+ListVar
+action
+depart
+RE %  : 
+ListFix
+action
+ListFix : 
+LiefArtNr
+action
+LiefArtNr : 
+Gewicht
+action
+Gewicht : 
+GGVS
+action
+GGVS : 
+Lieferant
+action
+Lieferant : 
+MWSt
+action
+MWSt : 
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Windows Zahl),W.W,ENWDWLW
+N(Allgemein),W.2,ED,T
+Rohertrag Roertrag mu
+ber 25% betragen !
+ArtikelNr

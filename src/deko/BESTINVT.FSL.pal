@@ -1,0 +1,495 @@
+This program must be run under Microsoft Windows.
+BESTINVT
+LIBENTRY
+VERGL
+ENDE
+FILNR
+QUERY
+               |ArtikelNr|Best                      |WW                          |
+                       |check    |check nicht leer, als BestMeng|check nicht leer, als BestWert |
+ENDQUERY
+BESTMSG
+QUERY
+            | ArtNr  | MarktNr    | PosMen                  |
+                     | Check  |   | rechne Summe als EKMeng |
+            | Poswert                 | WENummer |
+                    | rechne summe als EKWert |       |
+ENDQUERY
+EKMSG
+QUERY
+   | ArtikelNr | LGNr |Menge                               | EKB                                    |EKK                            |
+           | Check     |    |rechne summe als VKMeng | rechne summe als GesEKB  |rechne summe als GesEKK  |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB  | ArtikelNr | VKMeng  | GesEKB | GesEKK                                             |
+           | Check     | Check     | _bar       | _Kred, rechne _bar+_Kred als VKWert  |
+ENDQUERY
+VKMSG
+QUERY
+:SERVER:DEKOART.DB | ArtikelNr        |
+                                            | _Verbindung1 |
+    | ArtikelNr    |
+Einfuegen   | _Verbindung1 |
+ENDQUERY
+QUERY
+              |ArtikelNr|BestMeng |BestWert|
+                          |_art     |_Best    |_Wert |
+           | ArtikelNr | BestMeng           | BestWert          |
+                   | _art      | aendernzu _Best    |aendernzu _Wert    |
+ENDQUERY
+QUERY
+              |ArtikelNr|BestMeng |BestWert|
+                              |_art     |_Best    |_Wert |
+           | ArtikelNr | BestMengALt             | BestWertAlt          |
+                       | _art        | aendernzu _Best    |aendernzu _Wert    |
+ENDQUERY
+QUERY
+               |ArtNr   | EKMeng   | EKWert    |
+                         |_art    |_Best      |_Wert   |
+            | ArtikelNr | EKMeng             | EKWert    |
+                    | _art      | aendernzu _Best    |aendernzu _Wert    |
+ENDQUERY
+QUERY
+               |ArtikelNr| VKMeng  | VKWert    |
+                         |_art     |_Best    |_Wert      |
+            | ArtikelNr | VKMeng          | VKWert        |
+                    | _art      | aendernzu _Best |aendernzu _Wert|
+ENDQUERY
+QUERY
+                      | ArtikelNr |Filiale|BestMengAlt | BestWertAlt|BestMeng | BestWert  |
+                                  | Check     |check|Check _ba | Check _bwa | Check _b | Check _bw |
+                      | EKMeng   | EKWert    |
+                                   | Check _e | Check _ew |
+                      | VKMeng                                                           |
+                                   | Check _v,rechne _bw-(_bwa+_ew-_vw) als DiffWert |
+                      | VKWert                                      |
+                              | Check _vw,rechne _b-(_ba+_e-_v) als DiffMeng |
+ENDQUERY
+QUERY
+                      | ArtikelNr |Filiale   | BestMengAlt | BestWertAlt | EKMeng |
+                                  | Check     | check |Check            | Check          | Check |
+                      | EKWert | VKMeng | VKWert |BestMeng|BestWert| DiffWert      | DiffMeng      |
+                                  | Check    | Check    | Check   |check      |check     | Check nicht 0 | Check  |
+ENDQUERY
+QUERY
+                | Filiale      |
+                           |aendernzu | 
+ENDQUERY
+ERGEBMSG
+QUERY
+               |ArtikelNr|Best99                      |WWert                          |
+                            |check    |check nicht leer, als BestMeng|check nicht leer, als BestWert |
+ENDQUERY
+BESTALTMSG
+U7Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Text
+Line
+Button
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+Bestand
+Einkauf
+Verkauf
+Ergebnis
+Report
+BestandAlt
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+removePassword("deko")
+addPassword("deko")
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endmethod
+open
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+     if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "V" then
+         disableDefault
+         pushButton(Vergl)
+        else      
+if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+     else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endif
+endif
+endmethod
+keyPhysical
+C:\PDOXWIN\DEFAULT.FT
+TCursor
+FilEK,FilVK,FilBestAlt,FilBest,FilErg,Ergeb,Ergeb1,LeerTbl,Best,BestAlt,Verk,Eink,Fil,WE,Abgrenz,Feld1,Feld2,Feld  String
+table
+Query
+Bar,Kredit,markt,Menge,Wert
+number
+Report
+endVar
+Bestand - Test - Programm nach Inventur - Jahresende
+ENDE
+method pushButton(var eventInfo Event)
+close()
+endMethod 
+pushButton
+method menuAction(var eventInfo MenuEvent)
+endMethod
+menuAction
+ENDE
+Vergl
+method pushButton(var eventInfo Event)
+     markt = 0
+     markt.view("Bitte Filial-Nr. eingeben:")
+     Fil   = format("W2", markt)
+     tc.open(":SERVER:DEKOFIL")
+     if not tc.locate("Filiale",markt) then
+     tc.close() 
+     msgstop("Fehler","Filiale "+fil+" nicht vorhanden !!")
+    else
+    tc.close()
+    Best=":SERVER:Bestand.DB"
+    BestAlt=":SERVERINV:INV"+fil+"B.DB"
+    Eink=":SERVER:Ekfposi.DB"
+    Verk=":SERVER:Umsabgr.DB"
+    FilBest=":LOKAL:"+fil+"Best.DB"
+    FilBestAlt=":LOKAL:"+fil+"Bestal.DB"
+    FilEK=":LOKAL:"+fil+"EK.DB"
+    FilVK=":LOKAL:"+fil+"VK.DB"
+    Abgrenz=":LOKAL:abgrenz.db"
+    LeerTbl=":LOKAL:ERGLETBL.DB"
+    Ergeb1=":LOKAL:Ergeb1.db"
+    Ergeb=":LOKAL:Ergebnis.db"
+    FilErg=":LOKAL:"+fil+"Erg.DB"
+   FilNr=Fil
+   FilNr.visible=true
+   BestandAlt()
+   Bestand()
+   Einkauf()
+   Verkauf()
+   Ergebnis()   
+   FilNr.visible=false
+endIf
+endmethod
+pushButton
+method Bestand()
+BestMsg.visible=true
+q= Query
+              ~Best |ArtikelNr|Best~Fil                      |WW~Fil                          |
+                       |check    |check nicht leer, als BestMeng|check nicht leer, als BestWert |
+endQuery
+if not executeqbe(q,Filbest)then
+errorshow()
+else
+  tbl.attach(FilBest)
+  if not tbl.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + Best + 
+                     " nicht sperren.")
+    return
+ else
+ index tbl
+  primary                              
+  on "ArtikelNr"
+ endIndex
+BestMsg.visible=false
+endIf
+endIf
+endmethod
+Bestand
+method Einkauf()
+EKMsg.visible=true
+tc.open(":LOKAL:Abgrenz.db")
+tc.locate("Filiale",Fil)
+WE =tc.("WE")
+tc.close()
+q= Query
+           ~Eink | ArtNr  | MarktNr    | PosMen                  |
+                     | Check  |  ~fil | rechne Summe als EKMeng |
+            ~Eink| Poswert                 | WENummer |
+                    | rechne summe als EKWert | ~WE      |
+endQuery
+if not executeqbe(q,FilEK)then
+errorshow()
+else
+  tbl.attach(FilEK)
+  if not tbl.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + Eink + 
+                     " nicht sperren.")
+    return
+ else
+ index tbl
+  primary                              
+  on "ArtNr"
+ endIndex
+EKMsg.visible=false
+endIf
+endIf
+EndMethod
+Einkauf
+method Verkauf()
+VKMsg.visible=true
+q= Query
+  ~Verk | ArtikelNr | LGNr |Menge                               | EKB                                    |EKK                            |
+           | Check     | ~Fil   |rechne summe als VKMeng | rechne summe als GesEKB  |rechne summe als GesEKK  |
+endQuery
+if not executeqbe(q,":PRIVAT:ANTWORT.DB")then
+errorshow()
+else
+q= Query
+:PRIVAT:ANTWORT.DB  | ArtikelNr | VKMeng  | GesEKB | GesEKK                                             |
+           | Check     | Check     | _bar       | _Kred, rechne _bar+_Kred als VKWert  |
+endQuery
+if not executeqbe(q,FilVK)then
+errorshow()
+else
+  tbl.attach(FilVK)
+  if not tbl.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + Verk + 
+                     " nicht sperren.")
+    return
+ else
+ index tbl
+  primary                              
+  on "ArtikelNr"
+ endIndex
+VKMsg.visible=false
+endIf
+endIf
+endIf
+endmethod
+Verkauf
+method Ergebnis()
+ERGEBMsg.visible=true
+Tbl.Attach(LeerTbl)
+Tbl.empty()
+q= Query
+:SERVER:DEKOART.DB | ArtikelNr        |
+                                            | _Verbindung1 |
+~LeerTbl    | ArtikelNr    |
+Einfuegen   | _Verbindung1 |
+EndQuery
+if not executeqbe(q,LeerTbl)then
+errorshow()
+else
+q= Query
+              ~FilBest|ArtikelNr|BestMeng |BestWert|
+                          |_art     |_Best    |_Wert |
+           ~LeerTbl| ArtikelNr | BestMeng           | BestWert          |
+                   | _art      | aendernzu _Best    |aendernzu _Wert    |
+endQuery
+if not executeqbe(q,LeerTbl)then
+errorshow()
+else
+q= Query
+              ~FilBestAlt|ArtikelNr|BestMeng |BestWert|
+                              |_art     |_Best    |_Wert |
+           ~LeerTbl| ArtikelNr | BestMengALt             | BestWertAlt          |
+                       | _art        | aendernzu _Best    |aendernzu _Wert    |
+endQuery
+if not executeqbe(q,LeerTbl)then
+errorshow()
+else
+q= Query
+              ~FilEK |ArtNr   | EKMeng   | EKWert    |
+                         |_art    |_Best      |_Wert   |
+            ~LeerTbl| ArtikelNr | EKMeng             | EKWert    |
+                    | _art      | aendernzu _Best    |aendernzu _Wert    |
+endQuery
+if not executeqbe(q,LeerTbl)then
+errorshow()
+else
+q= Query
+              ~FilVK |ArtikelNr| VKMeng  | VKWert    |
+                         |_art     |_Best    |_Wert      |
+            ~LeerTbl| ArtikelNr | VKMeng          | VKWert        |
+                    | _art      | aendernzu _Best |aendernzu _Wert|
+endQuery
+if not executeqbe(q,LeerTbl)then
+errorshow()
+else
+q=Query
+                      ~LeerTbl| ArtikelNr |Filiale|BestMengAlt | BestWertAlt|BestMeng | BestWert  |
+                                  | Check     |check|Check _ba | Check _bwa | Check _b | Check _bw |
+                      ~LeerTbl| EKMeng   | EKWert    |
+                                   | Check _e | Check _ew |
+                      ~LeerTbl| VKMeng                                                           |
+                                   | Check _v,rechne _bw-(_bwa+_ew-_vw) als DiffWert |
+                      ~LeerTbl| VKWert                                      |
+                              | Check _vw,rechne _b-(_ba+_e-_v) als DiffMeng |
+EndQuery
+if not executeqbe(q,Ergeb1)then
+errorshow()
+else
+q=Query
+                      ~Ergeb1| ArtikelNr |Filiale   | BestMengAlt | BestWertAlt | EKMeng |
+                                  | Check     | check |Check            | Check          | Check |
+                      ~Ergeb1| EKWert | VKMeng | VKWert |BestMeng|BestWert| DiffWert      | DiffMeng      |
+                                  | Check    | Check    | Check   |check      |check     | Check nicht 0 | Check  |
+EndQuery
+if not executeqbe(q,Ergeb)then
+errorshow()
+else
+q=Query
+               ~Ergeb | Filiale      |
+                           |aendernzu ~Fil| 
+EndQuery
+if not executeqbe(q,Ergeb)then
+errorshow()
+else
+Tbl.attach(Ergeb)
+Tbl.copy(FilErg) 
+ERGEBMsg.visible=false
+Report()
+endIF
+endIF
+endIF
+endIF
+endIF
+endIF
+endIF
+endIf
+endmethod
+Ergebnis
+method Report()
+if MsgQuestion("Ausdruck","BestandsDiff f
+r  Filiale "+Fil+" ausdrucken")="Yes" then 
+rep.open(":PRG:Ergebnis.rdl")
+rep.print()
+rep.close()
+endIf
+endmethod
+Report
+method BestandAlt()
+BestAltMsg.visible=true
+q = Query
+              ~BestAlt |ArtikelNr|Best99                      |WWert                          |
+                            |check    |check nicht leer, als BestMeng|check nicht leer, als BestWert |
+endQuery
+if not executeqbe(q,Filbestalt)then
+errorshow()
+else
+  tbl.attach(FilBestalt)
+  if not tbl.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + Best + 
+                     " nicht sperren.")
+    return
+ else
+ index tbl
+  primary                              
+  on "ArtikelNr"
+ endIndex
+BestAltMsg.visible=false
+endIf
+endIf
+endmethod
+BestandAlt
+Vergl.
+Vergl. Positionen-Archive <> Bestandsdatei
+BestMsg
+Aktueller Bestand...
+BestAltMsg
+Alter Bestand...
+EKMsg
+Zugang...
+VKMsg
+Abgang...
+Ergebmsg
+Ergebnisberechnung...
+FilNr
+Momentmsg
+Einen Moment bitte...
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+deko
+Bitte Filial-Nr. eingeben:
+:SERVER:DEKOFIL
+Filiale
+Fehler
+Filiale 
+ nicht vorhanden !!
+:SERVER:Bestand.DB
+:SERVERINV:INV
+B.DB
+:SERVER:Ekfposi.DB
+:SERVER:Umsabgr.DB
+:LOKAL:
+Best.DB
+Bestal.DB
+EK.DB
+VK.DB
+:LOKAL:abgrenz.db
+:LOKAL:ERGLETBL.DB
+:LOKAL:Ergeb1.db
+:LOKAL:Ergebnis.db
+Erg.DB
+Full
+Halt!
+Kann Tabelle 
+ nicht sperren.
+ArtikelNr
+:LOKAL:Abgrenz.db
+ArtNr
+:PRIVAT:ANTWORT.DB
+Ausdruck
+BestandsDiff f
+r  Filiale 
+ ausdrucken
+:PRG:Ergebnis.rdl

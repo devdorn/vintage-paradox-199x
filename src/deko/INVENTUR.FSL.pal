@@ -1,0 +1,1689 @@
+This program must be run under Microsoft Windows.
+"ZP"Z
+INVENTUR
+LIBENTRY
+LEISTE
+BBWY
+STEUER
+ENDE
+BBWY
+BBWY
+ZAHL
+SELF
+MSGEND
+QUERY
+            :LOKAL:K30inv.db| ArtikelNr                   | Filiale | Menge    |InvMon |
+          
+                | Check _Verbindung1 | Check| check _menge  | Check  rechne _Menge*_e als WWert |  
+:SERVER:DEKOART.DB | ArtikelNr    | EkPreis      |
+                      | _Verbindung1 |Check  _e ,als EK|
+ENDQUERY
+BBWY
+SELF
+ZAHL
+BBWY
+SELF
+ZAHL
+MSGEND
+R&L
+MSGEND
+BBWY
+QUERY
+:SERVER:BESTAND.DB | ArtikelNr                  | Best | Mon|WW| Best99 | Mon99  | Mktnr |
+                       | Check _Verbindung1 | Check  | Check | Check  | Check  | Check |check|
+:SERVER:BESTAND.DB | WWert  | MeDiff |WeDiff|
+                       | Check  | Check  |check|
+:SERVER:DEKOART.DB | ArtikelNr    | EkPreis |
+                       | _Verbindung1 | Check   |
+ENDQUERY
+QUERY
+                | Mktnr        |
+                       |aendernzu |
+ENDQUERY
+MSGEND
+ZAHL
+SELF
+BBWY
+MSGEND
+SELF
+ZAHL
+QUERY
+ | ArtikelNr |Filiale| Menge                  |
+        | Check     | Check | rechne summe als Menge |
+ | EKGes                       |InvMon|
+        | rechne summe als WWert | check|
+ ENDQUERY
+QUERY
+ | InvMon              |
+       
+|aendernzu  |
+ENDQUERY
+QUERY
+ | ArtikelNr |Filiale| Menge                  |
+        | Check     | Check | rechne summe als Menge |
+ | WWert                       |InvMon|
+        | rechne summe als WWert | check|
+ ENDQUERY
+QUERY
+| ArtikelNr| Menge  |  WWert|InvMon|
+              | _Art     | _Menge |  _Wert |_invmon|
+ | ArtikelNr| Best99                        |
+            | _Art     | _best, aendernzu _best+_Menge |
+| WWert                  
+ |Mon99
+          | _ww, aendernzu _ww+_Wert|aendernzu _invmon|
+ENDQUERY
+QUERY
+| ArtikelNr| Menge  | WWert|InvMon
+                  | _Art     | _Menge |  _Wert |_invmon
+ | ArtikelNr| Best99                        |
+        | _Art     | _best, aendernzu _best+_Menge |
+ | WWert                  
+ |Mon99
+           | _ww, aendernzu _ww+_Wert|aendernzu _invmon|
+ENDQUERY
+QUERY
+ |ArtikelNr|Best       
+ |WW          | Best99            |Mon99|WWert
+  |MeDiff                           
+  |WeDiff                                             |
+|check    |check _AltBest |check _AltWert|check _InvBest |check |check _InvWert|rechne _InvBest-_AltBest als MeDiff|rechne  _InvWert-_AltWert als WeDiff|
+ENDQUERY
+BBWY
+MSGEND
+SELF
+ZAHL
+QUERY
+ |ArtikelNr                    |Best                |WW              |Best99                |Mon99                 |WWert               |MeDiff   |WeDiff|
+           |check _Verbindung1   |check als SollBest  |check als SollWert|check als IstBest |check als InvDat|check als IstWert|check rechne  als Filiale |check nicht 0|
+:SERVER:DEKOART.DB | ArtikelNr    | WG|Lieferant|
+                      | _Verbindung1 |nicht 6|nicht 84686|
+ENDQUERY
+QUERY
+ |ArtikelNr                    |Best                |WW              |Best99                |Mon99                 |WWert               |MeDiff   |WeDiff|
+           |check _Verbindung1   |check als SollBest  |check als SollWert|check als IstBest |check als InvDat|check als IstWert|check rechne  als Filiale |check nicht 0|
+:SERVER:DEKOART.DB | ArtikelNr        | WG             |UWGP2|Lieferant|
+                      | _Verbindung1 |check nicht 6| check   |84686|
+ENDQUERY
+BBWY
+MSGEND
+SELF
+ZAHL
+QUERY
+ |ArtikelNr                    |Best                |WW              |Best99                |Mon99                 |WWert               |MeDiff   |WeDiff|
+           |check _Verbindung1   |check als SollBest  |check als SollWert|check als IstBest |check als InvDat|check als IstWert|check rechne  als Filiale |check nicht 0|
+:SERVER:DEKOART.DB | ArtikelNr    | WG|
+                      | _Verbindung1 |nicht 6|
+ENDQUERY
+BBWY
+MSGEND
+MSGEND
+SELF
+ZAHL
+QUERY
+ |ArtikelNr|Best99                   |Mon99|WWert                               |
+        |check  _Verbindung1   |check nicht 0, nicht leer|check|check rechne  als Filiale       |
+:SERVER:DEKOART.DB | ArtikelNr    | WG |
+                      | _Verbindung1 | nicht 6   |
+ENDQUERY
+BBWY
+QUERY
+:SERVER:BESTAND.DB | Best      | Mon      |WW        |
+                       | aendernzu leer|aendernzu leer|aendernzu leer|
+ENDQUERY
+MSGEND
+SELF
+ZAHL
+BBWY
+MSGEND
+SELF
+ZAHL
+QUERY
+ | ArtikelNr| Best99 | Mon99 | WWert |
+           | check   | check | check  | check nicht  0,nicht leer|
+ENDQUERY
+QUERY
+ | ArtikelNr| Best99 | Mon99 | WWert |
+        | _Art     | _Menge | _Mon  | _Wert |
+ | ArtikelNr|Best                 |Mon       |WW               |
+              | _Art     | _best, aendernzu _Menge |aendernzu _Mon| _ww, aendernzu _Wert|
+ENDQUERY
+BBWY
+ZAHL
+SELF
+MSGEND
+~&\
+BBWY
+QUERY
+ | Block  | Seite  | Filiale | Pos    | ArtikelNr | Menge  | VK     | EK     |
+              | Check  | Check  | Check   | Check | Check     | Check  | Check  | Check  |
+ | AbwKz   | AbwProz | EKNeu  | ListEK | EKGes  |
+              | Check J | Check   | Check  | Check  |  Check  |
+ENDQUERY
+QUERY
+ | Block  | Seite  | Filiale | Pos    | ArtikelNr | Menge  | VK     | EK     |
+                 | Check  | Check  | Check   | Check | Check     | Check  | Check  | Check  |
+ | AbwKz   | AbwProz | EKNeu  | ListEK | EKGes  |
+                 | Check J | Check   | Check  | Check  |  Check  |
+ENDQUERY
+MSGEND
+SELF
+ZAHL
+QUERY
+:LOKAL:ABWERT.DB | Filiale | ArtikelNr  
+  | VK |
+          | 73      | _Verbindung1 | _v |
+:LOKAL:ABWERT.DB | ListEK                                      |
+          | aendernzu _v*100/115 - (_v*100/115 *20/100) |
+:SERVER:DEKOART.DB | ArtikelNr    | WG | UWGP2 |
+                       | _Verbindung1 | 5  | 11    |
+ENDQUERY
+QUERY
+:LOKAL:ABWERT.DB | Filiale | ArtikelNr  
+  | VK |
+          | nicht 73      | _Verbindung1 | _v |
+:LOKAL:ABWERT.DB | ListEK                                                        |
+          | aendernzu _v*100/115 - (_v*100/115 *_lv/100) |
+:SERVER:DEKOART.DB | ArtikelNr        | WG | UWGP2 |ListVar|
+                       | _Verbindung1 | 5     | 11          |_lv      |
+ENDQUERY
+QUERY
+:LOKAL:ABWERT.DB | Menge | ListEK  
+  |EKGes|AbwDM|
+          | _M    | _LEK | _EKG|aendernzu _M*_LEK-_EKG|
+ENDQUERY
+QUERY
+:LOKAL:ABWERT.DB | Filiale|AbwDM|
+          | check|rechne summe als AbwDM|
+ENDQUERY
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+BBWY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Group
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+DskEin
+EANLad
+ZeigBest
+ZusFas
+VerArb
+Printdiff1
+PrintDiff2
+PrintDiff
+PrintBest
+BestUpd
+Bestand
+Abwert
+Report2
+Report1
+INVENTUR
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+    if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+        else 
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endif
+endmethod
+keyPhysical
+TcMan,TcEAN,TcINV,tc,tc1,tc2
+TCursor
+x,Quelle,Ziel,Fil,InvTbl,InvTblB,ManTbl,EANTbl,InvEnde,ManEnde,EANEnde,Feld1,Feld2,Feld,ManTemp, Mon,pword,BestTbl String
+table
+fs FileSystem
+Query
+markt, menge1,menge, wert1, wert,iMon
+number
+Report
+EANDskx TextStream
+form Form 
+Library
+endVar
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+C:\PDOXWIN\DEFAULT.FT
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+close()
+endMethod 
+pushButton
+ENDE
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Auswahl :
+anwahl
+method depart(var eventInfo MoveEvent)
+nummer String
+knopf,knopfGruppe
+UIOBJECT
+form Form
+ALLE,gruppe,formular string
+FileSystem
+endVar
+if Anwahl.value=Blank()
+then
+else
+nummer ="PB"+anwahl.value
+Gruppe="PB"+anwahl.value+"GRP"
+Alle
+="ALLESCHALTER"
+if knopf.attach(nummer)
+then
+knopfGruppe.attach(ALLE)
+if KnopfGruppe.visible=true
+  then
+knopfGruppe.attach(Gruppe)
+if KnopfGruppe.visible=true
+then
+knopf.pushButton()
+else
+lib.msg("Programm gesperrt : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+else
+lib.msg("Alle Programme gesperrt ! ")
+sleep(500)
+lib.msgEnd()
+endIf
+else
+formular=":PRG:"+self.value+".FDL"
+if fs.findfirst(formular)then
+form.open(formular)
+else
+lib.msg("Programm nicht existent : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+endIf
+endIf
+disableDefault
+anwahl.moveto()
+anwahl=blank()
+endmethod
+depart
+ALLESCHALTER
+PB12GRP
+Liste aller Abwertungen
+PB12
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Liste_aller_Abwertungen"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB12"
+If MsgQuestion("Inventur","Inventur-Abwertungen ermitteln ?")="Yes"
+then
+Quelle=":LOKAL:abw1.db"
+Ziel=":LOKAL:Abwert.db "
+tbl.attach(Ziel)
+tbl.empty()
+TC.open(":SERVER:DEKOFIL.DB")
+scan tc:
+Fil =tc.Filiale
+Fil = format("W2", Fil)
+lib.msg("einen Moment bitte... >  " + tc.MarktName)
+ManTbl=":SERVERINV:MAN"+fil+".DB"
+MANEnde=":SERVERINV:MAN"+fil+"End.DB"
+if istable(ManTbl)
+then 
+q=Query
+~ManTbl | Block  | Seite  | Filiale | Pos    | ArtikelNr | Menge  | VK     | EK     |
+              | Check  | Check  | Check   | Check | Check     | Check  | Check  | Check  |
+~ManTbl | AbwKz   | AbwProz | EKNeu  | ListEK | EKGes  |
+              | Check J | Check   | Check  | Check  |  Check  |
+EndQuery
+if not executeqbe(q,Quelle)
+then
+errorshow()
+else
+endIf
+Quelle.add(Ziel, true, false)
+Quelle.delete()
+else
+if  istable(ManEnde) then
+q=Query
+~ManEnde | Block  | Seite  | Filiale | Pos    | ArtikelNr | Menge  | VK     | EK     |
+                 | Check  | Check  | Check   | Check | Check     | Check  | Check  | Check  |
+~ManEnde | AbwKz   | AbwProz | EKNeu  | ListEK | EKGes  |
+                 | Check J | Check   | Check  | Check  |  Check  |
+EndQuery
+if not executeqbe(q,Quelle)
+then
+errorshow()
+else
+endIf
+Quelle.add(Ziel, true, false)
+Quelle.delete()
+else
+endIf
+  endIf
+endScan
+Abwert()
+lib.msgEnd()
+if MsgQuestion("Abwertung","Einzelaufstellung drucken ?")="Yes"
+then
+Report1()
+else
+endIf
+if MsgQuestion("Abwertung","Summenaufstellung drucken ?")="Yes"
+then
+Report2()
+Quelle=":LOKAL:abwert2.db"
+Quelle.delete()
+endIf
+endIf
+zahl.Font.color=black
+endmethod
+pushButton
+method Abwert()
+q=Query
+:LOKAL:ABWERT.DB | Filiale | ArtikelNr  
+  | VK |
+          | 73      | _Verbindung1 | _v |
+:LOKAL:ABWERT.DB | ListEK                                      |
+          | aendernzu _v*100/115 - (_v*100/115 *20/100) |
+:SERVER:DEKOART.DB | ArtikelNr    | WG | UWGP2 |
+                       | _Verbindung1 | 5  | 11    |
+EndQuery
+if not executeqbe(q,":LOKAL:Abwert.db") then
+errorshow()
+else
+q=Query
+:LOKAL:ABWERT.DB | Filiale | ArtikelNr  
+  | VK |
+          | nicht 73      | _Verbindung1 | _v |
+:LOKAL:ABWERT.DB | ListEK                                                        |
+          | aendernzu _v*100/115 - (_v*100/115 *_lv/100) |
+:SERVER:DEKOART.DB | ArtikelNr        | WG | UWGP2 |ListVar|
+                       | _Verbindung1 | 5     | 11          |_lv      |
+EndQuery
+if not executeqbe(q,":LOKAL:Abwert.db") then
+errorshow()
+else
+q=Query
+:LOKAL:ABWERT.DB | Menge | ListEK  
+  |EKGes|AbwDM|
+          | _M    | _LEK | _EKG|aendernzu _M*_LEK-_EKG|
+EndQuery
+if not executeqbe(q,":LOKAL:Abwert.db") then
+errorshow()
+else
+endIf
+endIf
+endIf
+endmethod
+Abwert
+method Report2()
+q=Query
+:LOKAL:ABWERT.DB | Filiale|AbwDM|
+          | check|rechne summe als AbwDM|
+EndQuery
+if not executeqbe(q,":LOKAL:Abwert2.db") then
+errorshow()
+else
+rep.open(":PRG:abwert2.rdl")
+rep.print()
+rep.close()
+endIf
+endmethod
+Report2
+method Report1()
+rep.open(":PRG:abwert1.rdl")
+rep.print()
+rep.close()
+endmethod
+Report1
+Zahl
+PB11GRP
+PB11
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Anzeige_Best
+nde_nach_Buchung"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB11"
+     markt = 0
+     markt.view("Bitte Filial-Nr. eingeben:")
+     Fil   = format("W2", markt)
+     tc.open(":SERVER:DEKOFIL.DB")
+     if not tc.locate("Filiale",markt) then
+     tc.close() 
+     msgstop("Fehler","Filiale "+fil+" nicht vorhanden !!")
+    else
+    tc.close()
+    InvEnde=":SERVERINV:Inv"+fil+"End.DB"
+ if not istable(InvEnde)
+   then
+   msgstop("Inventur", "Bitte erst Inventur f
+r Filiale "+String(Format("w2",Fil))+" beenden !")
+   else 
+   Bestand()
+endIf
+endIf
+zahl.Font.color=black
+endmethod
+pushButton
+method Bestand()
+if MsgQuestion("Anzeige","Bestandswert f
+r Filiale "+Fil+" anzeigen")="Yes" then
+BestTbl=":SERVER:BESTAND.DB"
+lib.msg("einen Moment bitte...")
+tc.open(BestTbl)
+Menge =tc.cSum("Best"+Fil)
+Wert =tc.cSum("WW"+Fil)
+tc.close()
+Lib.MsgEnd()
+MsgInfo("Bestands-Werte f
+r  Filiale "+Fil+"","Gesamt-Menge : "+String(Menge)+"\n"+
+        "Gesamt-Wert : "+String(Wert))
+endIf
+endmethod
+Bestand
+Zahl
+Anzeige Bestand nach Verbuchung/Ende Inventur
+PB10GRP
+PB10
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Aktualisieren_Best
+nde"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB10"
+pword = ""
+pword.view("Bitte geben Sie das Passwort ein:")
+if pword <> "inventur"
+then
+MsgStop("Fehler","Falsches Passwort")
+else
+     markt = 0
+     markt.view("Bitte Filial-Nr. eingeben:")
+     Fil   = format("W2", markt)
+     tc.open(":SERVER:DEKOFIL.DB")
+     if not tc.locate("Filiale",markt) then
+     tc.close() 
+     msgstop("Fehler","Filiale "+fil+" nicht vorhanden !!")
+    else
+    tc.close()
+    InvTbl=":SERVERINV:INV"+fil+".DB"
+    InvTblB=":SERVERINV:INV"+fil+"B.DB"
+    ManTbl=":SERVERINV:MAN"+fil+".DB"
+    EANTbl=":SERVERINV:EAN"+fil+".DB"
+    InvEnde=":SERVERINV:Inv"+fil+"End.DB"
+    EANEnde=":SERVERINV:EAN"+fil+"End.DB"
+    MANEnde=":SERVERINV:MAN"+fil+"End.DB"
+  if istable(InvEnde)
+then
+   msgstop("Inventur", "Best
+nde f
+r Filiale "+String(Format("w2",Fil))+" sind schon aktualisiert!")
+   else
+  if not istable(InvTbl)then
+   msgstop("Inventur", "Bitte erst Inventur-Datei f
+r Filiale "+String(Format("w2",Fil))+" aufbauen !")
+   else
+  if not istable(EANEnde)or
+     not istable(ManEnde)
+then
+   msgstop("Inventur", "EAN/Man-Aufnahme f
+r Filiale "+String(Format("w2",Fil))+" wurde noch nicht zusammengefa
+t !")
+   else
+  if msgquestion("Inventur", "Best
+nde f
+r Filiale "+Fil+" aktualisieren")="Yes"then
+  lib.msg("aktualisiere Best
+nde von Filiale "+Fil)
+   BestUpd()
+  Lib.msgEnd()
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endmethod
+pushButton
+method BestUpd()
+ BestTbl =":SERVER:BESTAND.DB"
+Tbl.Attach(BestTbl)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + BestTbl + " !!!")
+    return
+ else
+addPassword("buffer")
+q=Query
+~InvTbl | ArtikelNr| Best99 | Mon99 | WWert |
+           | check   | check | check  | check nicht  0,nicht leer|
+EndQuery
+if not executeQBE(q,invTblB) then
+   errorshow()
+else
+blankAsZero(No)
+q=Query
+~InvTblB | ArtikelNr| Best99 | Mon99 | WWert |
+        | _Art     | _Menge | _Mon  | _Wert |
+~BestTbl | ArtikelNr|Best~Fil                 |Mon~Fil       |WW~Fil               |
+              | _Art     | _best, aendernzu _Menge |aendernzu _Mon| _ww, aendernzu _Wert|
+EndQuery
+if not executeQBE(q) then
+   errorshow()
+else
+tbl.attach(BestTbl)
+tbl.unlock("write") 
+Tbl.attach(InvTbl)
+Tbl.rename(InvEnde) 
+blankAsZero(Yes)
+removePassword("buffer")
+msgInfo("Inventur", "Best
+nde f
+r Filiale "+Fil+" sind aktualisiert")
+endIF
+endIf
+endIf
+endmethod
+BestUpd
+Zahl
+Aktualisieren Best
+PB9GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="L
+schen_alte_Best
+nde"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB9"
+pword = ""
+pword.view("Bitte geben Sie das Passwort ein:")
+if pword <> "inventur"
+then
+MsgStop("Fehler","Falsches Passwort")
+else
+     markt = 0
+     markt.view("Bitte Filial-Nr. eingeben:")
+     Fil   = format("W2", markt)
+     tc.open(":SERVER:DEKOFIL.DB")
+     if not tc.locate("Filiale",markt) then
+     tc.close() 
+     msgstop("Fehler","Filiale "+fil+" nicht vorhanden !!")
+    else
+    tc.close()
+    InvTbl=":SERVERINV:Inv"+fil+".DB"
+    InvEnde=":SERVERINV:Inv"+fil+"End.DB"
+    EANEnde=":SERVERINV:EAN"+fil+"End.DB"
+    MANEnde=":SERVERINV:MAN"+fil+"End.DB"
+  if istable(InvEnde)then
+     msgstop("Inventur", "Inventur f
+r Filiale "+Fil+" ist schon beendet !")
+    else 
+  if not istable(InvTbl)then
+     msgstop("Inventur", "Inventurdateien f
+r Filiale "+Fil+" sind noch nicht aufgebaut!")
+    else 
+  if not istable(EANEnde)or
+    not istable(MANEnde) then 
+   msgstop("Inventur", "Inventur-Tabellen EAN/MAN f
+r Filiale "+Fil+" sind noch nicht zusammengefasst !")
+   else
+ if msgquestion("Inventur", "Alter Bestand von Filiale "+Fil+" l
+schen")="Yes"then
+ BestTbl =":SERVER:BESTAND.DB"
+Tbl.Attach(BestTbl)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + BestTbl + " !!!")
+    return
+ else
+Lib.msg("l
+sche alte Best
+nde von Filiale "+Fil)
+addPassword("buffer")
+Q = Query
+:SERVER:BESTAND.DB | Best~fil      | Mon~fil      |WW~fil        |
+                       | aendernzu leer|aendernzu leer|aendernzu leer|
+EndQuery
+if not executeqbe(q,":SERVER:BESTAND.DB")then
+errorshow()
+else
+removePassword("buffer")
+lib.msgEnd()
+Tbl.Attach(BestTbl)
+tbl.unlock("write") 
+msgInfo("Inventur","Alte Best
+nde F
+r Filiale "+Fil+" sind gel
+scht !")
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf 
+endIf 
+endIf 
+zahl.Font.color=black
+endmethod
+pushButton
+Zahl
+Alte Best
+nde l
+schen ( nur bei  kpl. Inventur )
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Bestandsliste"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB8"
+     markt = 0
+     markt.view("Bitte Filial-Nr. eingeben:")
+     Fil   = format("W2", markt)
+     tc.open(":SERVER:DEKOFIL.DB")
+     if not tc.locate("Filiale",markt) then
+     tc.close() 
+     msgstop("Fehler","Filiale "+fil+" nicht vorhanden !!")
+    else
+    tc.close()
+    InvTbl=":SERVERINV:INV"+fil+".DB"
+    ManTbl=":SERVERINV:MAN"+fil+".DB"
+    EANTbl=":SERVERINV:EAN"+fil+".DB"
+    InvEnde=":SERVERINV:Inv"+fil+"End.DB"
+    EANEnde=":SERVERINV:EAN"+fil+"End.DB"
+    MANEnde=":SERVERINV:MAN"+fil+"End.DB"
+ if not istable(InvEnde)
+   then
+ if not istable(InvTbl)
+   then
+   msgstop("Inventur", "Bitte erst Inventur f
+r Filiale "+String(Format("w2",Fil))+" beginnen !")
+   else
+ if not istable(EANEnde)or
+    not istable(ManEnde)
+then
+   msgstop("Inventur", "EAN/Man-Aufnahme f
+r Filiale "+String(Format("w2",Fil))+" wurde noch nicht zusammengefa
+t !")
+   else 
+ if msgquestion("Inventur", "Bestandsliste f
+r Filiale "+Fil+" drucken")="Yes"then
+   lib.msg("einen Moment bitte..")
+   printBest()
+   lib.msgEnd()
+  endIF
+  endIf
+  endIf 
+   else 
+   if msgquestion("Inventur", "Bestandsliste f
+r Filiale "+Fil+" drucken")="Yes"then
+      InvTbl=":SERVERINV:INV"+fil+"End.DB"
+lib.msg("einen Moment bitte..")
+       printBest()
+      Lib.msgEnd()
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endmethod
+pushButton
+method PrintBest()
+q=Query
+~InvTbl |ArtikelNr|Best99                   |Mon99|WWert                               |
+        |check  _Verbindung1   |check nicht 0, nicht leer|check|check rechne ~fil als Filiale       |
+:SERVER:DEKOART.DB | ArtikelNr    | WG |
+                      | _Verbindung1 | nicht 6   |
+EndQuery
+if not executeQBE(q,":LOKAL:invBest.db") then
+   errorshow()
+else
+rep.open(":PRG:InvBest.rdl")
+rep.print()
+rep.close()
+endif
+endmethod
+PrintBest
+Zahl
+Aktuelle Bestandsliste 
+PB6GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Differenzliste_Standard"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB6"
+     markt = 0
+     markt.view("Bitte Filial-Nr. eingeben:")
+     Fil   = format("W2", markt)
+     tc.open(":SERVER:DEKOFIL.DB")
+     if not tc.locate("Filiale",markt) then
+     tc.close() 
+     msgstop("Fehler","Filiale "+fil+" nicht vorhanden !!")
+    else
+    tc.close()
+    InvTbl=":SERVERINV:INV"+fil+".DB"
+    ManTbl=":SERVERINV:MAN"+fil+".DB"
+    EANTbl=":SERVERINV:EAN"+fil+".DB"
+    InvEnde=":SERVERINV:Inv"+fil+"End.DB"
+    EANEnde=":SERVERINV:EAN"+fil+"End.DB"
+    MANEnde=":SERVERINV:MAN"+fil+"End.DB"
+if istable(InvEnde)
+then
+   msgstop("Inventur", "Inventur f
+r Filiale "+String(Format("w2",Fil))+" ist schon beendet!")
+   else
+  if not istable(InvTbl)then
+   msgstop("Inventur", "Bitte erst Inventur-Datei f
+r Filiale "+String(Format("w2",Fil))+" aufbauen !")
+   else
+  if not istable(EANEnde)or
+     not istable(ManEnde)
+then
+   msgstop("Inventur", "EAN/Man-Aufnahme f
+r Filiale "+String(Format("w2",Fil))+" wurde noch nicht zusammengefa
+t !")
+   else
+  if msgquestion("Inventur", "Differenzliste f
+r Filiale "+Fil+" drucken")="Yes"then
+   Lib.msg("einen Moment bitte...")
+   PrintDiff()
+   Lib.MsgEnd()
+endIf
+endIf
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endmethod
+pushButton
+method PrintDiff()
+q=Query
+~InvTbl |ArtikelNr                    |Best~Fil                |WW~Fil              |Best99                |Mon99                 |WWert               |MeDiff   |WeDiff|
+           |check _Verbindung1   |check als SollBest  |check als SollWert|check als IstBest |check als InvDat|check als IstWert|check rechne ~fil als Filiale |check nicht 0|
+:SERVER:DEKOART.DB | ArtikelNr    | WG|
+                      | _Verbindung1 |nicht 6|
+EndQuery
+if not executeQBE(q,"invdiff.db") then
+   errorshow()
+else
+rep.open(":PRG:InvDifli.rdl")
+rep.print()
+rep.close()
+endIf
+endmethod
+       
+PrintDiff
+Zahl
+Differenzliste
+PB7GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Differenzliste_aufgeteilt"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB7"
+     markt = 0
+     markt.view("Bitte Filial-Nr. eingeben:")
+     Fil   = format("W2", markt)
+     tc.open(":SERVER:DEKOFIL.DB")
+     if not tc.locate("Filiale",markt) then
+     tc.close() 
+     msgstop("Fehler","Filiale "+fil+" nicht vorhanden !!")
+    else
+    tc.close()
+    InvTbl=":SERVERINV:INV"+fil+".DB"
+    ManTbl=":SERVERINV:MAN"+fil+".DB"
+    EANTbl=":SERVERINV:EAN"+fil+".DB"
+    InvEnde=":SERVERINV:Inv"+fil+"End.DB"
+    EANEnde=":SERVERINV:EAN"+fil+"End.DB"
+    MANEnde=":SERVERINV:MAN"+fil+"End.DB"
+if istable(InvEnde)
+then
+   msgstop("Inventur", "Inventur f
+r Filiale "+String(Format("w2",Fil))+" ist schon beendet!")
+   else
+  if not istable(InvTbl)then
+   msgstop("Inventur", "Bitte erst Inventur-Datei f
+r Filiale "+String(Format("w2",Fil))+" aufbauen !")
+   else
+  if not istable(EANEnde)or
+     not istable(ManEnde)
+then
+   msgstop("Inventur", "EAN/Man-Aufnahme f
+r Filiale "+String(Format("w2",Fil))+" wurde noch nicht zusammengefa
+t !")
+   else
+  if msgquestion("Inventur", "Differenzliste f
+r Filiale "+Fil+" drucken")="Yes"then
+Lib.MSG("einen Moment bitte...")
+   PrintDiff1()
+   PrintDiff2()
+Lib.msgEnd()
+endIf
+endIf
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endmethod
+pushButton
+method Printdiff1()
+q=Query
+~InvTbl |ArtikelNr                    |Best~Fil                |WW~Fil              |Best99                |Mon99                 |WWert               |MeDiff   |WeDiff|
+           |check _Verbindung1   |check als SollBest  |check als SollWert|check als IstBest |check als InvDat|check als IstWert|check rechne ~fil als Filiale |check nicht 0|
+:SERVER:DEKOART.DB | ArtikelNr    | WG|Lieferant|
+                      | _Verbindung1 |nicht 6|nicht 84686|
+EndQuery
+if not executeQBE(q,":LOKAL:invdiff1.db") then
+   errorshow()
+else
+rep.open(":PRG:InvDifl1.rdl")
+rep.print()
+rep.close()
+endIf
+endmethod
+       
+Printdiff1
+method PrintDiff2()
+q=Query
+~InvTbl |ArtikelNr                    |Best~Fil                |WW~Fil              |Best99                |Mon99                 |WWert               |MeDiff   |WeDiff|
+           |check _Verbindung1   |check als SollBest  |check als SollWert|check als IstBest |check als InvDat|check als IstWert|check rechne ~fil als Filiale |check nicht 0|
+:SERVER:DEKOART.DB | ArtikelNr        | WG             |UWGP2|Lieferant|
+                      | _Verbindung1 |check nicht 6| check   |84686|
+EndQuery
+if not executeQBE(q,":LOKAL:invdiff2.db") then
+   errorshow()
+else
+rep.open(":PRG:InvDifl2.rdl")
+rep.print()
+rep.close()
+endIf
+endmethod
+PrintDiff2
+Zahl
+Differenzliste aufgeteilt 
+PB5GRP
+Zusammenf
+hren EAN-Datei/man.Erfassung 
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Zusammenf_Man_EAN"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB5"
+     markt = 0
+     markt.view("Bitte Filial-Nr. eingeben:")
+     Fil   = format("W2", markt)
+     tc.open(":SERVER:DEKOFIL.DB")
+     if not tc.locate("Filiale",markt) then
+     tc.close() 
+     msgstop("Fehler","Filiale "+fil+" nicht vorhanden !!")
+    else
+    tc.close()
+    InvTbl=":SERVERINV:INV"+fil+".DB"
+    ManTbl=":SERVERINV:MAN"+fil+".DB"
+    EANTbl=":SERVERINV:EAN"+fil+".DB"
+    InvEnde=":SERVERINV:Inv"+fil+"End.DB"
+    EANEnde=":SERVERINV:EAN"+fil+"End.DB"
+    MANEnde=":SERVERINV:MAN"+fil+"End.DB"
+    ManTemp =":PRIVAT:ManZus.db"
+ if istable(InvEnde)
+then
+   msgstop("Inventur", "Inventur f
+r Filiale "+String(Format("w2",Fil))+" ist schon beendet!")
+   else
+ if  not istable(InvTbl)
+then
+   msgstop("Inventur", "Inventurdatei f
+r Filiale "+String(Format("w2",Fil))+" ist nicht aufgebaut !")
+   else
+ if istable(EANEnde)or
+    istable(ManEnde)
+then
+   msgstop("Inventur", "Inventur-Tabellen EAN/MAN f
+r Filiale "+Fil+" sind schon zusammengefasst !")
+   else
+  if not istable(ManTbl)
+then
+   msgstop("Inventur", "Es wurden noch keine Aufnahmebelege f
+r Filiale "+String(Format("w2",Fil))+" erfasst !")
+   else
+  if not istable(EANTbl)
+then
+   msgstop("Inventur", "EAN-Aufnahme f
+r Filiale "+String(Format("w2",Fil))+" wurde noch nicht eingelesen !")
+   else
+ if msgquestion("Inventur", "Inventur-Tabellen EAN/MAN f
+r Filiale "+Fil+" zusammenfassen")="Yes"then
+lib.msg("einen Moment bitte...")
+   ZusFas()
+   VerArb()
+   Lib.msgEnd()
+ msgInfo("Inventur", "Inventur-Tabellen EAN/MAN f
+r Filiale "+Fil+" sind zusammengefasst")
+endIF
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endmethod
+pushButton
+method ZusFas()
+  tbl.attach(MANTbl)
+  if not tbl.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + MANtbl + 
+                     " nicht sperren.")
+    return
+ else
+q=Query
+~ManTbl | ArtikelNr |Filiale| Menge                  |
+        | Check     | Check | rechne summe als Menge |
+~ManTbl | EKGes                       |InvMon|
+        | rechne summe als WWert | check|
+ endQuery
+ if not executeQBE(q,ManTemp) then
+   errorshow()
+ else
+tc.open(EANTbl)
+iMon = tc."InvMon"
+tc.close()
+iMon1=format("W4", iMon)
+q=Query
+~ManTemp | InvMon              |
+       
+|aendernzu ~iMon1 |
+EndQuery
+if not executeQBE(q,ManTemp) then
+   errorshow()
+else
+q=Query
+~ManTemp | ArtikelNr |Filiale| Menge                  |
+        | Check     | Check | rechne summe als Menge |
+~ManTemp | WWert                       |InvMon|
+        | rechne summe als WWert | check|
+ endQuery
+ if not executeQBE(q,ManTemp) then
+   errorshow()
+ else
+  tbl.attach(EANTbl)
+  if not tbl.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + EANtbl + 
+                     " nicht sperren.")
+    return
+ else
+ index tbl
+  primary                              
+  on "ArtikelNr","Filiale"  
+ endIndex
+endIf
+endIf
+endIf
+endIf
+endIf
+endmethod
+ZusFas
+method VerArb()
+ tbl.attach(InvTbl)
+  if not tbl.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + Invtbl + 
+                     " nicht sperren.")
+    return
+ else
+q=Query
+~EANTbl| ArtikelNr| Menge  |  WWert|InvMon|
+              | _Art     | _Menge |  _Wert |_invmon|
+~InvTbl | ArtikelNr| Best99                        |
+            | _Art     | _best, aendernzu _best+_Menge |
+~InvTbl| WWert                  
+ |Mon99
+          | _ww, aendernzu _ww+_Wert|aendernzu _invmon|
+EndQuery
+if not executeQBE(q,invTbl) then
+   errorshow()
+else
+q=Query
+~MANTemp| ArtikelNr| Menge  | WWert|InvMon
+                  | _Art     | _Menge |  _Wert |_invmon
+~InvTbl | ArtikelNr| Best99                        |
+        | _Art     | _best, aendernzu _best+_Menge |
+~InvTbl | WWert                  
+ |Mon99
+           | _ww, aendernzu _ww+_Wert|aendernzu _invmon|
+EndQuery
+if not executeQBE(q,invTbl) then
+   errorshow()
+else
+q=Query
+~InvTbl |ArtikelNr|Best~Fil       
+ |WW~Fil          | Best99            |Mon99|WWert
+  |MeDiff                           
+  |WeDiff                                             |
+|check    |check _AltBest |check _AltWert|check _InvBest |check |check _InvWert|rechne _InvBest-_AltBest als MeDiff|rechne  _InvWert-_AltWert als WeDiff|
+EndQuery
+if not executeQBE(q,invTbl) then
+   errorshow()
+else
+ index tbl
+  primary                              
+  on "ArtikelNr"  
+ endIndex
+     Tbl.attach(ManTbl)
+     Tbl.rename(ManEnde) 
+     Tbl.attach(EANTbl)
+     Tbl.rename(EANEnde) 
+     Tbl.attach(ManTemp)
+     Tbl.delete() 
+endIf
+endIf
+endIf
+endIf
+endmethod
+VerArb
+Zahl
+PB4GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Aufbau_Inventurdatei"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB4"
+     markt = 0
+     markt.view("Bitte Filial-Nr. eingeben:")
+     Fil   = format("W2", markt)
+     tc.open(":SERVER:DEKOFIL.DB")
+     if not tc.locate("Filiale",markt) then
+     tc.close() 
+     msgstop("Fehler","Filiale "+fil+" nicht vorhanden !!")
+    else
+    tc.close()
+    InvTbl=":SERVERINV:INV"+fil+".DB"
+  if istable(InvTbl)then
+     msgstop("Inventur", "Inventurdatei f
+r Filiale "+Fil+" ist schon aufgebaut!")
+    else 
+  if msgquestion("Inventur", "Inventurdatei f
+r Filiale "+Fil+" aufbauen")="Yes"then
+lib.msg("Aufbau Inventurdatei f
+r  Filiale "+ Fil )
+Q = Query
+:SERVER:BESTAND.DB | ArtikelNr                  | Best~fil | Mon~fil|WW~fil| Best99 | Mon99  | Mktnr |
+                       | Check _Verbindung1 | Check  | Check | Check  | Check  | Check |check|
+:SERVER:BESTAND.DB | WWert  | MeDiff |WeDiff|
+                       | Check  | Check  |check|
+:SERVER:DEKOART.DB | ArtikelNr    | EkPreis |
+                       | _Verbindung1 | Check   |
+EndQuery
+if not executeqbe(q,InvTbl)then
+errorshow()
+else
+Q = Query
+~InvTbl                | Mktnr        |
+                       |aendernzu ~fil|
+EndQuery
+if not executeqbe(q,InvTbl)then
+errorshow()
+else
+  tbl.attach(InvTbl)
+  if not tbl.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + InvTbl + 
+                     " nicht sperren.")
+    return
+ else
+ index tbl
+  primary                              
+  on "ArtikelNr"  
+ endIndex
+tbl.unlock("Full") 
+lib.msgEnd()
+msgInfo("Aufbau"," Invenurdatei f
+r Filiale "+Fil+" ist aufgebaut !")
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf 
+zahl.Font.color=black
+endmethod
+pushButton
+Zahl
+Aufbau Inventurdatei 
+PB3GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Anzeige_Bestand_Inventurerfassung"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB3"
+     markt = 0
+     markt.view("Bitte Filial-Nr. eingeben:")
+     Fil   = format("W2", markt)
+     tc.open(":SERVER:DEKOFIL")
+     if not tc.locate("Filiale",markt) then
+     tc.close() 
+     msgstop("Fehler","Filiale "+fil+" nicht vorhanden !!")
+    else
+    tc.close()
+    InvTbl=":SERVERINV:INV"+fil+".DB"
+    ManTbl=":SERVERINV:MAN"+fil+".DB"
+    EANTbl=":SERVERINV:EAN"+fil+".DB"
+    InvEnde=":SERVERINV:Inv"+fil+"End.DB"
+    EANEnde=":SERVERINV:EAN"+fil+"End.DB"
+    MANEnde=":SERVERINV:MAN"+fil+"End.DB"
+ if not istable(InvEnde)
+   then
+  if not istable(EANTbl)or
+    not istable(ManTbl)
+then
+   msgstop("Inventur", "EAN/Man-Aufnahme f
+r Filiale "+String(Format("w2",Fil))+" sind noch nicht erfasst !")
+   else 
+ ZeigBest()
+  endIF
+  endIf
+     
+endIf
+zahl.Font.color=black
+endmethod
+pushButton
+method ZeigBest()
+lib.msg("einen Moment bitte...")
+tc.open(EANTbl)
+Menge1 =tc.cSum("Menge")
+Wert1 =tc.cSum("WWert")
+tc.close()
+tc.open(ManTbl)
+Menge =tc.cSum("Menge")+menge1
+Wert =tc.cSum("EKGes")+wert1
+tc.close()
+lib.msgEnd()
+if MsgQuestion("Anzeige","Bestandswert f
+r Filiale "+Fil+" anzeigen")="Yes" then
+MsgInfo("Bestands-Werte f
+r  Filiale "+Fil+"","Gesamt-Menge : "+String(Menge)+"\n"+
+        "Gesamt-Wert : "+String(Wert))
+endIf
+if MsgQuestion("Ausdruck","Bestandswert f
+r  Filiale "+Fil+" ausdrucken")="Yes" then 
+lib.msg("einen Moment bitte...")
+Ziel=":LOKAL:BestWert.db"
+tbl.attach(Ziel)
+Tbl.empty()
+tc.open(Ziel)
+tc.edit()
+tc.insertRecord()
+tc.("BestMenge") =Menge
+tc.("BestWert") =Wert
+tc.("Filiale")=Fil
+tc.endedit()
+tc.close()
+rep.open(":PRG:Bestwert.rdl")
+rep.print()
+rep.close()
+lib.msgEnd()
+endIf
+endmethod
+ZeigBest
+Zahl
+Bestandswert Inventur-Aufnahme anzeigen/ausdrucken
+PB2GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Inventurerfassung"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB2"
+     markt = 0
+     markt.view("Bitte Filial-Nr. eingeben:")
+     Fil   = format("W2", markt)
+     tc.open(":SERVER:DEKOFIL")
+     if not tc.locate("Filiale",markt) then
+     tc.close() 
+     msgstop("Fehler","Filiale "+fil+" nicht vorhanden !!")
+    else
+    tc.close()
+    InvTbl=":SERVERINV:INV"+fil+".DB"
+    Quelle =":PRG:MAN.DB"
+    Ziel=":SERVERINV:MAN"+fil+".DB"
+    MANEnde=":SERVERINV:MAN"+fil+"End.DB"
+    InvEnde=":SERVERINV:Inv"+fil+"End.DB"
+ if istable(InvEnde)
+then
+   msgstop("Inventur", "Inventur f
+r Filiale "+String(Format("w2",Fil))+" ist schon beendet!")
+   else
+  if not istable(Quelle)   then 
+   msgstop("Inventur", "Inventurdatei f
+r manuelle Erfassung "+Quelle+" fehlt !")
+   else
+ if  istable(ManEnde)
+then
+   msgstop("Inventur", "Inventur-Tabellen EAN/MAN f
+r Filiale "+Fil+" sind schon zusammengefasst !")
+   else
+ if not istable(Ziel) then 
+    Tbl.attach(Quelle)
+    Tbl.copy(Ziel) 
+endIf
+     tc.open(":LOKAL:invstatu.db")
+if not tc.isempty() then
+if tc.locate("Filiale",Markt)
+then
+form.open(":PRG:Invman.fdl")
+else
+x=tc."filiale"
+x= format("W2", x)
+MsgStop("Fehler", "Es existieren noch Erfassungs-Daten von Filiale "+x+ " !")
+endIf
+ else
+  tc.edit()
+  tc.insertRecord()
+  tc.Filiale=Markt
+   tc.close()  
+       form.open(":PRG:Invman.fdl")
+       
+  endIf
+endIf
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endmethod
+pushButton
+Zahl
+Manuelle Inventurerfassung
+PB1GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="EANDSK_einlesen"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB1"
+if MsgQuestion("Inventur-Diskette","Inventur-Diskette einspielen") = "Yes" then
+DskEin()
+endIf
+zahl.Font.color=black
+endMethod
+pushButton
+method DskEin()
+Quelle ="a:\\k30.dat"
+Ziel   =":LOKAL:K30.txt"
+if fs.findFirst(Quelle) then
+   EANDskx.open(Quelle,"r")
+   EANDskx.setPosition(57)
+   EANDskx.readChars(Fil,2)
+   EANDskx.close()
+   EANTbl =":SERVERINV:EAN"+fil+".DB"
+   InvEnde=":SERVERINV:Inv"+fil+"End.DB"
+ if istable(InvEnde)
+then
+   msgstop("Inventur", "Inventur f
+r Filiale "+String(Format("w2",Fil))+" ist schon beendet!")
+   else
+  if istable(EANTbl)
+then
+   msgstop("Inventur", "EAN-Aufnahme f
+r Filiale "+String(Format("w2",Fil))+" wurde schon eingelesen !")
+   else
+   Lib.Msg("Aufbau EAN-Datei f
+r Filiale "+ fil )
+   fs.copy(Quelle, Ziel) 
+   execute("C:\\PDOXWIN\\DEKO\\INVCOB1.pif",Yes,WinStyleDefault)
+   importASCIIFix(":LOKAL:k31.txt", ":LOKAL:k30inv.db", ":PRG:k30invl.db", False)
+   fs.delete(":LOKAL:k30.txt")
+   fs.delete(":LOKAL:k31.txt")
+   EANLad()
+   Lib.msgEnd()
+endIf      
+   endIf   
+   else
+   MsgStop("Datei nicht gefunden",  Quelle )
+endIF         
+endmethod
+DskEin
+method EANLad()
+Tc.open(":LOKAL:k30inv.DB")
+Fil = format("W2", Tc.Filiale)
+EANTbl=":SERVERINV:EAN"+fil+".DB"
+tc.close()
+q = Query
+            :LOKAL:K30inv.db| ArtikelNr                   | Filiale | Menge    |InvMon |
+          
+                | Check _Verbindung1 | Check| check _menge  | Check  rechne _Menge*_e als WWert |  
+:SERVER:DEKOART.DB | ArtikelNr    | EkPreis      |
+                      | _Verbindung1 |Check  _e ,als EK|
+EndQuery
+if not executeQbe(q,EANtbl)then
+errorshow()
+else
+  tbl.attach(EANtbl)
+  if not tbl.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + EANtbl + 
+                     " nicht sperren.")
+    return
+ else
+ index tbl
+  primary                              
+  on "ArtikelNr","Filiale"  
+ endIndex
+fs.delete(":LOKAL:k30inv.DB")
+msgInfo("Einlesen","Einlesen der EAN-Datei f
+r Filiale "+Fil+" beendet !")
+endIf
+endIf
+endmethod
+EANLad
+Zahl
+Einlesen EAN-Diskette
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+:PRG:bbwy.ldl
+EANDSK_einlesen
+Inventur-Diskette
+Inventur-Diskette einspielen
+a:\k30.dat
+:LOKAL:K30.txt
+:SERVERINV:EAN
+:SERVERINV:Inv
+End.DB
+Inventur
+Inventur f
+r Filiale 
+ ist schon beendet!
+EAN-Aufnahme f
+r Filiale 
+ wurde schon eingelesen !
+Aufbau EAN-Datei f
+r Filiale 
+C:\PDOXWIN\DEKO\INVCOB1.pif
+:LOKAL:k31.txt
+:LOKAL:k30inv.db
+:PRG:k30invl.db
+:LOKAL:k30.txt
+Datei nicht gefunden
+:LOKAL:k30inv.DB
+FILIALE
+Full
+Halt!
+Kann Tabelle 
+ nicht sperren.
+ArtikelNr
+Filiale
+Einlesen#Einlesen der EAN-Datei f
+r Filiale 
+ beendet !
+Inventurerfassung
+Bitte Filial-Nr. eingeben:
+:SERVER:DEKOFIL
+Fehler
+Filiale 
+ nicht vorhanden !!
+:SERVERINV:INV
+:PRG:MAN.DB
+:SERVERINV:MAN%Inventurdatei f
+r manuelle Erfassung 
+ fehlt !&Inventur-Tabellen EAN/MAN f
+r Filiale 
+ sind schon zusammengefasst !
+:LOKAL:invstatu.db
+:PRG:Invman.fdl
+filiale0Es existieren noch Erfassungs-Daten von Filiale 
+ !!Anzeige_Bestand_Inventurerfassung
+EAN/Man-Aufnahme f
+r Filiale 
+ sind noch nicht erfasst !
+einen Moment bitte...
+Menge
+WWert
+EKGes
+Anzeige
+Bestandswert f
+r Filiale 
+ anzeigen
+Bestands-Werte f
+r  Filiale 
+Gesamt-Menge : 
+Gesamt-Wert : 
+Ausdruck
+Bestandswert f
+r  Filiale 
+ ausdrucken
+:LOKAL:BestWert.db
+BestMenge
+BestWert
+:PRG:Bestwert.rdl
+Aufbau_Inventurdatei
+:SERVER:DEKOFIL.DB
+Inventurdatei f
+r Filiale 
+ ist schon aufgebaut!
+ aufbauen"Aufbau Inventurdatei f
+r  Filiale 
+Aufbau
+ Invenurdatei f
+r Filiale 
+ ist aufgebaut !
+Zusammenf_Man_EAN
+:PRIVAT:ManZus.db
+ ist nicht aufgebaut !
+0Es wurden noch keine Aufnahmebelege f
+r Filiale 
+ erfasst !
+ wurde noch nicht eingelesen !
+ zusammenfassen
+ sind zusammengefasst
+InvMon
+Differenzliste_aufgeteilt
+PB7&Bitte erst Inventur-Datei f
+r Filiale 
+ aufbauen !" wurde noch nicht zusammengefa
+Differenzliste f
+r Filiale 
+ drucken
+:LOKAL:invdiff1.db
+:PRG:InvDifl1.rdl
+:LOKAL:invdiff2.db
+:PRG:InvDifl2.rdl
+Differenzliste_Standard
+invdiff.db
+:PRG:InvDifli.rdl
+Bestandsliste
+PB8 Bitte erst Inventur f
+r Filiale 
+ beginnen !
+Bestandsliste f
+r Filiale 
+einen Moment bitte..
+:LOKAL:invBest.db
+:PRG:InvBest.rdl
+schen_alte_Best
+!Bitte geben Sie das Passwort ein:
+inventur
+Falsches Passwort
+ ist schon beendet !
+Inventurdateien f
+r Filiale 
+ sind noch nicht aufgebaut!" sind noch nicht zusammengefasst !
+Alter Bestand von Filiale 
+schen
+:SERVER:BESTAND.DB
+write)Ein anderer Benutzer bearbeitet Tabelle  
+ !!!!l
+sche alte Best
+nde von Filiale 
+buffer
+Alte Best
+nde F
+r Filiale 
+ sind gel
+scht !
+Aktualisieren_Best
+PB10
+B.DB
+Best
+nde f
+r Filiale 
+ sind schon aktualisiert!
+ aktualisieren"aktualisiere Best
+nde von Filiale 
+ sind aktualisiert
+Anzeige_Best
+nde_nach_Buchung
+PB11
+ beenden !
+Best
+Liste_aller_Abwertungen
+PB12
+ Inventur-Abwertungen ermitteln ?
+:LOKAL:abw1.db
+:LOKAL:Abwert.db 
+einen Moment bitte... >  
+MARKTNAME
+Abwertung
+Einzelaufstellung drucken ?
+Summenaufstellung drucken ?
+:LOKAL:abwert2.db
+:LOKAL:Abwert.db
+:LOKAL:Abwert2.db
+:PRG:abwert2.rdl
+:PRG:abwert1.rdl
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : 

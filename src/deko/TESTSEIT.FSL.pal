@@ -1,0 +1,105 @@
+This program must be run under Microsoft Windows.
+TESTSEIT
+LIBENTRY
+KOPRG
+KOPRG
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+Seitennum
+C:\PDOXWIN\DORN.FT
+method pushButton(var eventInfo Event)
+kopTc.open(":LOKAL:KREDKOP.DB")
+scan KopTC :
+koprg=koptc.rechnr
+  Seitennum()
+endScan
+endmethod
+pushButton
+method Seitennum()
+num NUmber
+endVar
+Postc.open(":LOKAL:KREDPOS.DB")
+PosTC.edit()
+postc.locate("RechNr",Koprg)
+posreg=postc.Rechnr
+num=1
+scan Postc for postc.rechnr=koptc.Rechnr :
+x=num
+seite = num /30
+seite=seite.ceil()
+x1=seite
+PosTC.seite = seite
+num=num+1
+endscan
+endmethod
+Seitennum
+Koptc,PosTC TCUrsor
+Anytype
+endVar
+LABEL
+method pushButton(var eventInfo Event)
+action(DataEndEdit)
+Close()
+endMethod 
+pushButton
+Ende
+Koprg
+Kopf
+PosRG
+Seite
+method pushButton(var eventInfo Event)
+TableView
+endVar
+tab.open(":LOKAL:KREDPOS")
+endMethod 
+pushButton
+Tabelle
+Arial
+:LOKAL:KREDPOS
+:LOKAL:KREDKOP.DB
+RECHNR
+:LOKAL:KREDPOS.DB
+RechNr
+SEITE

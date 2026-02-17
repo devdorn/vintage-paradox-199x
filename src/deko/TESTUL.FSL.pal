@@ -1,0 +1,266 @@
+This program must be run under Microsoft Windows.
+TESTUL
+LIBENTRY
+EINKAUF
+ACTIVE
+ENDE
+POSWERT
+EKPREIS
+EINKAUF
+POSMEN
+POSMEN
+EINKAUF
+EINKAUF
+EKPREIS
+POSITION
+ARTNR
+POSMEN
+'Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+TableFrame
+Header
+Text
+Record
+Field
+Button
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+bergabevariablen f
+r Tabelle ERFEINPO
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+marnum
+number
+lfrnum
+number
+redatum,dat
+date
+wenuma
+number
+wenumz
+number
+number
+jjjjy
+number
+number
+number
+wkonz
+number
+wkosz
+number
+;ekpx
+number
+ZZiel
+Number
+landx,User1,User
+string
+endVar
+method keyPhysical(var eventInfo KeyEvent)
+var form Form endVar
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Einkauf.editing=true then
+ if eventInfo.vChar() = "VK_ADD" then
+        disableDefault
+ active.action(dataDitto)
+endIf
+endIf
+     if eventInfo.vChar() = "VK_F1" then
+        disableDefault
+        form.open("Artklein.fdl")
+        else   
+     if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "N" then
+         disableDefault
+         pushButton(Neu)
+        else      
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+        else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endif
+endif
+endif
+endmethod
+keyPhysical
+method action(var eventInfo ActionEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endmethod
+action
+C:\PDOXWIN\DEFAULT.FT
+ERFFILRE.DB
+AbFil
+ZuFil
+WENummerZu
+PARADOX
+intl
+F:\PDOXDATA\DEKOFIL.DB
+Filiale
+PARADOX
+intl
+F:\PDOXDATA\DEKOLIF.DB
+LiefNr
+Zahlart
+PARADOX
+intl
+F:\PDOXDATA\DEKOKON.DB
+ZalNr
+PARADOX
+intl
+ERFFILPO.DB
+WENummerZu
+Position
+ArtNr
+PosMen
+Poswert
+EKPreis
+PARADOX
+intl
+F:\PDOXDATA\DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+PARADOX
+intl
+Einkauf
+ArtNr
+ArtikelBezeichnung
+PosMen
+Poswert
+EKPreis
+Position
+ArtNr
+method arrive(var eventInfo MoveEvent)
+action (DataLockRecord)
+endmethod
+arrive
+method depart(var eventInfo MoveEvent)
+TCursor
+endvar
+if Einkauf.editing=true then
+if Artnr.value=blank() then
+disableDefault
+Position.moveto()
+else
+tc.open("f:\\pdoxdata\\dekoart.db")
+if not tc.locate("ArtikelNr",Artnr) then
+msgStop("Fehler", "Artikel-Nr. "+Artnr+" nicht vorhanden!")
+disableDefault
+ArtNr.moveto()
+       else
+EKPreis.value = tc.EKPreis
+            tc.close()
+posmen.moveto()
+endIf
+endIf
+endif
+endMethod
+depart
+ArtikelBezeichnung
+PosMen
+method depart(var eventInfo MoveEvent)
+If Einkauf.editing=true
+then
+if isblank(PosMen) then
+msgStop("Fehler", " Menge vergessen !")
+DisableDefault
+PosMen.moveto()
+endif
+endIf
+endmethod
+depart
+Poswert
+EKPreis
+method depart(var eventInfo MoveEvent)
+nett1,brut1,mwst1 String
+nett,brut,mwst Number
+endVar
+If Einkauf.editing=true
+then
+if EKPreis=0 then
+msgStop("Fehler", " Preis vergessen !")
+DisableDefault
+EKPreis.moveto()
+else
+Poswert = PosMen * EKPreis
+endif
+endIf
+endmethod
+depart
+Ende
+method pushButton(var eventInfo Event)
+      action(DataEndEdit)
+   close()
+endMethod
+pushButton
+ ENDE 
+Filialumbuchung 
+  Neu  
+F1 = Artikelstamm
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+VK_ADD
+VK_F1Artklein.fdl
+Fehler
+ Preis vergessen !
+ Menge vergessen !
+f:\pdoxdata\dekoart.db
+ArtikelNrArtikel-Nr. 
+ nicht vorhanden!
+EKPREIS

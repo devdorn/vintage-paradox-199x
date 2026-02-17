@@ -1,0 +1,92 @@
+This program must be run under Microsoft Windows.
+MONLIST
+LIBENTRY
+Borland Standard File
+Report
+Form
+UIManager
+UIContainer
+UIObject
+Band
+FormObj
+Field
+EditRegion
+Text
+TableFrame
+Header
+Record
+PageBreak
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+init
+Uses
+Type
+Const
+Proc
+C:\PDOXWIN\DEFAULT.FP
+F:\EDV\MONAT\VERPACK\MONLISTE.DB
+GebNr
+EmbText
+GebAnz
+GESU
+PARADOX
+intl
+:HANDEL:MONJAHR.DB
+PARADOX
+intl
+#Report_Kopfbereich
+#Seite_Kopfbereich
+Heutiges_Datum
+Fa : 
+Ausgehende Verpackung lt. Faktur abgeschlossener Monat
+DATUM
+6 / 1999
+Abt : 
+#Datensatz_Abschnitt
+ANTWORT
+GebNr
+EmbText
+GebAnz
+GESU
+GebNr
+EmbText
+GebAnz
+GESU
+GESU
+GebAnz
+#Seite_Fu
+bereich
+#Report_Fu
+bereich
+Arial
+N(Windows Kurz),DWSMSDSYSOS
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW

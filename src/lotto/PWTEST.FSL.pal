@@ -1,0 +1,76 @@
+This program must be run under Microsoft Windows.
+PWTEST
+LIBENTRY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+C:\PDOXWIN\DEFAULT.FT
+method pushButton(var eventInfo Event)
+Form
+Form
+dlgWait String
+pwort Anytype
+endvar
+Pwort="Inventur"
+if Form.open("Pwort.fdl")then
+dlgWait = Form.wait()
+if dlgWait =Pwort then
+MsgInfo("jo","hat geklappt")
+else
+MsgStop("Fehler","Falsches Passwort !")
+endIf
+endIf
+endmethod
+pushButton
+LABEL
+method pushButton(var eventInfo Event)
+close()
+endmethod
+pushButton
+LABEL
+Arial
+Inventur
+Pwort.fdl
+johat geklappt
+Fehler
+Falsches Passwort !

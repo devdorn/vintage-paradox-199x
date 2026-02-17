@@ -1,0 +1,169 @@
+This program must be run under Microsoft Windows.
+ARTSTAMK
+LIBENTRY
+WEITERSUCHEN
+SUCHEN
+ENDE
+BEZEICHNUNG
+ARTNUM
+ARTSTAMM
+NDERN
+EAN2
+VKPREIS
+EKPREIS
+GEBINDE
+LIEFERANT
+MWST
+LISTVAR
+LISTFIX
+ARTNUM
+GEWICHT
+LIEFARTNR
+GGVS
+EAN1
+2Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+Field
+EditRegion
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+ArtStamm
+ndern
+action
+open
+keyPhysical
+Artikelstamm 
+ndern
+C:\PDOXWIN\DEFAULT.FT
+F:\PDOXDATA\SOPOFIL\SOPOART.DB
+ArtikelNr
+ArtikelBezeichnung
+VPreis0
+EkPreis
+MWSt
+Gebinde
+Lieferant
+EAN1
+EAN2
+GGVS
+Gewicht
+LiefArtNr
+ListFix
+ListVar
+UWGP2
+PARADOX
+intl
+Seite
+Ende
+pushButton
+menuAction
+ENDE
+WeiterSuchen
+pushButton
+SUCHEN
+pushButton
+Suchen
+ndern  Artikel-Stamm Sopo-Filiale
+EkPreis
+action
+EKPreis : 
+MWSt
+action
+MWSt : 
+Lieferant
+action
+Lieferant : 
+EAN2
+action
+EAN2 : 
+GGVS
+action
+GGVS : 
+Gewicht
+action
+Gewicht : 
+LiefArtNr
+action
+LiefArtNr : 
+ListFix
+action
+ListFix : 
+ListVar
+action
+ListVar : 
+action
+UWG : 
+Bezeichnung
+action
+Bezeichnung : 
+VKPreis
+action
+VKPreis : 
+action
+HWG : 
+Gebinde
+action
+Gebinde : 
+EAN1
+action
+EAN1 : 
+artNum
+removeFocus
+ArtikelNr
+action
+removeFocus
+ArtikelNr : 
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Windows Zahl),W.W,ENWDWLW
+N(Allgemein),W.2,ED,T
+Problem
+Artikel-Nr. existiert bereits
+ArtikelNr
+Bezeichnung
+INFO
+Artikel-Nr. nicht vorhanden !
+artNum

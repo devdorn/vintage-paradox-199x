@@ -1,0 +1,85 @@
+This program must be run under Microsoft Windows.
+GROKLEIN
+LIBENTRY
+BEZNEU
+BEZALT
+BISHER
+PFEIL
+GESSATZ
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Field
+Line
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GrossKlein
+/Klein
+C:\PDOXWIN\DEFAULT.FT
+TEST.DB
+PARADOX
+intl
+Feuerbttn
+pushButton
+Feuer
+EANB
+Ende
+pushButton
+menuAction
+ENDE
+BezNeu
+Bezalt
+Pfeil
+Anzahl S
+tze     :
+GesSatz
+bisher
+tze bearbeitet :
+Arial Rounded MT Bold
+Arial
+N(Allgemein),W.2,ED,T
+WEITER
+  Wirklich abfeuern
+test.DB
+ARTIKELBEZEICHNUNG
+FERTISCH
+Ich w
+dann fertisch !

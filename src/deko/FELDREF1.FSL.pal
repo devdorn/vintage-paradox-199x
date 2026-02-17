@@ -1,0 +1,111 @@
+This program must be run under Microsoft Windows.
+FELDREF1
+LIBENTRY
+ Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Field
+TableFrame
+Header
+Text
+Record
+Button
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+C:\PDOXWIN\DEFAULT.FT
+:PRIV:TABINFOM.DB
+DBName
+TableName
+Field Name
+Type
+Size
+PARADOX
+intl
+DBName
+TableName
+TABINFOM
+Field Name
+Type
+Size
+Field_Name
+Type
+Size
+TABELLE
+Feldreferenz - Datei 
+Leiste07
+method pushButton(var eventInfo Event)
+close()
+endmethod
+pushButton
+ENDE
+method pushButton(var eventInfo Event)
+action(DataSearchNext)
+endmethod
+pushButton
+WEITER
+method pushButton(var eventInfo Event)
+action(DataPriorRecord)
+endmethod
+pushButton
+method pushButton(var eventInfo Event)
+action(DataNextRecord)
+endmethod
+pushButton
+method pushButton(var eventInfo Event)
+action(DataBegin)
+endmethod
+pushButton
+ERSTER
+method pushButton(var eventInfo Event)
+action(DataEnd)
+endmethod
+pushButton
+LETZTER
+method pushButton(var eventInfo Event)
+action(DataSearch)
+endmethod
+pushButton
+SUCHEN
+Arial
+ogG
+Arial
+MS Sans Serif
+Arial
+Fixedsys
+N(Integer),S-

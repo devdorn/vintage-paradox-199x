@@ -1,0 +1,226 @@
+This program must be run under Microsoft Windows.
+user7
+LIBENTRY
+%Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Field
+EditRegion
+Group
+Line
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+init
+Uses
+Type
+Const
+Proc
+USERANLAGE
+Uses objectPal
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+Library
+Form
+Form
+endVar
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":SYSTEM:steuer7.ldl",GlobalToDesktop)then
+else
+endif
+endif
+endmethod
+open
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endif
+endmethod
+keyPhysical
+C:\PDOXWIN\DEFAULT.FT
+USERNAME.DB
+GNUMMER
+ANWENDER
+USRNT
+USRUNIX
+EMAIL
+FAXNR
+IN_FAX
+GRUPPEN
+PARADOX
+ascii
+ENDE
+method pushButton(var eventInfo Event)
+Close()
+endmethod
+pushButton
+Ende
+USRNT
+USRNT : 
+ANWENDER
+ANWENDER : 
+GNUMMER
+method depart(var eventInfo MoveEvent)
+If Useranlage.editing=true
+then
+   self.value=format("cu",Self)
+endIf
+endmethod
+depart
+GNUMMER : 
+Formular
+Datum_Zeit
+Nutzer
+Datei
+EMAIL
+EMAIL : 
+FAXNR
+FAXNR : 
+GRUPPEN
+GRUPPE(N) : 
+IN_FAX
+IN_FAX : 
+KST : 
+USRUNIX
+USRUNIX : 
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Allgemein),W.2,ED,T
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+USERANLAGE
+#SEITE2
+USRUNIX
+#TEXT30
+#EDITIERFELD29
+#TEXT27
+#EDITIERFELD26
+IN_FAX
+#TEXT9
+#EDITIERFELD7
+GRUPPEN
+#TEXT12
+#EDITIERFELD11
+FAXNR
+#TEXT23
+#EDITIERFELD25
+EMAIL
+#TEXT5
+#EDITIERFELD4
+#LINIE80
+#GRUPPE8
+DATEI
+NUTZER
+DATUM_ZEIT
+FORMULAR
+GNUMMER
+#TEXT21
+#EDITIERFELD20
+ANWENDER
+#TEXT18
+#EDITIERFELD17
+USRNT
+#TEXT15
+#EDITIERFELD14
+ENDE
+#TEXT64
+LEISTE
+LIB_SELFLeiste
+LIB_SELF
+TEXT1Msg
+MSGEND
+LIB_SELFMsgEnd
+FORM
+OPEN
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+KEYPHYSICAL
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+DEPART
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+PUSHBUTTON
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+LEISTE
+ENDE
+SELF
+USERANLAGE
+:SYSTEM:steuer7.ldl

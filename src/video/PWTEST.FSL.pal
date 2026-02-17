@@ -1,0 +1,113 @@
+This program must be run under Microsoft Windows.
+PWTEST
+LIBENTRY
+SELF
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+method action(var eventInfo ActionEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endIf
+endmethod
+action
+C:\PDOXWIN\DEFAULT.FT
+method pushButton(var eventInfo Event)
+Form
+Form
+dlgWait String
+pwort Anytype
+endvar
+Pwort="Inventur"
+if Form.open("Pwort.fdl")then
+dlgWait = Form.wait()
+if dlgWait =Pwort then
+MsgInfo("jo","hat geklappt")
+else
+MsgStop("Fehler","Falsches Passwort !")
+endIf
+endIf
+endmethod
+pushButton
+LABEL
+method pushButton(var eventInfo Event)
+close()
+endmethod
+pushButton
+LABEL
+method keyPhysical(var eventInfo KeyEvent)
+x2=x1
+;x2=eventInfo.char()
+eventInfo.setchar("*")
+endmethod
+keyPhysical
+method keyPhysical(var eventInfo KeyEvent)
+endmethod
+keyPhysical
+method keyPhysical(var eventInfo KeyEvent)
+x2=x2+eventInfo.char()
+eventInfo.setchar("*")
+endmethod
+keyPhysical
+method depart(var eventInfo MoveEvent)
+if not self.IsBlank()
+then
+x2=subStr(x2,1,SmallInt(x1.size()))
+else
+x2=blank()
+endIf
+endmethod
+depart
+Arial
+Inventur
+Pwort.fdl
+johat geklappt
+Fehler
+Falsches Passwort !

@@ -1,0 +1,378 @@
+This program must be run under Microsoft Windows.
+xPx
+INVMAN
+LIBENTRY
+LEISTE
+BBWY
+STEUER
+ENDE
+BBWY
+BBWY
+MSGEND
+SELF
+ZAHL
+BBWY
+SELF
+ZAHL
+BBWY
+SELF
+ZAHL
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+BBWY
+(Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Group
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+Uebergab
+INVENTURERFASSUNG
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+endif
+endif
+endMethod
+open
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+    if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endif
+endmethod
+keyPhysical
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+Library
+Form
+Form
+endVar
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+C:\PDOXWIN\DEFAULT.FT
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+close()
+endMethod 
+pushButton
+ENDE
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Auswahl :
+anwahl
+method depart(var eventInfo MoveEvent)
+nummer String
+knopf,knopfGruppe
+UIOBJECT
+form Form
+ALLE,gruppe,formular string
+FileSystem
+endVar
+if Anwahl.value=Blank()
+then
+else
+nummer ="PB"+anwahl.value
+Gruppe="PB"+anwahl.value+"GRP"
+Alle
+="ALLESCHALTER"
+if knopf.attach(nummer)
+then
+knopfGruppe.attach(ALLE)
+if KnopfGruppe.visible=true
+  then
+knopfGruppe.attach(Gruppe)
+if KnopfGruppe.visible=true
+then
+knopf.pushButton()
+else
+lib.msg("Programm gesperrt : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+else
+lib.msg("Alle Programme gesperrt ! ")
+sleep(500)
+lib.msgEnd()
+endIf
+else
+formular=":PRG:"+self.value+".FDL"
+if fs.findfirst(formular)then
+form.open(formular)
+else
+lib.msg("Programm nicht existent : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+endIf
+endIf
+disableDefault
+anwahl.moveto()
+anwahl=blank()
+endmethod
+depart
+ALLESCHALTER
+PB1GRP
+method pushButton(var eventInfo Event)
+var 
+TCursor
+endVar
+zahl.Font.color=red
+self.name="Inventur_erfassen"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB1"
+   tc1.open(":LOKAL:invstatu.db")
+if not tc1.isempty() then
+ form.open(":PRG:Inverfa.fdl")
+else
+    
+msgstop("Inventur", "Programm mu
+ber Inventur-Hauptmen
+ aufgerufen werden !")
+endIf    
+ zahl.Font.color=black
+endmethod
+pushButton
+Zahl
+Inventur-Erfassung
+PB2GRP
+method pushButton(var eventInfo Event)
+ErfaTbl String
+tc     TCursor
+rep    Report
+endvar
+zahl.Font.color=red
+self.name="Liste_Inventurerfassung"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB2"
+ErfaTbl=":LOKAL:Invkopf.db"
+if tc.open(ErfaTbl) then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Inventur-Erfassung", "Keine Daten erfasst !")
+   else
+tc.close()
+if MsgQuestion("Inventur-Erfassung","Liste ausdrucken") = "Yes" then
+rep.open(":PRG:inverfa.rdl")
+rep.print()
+rep.close()
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endmethod
+pushButton
+Zahl
+Liste Inventur-Erfassung
+PB3GRP
+bergabe in vorl
+ufige Bestandsdatei
+method pushButton(var eventInfo Event)
+ErfaTbl String
+tc     TCursor
+rep    Report
+String
+endvar
+zahl.Font.color=red
+self.name="
+bergabe_VorlBestand"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB3"
+ErfaTbl=":LOKAL:Invkopf.db"
+if tc.open(ErfaTbl) then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("
+bergabe", "Keine Daten erfasst !")
+   else
+Fil   = format("W2", tc.filiale)
+tc.close()
+if MsgQuestion("
+bergabe Filiale "+Fil+"","Daten in vorl
+ufige Bestandsdatei 
+bergeben") = "Yes" then
+lib.msg("einen Moment bitte...")
+Uebergab()
+Lib.msgEnd()
+else
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endmethod
+pushButton
+method Uebergab()
+  Ziel,Quelle, fil String
+  tc
+TCursor 
+  Tbl
+Table
+endVar
+tc.open(":LOKAL:Invpos.db") 
+Fil   = format("W2", tc.filiale)
+tc.close()
+Quelle ="Invpos.db" 
+Ziel=":SERVERINV:MAN"+fil+".DB"
+Tbl.Attach(Ziel)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + Ziel + " !!!")
+    return
+ else
+Quelle.add(Ziel) 
+tbl.attach(Quelle)
+tbl.empty()
+tbl.attach(":LOKAL:Invkopf.db")
+tbl.empty()
+tbl.attach(":LOKAL:InvStatu.db")
+tbl.empty()
+endif
+tbl.unlock("write")
+msgInfo("
+bergabe","
+bergabe Filiale "+Fil+" in Datei "+Ziel+" beendet!")
+endMethod
+Uebergab
+Zahl
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+:PRG:bbwy.ldl
+bergabe_VorlBestand
+:LOKAL:Invkopf.db
+bergabe
+Keine Daten erfasst !
+FILIALE
+bergabe Filiale 
++Daten in vorl
+ufige Bestandsdatei 
+bergeben
+einen Moment bitte...
+:LOKAL:Invpos.db
+Invpos.db
+:SERVERINV:MAN
+write
+Halt!)Ein anderer Benutzer bearbeitet Tabelle  
+ !!!
+:LOKAL:InvStatu.db
+ in Datei 
+ beendet!
+Liste_Inventurerfassung
+Inventur-Erfassung
+Liste ausdrucken
+:PRG:inverfa.rdl
+Inventur_erfassen
+:LOKAL:invstatu.db
+:PRG:Inverfa.fdl
+Inventur8Programm mu
+ber Inventur-Hauptmen
+ aufgerufen werden !
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : 

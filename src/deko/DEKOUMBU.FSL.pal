@@ -1,0 +1,1092 @@
+This program must be run under Microsoft Windows.
+gNPgN
+DEKOUMBU
+LIBENTRY
+BARCHSONDERGRP
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+BBWY
+MSGEND
+MSGEND
+BBWY
+MSGEND
+MSGEND
+BBWY
+MSGEND
+MSGEND
+MSGEND
+ZAHL
+SELF
+QUERY 
+:LOKAL:EUMBUPO.db  | MarktNr      | ArtNr        | PosMen       | Poswert      |
+            | _Verbindung4 | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+:LOKAL:EUMBUPO.db  | MM           | JJJJ         |
+            | _Verbindung5 | _Verbindung6 |
+ | ArtikelNr    | Menge        | EK           |
+Einfuegen                      | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+ | LGNr         | MM           | JJJJ         |
+              | _Verbindung4 | _Verbindung5 | _Verbindung6 |
+ENDQUERY
+QUERY
+ | RechnNr      | MarktNr      | Lieferant    | RechDat      |
+           | _Verbindung3 | _Verbindung1 | _Verbindung5 | _Verbindung2 |
+  | ArtNr        | PosMen       | Poswert      | WENummer     |
+           | _Verbindung6 | _Verbindung7 | _Verbindung8 | _Verbindung4 |
+ | MM           | JJJJ          | EKPreis       |
+           | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+ | MarktNr      | RechDat      | RechnNr      |
+Einfuegen              | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+ | WENummer     | Lieferant    | ArtNr        |
+                       | _Verbindung4 | _Verbindung5 | _Verbindung6 |
+ | PosMen       | Poswert      | MM           |
+                       | _Verbindung7 | _Verbindung8 | _Verbindung9 |
+ | JJJJ          | EKPreis       |
+                       | _Verbindung10 | _Verbindung11 |
+ENDQUERY
+QUERY
+ | Firma        | Lieferant    | Marktnr      | Vorzeichen   |
+           | _Verbindung1 | _Verbindung3 | _Verbindung2 | _Verbindung7 |
+ | BruttoDM     | NettoDM      | MWStP         | MWStDM        |
+           | _Verbindung8 | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+| RechDat      | RechNr       | EingKto       | ZahlZiel      |
+           | _Verbindung5 | _Verbindung6 | _Verbindung12 | _Verbindung13 |
+ | Valutadat     | RechnArt      | KostStelle    | WENummer     |
+           | _Verbindung14 | _Verbindung15 | _Verbindung16 | _Verbindung4 |
+| MM            | JJJJ          | Land                |BuchDat         |MA                |
+           | _Verbindung17 | _Verbindung18 | _Verbindung19 |_Verbindung20|_Verbindung21|
+| Firma        | Fil          | WeNum        |
+ Einfuegen          | _Verbindung1 | _Verbindung2 | _Verbindung4 |
+| RechDat      | LifNr        | RechNr       |
+             | _Verbindung5 | _Verbindung3 | _Verbindung6 |
+| VZ           | Brutto       | Netto        |
+                      | _Verbindung7 | _Verbindung8 | _Verbindung9 |
+| MProz         | MWSt          | WarKto        |
+                      | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+| Zs            | Valuta        | Ra            |
+                      | _Verbindung13 | _Verbindung14 | _Verbindung15 |
+| Kostel        | MM            | JJJJ          |
+                      | _Verbindung16 | _Verbindung17 | _Verbindung18 |
+| Land          |BuchDat         |MA                |
+                     | _Verbindung19 |_Verbindung20|_Verbindung21|
+ENDQUERY
+BBWY
+QUERY
+:LOKAL:ERFFILRE.DB | AbFil        | EingKtoL               |
+            | _Verbindung1 | aendernzu _Verbindung2 |
+:SERVER:DEKOFIL.DB | KassNr       | WarKto       |
+                       | _Verbindung1 | _Verbindung2 |
+ENDQUERY
+SELF
+ZAHL
+BBWY
+MSGEND
+SELF
+ZAHL
+QUERY 
+:LOKAL:ERFFILPO.DB | WENummerZu   | Position     | ZuFil        | AbFil        |
+            | _Verbindung8 | _Verbindung2 | _Verbindung1 | _Verbindung4 |
+:LOKAL:ERFFILPO.DB | RechDat      | ArtNr        | PosMen       | Poswert      |
+            | _Verbindung3 | _Verbindung5 | _Verbindung6 | _Verbindung7 |
+:LOKAL:ERFFILPO.DB | MM           | JJJJ          | EKPreis       |WENummerAb|
+            | _Verbindung9 | _Verbindung10 | _Verbindung11 |_Verbindung12|
+:LOKAL:EUMBUPO.DB | Position     | MarktNr      | Lieferant    | RechDat      |RechnNr|
+Einfuegen  | _Verbindung2 | _Verbindung1 | _Verbindung4 | _Verbindung3 |_Verbindung12|
+:LOKAL:EUMBUPO.DB | ArtNr        | PosMen       | Poswert      | WENummer     |
+           | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+:LOKAL:EUMBUPO.DB | MM           | JJJJ          | EKPreis       |
+           | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+ENDQUERY
+QUERY 
+:LOKAL:ERFFILRE.DB | Firma        | AbFil        | ZuFil        | Vorzeichen   |
+            | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+:LOKAL:ERFFILRE.DB | BruttoDM     | NettoDM      | MWStP        | MWStDM       |
+            | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+:LOKAL:ERFFILRE.DB | RechDat      | EingKto       | RechnArt      | KostStelle    |
+            | _Verbindung9 | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+:LOKAL:ERFFILRE.DB | WENummerZu   | WENummerAb   | MM                 | JJJJ                 | Land               |ZahlZiel          |BuchDat         |MA                |
+                      | _Verbindung13   |_Verbindung20 | _Verbindung14 | _Verbindung15 | _Verbindung16 |_verbindung17|_Verbindung18|_Verbindung19|
+:LOKAL:EUMBURE.DB | Firma        | Lieferant    | Marktnr      | Vorzeichen   |ZahlZiel|
+Einfuegen  | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |_verbindung17|
+:LOKAL:EUMBURE.DB | BruttoDM     | NettoDM      | MWStP        | MWStDM       |
+                       | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+:LOKAL:EUMBURE.DB | RechDat      | RechNr          |EingKto       | RechnArt      | KostStelle    |
+                       | _Verbindung9 |_Verbindung20| _Verbindung10 | _Verbindung11 | _Verbindung12 |
+:LOKAL:EUMBURE.DB | WENummer      | MM                 | JJJJ                | Land               |BuchDat         |MA                |
+                       | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 |_Verbindung18|_Verbindung19|
+ENDQUERY
+QUERY
+:LOKAL:ERFFILPO.DB | Position | ZuFil           | AbFil        | RechDat | ArtNr  |
+            | Check    | Check als AbFil | _Verbindung1 | Check   | Check  |
+:LOKAL:ERFFILPO.DB | PosMen                             |
+            | _posm, rechne _posm *-1 als PosMen |
+:LOKAL:ERFFILPO.DB | Poswert                             | WENummerAb           | WENummerZu           |
+            | _posw, rechne _posw *-1 als Poswert | Check als WENummerZu |Check als WENummerAb|
+:LOKAL:ERFFILPO.DB | MM     | JJJJ   | EKPreis |
+            | Check  | Check  | Check   |
+:SERVER:DEKOFIL.DB | Filiale         | KassNr       |
+                       | Check als ZuFil | _Verbindung1 |
+ENDQUERY
+QUERY 
+:LOKAL:ERFILPO1.DB |WENummerAb| WENummerZu |Position| AbFil        | ZuFil   |ArtNr   |RechDat | PosMen |  Poswert | MM     | JJJJ   | EKPreis |
+                      |check             | Check      |Check   | _Verbindung1 | Check   |Check   | Check  | Check  | Check    | Check   | Check   | Check  |
+:SERVER:DEKOFIL.DB | Filiale      | KassNr          |
+                                           | _Verbindung1 | Check als AbFil |
+ENDQUERY
+QUERY 
+:LOKAL:ERFILPO2.DB | Position     | RechDat      | ArtNr        | WENummerZu   |WENummerAb|
+               | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |_Verbindung12|
+:LOKAL:ERFILPO2.DB | MM           | JJJJ         | EKPreis      | ZuFil        |
+            | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+:LOKAL:ERFILPO2.DB | PosMen        | Poswert       | AbFil        |
+            | _Verbindung10 | _Verbindung11 | _Verbindung9 |
+:LOKAL:EUMBUPO.DB | Position     | MarktNr      | Lieferant    | RechDat             |RechnNr|
+Einfuegen  | _Verbindung1 | _Verbindung8 | _Verbindung9 | _Verbindung2 |_Verbindung12|
+:LOKAL:EUMBUPO.DB | ArtNr        | PosMen        | Poswert       | WENummer     |
+           | _Verbindung3 | _Verbindung10 | _Verbindung11 | _Verbindung4 |
+:LOKAL:EUMBUPO.DB | MM           | JJJJ         | EKPreis      |
+           | _Verbindung5 | _Verbindung6 | _Verbindung7 |
+ENDQUERY
+QUERY 
+:LOKAL:ERFFILRE.DB | Firma  | AbFil        | ZuFil           |
+            | Check  | _Verbindung2 | Check als AbFil |
+:LOKAL:ERFFILRE.DB | Vorzeichen                       |
+            | _vz,rechne _vz +1 als Vorzeichen |
+:LOKAL:ERFFILRE.DB | BruttoDM                              |
+            | _brutt,rechne _brutt* -1 als BruttoDM |
+:LOKAL:ERFFILRE.DB | NettoDM                           | MWStP  |
+            | _nett,rechne _nett*-1 als NettoDM | Check  |
+:LOKAL:ERFFILRE.DB | MWStDM                            | RechDat | ZahlZiel |
+            | _mwst,rechne _mwst* -1 als MwstDM | Check   | Check    |
+:LOKAL:ERFFILRE.DB | Valutadat | RechnArt                      |
+            | Check     | _ra,rechne _ra+1 als RechnArt |
+:LOKAL:ERFFILRE.DB | WENummerAb           | WENummerZu           | MM     | JJJJ   | Land   |BuchDat|MA|
+            | Check als WENummerZu | Check als WENummerAb| Check  | Check  | Check  |Check|Check|
+:SERVER:DEKOFIL.DB | Filiale         | KoStelle             |
+                      | Check als ZuFil | Check als KostStelle |
+:SERVER:DEKOFIL.DB | KassNr       | WarKto            |
+                       | _Verbindung2 | Check als EingKto |
+    ENDQUERY
+QUERY 
+:LOKAL:ERFILRE1.DB | Firma  | AbFil        | MWStP  | RechDat | ZahlZiel |
+                | Check  | _Verbindung1 | Check  | Check   | Check    |
+:LOKAL:ERFILRE1.DB | Valutadat | WENummerZu | WENummerAb| MM     | JJJJ   | Land   | ZuFil  |
+            | Check     | Check             | Check            |Check  | Check  | Check  | Check  |
+:LOKAL:ERFILRE1.DB | Vorzeichen | BruttoDM | NettoDM | MwstDM | RechnArt |Koststelle| EingKto|BuchDat|MA|
+           | Check        | Check      | Check    | Check     | Check     |check      |check    |check   |check|
+:SERVER:DEKOFIL.DB | Filiale      | KassNr          |
+                                          | _Verbindung1 | Check als AbFil | 
+    ENDQUERY
+QUERY 
+:LOKAL:ERFILRE2.DB | Firma        | MWStP        | RechDat      | ZahlZiel     |
+            | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+:LOKAL:ERFILRE2.DB | Valutadat    | WENummerZu|   WENummerAb   | MM           | JJJJ         |
+            | _Verbindung5 | _Verbindung6 |  _Verbindung21 | _Verbindung7 | _Verbindung8 |
+:LOKAL:ERFILRE2.DB | Land         | ZuFil         | Vorzeichen    | BruttoDM      |
+            | _Verbindung9 | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+:LOKAL:ERFILRE2.DB | NettoDM       | MwstDM        | RechnArt      | Koststelle    |
+            | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 |
+:LOKAL:ERFILRE2.DB | AbFil         | EingKto                |BuchDat          |MA                |
+                     | _Verbindung17 | _Verbindung18 |_Verbindung19|_Verbindung20|
+:LOKAL:EUMBURE.DB | Firma        | Lieferant     | Marktnr       | Vorzeichen    |
+Einfuegen  | _Verbindung1 | _Verbindung17 | _Verbindung10 | _Verbindung11 |
+:LOKAL:EUMBURE.DB | BruttoDM      | NettoDM       | MWStP        | MWStDM        |
+           | _Verbindung12 | _Verbindung13 | _Verbindung2 | _Verbindung14 |
+:LOKAL:EUMBURE.DB | RechDat      | RechNr|EingKto       | ZahlZiel     | Valutadat    |
+                       | _Verbindung3 | _Verbindung21| _Verbindung18 | _Verbindung4 | _Verbindung5 |
+:LOKAL:EUMBURE.DB | RechnArt      | KostStelle    | WENummer     | MM           |
+           | _Verbindung15 | _Verbindung16 | _Verbindung6 | _Verbindung7 |
+:LOKAL:EUMBURE.DB | JJJJ         | Land         |BuchDat          |MA                |
+           | _Verbindung8 | _Verbindung9 |_Verbindung19|_Verbindung20|
+ENDQUERY
+QUERY
+:LOKAL:ERFFILPO.DB | WENummerZu | ZuFil  | AbFil  | Poswert      | WENummerAb |
+            | Check  
+    | Check  | Check  | rechne summe | Check      |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | WENummerZu   | ZuFil        | AbFil        |
+                   | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+:PRIVAT:ANTWORT.DB | WENummerAb   | Summe von Poswert |
+                   | _Verbindung4 | _netto            |
+:LOKAL:ERFFILRE.DB | AbFil        | ZuFil        |
+            | _Verbindung3 | _Verbindung2 |
+:LOKAL:ERFFILRE.DB | NettoDM                   | MWStP  |
+            | _NettoDM,aendernzu _netto | _mwstp |
+:LOKAL:ERFFILRE.DB | BruttoDM                             |
+            | _BruttoDM,aendernzu _NettoDM+_mwstdm |
+:LOKAL:ERFFILRE.DB | MWStDM                              | WENummerZu   |
+            | _MWSTDM,aendernzu _netto*_mwstp/100 | _Verbindung1 |
+:LOKAL:ERFFILRE.DB | WENummerAb   |
+            | _Verbindung4 |
+ENDQUERY
+QUERY
+:LOKAL:ERFFILRE.DB | NettoDM  | BruttoDM                             
+    
+| MWStDM |
+| _NettoDM | _BruttoDM,aendernzu _NettoDM+ _MWSTDM |  _MWSTDM |
+ENDQUERY
+BBWY
+ZAHL
+SELF
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+BBWY
+{Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Group
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+EKRECH
+EKPOS
+Vorbest
+GegenBuch
+kopdat
+FILIALUMBUCHUNG
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+     if eventInfo.vChar() = "VK_F5" then
+        disableDefault
+       if 
+bArchSondergrp.visible=False then
+          
+bArchSondergrp.visible = true
+       else
+         
+bArchSondergrp.visible =False
+       endIf
+       endIf
+  if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+        else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endif
+endmethod
+keyPhysical
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+Library
+Form
+Form
+TCursor
+Query
+Table
+Report
+ArchTbl,EKRG,EKPOSI
+String
+endVar
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+C:\PDOXWIN\DEFAULT.FT
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+close()
+endMethod 
+pushButton
+ENDE
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Auswahl :
+anwahl
+method depart(var eventInfo MoveEvent)
+nummer String
+knopf,knopfGruppe
+UIOBJECT
+form Form
+ALLE,gruppe,formular string
+FileSystem
+endVar
+if Anwahl.value=Blank()
+then
+else
+nummer ="PB"+anwahl.value
+Gruppe="PB"+anwahl.value+"GRP"
+Alle
+="ALLESCHALTER"
+if knopf.attach(nummer)
+then
+knopfGruppe.attach(ALLE)
+if KnopfGruppe.visible=true
+  then
+knopfGruppe.attach(Gruppe)
+if KnopfGruppe.visible=true
+then
+knopf.pushButton()
+else
+lib.msg("Programm gesperrt : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+else
+lib.msg("Alle Programme gesperrt ! ")
+sleep(500)
+lib.msgEnd()
+endIf
+else
+formular=":PRG:"+self.value+".FDL"
+if fs.findfirst(formular)then
+form.open(formular)
+else
+lib.msg("Programm nicht existent : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+endIf
+endIf
+disableDefault
+anwahl.moveto()
+anwahl=blank()
+endmethod
+depart
+ALLESCHALTER
+PB1GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Erfassung_Filialbewegungen"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB1"
+Form.open(":PRG:EINKFIL.fdl")
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+Erfassen Filialbewegungen
+PB2GRP
+Filialumbuchung starten
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Umbuchung starten"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB2"
+if tc.open(":LOKAL:ERFFilPO.DB") then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Umbuchung", "Keine Buchungen vorhanden !")
+   else
+tc.close()
+If MsgQuestion("Umbuchung", "Umbuchung starten")="Yes" then
+ lib.msg("Umbuchung l
+uft...")
+kopdat()
+     GegenBuch()
+ lib.msgEnd()
+MsgInfo("Umbuchung", "Umbuchung beendet")
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endMethod
+pushButton
+method GegenBuch()
+tbl.attach(":LOKAL:EUMBUPO.DB")
+tbl.empty()
+tbl.attach(":LOKAL:EUMBURE.DB")
+tbl.empty()
+q = query 
+:LOKAL:ERFFILPO.DB | WENummerZu   | Position     | ZuFil        | AbFil        |
+            | _Verbindung8 | _Verbindung2 | _Verbindung1 | _Verbindung4 |
+:LOKAL:ERFFILPO.DB | RechDat      | ArtNr        | PosMen       | Poswert      |
+            | _Verbindung3 | _Verbindung5 | _Verbindung6 | _Verbindung7 |
+:LOKAL:ERFFILPO.DB | MM           | JJJJ          | EKPreis       |WENummerAb|
+            | _Verbindung9 | _Verbindung10 | _Verbindung11 |_Verbindung12|
+:LOKAL:EUMBUPO.DB | Position     | MarktNr      | Lieferant    | RechDat      |RechnNr|
+Einfuegen  | _Verbindung2 | _Verbindung1 | _Verbindung4 | _Verbindung3 |_Verbindung12|
+:LOKAL:EUMBUPO.DB | ArtNr        | PosMen       | Poswert      | WENummer     |
+           | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+:LOKAL:EUMBUPO.DB | MM           | JJJJ          | EKPreis       |
+           | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+EndQuery
+ if not executeQBE(q,":LOKAL:EUMBUPO.DB") then
+   errorshow()
+else
+q = query 
+:LOKAL:ERFFILRE.DB | Firma        | AbFil        | ZuFil        | Vorzeichen   |
+            | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+:LOKAL:ERFFILRE.DB | BruttoDM     | NettoDM      | MWStP        | MWStDM       |
+            | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+:LOKAL:ERFFILRE.DB | RechDat      | EingKto       | RechnArt      | KostStelle    |
+            | _Verbindung9 | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+:LOKAL:ERFFILRE.DB | WENummerZu   | WENummerAb   | MM                 | JJJJ                 | Land               |ZahlZiel          |BuchDat         |MA                |
+                      | _Verbindung13   |_Verbindung20 | _Verbindung14 | _Verbindung15 | _Verbindung16 |_verbindung17|_Verbindung18|_Verbindung19|
+:LOKAL:EUMBURE.DB | Firma        | Lieferant    | Marktnr      | Vorzeichen   |ZahlZiel|
+Einfuegen  | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |_verbindung17|
+:LOKAL:EUMBURE.DB | BruttoDM     | NettoDM      | MWStP        | MWStDM       |
+                       | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+:LOKAL:EUMBURE.DB | RechDat      | RechNr          |EingKto       | RechnArt      | KostStelle    |
+                       | _Verbindung9 |_Verbindung20| _Verbindung10 | _Verbindung11 | _Verbindung12 |
+:LOKAL:EUMBURE.DB | WENummer      | MM                 | JJJJ                | Land               |BuchDat         |MA                |
+                       | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 |_Verbindung18|_Verbindung19|
+EndQuery
+ if not executeQBE(q,":LOKAL:EUMBURE.DB") then
+   errorshow()
+else
+q=Query
+:LOKAL:ERFFILPO.DB | Position | ZuFil           | AbFil        | RechDat | ArtNr  |
+            | Check    | Check als AbFil | _Verbindung1 | Check   | Check  |
+:LOKAL:ERFFILPO.DB | PosMen                             |
+            | _posm, rechne _posm *-1 als PosMen |
+:LOKAL:ERFFILPO.DB | Poswert                             | WENummerAb           | WENummerZu           |
+            | _posw, rechne _posw *-1 als Poswert | Check als WENummerZu |Check als WENummerAb|
+:LOKAL:ERFFILPO.DB | MM     | JJJJ   | EKPreis |
+            | Check  | Check  | Check   |
+:SERVER:DEKOFIL.DB | Filiale         | KassNr       |
+                       | Check als ZuFil | _Verbindung1 |
+EndQuery
+ if not executeQBE(q,":LOKAL:ERFILPO1.DB") then
+   errorshow()
+else
+q = query 
+:LOKAL:ERFILPO1.DB |WENummerAb| WENummerZu |Position| AbFil        | ZuFil   |ArtNr   |RechDat | PosMen |  Poswert | MM     | JJJJ   | EKPreis |
+                      |check             | Check      |Check   | _Verbindung1 | Check   |Check   | Check  | Check  | Check    | Check   | Check   | Check  |
+:SERVER:DEKOFIL.DB | Filiale      | KassNr          |
+                                           | _Verbindung1 | Check als AbFil |
+EndQuery
+ if not executeQBE(q,":LOKAL:ERFILPO2.DB") then
+   errorshow()
+else
+q = query 
+:LOKAL:ERFILPO2.DB | Position     | RechDat      | ArtNr        | WENummerZu   |WENummerAb|
+               | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |_Verbindung12|
+:LOKAL:ERFILPO2.DB | MM           | JJJJ         | EKPreis      | ZuFil        |
+            | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+:LOKAL:ERFILPO2.DB | PosMen        | Poswert       | AbFil        |
+            | _Verbindung10 | _Verbindung11 | _Verbindung9 |
+:LOKAL:EUMBUPO.DB | Position     | MarktNr      | Lieferant    | RechDat             |RechnNr|
+Einfuegen  | _Verbindung1 | _Verbindung8 | _Verbindung9 | _Verbindung2 |_Verbindung12|
+:LOKAL:EUMBUPO.DB | ArtNr        | PosMen        | Poswert       | WENummer     |
+           | _Verbindung3 | _Verbindung10 | _Verbindung11 | _Verbindung4 |
+:LOKAL:EUMBUPO.DB | MM           | JJJJ         | EKPreis      |
+           | _Verbindung5 | _Verbindung6 | _Verbindung7 |
+EndQuery
+ if not executeQBE(q,":LOKAL:EUMBUPO.DB") then
+   errorshow()
+else
+q = query 
+:LOKAL:ERFFILRE.DB | Firma  | AbFil        | ZuFil           |
+            | Check  | _Verbindung2 | Check als AbFil |
+:LOKAL:ERFFILRE.DB | Vorzeichen                       |
+            | _vz,rechne _vz +1 als Vorzeichen |
+:LOKAL:ERFFILRE.DB | BruttoDM                              |
+            | _brutt,rechne _brutt* -1 als BruttoDM |
+:LOKAL:ERFFILRE.DB | NettoDM                           | MWStP  |
+            | _nett,rechne _nett*-1 als NettoDM | Check  |
+:LOKAL:ERFFILRE.DB | MWStDM                            | RechDat | ZahlZiel |
+            | _mwst,rechne _mwst* -1 als MwstDM | Check   | Check    |
+:LOKAL:ERFFILRE.DB | Valutadat | RechnArt                      |
+            | Check     | _ra,rechne _ra+1 als RechnArt |
+:LOKAL:ERFFILRE.DB | WENummerAb           | WENummerZu           | MM     | JJJJ   | Land   |BuchDat|MA|
+            | Check als WENummerZu | Check als WENummerAb| Check  | Check  | Check  |Check|Check|
+:SERVER:DEKOFIL.DB | Filiale         | KoStelle             |
+                      | Check als ZuFil | Check als KostStelle |
+:SERVER:DEKOFIL.DB | KassNr       | WarKto            |
+                       | _Verbindung2 | Check als EingKto |
+    endQuery
+ if not executeQBE(q,":LOKAL:Erfilre1.DB") then
+   errorshow()
+else
+q = query 
+:LOKAL:ERFILRE1.DB | Firma  | AbFil        | MWStP  | RechDat | ZahlZiel |
+                | Check  | _Verbindung1 | Check  | Check   | Check    |
+:LOKAL:ERFILRE1.DB | Valutadat | WENummerZu | WENummerAb| MM     | JJJJ   | Land   | ZuFil  |
+            | Check     | Check             | Check            |Check  | Check  | Check  | Check  |
+:LOKAL:ERFILRE1.DB | Vorzeichen | BruttoDM | NettoDM | MwstDM | RechnArt |Koststelle| EingKto|BuchDat|MA|
+           | Check        | Check      | Check    | Check     | Check     |check      |check    |check   |check|
+:SERVER:DEKOFIL.DB | Filiale      | KassNr          |
+                                          | _Verbindung1 | Check als AbFil | 
+    endQuery
+ if not executeQBE(q,":LOKAL:Erfilre2.DB") then
+   errorshow()
+else
+q = query 
+:LOKAL:ERFILRE2.DB | Firma        | MWStP        | RechDat      | ZahlZiel     |
+            | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+:LOKAL:ERFILRE2.DB | Valutadat    | WENummerZu|   WENummerAb   | MM           | JJJJ         |
+            | _Verbindung5 | _Verbindung6 |  _Verbindung21 | _Verbindung7 | _Verbindung8 |
+:LOKAL:ERFILRE2.DB | Land         | ZuFil         | Vorzeichen    | BruttoDM      |
+            | _Verbindung9 | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+:LOKAL:ERFILRE2.DB | NettoDM       | MwstDM        | RechnArt      | Koststelle    |
+            | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 |
+:LOKAL:ERFILRE2.DB | AbFil         | EingKto                |BuchDat          |MA                |
+                     | _Verbindung17 | _Verbindung18 |_Verbindung19|_Verbindung20|
+:LOKAL:EUMBURE.DB | Firma        | Lieferant     | Marktnr       | Vorzeichen    |
+Einfuegen  | _Verbindung1 | _Verbindung17 | _Verbindung10 | _Verbindung11 |
+:LOKAL:EUMBURE.DB | BruttoDM      | NettoDM       | MWStP        | MWStDM        |
+           | _Verbindung12 | _Verbindung13 | _Verbindung2 | _Verbindung14 |
+:LOKAL:EUMBURE.DB | RechDat      | RechNr|EingKto       | ZahlZiel     | Valutadat    |
+                       | _Verbindung3 | _Verbindung21| _Verbindung18 | _Verbindung4 | _Verbindung5 |
+:LOKAL:EUMBURE.DB | RechnArt      | KostStelle    | WENummer     | MM           |
+           | _Verbindung15 | _Verbindung16 | _Verbindung6 | _Verbindung7 |
+:LOKAL:EUMBURE.DB | JJJJ         | Land         |BuchDat          |MA                |
+           | _Verbindung8 | _Verbindung9 |_Verbindung19|_Verbindung20|
+EndQuery
+ if not executeQBE(q,":LOKAL:EUMBURE.DB") then
+   errorshow()
+else
+tbl.attach(":LOKAL:ERFILRE1.DB")
+tbl.delete()
+tbl.attach(":LOKAL:ERFILRE2.DB")
+tbl.delete()
+tbl.attach(":LOKAL:ERFILPO1.DB")
+tbl.delete()
+tbl.attach(":LOKAL:ERFILPO2.DB")
+tbl.delete()
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endmethod
+GegenBuch
+method kopdat()
+q=Query
+:LOKAL:ERFFILPO.DB | WENummerZu | ZuFil  | AbFil  | Poswert      | WENummerAb |
+            | Check  
+    | Check  | Check  | rechne summe | Check      |
+EndQuery
+ if not executeQBE(q,":PRIVAT:ANTWORT.DB") then
+   errorshow()
+else
+q=Query
+:PRIVAT:ANTWORT.DB | WENummerZu   | ZuFil        | AbFil        |
+                   | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+:PRIVAT:ANTWORT.DB | WENummerAb   | Summe von Poswert |
+                   | _Verbindung4 | _netto            |
+:LOKAL:ERFFILRE.DB | AbFil        | ZuFil        |
+            | _Verbindung3 | _Verbindung2 |
+:LOKAL:ERFFILRE.DB | NettoDM                   | MWStP  |
+            | _NettoDM,aendernzu _netto | _mwstp |
+:LOKAL:ERFFILRE.DB | BruttoDM                             |
+            | _BruttoDM,aendernzu _NettoDM+_mwstdm |
+:LOKAL:ERFFILRE.DB | MWStDM                              | WENummerZu   |
+            | _MWSTDM,aendernzu _netto*_mwstp/100 | _Verbindung1 |
+:LOKAL:ERFFILRE.DB | WENummerAb   |
+            | _Verbindung4 |
+EndQuery
+ if not executeQBE(q,":LOKAL:ERFFILRE.DB") then
+   errorshow()
+else
+q=Query
+:LOKAL:ERFFILRE.DB | NettoDM  | BruttoDM                             
+    
+| MWStDM |
+| _NettoDM | _BruttoDM,aendernzu _NettoDM+ _MWSTDM |  _MWSTDM |
+EndQuery
+ if not executeQBE(q,":LOKAL:ERFFILRE.DB") then
+   errorshow()
+else
+endIf
+endIf
+endIf
+endmethod
+kopdat
+Zahl
+PB3GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Listendruck"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB3"
+if tc.open(":LOKAL:EUmbuRE.DB") then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Kontrollisten", "Keine Buchungen vorhanden !"+"\n"+
+              "                  oder "+"\n"+
+              "Umbuchung ist nicht erfolgt !")
+   else
+tc.close()
+If MsgQuestion("Kontrollisten","Listen ausdrucken")="Yes" then
+q=Query
+:LOKAL:ERFFILRE.DB | AbFil        | EingKtoL               |
+            | _Verbindung1 | aendernzu _Verbindung2 |
+:SERVER:DEKOFIL.DB | KassNr       | WarKto       |
+                       | _Verbindung1 | _Verbindung2 |
+EndQuery
+if not executeQbe(q,":LOKAL:Erffilre.DB")then
+errorshow()
+else
+rep.open(":PRG:eumbuch.rdl")
+rep.print()
+rep.close()
+rep.open(":PRG:eumFib.rdl")
+rep.print()
+rep.close()
+endIf
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+Ausdruck Kontroll-Listen f
+r Filialen/Buchhaltung
+PB4GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Archivierung"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB4"
+if tc.open(":LOKAL:EUmbuRE.DB") then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Archiv", "Keine Buchungen vorhanden !"+"\n"+
+              "                  oder "+"\n"+
+              "Umbuchung ist nicht erfolgt !")
+   else
+tc.close()
+if MsgQuestion("Archiv-
+bergabe","Buchungen archivieren") = "Yes" then
+Lib.msg("Vorbereitung Best
+nde...")
+VorBest()
+Lib.msgEnd()
+Lib.msg("Archivierung Kopfdaten...")
+EKRECH()
+Lib.msgEnd()
+Lib.msg("Archivierung Positionen...")
+EKPOS()
+Lib.msgEnd()
+msgInfo("
+bergabe in Archiv", "Buchungen sind archiviert !")
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endMethod
+pushButton
+method Vorbest()
+ArchTbl =":SERVERINFO:VORBESTE.DB"
+Tbl.Attach(ArchTbl)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + ArchTbl + " !!!")
+    return
+ else
+q = query 
+:LOKAL:EUMBUPO.db  | MarktNr      | ArtNr        | PosMen       | Poswert      |
+            | _Verbindung4 | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+:LOKAL:EUMBUPO.db  | MM           | JJJJ         |
+            | _Verbindung5 | _Verbindung6 |
+~ArchTbl | ArtikelNr    | Menge        | EK           |
+Einfuegen                      | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+~ArchTbl | LGNr         | MM           | JJJJ         |
+              | _Verbindung4 | _Verbindung5 | _Verbindung6 |
+EndQuery
+ if not executeQBE(q,ArchTbl) then
+   errorshow()
+return
+else
+tbl.lock("write")
+endIf
+endIf
+endmethod
+Vorbest
+method EKPOS()
+ArchTbl =":SERVER:EKFPOSI.DB"
+EKPOSI=":LOKAL:EUMBUPO.db"
+Tbl.Attach(ArchTbl)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + ArchTbl + " !!!")
+    return
+ else
+q=Query
+~EKPOSI | RechnNr      | MarktNr      | Lieferant    | RechDat      |
+           | _Verbindung3 | _Verbindung1 | _Verbindung5 | _Verbindung2 |
+~EKPOSI  | ArtNr        | PosMen       | Poswert      | WENummer     |
+           | _Verbindung6 | _Verbindung7 | _Verbindung8 | _Verbindung4 |
+~EKPOSI | MM           | JJJJ          | EKPreis       |
+           | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+~ArchTbl | MarktNr      | RechDat      | RechnNr      |
+Einfuegen              | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+~ArchTbl | WENummer     | Lieferant    | ArtNr        |
+                       | _Verbindung4 | _Verbindung5 | _Verbindung6 |
+~ArchTbl | PosMen       | Poswert      | MM           |
+                       | _Verbindung7 | _Verbindung8 | _Verbindung9 |
+~ArchTbl | JJJJ          | EKPreis       |
+                       | _Verbindung10 | _Verbindung11 |
+EndQuery
+if not executeQBE(q,ArchTbl) then
+   errorshow()
+return
+else
+Tbl.Attach(ArchTbl)
+tbl.unlock("write") 
+tbl.attach(EKPOSI)
+tbl.empty()
+tbl.attach(":LOKAL:ERFFILPO.DB")
+tbl.empty()
+tbl.attach(":LOKAL:ERFFILRE.DB")
+tbl.empty()
+endIf
+endIf
+endmethod
+EKPOS
+method EKRECH()
+ArchTbl =":SERVER:EKFRECH.DB"
+EKRG=":LOKAL:EUMBURE.db"
+Tbl.Attach(ArchTbl)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + ArchTbl + " !!!")
+    return
+ else
+q=Query
+~EKRG | Firma        | Lieferant    | Marktnr      | Vorzeichen   |
+           | _Verbindung1 | _Verbindung3 | _Verbindung2 | _Verbindung7 |
+~EKRG | BruttoDM     | NettoDM      | MWStP         | MWStDM        |
+           | _Verbindung8 | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+~EKRG| RechDat      | RechNr       | EingKto       | ZahlZiel      |
+           | _Verbindung5 | _Verbindung6 | _Verbindung12 | _Verbindung13 |
+~EKRG | Valutadat     | RechnArt      | KostStelle    | WENummer     |
+           | _Verbindung14 | _Verbindung15 | _Verbindung16 | _Verbindung4 |
+~EKRG| MM            | JJJJ          | Land                |BuchDat         |MA                |
+           | _Verbindung17 | _Verbindung18 | _Verbindung19 |_Verbindung20|_Verbindung21|
+~ArchTbl| Firma        | Fil          | WeNum        |
+ Einfuegen          | _Verbindung1 | _Verbindung2 | _Verbindung4 |
+~ArchTbl| RechDat      | LifNr        | RechNr       |
+             | _Verbindung5 | _Verbindung3 | _Verbindung6 |
+~ArchTbl| VZ           | Brutto       | Netto        |
+                      | _Verbindung7 | _Verbindung8 | _Verbindung9 |
+~ArchTbl| MProz         | MWSt          | WarKto        |
+                      | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+~ArchTbl| Zs            | Valuta        | Ra            |
+                      | _Verbindung13 | _Verbindung14 | _Verbindung15 |
+~ArchTbl| Kostel        | MM            | JJJJ          |
+                      | _Verbindung16 | _Verbindung17 | _Verbindung18 |
+~ArchTbl| Land          |BuchDat         |MA                |
+                     | _Verbindung19 |_Verbindung20|_Verbindung21|
+EndQuery
+if not executeQBE(q,ArchTbl) then
+   errorshow()
+return
+else
+tbl.Attach(ArchTbl)
+tbl.unlock("write") 
+tbl.attach(EKRG)
+tbl.empty()
+endIf
+endIf
+endmethod
+EKRECH
+Zahl
+Aktualisieren Archiv
+bArchSonderGRP
+bArchNJGRP
+Aktualisieren Archiv EINKAUF neues Jahr
+bArchNJ
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+if tc.open(":LOKAL:EUmbuRE.DB") then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Archiv", "Keine Buchungen vorhanden !")
+   else
+tc.close()
+if MsgQuestion("Vorl
+ufiges Archiv","Buchungen archivieren")="Yes" then
+Lib.msg("Archivierung Kopfdaten...")
+EKRECH()
+Lib.msgEnd()
+Lib.msg("Archivierung Positionen...")
+EKPOS()
+Lib.msgEnd()
+msgInfo("
+bergabe vorl
+ufiges Archiv", "Buchungen sind archiviert !")
+endIf
+endIf
+endIf
+endMethod
+pushButton
+method EKRECH()
+EKRG=":LOKAL:EUmbuRE.DB"
+ArchTbl =":SERVER:ERFEIRNJ.DB"
+Tbl.Attach(ArchTbl)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + ArchTbl + " !!!")
+    return
+ else
+Tbl.Attach(EKRG)
+EKRG.add(ArchTbl, true, false)
+EKRG.empty()
+Tbl.Attach(ArchTbl)
+tbl.unlock("write") 
+endIf
+endmethod
+EKRECH
+method EKPOS()
+EKPOSI=":LOKAL:EUmbuPO.DB"
+ArchTbl =":SERVER:ERFEIPNJ.DB"
+Tbl.Attach(ArchTbl)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + ArchTbl + " !!!")
+    return
+ else
+Tbl.Attach(EKPOSI)
+EKPOSI.add(ArchTbl, true, false)
+EKPOSI.empty()
+Tbl.Attach(ArchTbl)
+tbl.unlock("write") 
+tbl.attach(":LOKAL:ERFFILPO.DB")
+tbl.empty()
+tbl.attach(":LOKAL:ERFFILRE.DB")
+tbl.empty()
+endIf
+endmethod
+EKPOS
+bArch
+bArchNIGRP
+Aktualisieren Archiv EINKAUF n. Inventur
+bArchNI
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+if tc.open(":LOKAL:EUmbuRE.DB") then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Archiv", "Keine Buchungen vorhanden !")
+   else
+tc.close()
+if MsgQuestion("Vorl
+ufiges Archiv","Buchungen archivieren")="Yes" then
+Lib.msg("Archivierung Kopfdaten...")
+EKRECH()
+Lib.msgEnd()
+Lib.msg("Archivierung Positionen...")
+EKPOS()
+Lib.msgEnd()
+msgInfo("
+bergabe vorl
+ufiges Archiv", "Buchungen sind archiviert !")
+endIf
+endIf
+endIf
+endMethod
+pushButton
+method EKRECH()
+EKRG=":LOKAL:EUmbuRe.DB"
+ArchTbl =":SERVER:ERFEIRNI.DB"
+Tbl.Attach(ArchTbl)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + ArchTbl + " !!!")
+    return
+ else
+tbl.Attach(EKRG)
+EKRG.add(ArchTbl, true, false)
+EKRG.empty()
+tbl.Attach(ArchTbl)
+tbl.unlock("write") 
+endIf
+endmethod
+EKRECH
+method EKPOS()
+EKPOSI=":LOKAL:EUmbuPO.DB"
+ArchTbl =":SERVER:ERFEIPNI.DB"
+Tbl.Attach(ArchTbl)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + ArchTbl + " !!!")
+    return
+ else
+tbl.Attach(EKPOSI)
+EKPOSI.add(ArchTbl, true, false)
+EKPOSI.empty()
+tbl.Attach(ArchTbl)
+tbl.unlock("write") 
+tbl.attach(":LOKAL:ERFFILPO.DB")
+tbl.empty()
+tbl.attach(":LOKAL:ERFFILRE.DB")
+tbl.empty()
+endIf
+endmethod
+EKPOS
+bArch
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+VK_F5
+:PRG:bbwy.ldl
+:LOKAL:EUmbuRE.DB
+Archiv
+Keine Buchungen vorhanden !
+Vorl
+ufiges Archiv
+Buchungen archivieren
+Archivierung Kopfdaten...
+Archivierung Positionen...
+bergabe vorl
+ufiges Archiv
+Buchungen sind archiviert !
+:LOKAL:EUmbuRe.DB
+:SERVER:ERFEIRNI.DB
+write
+Halt!)Ein anderer Benutzer bearbeitet Tabelle  
+ !!!
+:LOKAL:EUmbuPO.DB
+:SERVER:ERFEIPNI.DB
+:LOKAL:ERFFILPO.DB
+:LOKAL:ERFFILRE.DB
+:SERVER:ERFEIRNJ.DB
+:SERVER:ERFEIPNJ.DBArchivierung
+                  oder 
+Umbuchung ist nicht erfolgt !
+Archiv-
+bergabe
+Vorbereitung Best
+nde...
+bergabe in Archiv
+:SERVERINFO:VORBESTE.DB
+:SERVER:EKFPOSI.DB
+:LOKAL:EUMBUPO.db
+:SERVER:EKFRECH.DB
+:LOKAL:EUMBURE.db
+Listendruck
+Kontrollisten
+Listen ausdrucken
+:LOKAL:Erffilre.DB
+:PRG:eumbuch.rdl
+:PRG:eumFib.rdl
+Umbuchung starten
+:LOKAL:ERFFilPO.DB
+Umbuchung
+Umbuchung l
+uft...
+Umbuchung beendet
+:LOKAL:EUMBUPO.DB
+:LOKAL:EUMBURE.DB
+:LOKAL:ERFILPO1.DB
+:LOKAL:ERFILPO2.DB
+:LOKAL:Erfilre1.DB
+:LOKAL:Erfilre2.DB
+:LOKAL:ERFILRE1.DB
+:LOKAL:ERFILRE2.DB
+:PRIVAT:ANTWORT.DB
+Erfassung_Filialbewegungen
+:PRG:EINKFIL.fdl
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : 

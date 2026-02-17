@@ -1,0 +1,290 @@
+This program must be run under Microsoft Windows.
+sysmen7
+LIBENTRY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Group
+Field
+Line
+Text
+Button
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+init
+Uses
+Type
+Const
+Proc
+HAUPTMEN
+Uses objectPal
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+Library
+Form
+Form
+endVar
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":SYSTEM:steuer7.ldl",GlobalToDesktop)then
+else
+endif
+endif
+endmethod
+open
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+     
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endmethod
+keyPhysical
+C:\PDOXWIN\DEFAULT.FT
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Auswahl :
+anwahl
+method depart(var eventInfo MoveEvent)
+nummer String
+knopf,knopfGruppe
+UIOBJECT
+form Form
+ALLE,gruppe,formular string
+FileSystem
+endVar
+if Anwahl.value=Blank()
+then
+else
+nummer ="PB"+anwahl.value
+Gruppe="PB"+anwahl.value+"GRP"
+Alle
+="ALLESCHALTER"
+if knopf.attach(nummer)
+then
+knopfGruppe.attach(ALLE)
+if KnopfGruppe.visible=true
+  then
+knopfGruppe.attach(Gruppe)
+if KnopfGruppe.visible=true
+then
+knopf.pushButton()
+else
+lib.msg("Programm gesperrt : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+else
+lib.msg("Alle Programme gesperrt ! ")
+sleep(500)
+lib.msgEnd()
+endIf
+else
+formular=":PRG:"+self.value+".FDL"
+if fs.findfirst(formular)then
+form.open(formular)
+else
+lib.msg("Programm nicht existent : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+endIf
+endIf
+disableDefault
+anwahl.moveto()
+anwahl=blank()
+endmethod
+depart
+ALLESCHALTER
+PB2GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="PB2"
+Form.open(":SYSTEM:User7.fdl")
+zahl.Font.color=black
+endmethod
+pushButton
+Zahl
+Benutzer anlegen
+PB1GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="PB1"
+Form.open(":SYSTEM:System7.fdl")
+zahl.Font.color=black
+endmethod
+pushButton
+Zahl
+DV-Datenerfassung
+PBEGRP
+Ende Men
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+if msgQuestion("Beenden","Zur
+ck zu Windows")="Yes"then
+close()
+exit()
+else
+if msgQuestion("Beenden","Zur
+ck zu Paradox")="Yes"then
+close()
+endIf
+endIf
+zahl.Font.color=black
+endmethod
+pushButton
+Zahl
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+HAUPTMEN
+#SEITE2
+ALLESCHALTER
+PBEGRP
+ZAHL
+#TEXT6
+PB1GRP
+#TEXT5
+ZAHL
+PB2GRP
+#TEXT3
+ZAHL
+#GRUPPE113
+#FELD59
+ANWAHL
+#LINIE38
+#TEXT15
+#LINIE80
+#GRUPPE8
+DATEI
+NUTZER
+DATUM_ZEIT
+FORMULAR
+LEISTE
+LIB_SELFLeiste
+LIB_SELF
+TEXT1Msg
+MSGEND
+LIB_SELFMsgEnd
+FORM
+OPEN
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+KEYPHYSICAL
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+PUSHBUTTON
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+PUSHBUTTON
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+PUSHBUTTON
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+DEPART
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+NUMMER
+KNOPF
+KNOPFGRUPPE
+FORM
+ALLE
+GRUPPE
+FORMULAR
+LEISTE
+ZAHL
+SELF
+ZAHL
+SELF
+ZAHL
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+:SYSTEM:steuer7.ldl
+Beenden
+ck zu Windows
+ck zu Paradox
+:SYSTEM:System7.fdl
+:SYSTEM:User7.fdl
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : 

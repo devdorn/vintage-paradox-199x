@@ -1,0 +1,178 @@
+This program must be run under Microsoft Windows.
+ARTLIEFK
+LIBENTRY
+BEZEICHNUNG
+ARTNUM
+ARTSTAMMLIEF
+ARTNUM
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+Field
+EditRegion
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+ArtStammLief
+method action(var eventInfo ActionEvent)
+if eventInfo.isPreFilter()
+then
+; Anweisungen f
+r jedes Objekt im Formular.
+else
+; Anweisungen nur f
+r das Formular.
+if eventInfo.id() = DataUnlockRecord or
+      eventInfo.id() = DataPostRecord then
+       doDefault
+    if errorCode() = peKeyViol then
+       msgStop("Problem", "Artikel-Nr. existiert bereits")
+    endIf
+   endIf
+endIf
+endMethod
+action
+method open(var eventInfo Event)
+if eventInfo.isPreFilter()
+then
+; Anweisungen f
+r jedes Objekt im Formular.
+else
+; Anweisungen nur f
+r das Formular.
+endIf
+endMethod
+open
+Artikelstamm 
+ndern
+C:\PDOXWIN\DEFAULT.FT
+F:\PDOXDATA\DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+Gebinde
+Lieferant
+PARADOX
+intl
+Seite
+Ende
+method pushButton(var eventInfo Event)
+close()
+endMethod 
+pushButton
+method menuAction(var eventInfo MenuEvent)
+endMethod
+menuAction
+ENDE
+WeiterSuchen
+method pushButton(var eventInfo Event)
+action(DataSearchNext)
+endMethod
+pushButton
+SUCHEN
+method pushButton(var eventInfo Event)
+action(DataSearch)
+endMethod
+pushButton
+Suchen
+ndern  Artikel-Stamm (Lieferant)
+Lieferant
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+ArtNum.moveTo() 
+endIf
+endMethod
+action
+Lieferant : 
+Bezeichnung
+method action(var eventInfo ActionEvent)
+endMethod
+action
+Bezeichnung : 
+Gebinde
+method action(var eventInfo ActionEvent)
+endMethod
+action
+Gebinde : 
+artNum
+method removeFocus(var eventInfo Event)
+ArtNr String
+tc TCursor
+endVar
+ArtNr = artNum.value
+tc.attach(ArtStammLief)
+if tc.locate("ArtikelNr",ArtNr) then
+ArtStammLief.moveToRecord(tc)
+ArtStammLief."Lieferant".moveTo()
+doDefault
+else
+disableDefault
+msgInfo("INFO","Artikel-Nr. nicht vorhanden !")
+ArtStammLief.action(DataInsertRecord)
+ArtStammLief."artNum".moveTo()
+endIf
+endMethod
+removeFocus
+ArtikelNr
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+Bezeichnung.moveTo()
+endIf
+endMethod
+action
+method removeFocus(var eventInfo Event)
+endMethod
+removeFocus
+ArtikelNr : 
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+Problem
+Artikel-Nr. existiert bereits
+ArtikelNr
+Lieferant
+INFO
+Artikel-Nr. nicht vorhanden !
+artNum

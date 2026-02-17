@@ -1,0 +1,750 @@
+This program must be run under Microsoft Windows.
+W PW 
+LOTTO
+LIBENTRY
+FELD
+NEUZAHL
+STATISTIK
+ENDE
+AUSWAHL
+LZAHL1
+WINDOWSTYLE
+ALLOWABLETYPES
+SELECTEDTYPE
+FILEFILTERS
+ALIAS
+PATH
+PATHONLY
+LZAHL1
+AUSWAHL
+SELF
+SELF
+LZAHL6
+LZAHL1
+SELF
+SELF
+SELF
+SELF
+SELF
+SELF
+LZAHL7
+FELD
+AUSWAHLBTTN
+AUSWAHL
+QUERY
+AUSWERT.DB | Richtige |ZusZahl|
+           | checkplus >2 |check|
+ENDQUERY
+AUSWAHL
+QUERY
+|Kasten      |
+         |check ,als Kasten|
+ENDQUERY
+ACTIVE
+AUSWAHL
+LZAHL7
+LZAHL6
+LZAHL5
+LZAHL4
+LZAHL3
+LZAHL2
+LZAHL1
+LZAHL7
+LZAHL6
+LZAHL5
+LZAHL4
+LZAHL3
+LZAHL2
+LZAHL1
+ACTIVE
+FELD
+yaBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Field
+Group
+Button
+Text
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+Statistik
+GoLotto
+fZahl
+GagMeld
+lotto
+method open(var eventInfo Event)
+form
+Form
+endVar
+disableDefault
+form.open("Titel.fdl")
+form.wait()
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endmethod
+open
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if eventInfo.vChar() = "VK_UP" or
+eventInfo.vChar() = "VK_DOWN"
+then
+disableDefault
+endIf
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende)
+        else      
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "S" then
+         disableDefault
+         pushButton(Statistik) 
+        else
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "N" then
+         disableDefault
+         pushButton(NeuZahl) 
+        else
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "L" then
+         disableDefault
+         pushButton(Los) 
+        else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endif
+endif
+endif
+endif
+endmethod
+keyPhysical
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endmethod
+close
+Lotto - Zahlen
+C:\PDOXWIN\DEFAULT.FT
+LOTTZAHL.DB
+LZahl1
+LZahl2
+LZahl3
+LZahl4
+LZahl5
+LZahl6
+LZahl7
+PARADOX
+intl
+seite2
+method arrive(var eventInfo MoveEvent)
+Table
+endVar
+tbl.attach("Lottzahl.db")
+tbl.empty()
+action(dataBeginEdit)
+auswahl="MEINZAHL.DB"
+LZahl1.moveto()
+endmethod
+arrive
+feld
+Ende
+method pushButton(var eventInfo Event)
+if msgQuestion("Beenden","Zur
+ck zu Windows")="Yes"then
+close()
+exit()
+else
+if msgQuestion("Beenden","Zur
+ck zu Paradox")="Yes"then
+close()
+endIf
+endIf
+endmethod
+pushButton
+Ende
+method pushButton(var eventInfo Event)
+if isblank(Auswahl)then
+MsgStop("Fehler","Bitte erst Datei-Auswahl treffen ")
+Auswahlbttn.moveto()
+else
+Feld.visible=false
+fZahl()
+endIf
+endmethod
+pushButton
+method Statistik()
+tc,tc1,tc2
+TCursor
+Query
+endVar
+q=Query
+AUSWERT.DB | Richtige |ZusZahl|
+           | checkplus >2 |check|
+EndQuery
+if not executeQbe(q,":PRIVAT:ANTWORT.DB")
+then
+errorshow()
+return
+else
+tc.open("LottZahl.db")
+tc1.open(":PRIVAT:Antwort.db")
+tc2.open("Lottausw.db")
+tc2.edit()
+scan tc1:
+tc2.insertRecord()
+tc2.LZahl1=tc.LZahl1
+tc2.LZahl2=tc.LZahl2
+tc2.LZahl3=tc.LZahl3
+tc2.LZahl4=tc.LZahl4
+tc2.LZahl5=tc.LZahl5
+tc2.LZahl6=tc.LZahl6
+tc2.ZusZahl=tc.LZahl7
+tc2.Datei=Auswahl
+tc2.richtige=tc1.richtige
+tc2.Datum=Today()
+tc2.ZuZahl=tc1.ZusZahl
+endScan
+tc.close()
+tc1.close()
+tc2.close()
+gagmeld()
+endIf
+endmethod
+Statistik
+method GoLotto()
+Query
+tc,tc1
+TCursor
+LZahlNeu,ZuZahl,ZuZahl1,MeinZahl,Nr,Kasten,Kastenx,Anzahl,x
+String
+AnyType
+Table
+Anzahlx
+Number
+endVar
+x=" oder "
+LZahlNeu=LZahl1+x+LZahl2+x+LZahl3+x+LZahl4+x+LZahl5+x+LZahl6+x+LZahl7
+tbl.attach("Auswert.db")
+tbl.Empty()
+tc1.open("auswert.db")
+tc1.edit()
+MEINZAHL=Auswahl 
+For i from 1 to 12
+ZuZahl=""
+ZuZahl1=""
+Nr=String(i)
+q=Query
+~MEINZAHL|Kasten~Nr      |
+         |check ~LZahlNeu,als Kasten|
+EndQuery
+if not executeqbe(q,":PRIVAT:ANTWORT.DB") then
+errorshow()
+return
+else
+tc.open(":PRIVAT:ANTWORT.DB")
+tc.edit()
+Kasten="Kasten"+(string(i))
+kasten.moveto()
+kastenx=Kasten
+active=""
+if tc.locate("kasten",LZahl7) then
+ZuZahl=TC.Kasten
+tc.deleteRecord()
+endIf
+scan tc :
+active=active+format("W2",tc.Kasten) +" "
+endScan
+Anzahl="Anzahl"+(string(i))
+anzahl.moveto()
+If not isblank(ZuZahl) then
+ZuZahl="+ZZ"
+ZuZahl1="J"
+endIf
+Active=""
+Active=tc.nrecords()
+if Active=3 or
+Active=5 or 
+ Active=0 then
+Active=Active+ZuZahl
+else
+Active=Active
+endIf
+Anzahlx=tc.nrecords()
+if anzahlx >2 then
+beep()
+active.font.color=red
+active.font.size=16
+active.font.color=red
+else
+active.font.size=12
+active.font.color=black
+endIf
+tc.close()
+tc1.insertRecord()
+tc1.Kasten=Kastenx
+tc1.Richtige=Anzahlx
+tc1.ZusZahl=ZuZahl1
+endIf
+endFor
+LZahl1.Moveto()
+tc1.close()
+lZahl1.moveto()
+Statistik()
+endmethod
+GoLotto
+method Pr
+fZahl()
+String
+AnyType
+endVar
+for i from 1 to 7
+f="LZahl"+(string(i))
+f.moveto()
+If isblank(active) then
+active.moveto()
+msgStop("Fehler","Bitte leere Felder f
+llen")
+return
+else
+endIf
+endFor
+LZahl1.moveto()
+if active<>LZahl2 and
+ active<>LZahl3  and
+ active<>LZahl4  and
+ active<>LZahl5  and
+ active<>LZahl6  and
+ active<>LZahl7 then
+else
+msgStop("Fehler", "Zahl schon vorhanden "+active)
+active.moveto()
+return
+endIf
+Lzahl2.moveto()
+if active<>LZahl1 and
+ active<>LZahl3  and
+ active<>LZahl4  and
+ active<>LZahl5  and
+ active<>LZahl6  and
+ active<>LZahl7 then
+else
+msgStop("Fehler", "Zahl schon vorhanden "+active)
+active.moveto()
+return
+endIf
+Lzahl3.moveto()
+if active<>LZahl1 and
+ active<>LZahl2  and
+ active<>LZahl4  and
+ active<>LZahl5  and
+ active<>LZahl6  and
+ active<>LZahl7 then
+else
+msgStop("Fehler", "Zahl schon vorhanden "+active)
+active.moveto()
+return
+endIf
+Lzahl4.moveto()
+if active<>LZahl1 and
+ active<>LZahl2  and
+ active<>LZahl3  and
+ active<>LZahl5  and
+ active<>LZahl6  and
+ active<>LZahl7 then
+else
+msgStop("Fehler", "Zahl schon vorhanden "+active)
+active.moveto()
+return
+endIf
+Lzahl5.moveto()
+if active<>LZahl1 and
+ active<>LZahl2  and
+ active<>LZahl3  and
+ active<>LZahl4  and
+ active<>LZahl6  and
+ active<>LZahl7 then
+else
+msgStop("Fehler", "Zahl schon vorhanden "+active)
+active.moveto()
+return
+endIf
+Lzahl6.moveto()
+if active<>LZahl1 and
+ active<>LZahl2  and
+ active<>LZahl3  and
+ active<>LZahl4  and
+ active<>LZahl5  and
+ active<>LZahl7 then
+else
+msgStop("Fehler", "Zahl schon vorhanden "+active)
+active.moveto()
+return
+endIf
+Lzahl7.moveto()
+if active<>LZahl1 and
+ active<>LZahl2
+ active<>LZahl3  and
+ active<>LZahl4  and
+ active<>LZahl5  and
+ active<>LZahl6  then
+else
+msgStop("Fehler", "Zahl schon vorhanden "+active)
+active.moveto()
+return
+endIf
+unlockRecord()
+GoLotto()
+endmethod
+fZahl
+method GagMeld()
+ gag(Feld)
+Feld.visible=true
+endmethod
+GagMeld
+   proc gag(uio UIObject) 
+   var
+      i, x SmallInt 
+      nr
+Number
+TCursor
+   endVar
+tc.open("Meldung.db")
+nr = TC.nRecords()
+      x = SmallInt(rand() * nr) + 1
+      for i from 1 to x
+                                             
+         tc.nextRecord()
+         feld=TC.text
+      endFor
+      TC.home()
+   endProc
+proc
+NeuZahl
+method pushButton(var eventInfo Event)
+Form
+Form
+endVar
+Form.open("NeuZahl.fdl")
+endmethod
+pushButton
+NeuZahlen
+Statistik
+method pushButton(var eventInfo Event)
+Form
+Form
+endVar
+Form.open("LottAusw.fdl")
+endmethod
+pushButton
+Statistik
+method open(var eventInfo Event)
+action(DataBeginEdit)
+endmethod
+open
+LZahl1
+method depart(var eventInfo MoveEvent)
+if not isBlank(self) then
+self.color=white
+if self > 49 or
+   self < 1
+then
+msgStop("Fehler", "Zahl mu
+ zwischen 1 und 49 liegen !")
+disableDefault  
+self.moveto()
+endIf
+else
+self.color=red
+endIf
+endmethod
+depart
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.vChar() = "VK_LEFT" then
+disableDefault
+LZahl7.moveto()
+endIf
+endmethod
+keyPhysical
+LZahl2
+method depart(var eventInfo MoveEvent)
+if not isBlank(self) then
+self.color=white
+if self > 49 or
+   self < 1
+then
+msgStop("Fehler", "Zahl mu
+ zwischen 1 und 49 liegen !")
+disableDefault  
+self.moveto()
+endIf
+else
+self.color=red
+endIf
+endmethod
+depart
+LZahl3
+method depart(var eventInfo MoveEvent)
+if not isBlank(self) then
+self.color=white
+if self > 49 or
+   self < 1
+then
+msgStop("Fehler", "Zahl mu
+ zwischen 1 und 49 liegen !")
+disableDefault  
+self.moveto()
+endIf
+else
+self.color=red
+endIf
+endmethod
+depart
+LZahl4
+method depart(var eventInfo MoveEvent)
+if not isBlank(self) then
+self.color=white
+if self > 49 or
+   self < 1
+then
+msgStop("Fehler", "Zahl mu
+ zwischen 1 und 49 liegen !")
+disableDefault  
+self.moveto()
+endIf
+else
+self.color=red
+endIf
+endmethod
+depart
+LZahl5
+method depart(var eventInfo MoveEvent)
+if not isBlank(self) then
+self.color=white
+if self > 49 or
+   self < 1
+then
+msgStop("Fehler", "Zahl mu
+ zwischen 1 und 49 liegen !")
+disableDefault  
+self.moveto()
+endIf
+else
+self.color=red
+endIf
+endmethod
+depart
+LZahl6
+method depart(var eventInfo MoveEvent)
+if not isBlank(self) then
+self.color=white
+if self > 49 or
+   self < 1
+then
+msgStop("Fehler", "Zahl mu
+ zwischen 1 und 49 liegen !")
+disableDefault  
+self.moveto()
+endIf
+else
+self.color=red
+endIf
+endmethod
+depart
+LZahl7
+method depart(var eventInfo MoveEvent)
+if not isBlank(self) then
+self.color=white
+if self > 49 or
+self < 1
+then
+msgStop("Fehler", "Zahl mu
+ zwischen 1 und 49 liegen !")
+disableDefault  
+self.moveto()
+endIf
+else
+self.color=red
+endIf
+endmethod
+depart
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.vChar() = "VK_LEFT" then
+disableDefault
+LZahl6.moveto()
+endIf
+if eventInfo.vChar() = "VK_RIGHT" or
+eventInfo.vChar() = "VK_RETURN"
+then
+disableDefault
+LZahl1.moveto()
+endIf
+endmethod
+keyPhysical
+Auswahl
+method open(var eventInfo Event)
+self.value="MEINZAHL.DB"
+endmethod
+open
+Auswahlbttn
+method pushButton(var eventInfo Event)
+Datei  String
+gesucht FileBrowserInfo
+test
+String
+endVar
+gesucht.Alias = "ARBEIT" 
+gesucht.FileFilters = "Mein????.db"
+gesucht.AllowableTypes = fbfiles
+if fileBrowser(Datei, gesucht)then
+Auswahl=Datei
+test=Auswahl
+test=test.substr(1,4)
+if test="MEIN" then
+LZahl1.moveto()
+else
+MsgStop("Fehler","Nur Mein..-Tabellen !")
+auswahl=""
+endIf
+else
+if isblank(Auswahl)then
+MsgStop("Fehler","Bitte erst Datei-Auswahl treffen !")
+endIf
+endIf
+endmethod
+pushButton
+Datei - Auswahl :
+Anzahl12
+Anzahl11
+Anzahl10
+Anzahl9
+Kasten12
+Kasten9
+Kasten10
+Kasten11
+Anzahl8
+Anzahl7
+Anzahl6
+Anzahl5
+Kasten7
+Kasten5
+Kasten6
+Kasten8
+Anzahl1
+Anzahl2
+Anzahl3
+Anzahl4
+Kasten1
+Kasten2
+Kasten3
+Kasten4
+Arial
+Arial
+Arial
+Arial
+$4H?8xG?8
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+Meldung.db
+TEXT
+Titel.fdl
+VK_UP
+VK_DOWN
+Lottzahl.db
+MEINZAHL.DB
+ARBEIT
+Mein????.db
+MEIN
+Fehler
+Nur Mein..-Tabellen !
+"Bitte erst Datei-Auswahl treffen !#Zahl mu
+ zwischen 1 und 49 liegen !
+VK_LEFT
+VK_RIGHT
+VK_RETURNLottAusw.fdl
+NeuZahl.fdl!Bitte erst Datei-Auswahl treffen 
+:PRIVAT:ANTWORT.DB
+LottZahl.db
+:PRIVAT:Antwort.db
+Lottausw.db
+LZAHL1
+LZAHL2
+LZAHL3
+LZAHL4
+LZAHL5
+LZAHL6
+ZUSZAHL
+LZAHL7
+DATEI
+RICHTIGE
+DATUM
+ZUZAHL
+ oder 
+Auswert.db
+auswert.db
+Kasten
+kasten
+KASTEN
+Anzahl
+LZahl
+Bitte leere Felder f
+llen
+Zahl schon vorhanden 
+Beenden
+ck zu Windows
+ck zu Paradox

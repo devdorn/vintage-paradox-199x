@@ -1,0 +1,788 @@
+This program must be run under Microsoft Windows.
+_1P_11
+SOPOVK
+LIBENTRY
+UMSPROT
+UMSL
+LTPR
+UMSDSK
+ENDE
+BARCH
+UMSEMPTY
+UMSL
+REPR
+UMSEMPTYGRP
+MOMENTMSG
+6>-$
+QUERY 
+                                                                                                                                                                                                       
+                 ums.db      |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|Rabatt|Konst |Kurzel|Debitor|MM |JJJJ |
+                             |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab  |_konst|_kurz |_debi  |_MM|_JJJJ|
+                 umsvor.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|Rabatt|Konst |Kurzel|Debitor|MM |JJJJ |
+                 EINFUEGEN |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab  |_konst|_kurz |_debi  |_MM|_JJJJ|
+    ENDQUERY
+MOMENTMSG
+QUERY 
+                      umsvor.db |BelegNr|VerkNr|VKDatum|ArtikelNr |Menge |VKPreis|Umsatz|Kennz|KassNr|VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse |Uhrzeit|Rabatt|Konst |Kurzel|Debitor|UNetto|EKGes|UNutzen|UNutzenProz|ListDiff|MM   |JJJJ |
+                                |check  |check |check  |checkPlus |check |check  |check |check|check |check |check |check|check |check   |check |check |check  |check |check |check |check |check  |check|check  |check      |check   |check|check|
+    ENDQUERY
+QUERY 
+          :PRIVAT:ANTWORT.db    |BelegNr|VerkNr|VKDatum|ArtikelNr                    |Menge       |VKPreis  |Umsatz    |Kennz |KassNr|VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse |Uhrzeit|Rabatt    |Konst|Kurzel|Debitor|UNetto                            |EKGes                      |UNutzen                                              |UNutzenProz                                                                      | ListDiff                     |MM   |JJJJ |
+                                |check  |check |check  |checkPlus _BSP01, nicht 150 |check _menge|check _vk|check _ums |check |check |check |check |check|check |check   |check |check |check  |check _rab|check|check |check  |RECHNE (_ums +_rab)/1,15 als UNetto|RECHNE _ek*_menge als EKGes|RECHNE ((_ums +_rab)/1,15)-(_ek*_menge) als UNutzen|RECHNE 100*(((_ums +_rab)/1,15)-(_ek*_menge))/((_ums +_rab)/1,15) als UnutzenProz |  RECHNE _vk -_vkl als ListDiff|check|check| 
+          F:\PDOXDATA\SOPOFIL\SOPOart.db|ArtikelNr|VPreis0|EkPreis|
+                                        |_BSP01   |_vkl   |_ek   |
+    ENDQUERY
+QUERY 
+                    umsbar.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|Rabatt|Konst |Kurzel|Debitor|UNetto |EKGES |UNutzen |UNutzenProz|ListDiff |MM |JJJJ |
+                              |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab  |_konst|_kurz |_debi  |_UNetto|_EKB  |_UNutzen|_UNPROZ    |_ListDiff|_MM|_JJJJ|
+                                                                                                                                                                                                       
+                    umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|Rabatt|Konst |Kurzel|Debitor|UBNetto |EKB |UBNutzen|UBNutzenProz|ListDiff |MM |JJJJ |
+                    EINFUEGEN |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab  |_konst|_kurz |_debi  |_UNetto |_EKB|_UNutzen|_UNPROZ     |_ListDiff|_MM|_JJJJ|
+    ENDQUERY
+QUERY 
+                      umsvor.db |LGNr    |
+                      loeschen  |nicht 77|
+   ENDQUERY
+QUERY 
+                 umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz        | LGNr |KundenNr|Kasse|Rabatt|UBNetto|UBNutzen|UBNutzenProz|ListDiff|  
+                           |check  |check |check  |checkPLUS|check |check  |check |check nicht K|check |check   |check|check |check  |check   |check < 25  |check nicht 0,00 | 
+                 
+    ENDQUERY
+QUERY
+               UMSATZ.DB |VKDatum| LGNr |
+         
+LOESCHEN
+ | |  | 
+ENDQUERY
+ARCHIVMSG
+VORBESTMSG
+QUERY 
+                 umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz |LGNr |KundenNr|Kasse|Uhrzeit|Rabatt|UBNetto |EKB  |UBNutzen |UBNutzenProz|ListDiff  |MM   |JJJJ |
+                           |check  |check |check  |checkPlus|check |check  |check |check |check|check   |check|check  |check |check   |check|check    |check       |check     |check|check|
+    ENDQUERY
+QUERY 
+             :PRIVAT:ANTWORT.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |LGNr|KundenNr|Kasse|Uhrzeit|Rabatt|UBNetto |EKB |UBNutzen |UBNutzenProz|ListDiff  |MM |JJJJ |
+                                |_bel   |_verk |_dat   |_BSP01   |_menge|_vk    | _ums |_kennz |_lg |_kund   |_kass|_uhr   |_rab  |_UBNetto|_EKB|_UBNutzen|_UBNPROZ    | _ListDiff|_MM|_JJJJ|
+    F:\PDOXDATA\SOPOFIL\Sumsarch.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |LGNr|KundenNr|Kasse|Uhrzeit|Rabatt|UBNetto |EKB |UBNutzen |UBNutzenProz|ListDiff   |MM |JJJJ |
+                         EINFUEGEN |_bel   |_verk |_dat   |_BSP01   |_menge|_vk    | _ums |_kennz |_lg |_kund   |_kass|_uhr   |_rab  |_UBNetto|_EKB|_UBNutzen|_UBNPROZ     |  _ListDiff|_MM|_JJJJ|
+    ENDQUERY
+QUERY 
+                 umsatz.db |ArtikelNr|Menge |LGNr |MM  |JJJJ |
+                           |_art     |_menge|_lg  |_MM |_JJJJ|
+   F:\PDOXDATA\SOPOFIL\SVorBest.db |ArtikelNr|Menge |LGNr |MM  |JJJJ |
+                       EINFUEGEN   |_art     |_menge|_lg  |_MM |_JJJJ|
+   ENDQUERY
+QUERY 
+                   umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge|VKPreis|Umsatz|Kennz  |KassNr|VkArt1|VkArt2|LGNr |VertrNr| KundenNr         |Faktor|Kasse|Uhrzeit|Rabatt|Konst|Kurzel|Debitor|UKNetto|UKNutzen|ListDiff|
+                             |check  |check |check  |check    |check|check  |check |check K|check |check |check |check|check  | checkPlus _BSP01!|check |check|check  |check |check|check |check  |check  |check   |check   |
+       F:\PDOXDATA\dekoKun.db|KundNr          |
+                             |_BSP01, ANZAHL=0|
+    ENDQUERY
+]Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+Group
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+DskEin
+DskWdhlg
+VerArb
+LocateL
+REPr
+umsL
+ArchUms
+VorBest
+KundFehl
+LocateK
+ltPr
+DEKOVK
+method keyPhysical(var eventInfo KeyEvent)
+var form Form endVar
+if eventInfo.isPreFilter()
+then
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "U" then
+         disableDefault
+         pushButton(UmsDsk)
+        else      
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "G" then
+         disableDefault
+         pushButton(G
+ltPr
+        else
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "P" then
+         disableDefault
+         pushButton(UmsProt) 
+        else
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "R" then
+         disableDefault
+         pushButton(REPr
+        else
+     if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "L" then
+         disableDefault
+         pushButton(UmsL
+      else  
+     if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "M" then
+         disableDefault
+         pushButton(UmsEmpty) 
+      else  
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "A" then
+         disableDefault
+         pushButton(
+bArch) 
+        else
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+        else
+     if eventInfo.vChar() = "VK_F1" then
+        disableDefault
+        form.open("Artklein.fdl")
+        else   
+     if eventInfo.vChar() = "VK_F7" then
+        disableDefault
+       if umsL
+Grp.visible=False then
+          umsL
+Grp.visible = true
+       else
+         umsL
+Grp.visible =False
+      if UmsEmptyGrp.visible=False then
+         UmsEmptyGrp.visible = true
+       else  
+        UmsEmptyGrp.visible =False       
+        
+; Anweisungen f
+r jedes Objekt im Formular.
+; Anweisungen nur f
+r das Formular.
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf  
+endIf  
+endMethod
+keyPhysical
+Umsatz-Disketten-Abwicklung
+C:\PDOXWIN\DEFAULT.FT
+ltPr
+method pushButton(var eventInfo Event)
+UmsTbl String
+tc     TCursor
+endvar
+UmsTbl="UMSATZ.db"
+if tc.open(UmsTbl) then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("G
+ltigkeitspr
+fung", "Keine Ums
+tze eingespielt !")
+   else
+tc.close()
+LocateK()
+endIf
+endIf
+endMethod
+pushButton
+method KundFehl()
+rep Report
+tbl Table
+FehlTbl String
+endvar
+msgStop("
+berpr
+fung Kd.-Nr.", "Es fehlen Kunden !"+"\n"+
+        "Bitte Protokoll drucken")
+if MsgQuestion("FEHLER-PROTOKOLL","Protokoll ausdrucken") = "Yes" then
+rep.print("kundfehl.rdl")
+FehlTbl="Kundfehl.db"
+   tbl.attach(FehlTbl)
+   tbl.delete()
+endIf
+endMethod
+KundFehl
+method LocateK()
+tc TCursor
+ENDVAR
+tc.open("UMSATZ.DB")
+if tc.locate("Kennz","K")then
+ltPr
+else
+msgInfo("Kredit-Kunden","Keine Kreditverk
+ufe vorhanden")
+endIf
+endmethod
+LocateK
+method G
+ltPr
+FehlTbl String
+tbl Table
+q Query
+tc  TCursor
+ENDVAR
+q = query 
+                   umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge|VKPreis|Umsatz|Kennz  |KassNr|VkArt1|VkArt2|LGNr |VertrNr| KundenNr         |Faktor|Kasse|Uhrzeit|Rabatt|Konst|Kurzel|Debitor|UKNetto|UKNutzen|ListDiff|
+                             |check  |check |check  |check    |check|check  |check |check K|check |check |check |check|check  | checkPlus _BSP01!|check |check|check  |check |check|check |check  |check  |check   |check   |
+       F:\PDOXDATA\dekoKun.db|KundNr          |
+                             |_BSP01, ANZAHL=0|
+    endQuery
+ if not executeQBE(q,"Kundfehl.db") then
+   errorshow()
+ else
+FehlTbl="Kundfehl.db"
+if tc.open(FehlTbl) then
+   if tc.isEmpty() then
+      msgInfo("
+berpr
+fung Kd.-Nr.", "Alle Kunden vorhanden !")
+      tc.close()
+      tbl.attach(FehlTbl)
+      tbl.delete()
+   else
+tc.close()
+Kundfehl()
+endIf
+endIf
+endIf
+endMethod
+ltPr
+ltPr
+UmsProt
+method pushButton(var eventInfo Event)
+UmsTbl String
+tc     TCursor
+rep    Report
+endvar
+UmsTbl="UMSATZ.db"
+if tc.open(UmsTbl) then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Umsatzprotokoll", "Keine Ums
+tze eingespielt !")
+   else
+tc.close()
+if MsgQuestion("Umsatzprotokoll","Umsatz-Protokolle ausdrucken") = "Yes" then
+rep.print("umsatz.rdl")
+endIf
+endIf
+endIf
+endMethod
+pushButton
+UmsProt
+Umsatz-Diskette einspielen
+ltigkeitspr
+fung Kd.-Nr.
+Umsatz-Protokoll drucken
+bArch
+method pushButton(var eventInfo Event)
+UmsTbl String
+tc     TCursor
+ENDVAR
+UmsTbl="UMSATZ.db"
+if tc.open(UmsTbl) then
+   if tc.isEmpty() then
+      tc.close() 
+      msgStop("Archiv-
+bergabe", "Keine Ums
+tze eingespielt !")
+   else
+tc.close()
+if MsgQuestion("Archiv-
+bergabe","Ums
+tze archivieren") = "Yes" then
+VorBestMsg.visible=True 
+VorBest()
+VorBestMsg.visible=False 
+ArchivMsg.visible=true
+ArchUms()
+ArchivMsg.visible=False 
+msgInfo("
+bergabe in Archiv", "Umsatzdatei ist archiviert !")
+endIf
+endIf
+endIf
+endMethod
+pushButton
+method ArchUms()
+UmsTbl String
+tbl   Table
+q Query
+fs FileSystem
+endVar
+q = query 
+                 umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz |LGNr |KundenNr|Kasse|Uhrzeit|Rabatt|UBNetto |EKB  |UBNutzen |UBNutzenProz|ListDiff  |MM   |JJJJ |
+                           |check  |check |check  |checkPlus|check |check  |check |check |check|check   |check|check  |check |check   |check|check    |check       |check     |check|check|
+    endQuery
+ if not executeQBE(q,":PRIVAT:ANTWORT.db") then
+   errorshow()
+else
+q = query 
+             :PRIVAT:ANTWORT.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |LGNr|KundenNr|Kasse|Uhrzeit|Rabatt|UBNetto |EKB |UBNutzen |UBNutzenProz|ListDiff  |MM |JJJJ |
+                                |_bel   |_verk |_dat   |_BSP01   |_menge|_vk    | _ums |_kennz |_lg |_kund   |_kass|_uhr   |_rab  |_UBNetto|_EKB|_UBNutzen|_UBNPROZ    | _ListDiff|_MM|_JJJJ|
+    F:\PDOXDATA\SOPOFIL\Sumsarch.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |LGNr|KundenNr|Kasse|Uhrzeit|Rabatt|UBNetto |EKB |UBNutzen |UBNutzenProz|ListDiff   |MM |JJJJ |
+                         EINFUEGEN |_bel   |_verk |_dat   |_BSP01   |_menge|_vk    | _ums |_kennz |_lg |_kund   |_kass|_uhr   |_rab  |_UBNetto|_EKB|_UBNutzen|_UBNPROZ     |  _ListDiff|_MM|_JJJJ|
+    endQuery
+ if not executeQBE(q,"F:\\PDOXDATA\\SOPOFIL\\SUmsarch.db") then
+   errorshow()
+else
+UmsTbl="umsatz.db"
+tbl.attach(UmsTbl)
+tbl.empty()
+endIf
+endIf
+endMethod
+ArchUms
+method VorBest()
+q    Query
+endVar
+q = query 
+                 umsatz.db |ArtikelNr|Menge |LGNr |MM  |JJJJ |
+                           |_art     |_menge|_lg  |_MM |_JJJJ|
+   F:\PDOXDATA\SOPOFIL\SVorBest.db |ArtikelNr|Menge |LGNr |MM  |JJJJ |
+                       EINFUEGEN   |_art     |_menge|_lg  |_MM |_JJJJ|
+   endQuery
+ if not executeQBE(q,"F:\\PDOXDATA\\SOPOFIL\\SVORBEST.DB") then
+   errorshow()
+else
+endIf
+endmethod
+VorBest
+bArch
+bergabe in Archivdatei
+Ende
+method pushButton(var eventInfo Event)
+close()
+endMethod 
+pushButton
+method menuAction(var eventInfo MenuEvent)
+endMethod
+menuAction
+ENDE
+berschrift
+Umsatz-Disketten Sopo-Filiale
+ArchivMsg
+Archivierung l
+uft.....
+RE-Pr
+fung (< 25%)
+UmsL
+UmsL
+method pushButton(var eventInfo Event)
+VAR 
+KORRTBL FORM 
+UmsTbl String
+tc     TCursor
+ENDVAR
+UmsTbl="UMSATZ.db"
+if tc.open(UmsTbl) then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Umsatz l
+schen", "Keine Ums
+tze eingespielt !")
+   else
+tc.close()
+umsL
+endIf
+endIf
+endMethod
+pushButton
+method umsL
+query
+Fil,Datum   AnyType
+tc TCursor
+endvar
+      Datum = 0
+      Datum.view("Bitte Datum eingeben")
+     tc.open(":ARBEIT:Umsatz.DB")      
+     if not tc.locate("VKDatum",Datum) then
+     msgStop("Fehler","Datum " +String (Datum)+ " nicht vorhanden")
+    else
+Fil = 0
+      Fil.view("Bitte Filial-Nr. eingeben")
+      tc.open(":ARBEIT:Umsatz.DB")      
+      if not tc.locate("LGNr",Fil) then
+      msgStop("Fehler","Filiale " +String (Fil)+" nicht vorhanden")
+    else       
+       q = query
+               UMSATZ.DB |VKDatum| LGNr |
+         
+LOESCHEN
+ |~Datum | ~Fil | 
+endquery
+if not executeQBE(q,"UMSATZ.db") then
+   errorshow()
+else
+MsgInfo("L
+SCHEN","angeforderte Datens
+tze gel
+scht !")
+endIf
+endIf
+endIf
+endmethod
+umsL
+UmsL
+Umsl
+Umsatz l
+schen
+VorBestMsg
+Vorbereitung Best
+nde...
+MomentMsg
+Einen Moment bitte...
+UmsEmptyGrp
+UmsEmpty
+method pushButton(var eventInfo Event)
+Tbl Table
+UmsTbl String
+endVar
+if msgQuestion("Umsatztabelle", "Umsatzdatei wirklich leeren")="Yes" then
+UmsTbl="umsatz.db"
+tbl.attach(UmsTbl)
+tbl.empty()
+MsgInfo("Umsatztabelle","Umsatztabelle wurde geleert !")
+endIf
+endmethod
+pushButton
+UmsLeer
+Umsatztabelle leeren
+REPr
+method pushButton(var eventInfo Event)
+UmsTbl String
+tc     TCursor
+endvar
+UmsTbl="UMSATZ.db"
+if tc.open(UmsTbl) then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("RE-Pr
+fung", "Keine Ums
+tze eingespielt !")
+   else
+tc.close()
+REPr
+endIf
+endIf
+endMethod
+pushButton
+method REPr
+q Query
+DiffTbl String
+fs     Filesystem 
+rep    Report
+tc     TCursor
+endVar
+DiffTbl  ="Listdiff.db"
+fs.delete(DiffTbl)
+q = query 
+                 umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz        | LGNr |KundenNr|Kasse|Rabatt|UBNetto|UBNutzen|UBNutzenProz|ListDiff|  
+                           |check  |check |check  |checkPLUS|check |check  |check |check nicht K|check |check   |check|check |check  |check   |check < 25  |check nicht 0,00 | 
+                 
+    endQuery
+ if not executeQBE(q,"Listdiff.db") then
+   errorshow()
+else
+if tc.open(DiffTbl) then
+   if tc.isEmpty() then
+      tc.close()
+     msgInfo("Info","Kein Rohertrag unter 25%")
+   else
+tc.close()
+msgStop("ACHTUNG","Rohertrag unter 25 % gefunden !!!")
+if MsgQuestion("Differenzliste","Differenzliste ausdrucken") = "Yes" then
+rep.print("listdiff.rdl")
+endIf
+endIf
+endIF
+endIf
+endmethod
+REPr
+REPr
+UmsDsk
+method pushButton(var eventInfo Event)
+fs FileSystem
+endVar
+ if MsgQuestion("UMSATZDISKETTE","Umsatzdiskette einspielen") = "Yes" then
+fs.delete("ARCHIVK.TXT")
+fs.delete("D-MC-PR.KAS")
+fs.delete("D-MC-PR")
+DskEin()
+MomentMsg.visible=false
+endIf
+endMethod
+pushButton
+method DskEin()
+var 
+fs FileSystem
+Quelle,Ziel,DMCPR String
+endVar
+Quelle ="a:\\d-mc-pr"
+Ziel   ="d-mc-pr"
+if fs.findFirst(Quelle) then
+   fs.copy(Quelle, Ziel) 
+   execute("C:\\PDOXWIN\\DEKO\\SOPOFIL\\LADKAS.PIF",Yes,WinStyleDefault)
+   DskWdhlg()
+else
+MsgStop("Datei(n) nicht gefunden", ""+Quelle)
+DskWdhlg()
+endIf
+endMethod
+DskEin
+method DskWdhlg()
+VAR 
+Frage,StuerTbl String 
+fs FileSystem
+ENDVAR
+Frage=msgQuestion("Weiter ? ","Weitere Diskette einlesen ?")
+switch
+case Frage ="No": VerArb()
+case Frage ="Yes":DskEin()
+endSwitch
+endMethod
+DskWdhlg
+method VerArb()
+QuellTbl String
+Tbl Table
+fs  FileSystem
+q Query
+tc TCursor
+ENDVAR
+if not fs.findFirst("D-MC-PR.Kas") then
+MsgStop("Kasse01","Keine Ums
+tze eingespielt")
+else
+execute("C:\\PDOXWIN\\DEKO\\SOPOFIL\\KASSE01.PIF",Yes,WinStyleDefault)
+MomentMsg.visible=true
+importASCIIFix("ARCHIVK.TXT","UMS.DB","DEKOKASL.DB",False)
+fs.delete("ARCHIVK.TXT")
+fs.delete("D-MC-PR.KAS")
+fs.delete("D-MC-PR")
+q = query 
+                                                                                                                                                                                                       
+                 ums.db      |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|Rabatt|Konst |Kurzel|Debitor|MM |JJJJ |
+                             |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab  |_konst|_kurz |_debi  |_MM|_JJJJ|
+                 umsvor.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|Rabatt|Konst |Kurzel|Debitor|MM |JJJJ |
+                 EINFUEGEN |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab  |_konst|_kurz |_debi  |_MM|_JJJJ|
+    endQuery
+ if not executeQBE(q,"Umsvor.db") then
+   errorshow()
+else
+QuellTbl ="UMS.DB"
+tbl.attach(QuellTbl)
+tbl.delete()
+tc.open("UMSVOR.DB")
+LocateL()
+endIf
+endIf
+endMethod
+VerArb
+method Bar()
+QuellTbl1,QuellTbl2 String
+tbl Table
+q Query
+ENDVAR
+q = query 
+                      umsvor.db |BelegNr|VerkNr|VKDatum|ArtikelNr |Menge |VKPreis|Umsatz|Kennz|KassNr|VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse |Uhrzeit|Rabatt|Konst |Kurzel|Debitor|UNetto|EKGes|UNutzen|UNutzenProz|ListDiff|MM   |JJJJ |
+                                |check  |check |check  |checkPlus |check |check  |check |check|check |check |check |check|check |check   |check |check |check  |check |check |check |check |check  |check|check  |check      |check   |check|check|
+    endQuery
+ if not executeQBE(q,":PRIVAT:ANTWORT.db") then
+   errorshow()
+ else
+q = query 
+          :PRIVAT:ANTWORT.db    |BelegNr|VerkNr|VKDatum|ArtikelNr                    |Menge       |VKPreis  |Umsatz    |Kennz |KassNr|VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse |Uhrzeit|Rabatt    |Konst|Kurzel|Debitor|UNetto                            |EKGes                      |UNutzen                                              |UNutzenProz                                                                      | ListDiff                     |MM   |JJJJ |
+                                |check  |check |check  |checkPlus _BSP01, nicht 150 |check _menge|check _vk|check _ums |check |check |check |check |check|check |check   |check |check |check  |check _rab|check|check |check  |RECHNE (_ums +_rab)/1,15 als UNetto|RECHNE _ek*_menge als EKGes|RECHNE ((_ums +_rab)/1,15)-(_ek*_menge) als UNutzen|RECHNE 100*(((_ums +_rab)/1,15)-(_ek*_menge))/((_ums +_rab)/1,15) als UnutzenProz |  RECHNE _vk -_vkl als ListDiff|check|check| 
+          F:\PDOXDATA\SOPOFIL\SOPOart.db|ArtikelNr|VPreis0|EkPreis|
+                                        |_BSP01   |_vkl   |_ek   |
+    endQuery
+ if not executeQBE(q,"Umsbar.db") then
+   errorshow()
+ else
+q = query 
+                    umsbar.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|Rabatt|Konst |Kurzel|Debitor|UNetto |EKGES |UNutzen |UNutzenProz|ListDiff |MM |JJJJ |
+                              |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab  |_konst|_kurz |_debi  |_UNetto|_EKB  |_UNutzen|_UNPROZ    |_ListDiff|_MM|_JJJJ|
+                                                                                                                                                                                                       
+                    umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|Rabatt|Konst |Kurzel|Debitor|UBNetto |EKB |UBNutzen|UBNutzenProz|ListDiff |MM |JJJJ |
+                    EINFUEGEN |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab  |_konst|_kurz |_debi  |_UNetto |_EKB|_UNutzen|_UNPROZ     |_ListDiff|_MM|_JJJJ|
+    endQuery
+ if not executeQBE(q,"Umsatz.db") then
+   errorshow()
+else
+QuellTbl1="umsbar.db"
+QuellTbl2="umsvor.db"
+tbl.attach(QuellTbl1)
+tbl.delete()
+tbl.attach(QuellTbl2)
+tbl.empty()
+endIf
+endIf
+endIf
+endMethod
+method LocateL()
+tc TCursor
+ENDVAR
+tc.open("UMSVOR.DB")
+if tc.locate("LGNr","77")then
+tc.close()
+Bar()
+else
+tc.close()
+Fil()
+endIf
+endMethod
+LocateL
+method L
+Fil()
+q Query
+ENDVAR
+q = query 
+                      umsvor.db |LGNr    |
+                      loeschen  |nicht 77|
+   endQuery
+ if not executeQBE(q,"Umsvor.db") then
+   errorshow()
+ else
+Bar()
+endIf
+endMethod
+UmsDsk
+Arial
+Arial
+Arial
+Arial
+VK_F1Artklein.fdl
+VK_F7
+UMSATZDISKETTE
+Umsatzdiskette einspielen
+ARCHIVK.TXT
+D-MC-PR.KAS
+D-MC-PR
+a:\d-mc-pr
+d-mc-pr"C:\PDOXWIN\DEKO\SOPOFIL\LADKAS.PIF
+Datei(n) nicht gefunden
+Weiter ? 
+Weitere Diskette einlesen ?
+D-MC-PR.Kas
+Kasse01
+Keine Ums
+tze eingespielt#C:\PDOXWIN\DEKO\SOPOFIL\KASSE01.PIF
+UMS.DB
+DEKOKASL.DB
+Umsvor.db
+UMSVOR.DB
+:PRIVAT:ANTWORT.db
+Umsbar.db
+Umsatz.db
+umsbar.db
+umsvor.db
+LGNr
+UMSATZ.db
+RE-Pr
+fung
+Keine Ums
+tze eingespielt !
+Listdiff.db
+Info
+Kein Rohertrag unter 25%
+ACHTUNG
+!Rohertrag unter 25 % gefunden !!!
+Differenzliste
+Differenzliste ausdruckenlistdiff.rdl
+Umsatztabelle
+Umsatzdatei wirklich leeren
+umsatz.db
+Umsatztabelle wurde geleert !
+Umsatz l
+schen
+Bitte Datum eingeben
+:ARBEIT:Umsatz.DB
+VKDatum
+Fehler
+Datum 
+ nicht vorhanden
+Bitte Filial-Nr. eingeben
+Filiale 
+SCHEN"angeforderte Datens
+tze gel
+scht !
+Archiv-
+bergabe
+tze archivieren
+bergabe in Archiv
+Umsatzdatei ist archiviert !
+F:\PDOXDATA\SOPOFIL\SUmsarch.db
+F:\PDOXDATA\SOPOFIL\SVORBEST.DB
+Umsatzprotokoll
+Umsatz-Protokolle ausdrucken
+umsatz.rdl
+ltigkeitspr
+fung
+berpr
+fung Kd.-Nr.
+Es fehlen Kunden !
+Bitte Protokoll drucken
+FEHLER-PROTOKOLL
+Protokoll ausdruckenkundfehl.rdl
+Kundfehl.db
+UMSATZ.DB
+Kennz
+Kredit-Kunden
+Keine Kreditverk
+ufe vorhanden
+Alle Kunden vorhanden !

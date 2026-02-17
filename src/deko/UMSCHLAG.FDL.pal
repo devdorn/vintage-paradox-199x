@@ -1,0 +1,252 @@
+This program must be run under Microsoft Windows.
+UMSCHLAG
+LIBENTRY
+LEISTE
+BBWY
+STEUER
+ENDE
+BBWY
+QUERY
+               |ArtikelNr           |Best                                              |WW                                              |
+                       | _Verbindung1   |nicht leer, rechne summe als BestMeng|nicht leer, rechne summe als BestWert |
+:SERVER:DEKOART.DB | ArtikelNr       |VPreis2|
+                   | check_Verbindung1 |check als Fil|
+ENDQUERY
+QUERY
+               |Fil                         |
+                          |aendernzu        |
+ENDQUERY
+MSGEND
+QUERY
+  | LGNr       | ArtikelNr    | Menge                  |
+           | Check     |check  | rechne summe als Menge |
+  | UBNetto                  | EKB                  |
+           | rechne summe als UBNetto | rechne summe als EKB |
+  | UKNetto                  | EKK                  |
+           | rechne summe als UKNetto | rechne Summe als EKK |
+ENDQUERY
+QUERY
+ | ArtikelNr | LGNr   | Menge | UBNetto | EKB |
+          | Check  | Check   | check   | _ub     | _eb |
+ | UKNetto                    | EKK                        |
+          | _uk, rechne _ub+_uk als VK | _ek, rechne _ek+_eb als EK |
+ENDQUERY
+MSGEND
+QUERY
+  | ArtikelNr| LGNr   | Menge                                                     |
+          | Check  | Check  |check _m, rechne _m/ *12 als MengeJ |
+   | VK                                            | EK                         |
+           |check _v, rechne _v/*12 als VKJ |check _e, rechne _e/*12 als EKJ |
+ENDQUERY
+MSGEND
+BBWY
+ZAHL
+FILNR
+SELF
+QUERY
+|ArtikelNr | Fil                 |
+           | Check _Verbindung1! | Check _Verbindung3! |
+| BestMeng     | BestWert     |
+           | Check _best | Check _bestw |
+ |ArtikelNr
+ | LGNr             | Menge  |MengeJ|  VK        |EK|
+           | _Verbindung1 | _Verbindung3 | Check  | Check  | Check  |check|
+ | EKJ                                                         | VKJ |
+          | Check _e, rechne _e/_bestw als Umschlag |check|
+ENDQUERY
+MSGEND
+QUERY
+               |ArtikelNr           |Best                                              |WW                                              |
+                       | _Verbindung1   |nicht leer, rechne summe als BestMeng|nicht leer, rechne summe als BestWert |
+:SERVER:DEKOART.DB | ArtikelNr    | WG     | UWGP2    |VPreis2|
+                                            | _Verbindung1 | Check  | Check  |check als Fil|
+ENDQUERY
+QUERY
+               |Fil                         |
+                          |aendernzu        |
+ENDQUERY
+MSGEND
+QUERY
+  | LGNr       | ArtikelNr    | Menge                  |
+           | Check     | _Verbindung1 | rechne summe als Menge |
+  | UBNetto                  | EKB                  |
+           | rechne summe als UBNetto | rechne summe als EKB |
+  | UKNetto                  | EKK                  |
+           | rechne summe als UKNetto | rechne Summe als EKK |
+:SERVER:DEKOART.DB | ArtikelNr    | WG     | UWGP2  |
+                                            | _Verbindung1 | Check  | Check  |
+ENDQUERY
+QUERY
+ | WG     | UWGP2  | LGNr   | Menge | UBNetto | EKB |
+           | Check  | Check  | Check   | check   | _ub     | _eb |
+ | UKNetto                    | EKK                        |
+          | _uk, rechne _ub+_uk als VK | _ek, rechne _ek+_eb als EK |
+ENDQUERY
+MSGEND
+QUERY
+  | WG     | UWGP2  | LGNr   | Menge                                                     |
+          | Check  | Check    | Check  |check _m, rechne _m/ *12 als MengeJ |
+   | VK                                            | EK                         |
+           |check _v, rechne _v/*12 als VKJ |check _e, rechne _e/*12 als EKJ |
+ENDQUERY
+MSGEND
+BBWY
+SELF
+ZAHL
+FILNR
+QUERY
+| WG                  | UWGP2               | Fil                 |
+           | Check _Verbindung1! | Check _Verbindung2! | Check _Verbindung3! |
+| BestMeng     | BestWert     |
+           | Check _best | Check _bestw |
+ | WG                | UWGP2         | LGNr             | Menge  |MengeJ|  VK        |EK|
+           | _Verbindung1 | _Verbindung2 | _Verbindung3 | Check  | Check  | Check  |check|
+ | EKJ                                                         | VKJ |
+          | Check _e, rechne _e/_bestw als Umschlag |check|
+ENDQUERY
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+BBWY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Field
+Group
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+Bestand
+Verkauf
+Report
+HochRG
+Umschlag
+UMSCHLAGSH
+UFIGKEIT
+open
+keyPhysical
+Uses
+close
+C:\PDOXWIN\DEFAULT.FT
+Ende
+pushButton
+ENDE
+FilNr
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Auswahl :
+anwahl
+depart
+ALLESCHALTER
+PB1GRP
+Bestand
+Verkauf
+Report
+HochRG
+pushButton
+Umschlag
+Zahl
+Berechnung des Lagerumschlags pro Warengruppe
+PB2GRP
+Bestand
+Verkauf
+Report
+HochRG
+pushButton
+Umschlag
+Zahl
+Berechnung des Lagerumschlags pro Artikel
+Achtung [2] ist noch in Arbeit !!!
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T)
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+:PRG:bbwy.ldl
+Bestand...
+Verkauf...
+Full
+Halt!
+Kann Tabelle 
+ nicht sperren.
+ArtikelNr
+LGNr
+Ausdruck
+Umschlagsliste ausdrucken
+:PRG:sikktest.rsl
+Hochrechnung...
+Lagerumschlag_Artikel
+PB2!Monat f
+r Hochrechnung eingeben :
+:SERVERINFO:UVK2.DB
+:SERVERINFO:UBest2.DB
+:SERVER:Bestand.DB
+:SERVER:Umsarch.DB
+:SERVERINFO:UMSCHLA2.DB
+:SERVERINFO:UFIL2.DB
+Filiale
+:LOKAL:
+Best.DB
+Fehler
+Monat falsch !!!
+Umschlag...
+UWGP2
+:PRG:Umschlag.rdl
+DATUM
+Lagerumschlag_WG
+:SERVERINFO:UVK.DB
+:SERVERINFO:UBest.DB
+:SERVERINFO:UMSCHLAG.DB
+:SERVERINFO:UFIL.DB
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : 

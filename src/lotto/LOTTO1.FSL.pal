@@ -1,0 +1,471 @@
+This program must be run under Microsoft Windows.
+LOTTO1
+LIBENTRY
+LZAHL1
+SELF
+LZAHL1
+QUERY
+AUSWERT.DB | Richtige                |
+           | rechne max als Richtige |
+ENDQUERY
+QUERY
+MEINZAHL.DB |Kasten      |
+            |check , als Kasten|
+ENDQUERY
+QUERY
+MEINZAHL.DB |Kasten      |
+            |check , nicht , als Kasten|
+ENDQUERY
+QUERY
+MEINZAHL.DB | Kasten                         |
+            |nicht , , rechne Anzahl als Anzahl |
+ENDQUERY
+ZUSZAHL
+ACTIVE
+LZAHL6
+LZAHL5
+LZAHL4
+LZAHL3
+LZAHL2
+LZAHL1
+SELF
+SELF
+SELF
+SELF
+SELF
+SELF
+FBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Group
+Field
+Button
+Text
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+Statistik
+GoLotto
+method open(var eventInfo Event)
+Table
+endVar
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+LZahl1.moveto()
+tbl.attach("Lottzahl.db")
+tbl.empty()
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endmethod
+open
+Lotto - Zahlen
+C:\PDOXWIN\DEFAULT.FT
+LOTTZAHL.DB
+LZahl1
+LZahl2
+LZahl3
+LZahl4
+LZahl5
+LZahl6
+ZusZahl
+PARADOX
+intl
+AllKasten
+Anzahl1
+Kasten1
+Group1
+Anzahl2
+Kasten2
+Group2
+Anzahl3
+Kasten3
+Group3
+Anzahl4
+Kasten4
+Group5
+Anzahl8
+Kasten8
+Group6
+Anzahl7
+Kasten7
+Group7
+Anzahl6
+Kasten6
+Group8
+Anzahl5
+Kasten5
+Group4
+Group5
+Anzahl12
+Kasten12
+Group6
+Anzahl11
+Kasten11
+Group7
+Anzahl10
+Kasten10
+Group8
+Anzahl9
+Kasten9
+method open(var eventInfo Event)
+action(DataBeginEdit)
+endmethod
+open
+LZahl1
+method depart(var eventInfo MoveEvent)
+if not isBlank(self) then
+if self > 49 or
+   self < 1
+then
+msgStop("Fehler", "Zahl mu
+ zwischen 1 und 49 liegen !")
+disableDefault  
+self.moveto()
+endIf
+self.color=white
+endIf
+endmethod
+depart
+LZahl2
+method depart(var eventInfo MoveEvent)
+if not isBlank(self) then
+if self > 49 or
+   self < 1
+then
+msgStop("Fehler", "Zahl mu
+ zwischen 1 und 49 liegen !")
+disableDefault  
+self.moveto()
+endIf
+self.color=white
+endIf
+endmethod
+depart
+LZahl3
+method depart(var eventInfo MoveEvent)
+if not isBlank(self) then
+if self > 49 or
+   self < 1
+then
+msgStop("Fehler", "Zahl mu
+ zwischen 1 und 49 liegen !")
+disableDefault  
+self.moveto()
+endIf
+self.color=white
+endIf
+endmethod
+depart
+LZahl4
+method depart(var eventInfo MoveEvent)
+if not isBlank(self) then
+if self > 49 or
+   self < 1
+then
+msgStop("Fehler", "Zahl mu
+ zwischen 1 und 49 liegen !")
+disableDefault  
+self.moveto()
+endIf
+self.color=white
+endIf
+endmethod
+depart
+LZahl5
+method depart(var eventInfo MoveEvent)
+if not isBlank(self) then
+if self > 49 or
+   self < 1
+then
+msgStop("Fehler", "Zahl mu
+ zwischen 1 und 49 liegen !")
+disableDefault  
+self.moveto()
+endIf
+self.color=white
+endIf
+endmethod
+depart
+LZahl6
+method depart(var eventInfo MoveEvent)
+if not isBlank(self) then
+if self > 49 or
+   self < 1
+then
+msgStop("Fehler", "Zahl mu
+ zwischen 1 und 49 liegen !")
+disableDefault  
+self.moveto()
+endIf
+self.color=white
+endIf
+endmethod
+depart
+ZusZahl
+method depart(var eventInfo MoveEvent)
+if not isBlank(self) then
+if self > 49 or
+   self < 1
+then
+msgStop("Fehler", "Zahl mu
+ zwischen 1 und 49 liegen !")
+disableDefault  
+self.moveto()
+endIf
+self.color=white
+endIf
+if MsgQuestion("Auswertung","Auswertung starten ")="Yes" then
+unlockRecord()
+GoLotto()
+else
+LZahl1.moveto()
+endIf
+endmethod
+depart
+method Statistik()
+tc,tc1,tc2
+TCursor
+Query
+endVar
+if MsgQuestion("Statistik","Ergebnis in Statistig 
+bernehmen")="Yes" then
+q=Query
+AUSWERT.DB | Richtige                |
+           | rechne max als Richtige |
+EndQuery
+if not executeQbe(q,":PRIVAT:ANTWORT.DB")
+then
+errorshow()
+return
+else
+tc.open("LottZahl.db")
+tc1.open(":PRIVAT:Antwort.db")
+tc2.open("Lottausw.db")
+tc2.edit()
+tc2.insertRecord()
+tc2.LZahl1=tc.LZahl1
+tc2.LZahl2=tc.LZahl2
+tc2.LZahl3=tc.LZahl3
+tc2.LZahl4=tc.LZahl4
+tc2.LZahl5=tc.LZahl5
+tc2.LZahl6=tc.LZahl6
+tc2.richtige=tc1.richtige
+tc2.ZusZahl=tc.ZusZahl
+tc2.Datum=Today()
+tc.close()
+tc1.close()
+tc2.close()
+endIf
+endIf
+endmethod
+Statistik
+method GoLotto()
+Query
+tc,tc1
+TCursor
+ZZ,Nr,ZuZahl,Kasten,Kastenx,Anzahl,Anzahlx,LZahlNeu,LPr
+f,x,y
+String
+AnyType
+Table
+endVar
+x=" oder "
+LZahlNeu=LZahl1+x+LZahl2+x+LZahl3+x+LZahl4+x+LZahl5+x+LZahl6
+for i from 1 to 6
+f="LZahl"+(string(i))
+f.moveto()
+If isBlank(active) then
+active.color=red
+y="J"
+else
+y="N"
+endIf
+endFor
+if y="J" then
+msgStop("Fehler","Bitte leere Felder f
+llen")
+LZahl1.moveto()
+return
+else
+LZahl1.moveto()
+tbl.attach("Auswert.db")
+tbl.Empty()
+tc1.open("auswert.db")
+tc1.edit()
+ZZ=ZusZahl
+For i from 1 to 12
+Nr=String(i)
+q=Query
+MEINZAHL.DB |Kasten~Nr      |
+            |check ~LZahlNeu, als Kasten|
+EndQuery
+if not executeqbe(q,":PRIVAT:ANTWORT.DB") then
+errorshow()
+return
+else
+tc.open(":PRIVAT:ANTWORT.DB")
+if TC.nrecords()<>4 or
+TC.nrecords()<>6 then
+tc.close()
+q=Query
+MEINZAHL.DB |Kasten~Nr      |
+            |check ~LZahlNeu, nicht ~ZZ, als Kasten|
+EndQuery
+if not executeqbe(q,":PRIVAT:ANTWORT.DB") then
+errorshow()
+return
+else
+tc.open(":PRIVAT:ANTWORT.DB")
+Kasten="Kasten"+(string(i))
+kasten.moveto()
+kastenx=Kasten
+active=""
+scan tc :
+active=active+format("W2",tc.Kasten) +" "
+endScan
+tc.close()
+q=Query
+MEINZAHL.DB | Kasten~Nr                         |
+            |nicht ~ZZ, ~LZahlNeu, rechne Anzahl als Anzahl |
+EndQuery
+if not executeqbe(q,":PRIVAT:ANTWORT.DB") then
+errorshow()
+return
+else
+tc.open(":PRIVAT:ANTWORT.DB")
+Anzahl="Anzahl"+(string(i))
+anzahl.moveto()
+Active=""
+Active=tc.Anzahl
+Anzahlx=tc.Anzahl
+ZUZahl="ZuZahl"+(string(i))
+ZUZahl.moveto()
+Active=""
+Active=ZusZahl
+;Anzahlx=tc.Anzahl
+tc.close()
+tc1.insertRecord()
+tc1.Kasten=Kastenx
+tc1.Richtige=Anzahlx
+endIf
+endIf
+endIf
+endIf
+endFor
+LZahl1.Moveto()
+endIf
+tc1.close()
+Statistik()
+endmethod
+GoLotto
+ZuZahl1
+ZuZahl2
+ZuZahl3
+ZuZahl4
+ZuZahl5
+ZuZahl6
+ZuZahl7
+ZuZahl8
+ZuZahl9
+ZuZahl10
+ZuZahl11
+ZuZahl12
+method pushButton(var eventInfo Event)
+Form
+Form
+endVar
+Form.open("LottAusw.fdl")
+endmethod
+pushButton
+Statistik
+method pushButton(var eventInfo Event)
+Form
+Form
+endVar
+Form.open("NeuZahl.fdl")
+endmethod
+pushButton
+NeuZahlen
+method pushButton(var eventInfo Event)
+close()
+endmethod
+pushButton
+Ende
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+Lottzahl.db
+NeuZahl.fdlLottAusw.fdl
+Fehler#Zahl mu
+ zwischen 1 und 49 liegen !
+Auswertung
+Auswertung starten 
+Statistik Ergebnis in Statistig 
+bernehmen
+:PRIVAT:ANTWORT.DB
+LottZahl.db
+:PRIVAT:Antwort.db
+Lottausw.db
+LZAHL1
+LZAHL2
+LZAHL3
+LZAHL4
+LZAHL5
+LZAHL6
+RICHTIGE
+ZUSZAHL
+DATUM
+ oder 
+LZahl
+Bitte leere Felder f
+llen
+Auswert.db
+auswert.db
+Kasten
+KASTEN
+Anzahl
+ANZAHL
+ZuZahl

@@ -1,0 +1,152 @@
+This program must be run under Microsoft Windows.
+GARDINIA
+LIBENTRY
+ARTNUM
+HLART
+WEITER
+QUEST
+SMILE
+VKNEU
+ARTSTAMM
+NDERN
+ARTNUM
+SELF
+HLART
+ARTNUM
+VPREIS0
+QUEST
+SMILE
+SELF
+ARTNUM
+VKNEU
+WEITER
+ARTSTAMM
+NDERN
+X"Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+Field
+EditRegion
+Group
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+ArtStamm
+ndern
+action
+open
+keyPhysical
+Gardinia Preiserh
+hung
+C:\PDOXWIN\DEFAULT.FT
+F:\DEKODAT\LISTUNG\GARDINIA\GARDERF.DB
+hlArt
+Artikelnummer
+EK_incl._Service
+VKNeu
+PARADOX
+intl
+F:\PDOXDATA\DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+VPreis0
+EkPreis
+PARADOX
+intl
+Seite
+Ende
+pushButton
+menuAction
+ENDE
+WeiterSuchen
+pushButton
+SUCHEN
+pushButton
+Suchen
+ndern Gardinia-Preise 
+VKNeu
+action
+depart
+keyPhysical
+VKNeu : 
+ArtikelBezeichnung
+action
+ArtikelBezeichnung : 
+artNum
+removeFocus
+arrive
+hlArt
+action
+EK_incl__Service
+EK_incl._Service : 
+EkPreis
+EkPreis : 
+VPreis0
+VPreis0 : 
+F1=Artikelstamm
+LiefArt
+VPreis1
+SmileGrp
+Smile
+Quest
+Weiter
+F3=VK feststellen
+Arial
+Arial
+Arial
+Script MT
+Arial
+Arial
+Arial
+Arial
+Wingdings
+Arial
+Script MT
+Arial
+N(Windows Zahl),W.W,ENWDWLW
+N(Allgemein),W.2,ED,T
+VK_F1Artklein.fdl
+VK_F3
+hlArt
+Fehler
+Artikel-Nr. nicht vorhanden !
+artNum
+VK_ADD

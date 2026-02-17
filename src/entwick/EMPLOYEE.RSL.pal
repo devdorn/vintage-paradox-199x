@@ -1,0 +1,100 @@
+This program must be run under Microsoft Windows.
+EMPLOYEE
+LIBENTRY
+Borland Standard File
+Report
+Form
+UIManager
+UIContainer
+UIObject
+Band
+FormObj
+Text
+Field
+EditRegion
+TableFrame
+Header
+Record
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+C:\PDOXWIN\EXPERTS\BOLD.FP
+:WORK:EMPLOYEE.DB
+Social security
+Lastname
+Firstname
+Department
+Extension
+PARADOX
+MASTER
+ascii
+:WORK:HOURS.DB
+Social security
+Week ending
+Regular
+Overtime
+PARADOX
+DETAIL
+ascii
+#Report_Header
+#Page_Header
+Employee Report
+#Record_Band
+Social_security
+Social security : 
+Lastname
+Lastname : 
+Firstname
+Firstname : 
+Department
+Department : 
+Extension
+Extension : 
+DETAIL
+Week ending
+Regular
+Overtime
+Week_ending
+Regular
+Overtime
+#Page_Footer
+Timestamp
+Page_Number
+Page Number : 
+#Report_Footer
+Arial
+N(Windows Short),DWSMSDSYSOS
+N(Windows #),W.W,ENWDWLW)
+N(Win. Timestamp),DWSMSDSYSOS,THWMWSWNWOW
+N(Integer),S-

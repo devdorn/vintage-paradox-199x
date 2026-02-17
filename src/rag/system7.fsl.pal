@@ -1,0 +1,384 @@
+This program must be run under Microsoft Windows.
+system7
+LIBENTRY
+,[Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Group
+Field
+EditRegion
+TableFrame
+Header
+Record
+Line
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+init
+Uses
+Type
+Const
+Proc
+SYSTEMDATEN
+Uses objectPal
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+Library
+Form
+Form
+TCURSOR
+endVar
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":SYSTEM:steuer7.ldl",GlobalToDesktop)then
+else
+endif
+endif
+endmethod
+open
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endif
+endmethod
+keyPhysical
+C:\PDOXWIN\DEFAULT.FT
+:SYSTEM:HARDWARE.DB
+GNUMMER
+TCPIP
+GTYP
+ANLNR
+STORT
+HUBSW
+DOSE
+SNPC
+SNMONI
+WINDOWS
+OFFICE
+SONSTSW
+BTSYS
+DIBAC
+EMULATION
+INTERNET
+ERFDAT
+DATAND
+BEMERKUNG
+PARADOX
+ascii
+GTYP.DB
+Gtyp
+Bezeichnung
+PARADOX
+ascii
+:SYSTEM:FIRMA.DB
+Firma
+Bezeichnung
+PARADOX
+intl
+:SYSTEM:USERNAME.DB
+GNUMMER
+ANWENDER
+USRNT
+USRUNIX
+PARADOX
+ascii
+ENDE
+method pushButton(var eventInfo Event)
+Close()
+endmethod
+pushButton
+Ende
+DIBAC1
+DIBAC : 
+NT : 
+INTERNET1
+INTERNET : 
+FAXWARE1
+method open(var eventInfo Event)
+TC.open(":SYSTEM:USERNAME")
+self=tc.cSum("IN_FAX")
+endmethod
+open
+FAXWARE :
+EMULATION1
+EMULATION : 
+BEMERKUNG
+BEMERKUNG : 
+ANLNR
+ANLNR : 
+ERFDAT
+ERFDAT : 
+DATAND
+DATAND : 
+GNUMMER
+method depart(var eventInfo MoveEvent)
+If Systemdaten.editing=true
+then
+   self.value=format("cu",Self)
+endIf
+endmethod
+depart
+GNUMMER : 
+DOSE
+DOSE : 
+HUBSW
+HUBSW : 
+TCPIP
+TCPIP : 
+STORT
+STORT : 
+SNPC
+SNPC : 
+SNMONI
+SNMONI : 
+BTSYS
+BTSYS : 
+SONSTSW
+SONSTSW : 
+OFFICE
+OFFICE : 
+WINDOWS
+WINDOWS : 
+USERNAME
+ANWENDER
+USRNT
+USRUNIX
+ANWENDER
+USRNT
+USRUNIX
+FA : 
+Bezeichnung1
+Bezeichnung
+GTYP
+GTYP : 
+DIBAC
+method mouseEnter(var eventInfo MouseEvent)
+endMethod
+mouseEnter
+DIBAC : 
+NT : 
+INTERNET
+INTERNET : 
+Formular
+Datum_Zeit
+Nutzer
+Datei
+EMULATION
+EMULATION : 
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+N(Windows Kurz),DWSMSDSYSOS)
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+SYSTEMDATEN
+#SEITE2
+EMULATION
+#TEXT66
+#EDITIERFELD65
+#LINIE80
+#GRUPPE8
+DATEI
+NUTZER
+DATUM_ZEIT
+FORMULAR
+INTERNET
+#TEXT61
+#EDITIERFELD60
+#TEXT41
+#EDITIERFELD40
+DIBAC
+#TEXT37
+#EDITIERFELD67
+#GRUPPE172
+GTYP
+#TEXT6
+#EDITIERFELD5
+BEZEICHNUNG
+#GRUPPE173
+BEZEICHNUNG1
+#TEXT23
+#EDITIERFELD22
+USERNAME
+#DATENSATZ82
+USRUNIX
+USRNT
+ANWENDER
+#KOPFBEREICH79
+#TEXT111
+#TEXT101
+#TEXT99
+WINDOWS
+#TEXT52
+#EDITIERFELD51
+OFFICE
+#TEXT75
+#EDITIERFELD53
+SONSTSW
+#TEXT77
+#EDITIERFELD76
+BTSYS
+#TEXT32
+#EDITIERFELD31
+SNMONI
+#TEXT35
+#EDITIERFELD34
+SNPC
+#TEXT50
+#EDITIERFELD49
+STORT
+#TEXT29
+#EDITIERFELD28
+TCPIP
+#TEXT20
+#EDITIERFELD19
+HUBSW
+#TEXT17
+#EDITIERFELD16
+DOSE
+#TEXT14
+#EDITIERFELD13
+GNUMMER
+#TEXT11
+#EDITIERFELD10
+DATAND
+#TEXT47
+#EDITIERFELD46
+ERFDAT
+#TEXT44
+#EDITIERFELD43
+ANLNR
+#TEXT26
+#EDITIERFELD25
+BEMERKUNG
+#TEXT56
+#EDITIERFELD55
+#RECHTECK74
+#GRUPPE114
+EMULATION1
+#TEXT69
+#EDITIERFELD68
+FAXWARE1
+#TEXT103
+#EDITIERFELD98
+INTERNET1
+#TEXT97
+#EDITIERFELD96
+#TEXT95
+#EDITIERFELD94
+DIBAC1
+#TEXT93
+#EDITIERFELD91
+ENDE
+#TEXT64
+LEISTE
+LIB_SELFLeiste
+LIB_SELF
+TEXT1Msg
+MSGEND
+LIB_SELFMsgEnd
+FORM
+OPEN
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+KEYPHYSICAL
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+MOUSEENTER
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+DEPART
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+OPEN
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+PUSHBUTTON
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+LEISTE
+ENDE
+SELF
+SYSTEMDATEN
+SELF
+:SYSTEM:steuer7.ldl
+:SYSTEM:USERNAME
+IN_FAX

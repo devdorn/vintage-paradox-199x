@@ -1,0 +1,1283 @@
+This program must be run under Microsoft Windows.
+ARTTEST
+LIBENTRY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Field
+Text
+Group
+Button
+Bitmap
+List
+EditRegion
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+BestPr
+ARTIKELSTAMMANZEIGE
+method action(var eventInfo ActionEvent)
+if eventInfo.isPreFilter()
+then
+korr 
+if  eventInfo.id()= DataDeleteRecord
+then
+   disableDefault
+ if  eventInfo.id()=  DataDeleteRecord or
+     eventInfo.id() = DataSearchNext   or
+     eventInfo.id() = DataSearchNext   
+then
+   disableDefault
+; Anweisungen f
+r jedes Objekt im Formular.
+else
+; Anweisungen nur f
+r das Formular.
+if eventInfo.id() = DataNextRecord or
+      eventInfo.id() = DataPriorRecord then
+ArtNum.value =ArtikelNr.value
+;   doDefault
+    endIf
+   endIf
+endMethod
+action
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter()
+then
+; Anweisungen f
+r jedes Objekt im Formular.
+if eventInfo.vChar() = "VK_PRIOR"or
+      eventInfo.vChar() = "VK_NEXT" or
+      eventInfo.vChar() = "VK_INSERT" 
+     then
+   disableDefault
+else
+Korr 
+  if  eventInfo.vChar() = "VK_INSERT" 
+     then
+   disableDefault
+else
+     if eventInfo.vChar() = "VK_F1" then
+        disableDefault
+if Bezeichnung.focus=true
+then
+        
+suchgrp.visible=true
+such.moveto()
+else
+if suchgrp.visible=true
+THEN
+ArtikelNr.moveto()
+   bezeichnung.moveto()   
+endIf   
+endIf   
+endIf   
+     
+ if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "N" then
+         disableDefault
+         pushButton(Neu)
+        else      
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "S" then
+         disableDefault
+         pushButton(SUCHEN) 
+        else
+    if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "W" then
+         disableDefault
+         pushButton(WeiterSuchen) 
+        else 
+    if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "D" then
+         disableDefault
+         pushButton(
+ndern) 
+        else 
+ if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+else
+; Anweisungen nur f
+r das Formular.
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endMethod
+keyPhysical
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+korr
+Artfeld.value =blank()
+ArtNum.value = ArtikelNr.value
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+removePassword("buffer")
+addPassword("buffer")
+BlankAsZero(No)
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+Library
+Form
+Form
+endVar
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+korr
+removePassword("buffer")
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+RemovePassword("buffer")
+BlankAsZero(Yes)
+endmethod
+close
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+C:\PDOXWIN\DEFAULT.FT
+:SERVER:DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+RalNr
+VPreis0
+EkPreis
+MWSt
+Gebinde
+MengeKZ
+Lieferant
+EAN1
+EAN2
+GGVS
+Gewicht
+LiefArtNr
+ListFix
+ListVar
+UWGP2
+EinlDatum
+AendDatum
+DskDatum
+User
+EKDat
+PARADOX
+intl
+Seite
+tc,tc1 TCursor
+endVar
+AendDatum
+Letzte VK-
+nderung :
+Letzte Ausspielung :
+Einlistung :    
+DskDatum
+EinlDatum
+Letzte EK-
+nderung :
+EKDat
+ArtikelNr.recno+" von "+ArtikelNr.nrecords
+calcField
+suchgrp
+method depart(var eventInfo MoveEvent)
+self.visible=false
+endmethod
+depart
+method open(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endmethod
+open
+method close(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endmethod
+close
+method arrive(var eventInfo MoveEvent)
+such=""
+feld=""
+such1=""
+endmethod
+arrive
+Prior
+method pushButton(var eventInfo Event)
+plinks.frame.color=red
+tc.attach(ArtikelStammAnzeige)
+if such1.isblank()
+then
+lib.msg("suche  : "+such)
+if tc.locatePriorPattern("ArtikelBezeichnung",such)
+then
+ArtikelStammAnzeige.moveToRecord(tc)
+lib.msgEnd()
+else
+lib.msgEnd()
+msgInfo(such,"Kein weiterer Satz gefunden")
+endIf
+else
+lib.msg("Suche  : "+such+"  "+feld+" : "+such1)
+if tc.locatePriorPattern(feld,such1,"ArtikelBezeichnung",such)
+then
+ArtikelStammAnzeige.moveToRecord(tc)
+lib.msgEnd()
+else
+lib.msgEnd()
+msgInfo(such+"  "+feld+" : "+such1,"Kein weiterer Satz gefunden")
+endIf
+endIf
+plinks.frame.color=gray
+endmethod
+pushButton
+method arrive(var eventInfo MoveEvent)
+plinks.frame.color=black
+endmethod
+arrive
+method depart(var eventInfo MoveEvent)
+plinks.frame.color=gray
+endmethod
+depart
+plinks
+Next
+method pushButton(var eventInfo Event)
+prechts.frame.color=red
+tc.attach(ArtikelStammAnzeige)
+if such1.isblank()
+then
+lib.msg("suche  : "+such)
+if tc.locateNextPattern("ArtikelBezeichnung",such)
+then
+DisableDefault
+next.moveto()
+ArtikelStammAnzeige.moveToRecord(tc)
+lib.msgEnd()
+else
+lib.msgEnd()
+DisableDefault
+next.moveto()
+msgInfo(such,"Kein weiterer Satz gefunden")
+endIf
+else
+lib.msg("Suche : "+such+"  "+feld+" : "+such1)
+if tc.locateNextPattern(feld,such1,"ArtikelBezeichnung",such)
+then
+DisableDefault
+next.moveto()
+ArtikelStammAnzeige.moveToRecord(tc)
+lib.msgEnd()
+else
+DisableDefault
+next.moveto()
+lib.msgEnd()
+msgInfo(such+"  "+feld+" : "+such1,"Kein weiterer Satz gefunden")
+endIf
+endIf
+prechts.frame.color=black
+endmethod
+pushButton
+method arrive(var eventInfo MoveEvent)
+prechts.frame.color=black
+endmethod
+arrive
+method depart(var eventInfo MoveEvent)
+prechts.frame.color=gray
+endmethod
+depart
+prechts
+such
+method depart(var eventInfo MoveEvent)
+if self.isblank()
+then
+disableDefault
+Bezeichnung.moveto()
+endIf
+endmethod
+depart
+such1
+method depart(var eventInfo MoveEvent)
+if self.isblank()
+ not feld.isblank()
+then
+disableDefault
+feld.moveto()
+endIf
+if feld.isblank()
+ not self.isblank()
+then
+disableDefault
+self.blank()
+feld.moveto()
+endIf
+endmethod
+depart
+feld
+VPreis0
+Lieferant
+EkPreis
+UWGP2
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+close()
+endMethod 
+pushButton
+ENDE
+ALLESCHALTER
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+form.open(":PRG:Artstamn.fdl")
+endMethod
+pushButton
+SUCHEN
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+action(DataSearch)
+endMethod
+pushButton
+Suchen
+WeiterSuchen
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+action(DataSearchNext)
+endMethod
+pushButton
+ndern
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+form.open(":PRG:Artstamk.fdl")
+form.artnum.value=ArtikelNr
+form.Bezeichnung.moveto()
+form.artnum.moveto()
+endMethod
+pushButton
+ndern
+Gewicht
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+artNum.moveTo() 
+endIf
+{Neu
+tc TCursor
+User1 String
+endVar
+if eventInfo.id() = DataBeginEdit then
+disableDefault
+endIf
+if eventInfo.id() = FieldForward then
+If ArtStammNeu.editing=true then
+Artikel.moveTo() 
+AnlagArt=art
+AnlageMsg.visible=true
+endIf
+disableDefault
+Artikel.moveTo()
+endIf
+endmethod
+action
+method arrive(var eventInfo MoveEvent)
+{Neu
+art=ArtikelNr.value
+endmethod
+arrive
+Gewicht : 
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+UWG.moveTo() 
+endIf
+{neu
+if eventInfo.id() = DataBeginEdit then
+disableDefault
+endIf
+endMethod
+action
+method arrive(var eventInfo MoveEvent)
+Korr
+HWGAlt=HWG.value
+endmethod
+arrive
+method depart(var eventInfo MoveEvent)
+{Korr
+if ArtStamm
+ndern.editing=true then
+tc.open(":SERVER:DEKOHWG.DB")
+if not tc.locate("HWG", HWG)
+then
+DisableDefault
+self.moveto()
+MsgStop("Fehler","HWG nicht vorhanden !!")
+tc.close()
+else
+tc.close()
+if HWG.value <> HWGAlt then
+tc.open(":SERVER:ARTPRUEF.DB")
+tc.edit()
+tc.insertRecord()
+tc.ArtNr=ArtikelNr.value
+tc.Aenderung=self.FieldName
+User=getNetUserName()
+User=User.substr(1, 2) 
+tc.MA=User
+tc.Datum=today()
+UWG.MOVETO()
+endIf
+endIf
+else
+disableDefault
+UWG.MOVETO()
+endIf
+{Neu
+if ArtStammNeu.editing=true then
+tc.open(":SERVER:DEKOHWG.DB")
+if not tc.locate("HWG", HWG)
+then
+DisableDefault
+self.moveto()
+MsgStop("Fehler","HWG nicht vorhanden !!")
+tc.close()
+else
+tc.close()
+disableDefault
+UWG.MOVETO()
+endIf
+else
+disableDefault
+UWG.MOVETO()
+endIf
+endmethod
+depart
+HWG : 
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+Lieferant.moveTo() 
+endIf
+{neu
+if eventInfo.id() = DataBeginEdit then
+disableDefault
+endIf
+if eventInfo.id() = FieldForward then
+disableDefault
+Lieferant.moveTo()
+endIf
+endMethod
+action
+method depart(var eventInfo MoveEvent)
+{Korr
+if ArtStamm
+ndern.editing=true then
+tc.open(":SERVER:DEKOUWG.DB")
+if not tc.locate("UWG", UWG)
+then
+DisableDefault
+self.moveto()
+MsgStop("Fehler","UWG nicht vorhanden !!")
+tc.close()
+else
+tc.close()
+if UWG.value <> UWGAlt then
+tc.open(":SERVER:ARTPRUEF.DB")
+tc.edit()
+tc.insertRecord()
+tc.ArtNr=ArtikelNr.value
+tc.Aenderung=self.FieldName
+User=getNetUserName()
+User=User.substr(1, 2) 
+tc.MA=User
+tc.Datum=today()
+Lieferant.MOVETO()
+endIf
+endIf
+else
+disableDefault
+Lieferant.MOVETO()
+endIf
+{Neu
+if ArtStammNeu.editing=true then
+tc.open(":SERVER:DEKOUWG.DB")
+if not tc.locate("UWG", UWG)
+then
+DisableDefault
+self.moveto()
+MsgStop("Fehler","UWG nicht vorhanden !!")
+tc.close()
+else
+tc.close()
+if self.value =11 and HWG.value=5 then
+ListVar.visible = true
+disableDefault
+Lieferant.moveTo()
+endIf
+EndIf
+else
+disableDefault
+  Lieferant.moveTo()
+endIf
+endmethod
+depart
+method arrive(var eventInfo MoveEvent)
+korr
+UWGAlt=UWG.value
+endmethod
+arrive
+UWG : 
+GGVS
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+Gewicht.moveTo() 
+endIf
+{Neu
+if eventInfo.id() = DataBeginEdit then
+disableDefault
+endIf
+if eventInfo.id() = FieldForward then
+disableDefault
+Gewicht.moveTo()
+endIf
+endMethod
+action
+GGVS : 
+EAN1
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+EAN2.moveTo() 
+endIf
+if eventInfo.id() = DataBeginEdit then
+disableDefault
+endIf
+{neu
+if eventInfo.id() = FieldForward then
+disableDefault
+EAN2.moveTo()
+endIf
+endMethod
+action
+method removeFocus(var eventInfo Event)
+{Korr
+if EAN1.value <> EAN1Alt then
+tc.open(":SERVER:ARTPRUEF.DB")
+tc.edit()
+tc.insertRecord()
+tc.ArtNr=ArtikelNr.value
+tc.Aenderung=self.FieldName
+User=getNetUserName()
+User=User.substr(1, 2) 
+tc.MA=User
+tc.Datum=today()
+endIf
+endmethod
+removeFocus
+method arrive(var eventInfo MoveEvent)
+Korr
+EAN1Alt=EAN1.value
+endmethod
+arrive
+EAN1 : 
+EAN2
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+HWG.moveTo() 
+endIf
+{Neu
+if eventInfo.id() = DataBeginEdit then
+disableDefault
+endIf
+if eventInfo.id() = FieldForward then
+disableDefault
+HWG.moveTo()
+endIf
+endMethod
+action
+method removeFocus(var eventInfo Event)
+{Korr
+if EAN2.value <> EAN2Alt then
+tc.open(":SERVER:ARTPRUEF.DB")
+tc.edit()
+tc.insertRecord()
+tc.ArtNr=ArtikelNr.value
+tc.Aenderung=self.FieldName
+User=getNetUserName()
+User=User.substr(1, 2) 
+tc.MA=User
+tc.Datum=today()
+endIf
+endmethod
+removeFocus
+method arrive(var eventInfo MoveEvent)
+Korr
+EAN2Alt=EAN2.value
+endmethod
+arrive
+EAN2 : 
+MWSt
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+GGVS.moveTo() 
+endIf
+{Neu
+if eventInfo.id() = DataBeginEdit then
+disableDefault
+endIf
+if eventInfo.id() = FieldForward then
+disableDefault
+GGVS.moveTo()
+endIf
+endMethod
+action
+MWSt : 
+VKPreis
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+EKPreis.moveTo() 
+endIf
+if eventInfo.id() = DataBeginEdit then
+disableDefault
+endIf
+if eventInfo.id() = FieldForward then
+disableDefault
+EKPreis.moveTo()
+endIf
+endMethod
+action
+method removeFocus(var eventInfo Event)
+{Korr
+if VKPreis.value <> VKalt then
+AendDatum=today()
+KZ="K"
+tc.open(":SERVER:ARTPRUEF.DB")
+tc.edit()
+tc.insertRecord()
+tc.ArtNr=ArtikelNr.value
+tc.Aenderung=self.FieldName
+User=getNetUserName()
+User=User.substr(1, 2) 
+tc.MA=User
+tc.Datum=today()
+endIf
+endmethod
+removeFocus
+method arrive(var eventInfo MoveEvent)
+Korr
+VKAlt=VKPreis.Value
+endmethod
+arrive
+VKPreis : 
+EkPreis
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+EAN1.moveTo() 
+endIf
+if eventInfo.id() = DataBeginEdit then
+disableDefault
+endIf
+if eventInfo.id() = FieldForward then
+disableDefault
+EAN1.moveTo()
+endIf
+endMethod
+action
+method removeFocus(var eventInfo Event)
+{Korr
+if EkPreis.value <> EkAlt then
+EKDat=today()
+tc.open(":SERVER:ARTPRUEF.DB")
+tc.edit()
+tc.insertRecord()
+tc.ArtNr=ArtikelNr.value
+tc.Aenderung=self.FieldName
+User=getNetUserName()
+User=User.substr(1, 2) 
+tc.MA=User
+tc.Datum=today()
+endIF
+endmethod
+removeFocus
+method arrive(var eventInfo MoveEvent)
+EkAlt=EkPreis.value
+endmethod
+arrive
+EKPreis : 
+ListVar
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+MWST.moveTo() 
+endIf
+{Neu
+if eventInfo.id() = DataBeginEdit then
+disableDefault
+endIf
+endMethod
+action
+method removeFocus(var eventInfo Event)
+{KOrr
+if ListVar.value <> ListVaralt then
+tc.open(":SERVER:ARTPRUEF.DB")
+tc.edit()
+tc.insertRecord()
+tc.ArtNr=ArtikelNr.value
+tc.Aenderung=self.FieldName
+User=getNetUserName()
+User=User.substr(1, 2) 
+tc.MA=User
+tc.Datum=today()
+endIf
+endmethod
+removeFocus
+method arrive(var eventInfo MoveEvent)
+{KOrr
+ListVArAlt=ListVar.value
+endmethod
+arrive
+method depart(var eventInfo MoveEvent)
+{Neu
+if ArtStammNeu.editing=true then
+If Self.value=Blank() then
+DisableDefault
+self.moveto()
+MsgStop("Fehler","Roertrag mu
+ bei WG 5.11 eingetragen werden !!")
+else
+disableDefault
+Mwst.moveTo()
+endIf
+else
+disableDefault
+Mwst.moveTo()
+endIf
+endmethod
+depart
+RE %  : 
+Gebinde/VE/MengenKZ :
+Gebinde
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+VKPreis.moveTo()  
+endIf
+{neu
+if eventInfo.id() = DataBeginEdit then
+disableDefault
+endIf
+if eventInfo.id() = FieldForward then
+disableDefault
+VKPreis.moveTo()
+endIf
+endMethod
+action
+method removeFocus(var eventInfo Event)
+{Korr
+if Gebinde.value <> GebindeAlt then
+tc.open(":SERVER:ARTPRUEF.DB")
+tc.edit()
+tc.insertRecord()
+tc.ArtNr=ArtikelNr.value
+tc.Aenderung=self.FieldName
+User=getNetUserName()
+User=User.substr(1, 2) 
+tc.MA=User
+tc.Datum=today()
+endIf
+endmethod
+removeFocus
+method arrive(var eventInfo MoveEvent)
+Korr
+Gebindealt=Gebinde.value
+endmethod
+arrive
+MengeKZ
+stck
+ListFix
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+ if ListVar.visible=true then
+   DisableDefault
+   ListVar.moveTo() 
+ else
+  DisableDefault
+ MWst.moveto()
+endIF
+endIF
+{Neu
+if eventInfo.id() = DataBeginEdit then
+disableDefault
+endIf
+if eventInfo.id() = FieldForward then
+disableDefault
+ListFix.moveTo()
+endIf
+endMethod
+action
+method removeFocus(var eventInfo Event)
+{KOrr
+if ListFix.value <> ListFixalt then
+     disableDefault
+     tc.open(":SERVER:ARTPRUEF.DB")
+     tc.edit()
+     tc.insertRecord()
+4   tc.ArtNr=ArtikelNr.value
+     tc.Aenderung=self.FieldName
+  User=getNetUserName()
+  User=User.substr(1, 2) 
+  tc.MA=User
+     tc.Datum=today()
+    endIf   
+endmethod
+removeFocus
+method arrive(var eventInfo MoveEvent)
+{KOrr
+ListFixAlt=ListFix.value
+endmethod
+arrive
+ListFix : 
+RalNr
+RalNr : 
+LiefArtNr
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+ListFix.moveTo() 
+endIf
+endMethod
+action
+method removeFocus(var eventInfo Event)
+{Korr
+if LiefArtNr.value <> LiefArtNrAlt then
+tc.open(":SERVER:ARTPRUEF.DB")
+tc.edit()
+tc.insertRecord()
+tc.ArtNr=ArtikelNr.value
+tc.Aenderung=self.FieldName
+User=getNetUserName()
+User=User.substr(1, 2) 
+tc.MA=User
+tc.Datum=today()
+endIf
+endmethod
+removeFocus
+method arrive(var eventInfo MoveEvent)
+{Korr
+LiefArtNrAlt=LiefArtNr.value
+endmethod
+arrive
+LiefArtNr : 
+Bezeichnung
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+Gebinde.moveTo()
+endIf
+{Neu
+If  eventInfo.id() = DataBeginEdit then
+DisableDefault
+endIf
+endMethod
+action
+method removeFocus(var eventInfo Event)
+Korr
+If Bezeichnung.value = Blank()
+then
+MsgStop("Fehler","Bezeichnung ist leer !")
+Bezeichnung.moveto()
+Bezeichnung.value = BezAlt
+else
+if Bezeichnung.value <> BezAlt then
+tc.open(":SERVER:ARTPRueF.DB")
+tc.edit()
+tc.insertRecord()
+tc.ArtNr=ArtikelNr.value
+tc.Aenderung=self.FieldName
+User=getNetUserName()
+User=User.substr(1, 2) 
+tc.MA=User
+tc.Datum=today()
+Gebinde.moveTo()
+endIf
+endIf
+endmethod
+removeFocus
+method arrive(var eventInfo MoveEvent)
+{Korr
+BezAlt=Bezeichnung.value
+endmethod
+arrive
+method depart(var eventInfo MoveEvent)
+{neu
+if ArtStammNeu.editing=true then
+If Self.value=Blank() then
+DisableDefault
+self.moveto()
+MsgStop("Fehler","Bezeichnung ist leer !!")
+else
+DisableDefault
+Gebinde.moveTo()
+endIf
+else
+DisableDefault
+Gebinde.moveTo()
+endif
+endmethod
+depart
+Bezeichnung : 
+Lieferant
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+LiefArtNr.moveTo() 
+endIf
+{Neu
+if eventInfo.id() = DataBeginEdit then
+disableDefault
+endIf
+endMethod
+action
+method removeFocus(var eventInfo Event)
+Korr
+if Lieferant.value <> LieferantAlt then
+tc.open(":SERVER:DEKOLIF.DB")
+if not tc.locate("LiefNr", Lieferant)
+then
+DisableDefault
+self.moveto()
+MsgStop("Fehler","Lieferant nicht vorhanden !!")
+tc.close()
+else
+tc.close()
+tc.open(":SERVER:ARTPRUEF.DB")
+tc.edit()
+tc.insertRecord()
+tc.ArtNr=ArtikelNr.value
+tc.Aenderung=self.FieldName
+User=getNetUserName()
+User=User.substr(1, 2) 
+tc.MA=User
+tc.Datum=today()
+endIf
+endIf
+endmethod
+removeFocus
+method arrive(var eventInfo MoveEvent)
+{Korr
+LieferantAlt=Lieferant.value
+endmethod
+arrive
+method depart(var eventInfo MoveEvent)
+{Neu
+if ArtStammNeu.editing=true then
+tc.open(":SERVER:DEKOLIF.DB")
+if not tc.locate("LiefNr", Lieferant)
+then
+DisableDefault
+self.moveto()
+MsgStop("Fehler","Lieferant nicht vorhanden !!")
+else
+disableDefault
+LiefArtNr.MoveTO()
+tc.close()
+endIf
+else
+disableDefault
+LiefArtNr.MoveTO()
+endIf
+endmethod
+depart
+Lieferant : 
+artikelgrp
+method setFocus(var eventInfo Event)
+{korr
+ArtNum.value = ArtikelNr.Value
+ArtikelNr.Visible =false
+Artfeld.Visible =true
+Artfeld.color =gray
+endmethod
+setFocus
+artNum
+method removeFocus(var eventInfo Event)
+ArtNr Number
+tc TCursor
+endVar
+ArtNr = artNum.value
+if self.value=Blank()then
+Bezeichnung.moveto()
+else
+tc.attach(ArtikelStammAnzeige)
+if tc.locate("ArtikelNr",ArtNr) then
+   Artfeld.color =gray
+   ArtikelStammAnzeige.moveToRecord(tc)
+ArtikelNr.Visible =true
+Artfeld.Visible =false
+   if HWG.Value = 5 and UWG.Value=11 then
+      ListVar.visible=true
+Bezeichnung.moveto()
+   else ListVar.visible =false
+Bezeichnung.moveto()
+   endIf
+else
+artNum.moveto()
+Artfeld.color =red
+disableDefault
+endIf
+endIf
+endMethod
+removeFocus
+method setFocus(var eventInfo Event)
+ArtNum.value = ArtikelNr.Value
+ArtikelNr.Visible =false
+Artfeld.Visible =true
+Artfeld.color =gray
+endmethod
+setFocus
+method arrive(var eventInfo MoveEvent)
+Korr
+Artfeld.color =gray
+endmethod
+arrive
+artfeld
+ArtikelNr :
+ArtikelNr
+method action(var eventInfo ActionEvent)
+{neu
+If  eventInfo.id() = DataBeginEdit then
+DisableDefault
+endIF
+if eventInfo.id() = FieldForward then
+disableDefault
+Bezeichnung.moveTo()
+endIf
+endmethod
+action
+WeiterSuchen
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+action(DataSearchNext)
+endMethod
+pushButton
+Suchen
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+action(DataSearch)
+endMethod
+pushButton
+Suchen
+Preise
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+close()
+form.open(":PRG:artstakp.fdl")
+endMethod 
+pushButton
+Preise
+Loeschen
+method pushButton(var eventInfo Event)
+TCLoe,TCDoc
+TCursor
+endVar
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+ArtNr = Artnum.value
+If MsgQuestion("Achtung","Artikel-Nr.: "+String(Format("W10",ArtNr))+" wirklich L
+SCHEN ??? ")="Yes" then
+bestPr
+if loekz ="J" then
+TCLoe.open(":SERVER:DEKOART.DB")
+TCLoe.locate("ArtikelNr", ArtNr)
+TCDoc.open(":SERVER:ARTLOE.DB")
+TCDOC.edit()               
+TCDoc.insertRecord()
+TCDoc.copyRecord(TCLoe)   
+TCDoc.LoeDatum=today()
+TCDoc.MA=getNetUserName()
+TCDoc.endEdit()
+TCLoe.open(":SERVER:Bestand.DB")
+TCLoe.edit()
+TCLoe.locate("ArtikelNr", ArtNr)
+TCLoe.deleteRecord()
+TCLoe.close()
+ArtStamm
+ndern.action(DataDeleteRecord)
+ArtNum.moveto()
+ArtStamm
+ndern.action(DataBegin)
+MsgInfo("L
+schen","Artikel-Nr.: "+String(Format("W10",ArtNr))+" ist gel
+scht !")
+ArtNum.moveto()
+else
+MsgInfo("L
+schen","Artikel-Nr.: "+String(Format("W10",ArtNr))+" ist nicht gel
+scht !")
+endIf
+endIf
+endmethod
+pushButton
+method BestPr
+einTC,ausTC
+TCursor
+ausLGnr,Menge
+number
+Feld1,Feld2,Feld  String
+endvar
+loekz ="J"
+ausTc.open(":SERVER:DEKOFIL.DB")
+einTc.open(":SERVER:BESTAND.DB")
+scan ausTc:
+     einTC.locate("ArtikelNr", ArtNr)
+     movetoRecord(einTC)
+     Feld1 ="Best"
+     Feld2 =austc.Filiale
+     Feld2 = format("W2", Feld2)
+     Feld  =feld1+feld2
+  if einTc.(Feld) <> 0 then
+     loekz ="N"
+  Menge=einTC.(Feld)
+             MsgStop("Artikel-Nr.: "+String(Format("W10",ArtNr))+" kann nicht gel
+scht werden !!!","                  Es existiert noch Bestand : "+"\n"+
+  Filiale  : "+Feld2+""+"\n"+
+    "
+  Menge : "+String(Menge)+"")
+  endif
+endscan
+eintc.close()
+austc.close()
+endmethod
+BestPr
+loekz string
+ArtNr
+Number
+endVar
+schen
+User
+AnlageMsg
+AnlagArt
+angelegt !!!
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Windows Kurz),DWSMSDSYSOS
+N(Windows Zahl),W.W,ENWDWLW)
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Allgemein),W.2,ED,T
+VK_F1
+:PRG:bbwy.ldl
+Achtung
+Artikel-Nr.: 
+ wirklich L
+SCHEN ??? 
+:SERVER:DEKOART.DB
+ArtikelNr
+:SERVER:ARTLOE.DB
+LOEDATUM
+:SERVER:Bestand.DB

@@ -1,0 +1,126 @@
+This program must be run under Microsoft Windows.
+^P^
+DEKOLAPI
+LIBENTRY
+UEBERGB
+IERFALIST
+INVERFA
+ENDE
+MOMENTMSG
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Text
+Line
+Button
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+Uebergab
+open
+keyPhysical
+C:\PDOXWIN\DEFAULT.FT
+Inventur - Programme
+(manuelle Erfassung Laptop)
+MomentMsg
+Einen Moment bitte...
+InvErfa
+pushButton
+InvErfa
+Direkte Inventur-Erfassung
+IerfaList
+pushButton
+IerfaList
+Liste Inventur-Erfassung
+bergabe in vorl
+ufige Bestandsdatei
+Uebergb
+pushButton
+Uebergab
+Uebergb
+ENDE
+pushButton
+menuAction
+ENDE
+InvMan
+pushButton
+InvMan
+Inventur-Erfassung Beleg
+Arial
+Arial
+Arial
+Arial
+invstatu.db
+Inverfa.fdl
+Bitte Filial-Nr. eingeben:
+F:\PDOXDATA\INVENTUR\Inv
+End.DB
+F:\PDOXDATA\INVENTUR\inv
+F:\PDOXDATA\INVENTUR\Man
+F:\PDOXDATA\DEKOFIL
+Filiale
+Fehler
+Filiale 
+ nicht vorhanden
+Inventur
+Inventur f
+r Filiale 
+ ist schon beendet!&Bitte erst Inventur-Datei f
+r Filiale 
+ aufbauen !
+MAN/EAN-Dateien f
+r Filiale 
+ sind schon zusammengefasst!
+FILIALE
+Invkopf.db
+bergabe
+Keine Daten erfasst !
+bergabe Filiale 
++Daten in vorl
+ufige Bestandsdatei 
+bergeben
+Invpos.db
+LapMAN
+Kann Schreibsperre auf Tabelle 
+ nicht setzen.
+InvStatu.db
+ in Datei 
+ beendet!
+Inventur-Erfassung
+Liste ausdrucken
+inverfa.rdllapInver.fdlLapInver.fdl

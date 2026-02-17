@@ -1,0 +1,527 @@
+This program must be run under Microsoft Windows.
+EINKKORR
+LIBENTRY
+SUCHEN
+AENDERN
+POSZUFG
+POSL
+EINKAUFKORREKTUR
+ACTIVE
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+RECHDAT
+RECHDAT
+ACTIVE
+RECHNR
+ACTIVE
+RECHNR
+ACTIVE
+RECHNR
+ACTIVE
+RECHNR
+BBWY
+RECHNR
+BBWY
+NDERPOS
+BBWY
+NDERPOS
+BBWY
+NDERPOS
+BBWY
+POSMEN
+POSWERT
+NDERPOS
+EINKPRS
+VORZEICHEN
+POSMEN
+NDERPOS
+WENUMMER
+RECHDAT
+LIEFERANT
+POSITION
+MARKTNR
+ARTNR
+NDERPOS
+EINKPRS
+POSMEN
+NDERPOS
+neBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+TableFrame
+Header
+Text
+Record
+Field
+Group
+Line
+Button
+Bitmap
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX186
+GENPROCXX187
+EINKAUFKORREKTUR
+Library
+endVar
+method keyPhysical(var eventInfo KeyEvent)
+var form Form EndVar
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Einkaufkorrektur.editing=true then
+ if eventInfo.vChar() = "VK_ADD" then
+        disableDefault
+ active.action(dataDitto)
+endIf
+endIf
+     if eventInfo.vChar() = "VK_F1" then
+        disableDefault
+        form.open(":PRG:Artstamm.fdl")
+        else   
+     if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "L" then
+         disableDefault
+         pushButton(PosL
+        else      
+     if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "Z" then
+         disableDefault
+         pushButton(PosZufg)
+        else      
+     if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "A" then
+         disableDefault
+         pushButton(Aendern)
+        else      
+     if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "A" then
+         disableDefault
+         pushButton(Suchen)
+        else      
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+        else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endif
+endif
+endif
+endif
+endif
+endif
+endmethod
+keyPhysical
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+C:\PDOXWIN\DEFAULT.FT
+:LOKAL:ERFEINRE.DB
+Firma
+Lieferant
+Marktnr
+Vorzeichen
+BruttoDM
+NettoDM
+MWStP
+MWStDM
+RechDat
+RechNr
+Valutadat
+RechnArt
+WENummer
+PARADOX
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+MarktName
+KoStelle
+WarKto
+PARADOX
+intl
+:SERVER:DEKOLIF.DB
+LiefNr
+Name1
+Name2
+Zahlart
+PARADOX
+intl
+:SERVER:DEKOKON.DB
+ZalNr
+Kondit
+PARADOX
+intl
+:LOKAL:ERFEINPO.DB
+RechnNr
+Position
+ArtNr
+PosMen
+Poswert
+EKPreis
+PARADOX
+intl
+:SERVER:DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+PARADOX
+intl
+nderPos
+ArtNr
+ArtikelBezeichnung
+PosMen
+Poswert
+EKPreis
+Position
+ArtNr
+method depart(var eventInfo MoveEvent)
+TCursor
+endvar
+     If 
+nderPos.editing =false then
+      doDefault
+       else
+if ArtNr.value=0 then
+Position.moveto()
+else
+tc.open(":SERVER:dekoart.db")
+if not tc.locate("ArtikelNr",Artnr) then
+msgStop("Fehler", "Artikel-Nr. "+Artnr+" nicht vorhanden!")
+ArtNr.moveto()
+       else
+Einkprs.value = tc.EKPreis
+     
+      tc.close()
+dmput(":LOKAL:Erfeinpo", "MarktNr", MarktNr)
+dmput(":LOKAL:Erfeinpo", "Lieferant", Lieferant)
+dmput(":LOKAL:Erfeinpo", "RechDat", RechDat)
+dmput(":LOKAL:Erfeinpo", "WENummer", WENummer)
+dmput(":LOKAL:Erfeinpo", "MM", RechDat.month())
+dmput(":LOKAL:Erfeinpo", "JJJJ",RechDat.year())
+posmen.moveto()
+endif
+endif
+endif
+endMethod
+depart
+method arrive(var eventInfo MoveEvent)
+nderPos.editing =false then
+      doDefault
+       else
+action (DataLockRecord)
+endIf
+endmethod
+arrive
+ArtikelBezeichnung
+PosMen
+method depart(var eventInfo MoveEvent)
+nderPos.editing =false then
+      doDefault
+       else
+if PosMen=0 then
+msgStop("Fehler", " Menge vergessen !")
+disableDefault
+PosMen.moveto()
+else
+if Vorzeichen.Value =1 then
+if PosMen.Value >0 then
+PosMen.Value = PosMen.Value * -1
+else
+doDefault
+endif
+endif
+endIf
+endIf
+endMethod
+depart
+Poswert
+EinkPrs
+method depart(var eventInfo MoveEvent)
+nderPos.editing =false then
+      doDefault
+       else
+Poswert = PosMen * EinkPrs
+endIf
+endMethod
+depart
+Lieferant.recno+" von "+Lieferant.nrecords
+calcField
+Name1
+Name2
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+action(DataEndEdit)
+close()
+endMethod
+pushButton
+  ENDE  
+ALLESCHALTER
+PosL
+method pushButton(var eventInfo Event)
+TCursor
+endVar
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+nderPos.Focus =true then
+tc.attach(
+nderPos)
+nderPos.action(DataBeginEdit)
+nderPos.action(DataDeleteRecord)
+nderPos.action(DataEndEdit)
+else
+MsgStop("Fehler","Bitte erst in die Positionen gehen")
+endIf
+endmethod
+pushButton
+PosL
+PosZufg
+method pushButton(var eventInfo Event)
+TCursor
+endVar
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+nderPos.Focus =true then
+tc.attach(
+nderPos)
+nderPos.action(DataBeginEdit)
+nderPos.action(DataInsertRecord)
+else
+MsgStop("Fehler","Bitte erst in die Positionen gehen")
+endIf
+endmethod
+pushButton
+PosZufug
+Aendern
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+nderPos.Focus =true then
+action(DataBeginEdit)
+else
+MsgStop("Fehler","Bitte erst in die Positionen gehen")
+endIf
+endMethod
+pushButton
+ Aendern 
+Suchen
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+action(DataEndEdit)
+RechNr.moveTo()
+action(DataSearch)
+endMethod
+pushButton
+  Suchen  
+method pushButton(var eventInfo Event)
+   action(DataEndEdit)
+   RechNr.moveTo()
+active.Action(DataEnd)
+endmethod
+pushButton
+Next
+method pushButton(var eventInfo Event)
+   action(DataEndEdit)
+   RechNr.moveTo()
+active.Action(DataNextRecord)
+endmethod
+pushButton
+Prior
+method pushButton(var eventInfo Event)
+action(DataEndEdit)
+   RechNr.moveTo()
+active.Action(DataPriorRecord)
+endmethod
+pushButton
+Home
+method pushButton(var eventInfo Event)
+action(DataEndEdit)
+RechNr.moveTo()
+active.Action(DataBegin)
+endmethod
+pushButton
+ALLEFELDER
+Lieferant
+Marktnr
+Vorzeichen
+BruttoDM
+NettoDM
+MWStP
+MWStDM
+RechDat
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+; Pr
+fung ob RechDAtum eingegeben wurde
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method canDepart(var eventInfo MoveEvent)
+if isblank(RechDat) then
+msgStop("Fehler", "RechnDatum vergessen !")
+RechDat.moveto()
+endif
+endMethod
+canDepart
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+bergabe der Var. Monat und Jahr
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method depart(var eventInfo MoveEvent)
+mmy = RechDat.month()
+jjjjy = RechDat.year()
+endMethod
+depart
+RechNr
+Zahlart
+Valutadat
+RechnArt
+WENummer
+MarktName
+Kondit
+Lief.
+RechNr
+RechDat
+Valuta
+Netto
+MWSt
+MWS%
+Brutto
+Fil.
+Zart
+WeNr
+Firma
+WarKto
+KoStelle
+Summe
+Summe([ERFEINPO.Poswert])
+calcField
+Summe :
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW)
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Windows Kurz),DWSMSDSYSOS
+VK_ADD
+VK_F1
+:PRG:Artstamm.fdl
+:PRG:bbwy.ldl
+Fehler
+RechnDatum vergessen !"Bitte erst in die Positionen gehen
+ von 
+ Menge vergessen !
+:SERVER:dekoart.db
+ArtikelNr
+Artikel-Nr. 
+ nicht vorhanden!
+EKPREIS
+:LOKAL:Erfeinpo
+MarktNr
+Lieferant
+RechDat
+WENummer
+JJJJ

@@ -1,0 +1,149 @@
+This program must be run under Microsoft Windows.
+EINSATZ
+LIBENTRY
+7Borland Standard File
+Report
+Form
+UIManager
+UIContainer
+UIObject
+Band
+FormObj
+Text
+Field
+Line
+Group
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX0
+GENPROCXX1
+GENPROCXX2
+GENPROCXX3
+GENPROCXX4
+GENPROCXX5
+GENPROCXX6
+GENPROCXX7
+GENPROCXX8
+GENPROCXX9
+C:\PDOXWIN\DEFAULT.FP
+:WORK:EINSATZ.DB
+LGNr
+VKDat
+GesBNetto
+GesEKB
+GesBNutzen
+GesKNetto
+GesEKK
+GesKNutzen
+PARADOX
+intl
+F:\PDOXDATA\DEKOFIL.DB
+Filiale
+MarktName
+WarKto
+PARADOX
+intl
+#Report_Kopfbereich
+#Seite_Kopfbereich
+Seite *
+Seitennummer
+Umsatz-Protokoll aufgelaufen
+Heutiges_Datum
+MarktName
+Datum
+Aufgelaufen bis :
+#Datensatz_Abschnitt
+Bar-Umsatz netto
+Kredit-Umsatz netto
+GesBNutzen
+Rohertrag/DM
+Rohertrag/DM
+GesKNutzen
+Summe([EINSATZ.GesBNutzen])*100/Summe([EINSATZ.GesBNetto])
+calcField
+Summe([EINSATZ.GesKNutzen])*100/Summe([EINSATZ.GesKNetto])
+calcField
+Rohertrag/%
+Rohertrag/%
+Summe([EINSATZ.GesBNetto])*115/100
+calcField
+Bar-Umsatz brutto
+Kredit-Umsatz brutto
+Summe([EINSATZ.GesKNetto])*115/100
+calcField
+GesBNetto
+GesKNetto
+GesEKB
+Ges. EK netto
+GesEKK
+Ges. EK netto
+Ges. Rohertrag/DM
+./. Abwertung 0,8 %
+Neuer EK netto
+Ges. Umsatz netto
+Summe([EINSATZ.GesBNetto])+Summe([EINSATZ.GesKNetto])
+calcField
+Ges. EK netto
+[EINSATZ.GesEKB]+[EINSATZ.GesEKK]
+calcField
+[EINSATZ.GesBNutzen]+[EINSATZ.GesKNutzen]
+calcField
+([EINSATZ.GesBNetto]+[EINSATZ.GesKNetto])*0.8/100
+calcField
+[EINSATZ.GesEKB]+[EINSATZ.GesEKK]+(([EINSATZ.GesBNetto]+[EINSATZ.GesKNetto])*0.8/100)
+calcField
+WarKto
+Waren-Kto.:
+Neuer Rohertrag / %
+((Summe([EINSATZ.GesBNetto])+Summe([EINSATZ.GesKNetto]))-(([EINSATZ.GesEKB]+[EINSATZ.GesEKK])+(([EINSATZ.GesBNetto]+[EINSATZ.GesKNetto])*0.8/100)))*100/(Summe([EINSATZ.GesBNetto])+Summe([EINSATZ.GesKNetto]))
+calcField
+#Seite_Fu
+bereich
+#Report_Fu
+bereich
+Arial
+Arial
+ 6 x"D
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Integer),S-
+N(tt/mm/jj),DO(%D/%M/%Y)
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+N(Windows Kurz),DWSMSDSYSOS

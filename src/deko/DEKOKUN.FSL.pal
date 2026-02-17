@@ -1,0 +1,352 @@
+This program must be run under Microsoft Windows.
+DEKOKUN
+LIBENTRY
+NDERN
+WEITERSUCHEN
+SUCHEN
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+MATCH
+MATCH
+BBWY
+BBWY
+BBWY
+MATCH
+USER
+ANGELEGT
+KUNDNR
+BBWY
+USER
+GEAENDERT
+KUNDNR
+MATCH
+BBWY
+LBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Group
+Field
+Button
+Text
+EditRegion
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX0
+KUNDENSTAMM
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "N" then
+         disableDefault
+         pushButton(Neu)
+        else      
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "S" then
+         disableDefault
+         pushButton(SUCHEN) 
+        else
+    if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "W" then
+         disableDefault
+         pushButton(WeiterSuchen) 
+        else 
+    if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "D" then
+         disableDefault
+         pushButton(
+ndern) 
+        else 
+ if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endIf
+endIf
+endIf
+endIf
+endIf
+endmethod
+keyPhysical
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+Library
+endVar
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+D:\PDOX50\DEFAULT.FT
+:SERVER:DEKOKUN.DB
+KundNr
+Match
+Name1
+Name2
+Name3
+Strasse
+Limit
+Saldo
+AktuDat
+Rabatt
+Angelegt
+Geaendert
+User
+DIBACKZ
+PARADOX
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+MarktName
+PARADOX
+intl
+:SERVER:DEKOKON.DB
+ZalNr
+Kondit
+PARADOX
+intl
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+close()
+endMethod 
+pushButton
+ENDE
+User
+KundNr.recno+" von "+KundNr.nrecords
+calcField
+ALLESCHALTER
+ndern
+method pushButton(var eventInfo Event)
+var 
+neueNr  
+Number
+User1
+String
+endvar
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+neueNr = 0
+neueNr.view("Bitte Kunden-Nr. eingeben:")
+if neueNr <> 0 then
+if not KundNr.locate("KundNr", neueNr)
+then
+msgStop(neueNr, "nicht vorhanden!")
+endif
+action(DataBeginEdit)
+geaendert=today()
+   User1=getNetUserName()
+   User=User1.substr(1, 2) 
+moveto(Match)
+endif
+endMethod
+pushButton
+ndern 
+method pushButton(var eventInfo Event)
+neueNr
+Number
+Form
+User1
+String
+endvar
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+neueNr = 0
+neueNr.view("Bitte KdNr eingeben!")
+if neueNr <> 0 then
+if KundNr.locate("KundNr", neueNr)
+then
+msgStop(neueNr, " KdNr bereits vorhanden!")
+else
+action(DataBeginEdit)
+action(DataInsertRecord)
+Angelegt=today()
+   User1=getNetUserName()
+   User=User1.substr(1, 2) 
+Match.moveto()
+      doDefault
+plf.attach(":PRG:dekokun.fdl")
+KundNr.Value = neueNr
+endif
+endif
+endMethod
+pushButton
+   Neu  
+SarchGRP
+WeiterSuchen
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+action(DataSearchNext)
+endMethod
+pushButton
+Suchen
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+action(DataSearch)
+endMethod
+pushButton
+Suchen
+Angelegt
+angelegt
+Geaendert
+ndert
+AktuDat
+method depart(var eventInfo MoveEvent)
+Match.moveto()
+endmethod
+depart
+aktualisiert
+KundNr
+KundenNr
+Match
+MatchCode
+Name1
+Name1
+Name2
+Name2
+Name3
+Name3
+Strasse
+Strasse
+MarktName
+Filiale
+Rabatt %
+Rabatt
+Kondit
+Kondit.
+LfSperre
+Saldo
+method depart(var eventInfo MoveEvent)
+Match.moveto()
+endmethod
+depart
+Saldo
+Limit
+Limit
+DIBACKZ
+DIBACKZ : 
+Arial
+Arial
+Q_:,
+Arial
+Arial
+Arial
+Q_:,
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Windows Zahl),W.W,ENWDWLW
+N(Windows Kurz),DWSMSDSYSOS
+N(Allgemein),W.2,ED,T
+N(Integer),S-
+:PRG:bbwy.ldl
+Bitte KdNr eingeben!
+KundNr
+ KdNr bereits vorhanden!
+:PRG:dekokun.fdl
+Bitte Kunden-Nr. eingeben:
+nicht vorhanden!
+ von 

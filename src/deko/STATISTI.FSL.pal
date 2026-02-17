@@ -1,0 +1,357 @@
+This program must be run under Microsoft Windows.
+STATISTI
+LIBENTRY
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+BBWY
+SELF
+ZAHL
+BBWY
+ZAHL
+SELF
+BBWY
+ZAHL
+SELF
+BBWY
+ZAHL
+SELF
+BBWY
+ZAHL
+SELF
+BBWY
+ZAHL
+SELF
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+BBWY
+2Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Group
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+Update
+STATISTIKEN
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+if eventInfo.isPreFilter() then
+; Anweisungen f
+r jedes Objekt im Formular.
+if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+     else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+   endIf
+endIf
+endmethod
+keyPhysical
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+Library
+Form
+Form
+endVar
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if lib.open("bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endIf
+endMethod
+open
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+C:\PDOXWIN\DEFAULT.FT
+:SERVERINFO:UPDTIME.DB
+VKDatum
+VKZeit
+PARADOX
+intl
+method Update()
+var fs Filesystem endvar
+if fs.findfirst("F:\\X\\PROG\\*.?dL") then
+execute("C:\\PDOXWIN\\DEKO\\PRGUPD.PIF",Yes,ExeShowMinimizedNoActivate)
+endIf
+endmethod
+Update
+method arrive(var eventInfo MoveEvent)
+;update()
+doDefault
+endmethod
+arrive
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+close()
+endMethod
+pushButton
+ ENDE 
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Auswahl :
+anwahl
+method depart(var eventInfo MoveEvent)
+nummer String
+knopf,knopfGruppe
+UIOBJECT
+form Form
+ALLE,gruppe,formular string
+FileSystem
+endVar
+if Anwahl.value=Blank()
+then
+else
+nummer ="PB"+anwahl.value
+Gruppe="PB"+anwahl.value+"GRP"
+Alle
+="ALLESCHALTER"
+if knopf.attach(nummer)
+then
+knopfGruppe.attach(ALLE)
+if KnopfGruppe.visible=true
+  then
+knopfGruppe.attach(Gruppe)
+if KnopfGruppe.visible=true
+then
+knopf.pushButton()
+else
+lib.msg("Programm gesperrt : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+else
+lib.msg("Alle Programme gesperrt ! ")
+sleep(500)
+lib.msgEnd()
+endIf
+else
+formular=":PRG:"+self.value+".FDL"
+if fs.findfirst(formular)then
+form.open(formular)
+else
+lib.msg("Programm nicht existent : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+endIf
+endIf
+disableDefault
+anwahl.moveto()
+anwahl=blank()
+endmethod
+depart
+VKDatum
+VKZeit
+Datum letztes Update :
+ALLESCHALTER
+PB1GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Lieferanten-Statistik"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB1"
+Form.open(":PRG:LiefInfo.fdl")
+zahl.Font.color=black
+endmethod
+pushButton
+Zahl
+Lieferanten-Info
+PB2GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Artikel-Statistik"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB2"
+Form.open(":PRG:ArtInfo.fdl")
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+Artikel-Info
+PB3GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Warengruppen-Statistik"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB3"
+form.open(":PRG:WGInfo.fdl")
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+Warengruppen-Info
+PB4GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="UHF-Statistik"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB4"
+form.open(":PRG:UHFInfo.fdl")
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+UHF-Info /Warengruppen
+PB5GRP
+Kopfdaten-Ablage Einkauf
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Kopfdaten-Ablage"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB5"
+form.open(":PRG:EKKOPABL.fdl")
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+PB6GRP
+Positionsdaten-Ablage Einkauf
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Positionsdaten-Ablage"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB6"
+form.open(":PRG:EKPOSABL.fdl")
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+MS Sans Serif
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Windows Kurz),DWSMSDSYSOS
+N(Windows Zeit),THWMWSWNWOW
+bbwy.ldl
+F:\X\PROG\*.?dL
+C:\PDOXWIN\DEKO\PRGUPD.PIF
+Positionsdaten-Ablage
+:PRG:EKPOSABL.fdl
+Kopfdaten-Ablage
+:PRG:EKKOPABL.fdl
+UHF-Statistik
+:PRG:UHFInfo.fdl
+Warengruppen-Statistik
+:PRG:WGInfo.fdl
+Artikel-Statistik
+:PRG:ArtInfo.fdl
+Lieferanten-Statistik
+:PRG:LiefInfo.fdl
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : 

@@ -1,0 +1,295 @@
+This program must be run under Microsoft Windows.
+n6Pn6
+UMSATZDK
+LIBENTRY
+QUERY
+   :ARBEIT:d-mc-pr.db |ART_NR            |MENGE   |VERKART      | EINZELP                           |GESP |LAGER |ZAHLKZ  |T    |M    |J    |DEBITOR|BON_RG_NR|
+        
+   |checkPlus _BSP01  |_menge  | @r ODER @R  |RECHNE (_EK * _menge)/100 ALS EKGES|check| check|B ODER S|check|check|check|check  |check    |
+                            
+                                                      
+   :ARBEIT:dekoofs.db |Artikel-Nr|EK |
+                           |_BSP01    |_EK|
+     ENDQUERY
+QUERY
+   :ARBEIT:d-mc-pr.db |DEBITOR|BON_RG_NR|T    |M    |J    |ART_NR             |MENGE   |VERKART      |EINZELP                            |GESP |LAGER |ZAHLKZ|
+   |check  |check    |check|check|check|checkPlus _BSP01  |_menge  | @r ODER @R  |RECHNE (_EK * _menge)/100 ALS EKGES|check| check| K    |
+                            
+   :ARBEIT:dekoofs.db |Artikel-Nr|EK      |
+                      |_BSP01    |check_EK|
+                                                      
+     ENDQUERY
+QUERY
+   :ARBEIT:EKKred.db |DEBITOR|BON_RG_NR|T    |M    |J    |LAGER |GESP               |EKGES                 |
+                     |check  |check    |check|check|check|check|RECHNE SUMME ALS VR|RECHNE SUMME ALS EKGES|
+                          
+                                                  
+     ENDQUERY
+QUERY
+   :ARBEIT:d-mc-kr.db |DEBITOR|BON_RG_NR|T    |M    |J    |ART_NR             |MENGE   |VERKART      |EINZELP                            |GESP  |LAGER |ZAHLKZ|
+           |check  |check    |check|check|check|checkPlus _BSP01  |_menge  | @r ODER @R  |RECHNE (_EK * _menge)/100 ALS EKGES|check | check| K    |
+                            
+                                                      
+   :ARBEIT:dekoofs.db |Artikel-Nr|EK      |
+                      |_BSP01    |check_EK|
+     ENDQUERY
+QUERY
+   :ARBEIT:EKKred.db |DEBITOR|BON_RG_NR|T    |M    |J    |LAGER |GESP               |EKGES                 |
+                     |check  |check    |check|check|check|check|RECHNE SUMME ALS VR|RECHNE SUMME ALS EKGES|
+                          
+                                                  
+     ENDQUERY
+QUERY
+   :ARBEIT:d-mc-pr.db |DEBITOR|BON_RG_NR|T    |M    |J    |GESP               |VERKART      |ZAHLKZ  |LAGER|
+   |check  |check    |check|check|check|RECHNE SUMME ALS VG|@g ODER @G   |B ODER S|check|
+                            
+     ENDQUERY
+QUERY
+   :ARBEIT:d-mc-pr.db |DEBITOR|BON_RG_NR|T    |M    |J    |VERKART     |GESP                |LAGER |ZAHLKZ|
+                      |check  |check    |check|check|check| @g ODER @G |RECHNE SUMME ALS VG |check |  K   |
+                           
+     ENDQUERY
+QUERY
+   :ARBEIT:d-mc-kr.db |DEBITOR|BON_RG_NR|T    |M    |J    |VERKART     |GESP                |LAGER |ZAHLKZ|
+                      |check  |check    |check|check|check| @g ODER @G |RECHNE SUMME ALS VG |check |  K   |
+                           
+     ENDQUERY
+QUERY
+   :ARBEIT:d-mc-pr.db |ART_NR |GESP               |ZAHLKZ   |LAGER|
+                      |150   |RECHNE SUMME ALS RAB| B ODER S|check|
+                          
+     ENDQUERY
+QUERY
+   :ARBEIT:EKKRED.db |DEBITOR |BON_RG_NR|T  |M    |J   |LAGER|VR |EKGES|
+                     |_DEBI   |_BON     |_t |_m   |_J  |_LG  |_VR|_EKGES|  
+                            
+                                                      
+   :ARBEIT:UMSKRED1.db |DEBITOR |BON_RG_NR|T |M |J |LAGER|VR |EKGES|
+            EINFUEGEN  |_DEBI   |_BON     |_t|_m|_J|_LG  |_VR|_EKGES|  
+                         
+     ENDQUERY
+QUERY
+   :ARBEIT:VGKRED.db |DEBITOR |BON_RG_NR|T |M |J |LAGER|VG | 
+                     |_DEBI   |_BON     |_t|_m|_J|_LG  |_VG|  
+                            
+                                                      
+   :ARBEIT:UMSKRED1.db |DEBITOR |BON_RG_NR|T |M |J |LAGER|VG | 
+            EINFUEGEN  |_DEBI   |_BON     |_t|_m|_J|_LG  |_VG| 
+                         
+     ENDQUERY
+QUERY
+   :ARBEIT:UMSKRED1.db |DEBITOR |BON_RG_NR|T     |M    |J    |LAGER |VG       |VR       |EKGES    |BRUTTOKRED                           |NETTOKRED                   |RE                           |REPROZ                                             |
+                       |check   |check    |check |check|check|check |check _VG|check _VR|check _EK| RECHNE (_VR-_VG)*1,15 als BRUTTOKRED|RECHNE _VR-_VG als NETTOKRED|RECHNE ((_VR-_VG)-_EK) als RE|RECHNE 100*((_VR-_VG)-_EK)/(_VR-_VG)*100 als REPROZ|                           
+                        
+     ENDQUERY
+QUERY
+   :ARBEIT:UMSKRED1.db |DEBITOR |BON_RG_NR|T |M |J |LAGER |EKGES|BRUTTOKRED|NETTOKRED|RE |REPROZ|
+                       |_DEBI   |_BON     |_t|_m|_j|_LG   |_EK  | _BKRED   |_NKRED   |_RE|_REP|                           
+   :ARBEIT:UMSKRED.db |DEBITOR |BON_RG_NR|T |M |J |LAGER |EKGES|BRUTTOKRED|NETTOKRED|RE |REPROZ|
+           EINFUEGEN  |_DEBI   |_BON     |_t|_m|_j|_LG   |_EK  |_BKRED    |_NKRED   |_RE|_REP |                           
+     ENDQUERY
+QUERY
+   :ARBEIT:EKKRED.db |DEBITOR |BON_RG_NR|T |M |J |LAGER|VR |EKGES|
+                     |_DEBI   |_BON     |_t|_m|_J|_LG  |_VR|_EKGES|  
+                            
+                                                      
+   :ARBEIT:UMSKRED1.db |DEBITOR |BON_RG_NR|T |M |J |LAGER|VR |EKGES|
+            EINFUEGEN  |_DEBI   |_BON     |_t|_m|_J|_LG  |_VR|_EKGES|  
+                         
+     ENDQUERY
+QUERY
+   :ARBEIT:VGKRED.db |DEBITOR |BON_RG_NR|T |M |J |LAGER|VG |                           
+                     |_DEBI   |_BON     |_t|_m|_J|_LG  |_VG|                          
+                                                      
+   :ARBEIT:UMSKRED1.db |DEBITOR |BON_RG_NR|T |M |J |LAGER|VG | 
+            EINFUEGEN  |_DEBI   |_BON     |_t|_m|_J|_LG  |_VG| 
+                         
+     ENDQUERY
+QUERY
+   :ARBEIT:UMSKRED1.db |DEBITOR |BON_RG_NR|T     |M    |J    |LAGER |VG       |VR       |EKGES    |BRUTTOKRED                           |NETTOKRED                   |RE                           |REPROZ                                             |
+                       |check   |check    |check |check|check|check |check _VG|check _VR|check _EK| RECHNE (_VR-_VG)*1,15 als BRUTTOKRED|RECHNE _VR-_VG als NETTOKRED|RECHNE ((_VR-_VG)-_EK) als RE|RECHNE 100*((_VR-_VG)-_EK)/(_VR-_VG)*100 als REPROZ|                           
+                         
+     ENDQUERY
+QUERY
+   :ARBEIT:UMSKRED1.db |DEBITOR |BON_RG_NR|T |M  |J |LAGER |EKGES|BRUTTOKRED|NETTOKRED|RE |REPROZ|
+                       |_DEBI   |_BON     |_t|_m |_j|_LG   |_EK  | _BKRED   |_NKRED   |_RE|_REP|                           
+   :ARBEIT:UMSKRED.db |DEBITOR |BON_RG_NR|T |M |J |LAGER |EKGES|BRUTTOKRED|NETTOKRED|RE |REPROZ|
+           EINFUEGEN  |_DEBI   |_BON     |_t|_m|_j|_LG   |_EK  |_BKRED    |_NKRED   |_RE|_REP |                           
+     ENDQUERY
+UMSBTTN
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Group
+Ellipse
+Button
+Bitmap
+Text
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+UmsImp
+marktInfo
+weiter
+dskTest
+marktInfoKred
+UmsImpKred
+keyPhysical
+C:\PDOXWIN\DEFAULT.FT
+proc
+Umsbttn
+pushButton
+UmsImp
+marktInfo
+weiter
+dskTest
+marktInfoKred
+UmsImpKred
+7777777777777777
+877777777777sss
+xsssssssssss777
+877777777777sss
+xsssssssssss
+ssssssss877
+77777777xss
+8777777
+xssssss
+8777777
+xssssss
+ssssxss
+7777877
+8777777
+xssssss
+8777777
+xssssss
+ssssssssxss
+77777777877
+877777777777777
+xssssssssssssss
+877777777777777
+xssssssssssssss
+ssssssssssssssssd
+  Umsatz-Diskette einspielen !!!  
+pushButton
+ENDE
+Arial
+Arial
+Arial
+Arial
+a3wRw3wRr
+7)wR7)wR
+:*wR:*wRB
+|*wR|*wRT
+-wRW
++.wR+.wR
+2wRW
+)wRA
+:ARBEIT:EK.db
+Abfrage erledigt
+:ARBEIT:EKKred.db
+:ARBEIT:VG.db
+:ARBEIT:VGKred.db
+:ARBEIT:RAB.db
+:ARBEIT:EK.DB
+:ARBEIT:VG.DB
+:ARBEIT:Rab.DB
+:ARBEIT:d-mc-pr.db
+:ARBEIT:VGKred.DB
+LAGER
+DEBITOR
+GESP
+EKGES
+GESAMT BRUTTO :
+GESAMT NETTO  :
+ROHERTRAG     :
+ROHERTRAG %   :
+RABATT / DM   :
+BRUTTO BAR    :
+BRUTTO KRED   :
+TAGESUMSATZ
+:ARBEIT:UMSBAR.db
+BRUTTOBAR
+NETTOBAR
+REPROZ
+Umsatz existiert bereits
+BITTE PR
+FEN WAS DA LOS IST !!!
+:ARBEIT:d-mc-pr
+Kredite gefunden !
+:ARBEIT:UMSKRED1.db
+:ARBEIT:UMSKRED.db
+:ARBEIT:EKKred.DB
+:ARBEIT:VRKred.DB
+:ARBEIT:d-mc-kr.dbKREDITUMSATZ
+:ARBEIT:VR.DB
+a:\d-mc-pr
+ nach 
+ kopiert
+:DEKOIMPORT:umsimp.db IMPORTIERT 
+Verzeichnis existiert nicht
+Datei nicht gefunden.
+WEITER ???
+Die Markt-Nr. ist  : 
+Umsatzdatum   : 
+Na gut Anwendung wurde nicht ausgef
+SCHADE
+IRGENDETWAS l
+uft schief 
+Programm ENDE
+Weiter Diskette einspielen ???
+Umsatzdiskette.M
+chten Sie die Umsatz-Diskette einspielen ???
+  2(Bitte Umsatzdiskette in Laufwerk A: einlegen !!!)
+Umsatzdiskette einspielen
+Sie hatten die Wahl...
+:ARBEIT:UmsBAR.db
+:ARBEIT:UmsKred1.db
+:ARBEIT:UmsKred.db
+WICHTIGE TABELLE$Tabelle UMSBAR.DB nicht vorhanden !!
+Ausf
+hrung angehalten !!!&Tabelle UMSKRED1.DB nicht vorhanden !!%Tabelle UMSKRED.DB nicht vorhanden !!
+A:\d-mc-pr
+d-mc-pr gefunden
+A:\d-mc-kr
+d-mc-kr gefunden
+Fehler
+KEINE DATEI GEFUNDEN!!!
+a:\d-mc-kr
+IRGENDETWAS l
+uft schief !!!
+:ARBEIT:d-mc-kr

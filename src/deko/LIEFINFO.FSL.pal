@@ -1,0 +1,378 @@
+This program must be run under Microsoft Windows.
+LIEFINFO
+LIBENTRY
+BBWY
+STEUER
+EINGABE
+SUCHEN
+ENDE
+ACTIVE
+WEITERSUCHEN
+BBWY
+SELF
+SELF
+SELF
+SELF
+SELF
+SELF
+SELF
+SELF
+EINGABE
+BBWY
+BBWY
+BBWY
+QBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Group
+Field
+TableFrame
+Header
+Record
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+STATISTIKEN
+method action(var eventInfo ActionEvent)
+if eventInfo.isPreFilter()
+then
+; Anweisungen f
+r jedes Objekt im Formular.
+else
+; Anweisungen nur f
+r das Formular.
+if eventInfo.id() = DataUnlockRecord or
+      eventInfo.id() = DataPostRecord then
+       doDefault
+    if errorCode() = peKeyViol then
+       msgStop("Problem", "Artikel-Nr. existiert bereits")
+    endIf
+   endIf
+endIf
+endMethod
+action
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+ if eventInfo.vChar() = "VK_HOME" then
+        disableDefault
+ Eingabe.moveto()
+else
+ if eventInfo.vChar() = "VK_RETURN" then
+        disableDefault
+active.action(FieldGroupForward)
+else
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+        else
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "S" then
+         disableDefault
+         pushButton(Suchen) 
+        else
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "W" then
+         disableDefault
+         pushButton(WeiterSuchen) 
+        else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endif
+endif
+endif
+endif
+endif
+endmethod
+keyPhysical
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+Library
+endVar
+C:\PDOXWIN\DORN.FT
+:SERVER:DEKOLIF.DB
+LiefNr
+Name1
+PARADOX
+intl
+:SERVERINFO:VLIEF.DB
+Lieferant
+LGNr
+JJJJ
+Umsatz
+PARADOX
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+MarktName
+PARADOX
+intl
+:SERVERINFO:ELIEF.DB
+Lieferant
+LGNr
+JJJJ
+Umsatz
+PARADOX
+intl
+:SERVERINFO:VLIEF1.DB
+Lieferant
+JJJJ
+Umsatz
+PARADOX
+intl
+:SERVERINFO:ELIEF1.DB
+Lieferant
+JJJJ
+Umsatz
+PARADOX
+intl
+:SERVERINFO:VLIEF2.DB
+Lieferant
+JJJJ
+Umsatz
+PARADOX
+intl
+:SERVERINFO:ELIEF2.DB
+Lieferant
+JJJJ
+Umsatz
+PARADOX
+intl
+:SERVERINFO:VLIEF3.DB
+Lieferant
+LGNr
+JJJJ
+Umsatz
+PARADOX
+intl
+:SERVERINFO:ELIEF3.DB
+Lieferant
+LGNr
+JJJJ
+Umsatz
+PARADOX
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+MarktName
+PARADOX
+intl
+Seite
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+close()
+endMethod 
+pushButton
+ENDE
+WeiterSuchen
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+action(DataSearchNext)
+endMethod
+pushButton
+Suchen
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+action(DataSearch)
+endMethod
+pushButton
+Suchen
+Name1
+Lieferant :
+Eingabe
+method depart(var eventInfo MoveEvent)
+ArtNr Number
+tc TCursor
+endVar
+if not eingabe.isblank() 
+then
+tc.open(":SERVER:Dekolif.DB")
+if tc.locate("Liefnr",Eingabe) then
+movetorecord(tc)
+else
+msgStop("Fehler","Lieferant "+Eingabe.value+" ist nicht vorhanden")
+disabledefault
+eingabe.blank()
+eingabe.moveto()
+endIf
+endIf
+endmethod
+depart
+Tabelle
+LGNr
+JJJJ
+VKUmsatz
+EKUmsatz
+method arrive(var eventInfo MoveEvent)
+self.color=white
+endmethod
+arrive
+method depart(var eventInfo MoveEvent)
+self.color=gray
+endmethod
+depart
+LGNr
+JJJJ
+Umsatz
+Umsatz1
+Monatswerte Filiale
+MarktName
+VLIEF1
+JJJJ
+VKUmsatz
+EKUmsatz
+method arrive(var eventInfo MoveEvent)
+self.color=white
+endmethod
+arrive
+method depart(var eventInfo MoveEvent)
+self.color=gray
+endmethod
+depart
+JJJJ
+Umsatz
+Umsatz1
+Monatswerte Lieferant
+VLIEF2
+JJJJ
+VKUmsatz
+EKUmsatz
+method arrive(var eventInfo MoveEvent)
+self.color=white
+endmethod
+arrive
+method depart(var eventInfo MoveEvent)
+self.color=gray
+endmethod
+depart
+JJJJ
+Umsatz
+Umsatz1
+Jahreswerte Lieferant
+ELIEF3
+EKUmsatz
+LGNr
+JJJJ
+VKUmsatz
+method arrive(var eventInfo MoveEvent)
+self.color=white
+endmethod
+arrive
+method depart(var eventInfo MoveEvent)
+self.color=gray
+endmethod
+depart
+Umsatz
+LGNr
+JJJJ
+Umsatz1
+Jahreswerte Filiale
+MarktName2
+Arial
+Arial
+Arial
+MS Sans Serif
+Arial
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+Problem
+Artikel-Nr. existiert bereits
+:PRG:bbwy.ldl
+VK_HOME
+VK_RETURN
+:SERVER:Dekolif.DB
+Liefnr
+Fehler
+Lieferant 
+ ist nicht vorhanden

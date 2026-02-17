@@ -1,0 +1,87 @@
+This program must be run under Microsoft Windows.
+PWORT
+LIBENTRY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Group
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+C:\PDOXWIN\DEFAULT.FT
+Pwort String
+endVar
+method pushButton(var eventInfo Event)
+if PWortfeld <>Pwort then
+beep()
+Msgstop("FEHLER","Falsches Passwort")
+disableDefault
+PWortfeld.moveto()
+else
+formReturn(Pwort)
+close()
+endIF
+endmethod
+pushButton
+Pwort
+method depart(var eventInfo MoveEvent)
+if not isblank(self)then
+if self <>"Inventur" then
+beep()
+Msgstop("FEHLER","Falsches Passwort")
+disableDefault
+self.moveto()
+else
+endIf
+endIf
+endmethod
+depart
+Passwort
+method pushButton(var eventInfo Event)
+Close()
+endmethod
+pushButton
+LABEL
+Arial
+Arial
+Inventur
+FEHLER
+Falsches Passwort

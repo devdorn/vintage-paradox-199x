@@ -1,0 +1,148 @@
+This program must be run under Microsoft Windows.
+Test
+LIBENTRY
+lBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Text
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+init
+Uses
+Type
+Const
+Proc
+startMarquee
+stopMarquee
+centerText
+C:\Programme\Borland\Paradox\EXPERTEN\CTRL3D.FT
+VFILM.DB
+PARADOX
+HAUPT
+thai
+method startMarquee()
+;// Marquee-Timer starten
+;// (Verschiedene Durchlaufraten anpassen)
+self.setTimer(300)
+endMethod
+startMarquee
+method stopMarquee()
+;// Marquee-Timer anhalten
+self.killTimer()
+endMethod
+stopMarquee
+method timer(var eventInfo TimerEvent)
+strTmp
+String
+;// tmp var f
+r Textanalyse (parsing text)
+endVar
+;// Text in einen tempor
+ren String ablegen
+strTmp = self.text
+;// Text zur
+cksetzen, um einen Durchlaufeffekt zu erhalten
+self.value = strTmp.subStr(2, strTmp.size() - 1) + strTmp.subStr(1)
+endMethod
+timer
+method centerText(const lHorz Logical, const lVert Logical)
+x, y, w, h
+LongInt
+;// Position und Gr
+e vom Textobjekt
+cx, cy, cw, ch
+LongInt
+;// Position und Gr
+e des Containers f
+r das Textobjekt
+endVar
+;// Position des Textobjektes und dessen Container ermitteln
+self.getPosition(x, y, w, h)
+container.getPosition(cx, cy, cw, ch)
+;// Textobjekt innerhalb des Containers zentrieren
+self.setPosition(iif(lHorz,(cw - w)/2, x), iif(lVert,(ch - h)/2, y), w, h)
+endMethod
+centerText
+method open(var eventInfo Event)
+;// Text Horizontal und Vertikal in dessen Container zentrieren
+self.centerText(Yes, Yes)
+;// Durchlaufeffekt starten (deaktivieren, zum starten und anhalten des Effektes in Ihrem eigenen Code)
+self.startMarquee()
+endMethod
+open
+Hallo Test 
+MS Sans Serif
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+#FORMULAR1
+#SEITE2
+#TEXT3
+STARTMARQUEE
+METHOD_SELF
+METHOD_SELF
+STOPMARQUEE
+METHOD_SELF
+METHOD_SELF
+TIMER
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+CENTERTEXT
+METHOD_SELF
+LHORZ
+LVERT
+METHOD_SELF
+LHORZ
+LVERT
+OPEN
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+STRTMP
+T#WZ
+SELF
+SELF
+SELF
+SELF
+CONTAINER
+CENTERTEXT
+STARTMARQUEE
+SELF

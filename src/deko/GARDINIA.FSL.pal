@@ -1,0 +1,281 @@
+This program must be run under Microsoft Windows.
+GARDINIA
+LIBENTRY
+ARTNUM
+HLART
+WEITER
+QUEST
+SMILE
+VKNEU
+ARTSTAMM
+NDERN
+ARTNUM
+SELF
+HLART
+ARTNUM
+VPREIS0
+QUEST
+SMILE
+SELF
+ARTNUM
+VKNEU
+WEITER
+ARTSTAMM
+NDERN
+v,Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+Field
+EditRegion
+Group
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+ArtStamm
+ndern
+method action(var eventInfo ActionEvent)
+if eventInfo.isPreFilter()
+then
+; Anweisungen f
+r jedes Objekt im Formular.
+if eventInfo.id() = DataArriveRecord then
+ArtNum.value =R
+hlArt.value
+else
+; Anweisungen nur f
+r das Formular.
+   endIf
+endIf
+endMethod
+action
+method open(var eventInfo Event)
+if eventInfo.isPreFilter()
+then
+action(DataBeginEdit)
+; Anweisungen f
+r jedes Objekt im Formular.
+else
+; Anweisungen nur f
+r das Formular.
+endIf
+endMethod
+open
+method keyPhysical(var eventInfo KeyEvent)
+var form Form endVar
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+     if eventInfo.vChar() = "VK_F1" then
+        disableDefault
+        form.open("Artklein.fdl")
+        else   
+     if eventInfo.vChar() = "VK_F3" then
+if isblank(Weiter) then
+weiter.value="*"
+else
+weiter.value=""
+           
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endIf
+endIf
+endIf
+endmethod
+keyPhysical
+Gardinia Preiserh
+hung
+C:\PDOXWIN\DEFAULT.FT
+F:\DEKODAT\LISTUNG\GARDINIA\GARDERF.DB
+hlArt
+Artikelnummer
+EK_incl._Service
+VKNeu
+PARADOX
+intl
+F:\PDOXDATA\DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+VPreis0
+EkPreis
+PARADOX
+intl
+Seite
+Ende
+method pushButton(var eventInfo Event)
+close()
+endMethod 
+pushButton
+method menuAction(var eventInfo MenuEvent)
+endMethod
+menuAction
+ENDE
+WeiterSuchen
+method pushButton(var eventInfo Event)
+action(DataSearchNext)
+endMethod
+pushButton
+SUCHEN
+method pushButton(var eventInfo Event)
+action(DataSearch)
+endMethod
+pushButton
+Suchen
+ndern Gardinia-Preise 
+VKNeu
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+ArtNum.moveTo() 
+endIf
+endMethod
+action
+method depart(var eventInfo MoveEvent)
+If weiter.value="*" then
+disableDefault
+Action(DataNextRecord)
+VKNeu.Moveto()
+else
+Artnum.moveto()
+endIf
+if isBlank(self.value) then
+Smile.value="L"
+Quest.value="?"
+else
+if self.value < VPreis0.value then
+Smile.value="J"
+else
+Smile.value="L"
+endIf
+endIf
+endmethod
+depart
+method keyPhysical(var eventInfo KeyEvent)
+if Artstamm
+ndern.editing=true then
+ if eventInfo.vChar() = "VK_ADD" then
+        disableDefault
+        action(dataDitto)
+endIf
+endIf
+endmethod
+keyPhysical
+VKNeu : 
+ArtikelBezeichnung
+method action(var eventInfo ActionEvent)
+endMethod
+action
+ArtikelBezeichnung : 
+artNum
+method removeFocus(var eventInfo Event)
+ArtNr Number
+tc TCursor
+endVar
+ArtNr = artNum.value
+if isblank(ArtNr) then
+doDefault
+else
+if ArtStamm
+ndern.locate("R
+hlArt",ArtNr) then
+VKNeu.moveTo()
+Smile.value=""
+Quest.value=""
+doDefault
+else
+disableDefault
+Smile.value=""
+Quest.value=""
+msgStop("Fehler","Artikel-Nr. nicht vorhanden !")
+ArtStamm
+ndern.action(DataInsertRecord)
+ArtStamm
+ndern."artNum".moveTo()
+endIf
+endIf
+endMethod
+removeFocus
+method arrive(var eventInfo MoveEvent)
+self.value=R
+hlArt.value
+endmethod
+arrive
+hlArt
+method action(var eventInfo ActionEvent)
+endMethod
+action
+EK_incl__Service
+EK_incl._Service : 
+EkPreis
+EkPreis : 
+VPreis0
+VPreis0 : 
+F1=Artikelstamm
+LiefArt
+VPreis1
+SmileGrp
+Smile
+Quest
+Weiter
+F3=VK feststellen
+Arial
+Arial
+Arial
+Script MT
+Arial
+Arial
+Arial
+Arial
+Wingdings
+Arial
+Script MT
+Arial
+N(Windows Zahl),W.W,ENWDWLW
+N(Allgemein),W.2,ED,T
+VK_F1Artklein.fdl
+VK_F3
+hlArt
+Fehler
+Artikel-Nr. nicht vorhanden !
+artNum
+VK_ADD

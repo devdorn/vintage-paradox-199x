@@ -1,0 +1,99 @@
+This program must be run under Microsoft Windows.
+SMONAT
+LIBENTRY
+Borland Standard File
+Report
+Form
+UIManager
+UIContainer
+UIObject
+Band
+FormObj
+Text
+Field
+Line
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX4
+GENPROCXX5
+C:\PDOXWIN\DEFAULT.FP
+MONAT.DB
+LGNr
+JJJJ
+GesBNetto
+GesEKB
+GesBNutzen
+PARADOX
+intl
+F:\PDOXDATA\SOPOFIL\SOPOFIL.DB
+Filiale
+MarktName
+PARADOX
+intl
+#Report_Kopfbereich
+#Seite_Kopfbereich
+Seite *
+Seitennummer
+Monats-Umsatz-Protokoll Sopo-Filiale
+Heutiges_Datum
+JJJJ
+MarktName
+#Datensatz_Abschnitt
+Bar-Umsatz netto
+GesBNutzen
+Rohertrag/DM
+Summe([MONAT.GesBNutzen])*100/Summe([MONAT.GesBNetto])
+calcField
+Rohertrag/%
+Summe([MONAT.GesBNetto])*115/100
+calcField
+Bar-Umsatz brutto
+GesBNetto
+GesEKB
+Ges. EK netto
+#Seite_Fu
+bereich
+#Report_Fu
+bereich
+Arial
+Arial
+ 6 x"D
+Arial
+Arial
+Arial
+N(Integer),S-
+N(tt/mm/jj),DO(%D/%M/%Y)
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW

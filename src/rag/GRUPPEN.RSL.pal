@@ -1,0 +1,107 @@
+This program must be run under Microsoft Windows.
+GRUPPEN
+LIBENTRY
+Borland Standard File
+Report
+Form
+UIManager
+UIContainer
+UIObject
+Band
+FormObj
+Text
+Field
+Line
+EditRegion
+TableFrame
+Header
+Record
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX22
+GENPROCXX23
+F:\EDV\SYSTEM\PXTOOLS.FT
+USERNAME.DB
+GNUMMER
+ANWENDER
+USRNT
+EMAIL
+FAXNR
+IN_FAX
+GRUPPEN
+PARADOX
+nicht leer 
+ascii
+#Report_Kopfbereich
+#Seite_Kopfbereich
+Seite *
+Seitennummer
+Heutiges_Datum
+Adressierung Intranet/Internet/Fax
+GRUPPE : 
+#Datensatz_Abschnitt
+USERNAME
+GNUMMER
+ANWENDER
+USRNT
+EMAIL
+FaxNr
+GNUMMER
+ANWENDER
+USRNT
+FAXNR_KZ
+iif(IN_FAX =blank(), FAXNR,FAXNR+" * ")
+calcField
+EMAIL
+FAXNR
+IN_FAX
+iif(IN_FAX =blank(), " ","* kann auch 
+ber diese Nr. Fax empfangen")
+calcField
+IN_FAX
+#Seite_Fu
+bereich
+#Report_Fu
+bereich
+Arial
+Arial
+Arial
+Arial
+N(Integer),S-
+N(Windows Kurz),DWSMSDSYSOS)
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Windows Zahl),W.W,ENWDWLW
+ (* kann auch 
+ber diese Nr. Fax empfangen

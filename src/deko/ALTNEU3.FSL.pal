@@ -1,0 +1,145 @@
+This program must be run under Microsoft Windows.
+ALTNEU3
+LIBENTRY
+BISHER
+PFEIL
+GESSATZ
+SELF
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+ALTNEU
+FS FileSystem
+Tabelle,Feld String
+SmallInt
+TC TCursor
+endVar
+Umsetzen Gro
+-/Kleinbuchstaben
+C:\PDOXWIN\DEFAULT.FT
+Ende
+method pushButton(var eventInfo Event)
+close()
+endMethod 
+pushButton
+method menuAction(var eventInfo MenuEvent)
+endMethod
+menuAction
+ENDE
+Pfeil
+Anzahl S
+tze     :
+GesSatz
+bisher
+tze bearbeitet :
+ Alt 
+ Neu 
+method pushButton(var eventInfo Event)
+printers Array[] String
+popUp PopUpMenu
+choice String
+rep Report
+endVar
+self.value =False 
+dodefault
+enumPrinters(Printers)
+popUp.addArray(Printers)
+choice =PopUp.show()
+if choice <> "" then
+printerSetCurrent(Choice)
+rep.print("Umsatz.rdl")
+endIf
+endmethod
+pushButton
+Drucker
+ Alt-Neu 
+method pushButton(var eventInfo Event)
+tabelle,EANX, tblName,Aender1,aender,feld  String
+tv TableView
+hler Number
+endVar
+if msgQuestion("WEITER","  Wirklich abfeuern")= "Yes" then
+tabelle="c:\\x\\Teljord1.DB"
+tc.open(Tabelle)
+hler = tc.nRecords()
+GesSatz.Value = Z
+hler 
+tc.edit()
+Pfeil.Color = Red
+for i from 1 to Z
+hler
+bisher.Value = i
+aender =tc.Name1
+aender1 =aender
+aender=subStr(aender,SmallInt(aender.size()-3),4)
+aender1=subStr(aender1,1,SmallInt(aender1.size()-5))
+Neu.value=aender
+tc.anrede=aender
+tc.name1=aender1
+tc.nextRecord()
+endFor
+Pfeil.Color = Black
+Pfeil.LineEnds = ArrowOneEnd
+tc.endEdit()
+msgInfo("FERTISCH", "Ich w
+dann fertisch !")
+tv.open(tabelle)
+endIf
+endmethod
+pushButton
+LABEL
+Arial
+Arial
+Times New Roman
+N(Allgemein),W.2,ED,T
+WEITER
+  Wirklich abfeuern
+c:\x\Teljord1.DB
+NAME1
+ANREDE
+FERTISCH
+Ich w
+dann fertisch !
+Umsatz.rdl

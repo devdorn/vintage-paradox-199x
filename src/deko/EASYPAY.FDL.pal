@@ -1,0 +1,106 @@
+This program must be run under Microsoft Windows.
+EASYPAY
+LIBENTRY
+QUERY
+:SERVER:EASYPAY.DB | Filiale | TraceNr | Datum  | Uhrzeit | Betrag |
+                 | Check   | Check   | Check  | Check   | Check  |
+:SERVER:EASYPAY.DB | EingabeDat |
+                 | check today      |
+ENDQUERY
+EASYPAY
+TRACENR
+EINGABEDAT
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Text
+Button
+Group
+Field
+EditRegion
+TableFrame
+Header
+Record
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+EASYPAY
+C:\PDOXWIN\DORN.FT
+:SERVER:EASYPAY.DB
+TraceNr
+Datum
+Uhrzeit
+Betrag
+EingabeDat
+PARADOX
+intl
+EASYPAY Infoeingabe
+pushButton
+Ende
+TraceNr
+TraceNr : 
+Datum
+Datum : 
+Uhrzeit
+Uhrzeit : 
+Betrag
+depart
+Betrag : 
+EASYPAY
+TraceNr
+Datum
+Uhrzeit
+Betrag
+TraceNr1
+Datum1
+Uhrzeit1
+Betrag1
+EingabeDat
+pushButton
+Report
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+N(Windows Kurz),DWSMSDSYSOS
+N(Windows Zeit),THWMWSWNWOW
+N(Windows Zahl),W.W,ENWDWLW
+:PRIVAT:ANTWORT.DB
+:PRG:EASYPAY.RDL

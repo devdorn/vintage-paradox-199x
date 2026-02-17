@@ -1,0 +1,335 @@
+This program must be run under Microsoft Windows.
+DEKOLIEF
+LIBENTRY
+NDERN
+WEITERSUCHEN
+SUCHEN
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+SELF
+LIEFERANTENSTAMM
+BBWY
+BBWY
+BBWY
+LIEFNR
+BBWY
+LIEFNR
+BBWY
+yNBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Group
+Field
+Button
+Text
+EditRegion
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX3
+LIEFERANTENSTAMM
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "N" then
+         disableDefault
+         pushButton(Neu)
+        else      
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "S" then
+         disableDefault
+         pushButton(SUCHEN) 
+        else
+    if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "W" then
+         disableDefault
+         pushButton(WeiterSuchen) 
+        else 
+    if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "D" then
+         disableDefault
+         pushButton(
+ndern) 
+        else 
+ if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endIf
+endIf
+endIf
+endIf
+endIf
+endmethod
+keyPhysical
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+Library
+endVar
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+D:\PDOX50\DEFAULT.FT
+:SERVER:DEKOLIF.DB
+LiefNr
+Name1
+Name2
+Stra
+Postfach
+Land
+PlzStrasse
+PlzPostf
+Zahlart
+LiKdNr
+AnsprechPartner1
+TelefonNr1
+Ansprechpartner2
+TelefonNr2
+TelefaxNr1
+TelefaxNr2
+Vereinbarungen
+DIBACKZ
+PARADOX
+intl
+:SERVER:DEKOKON.DB
+ZalNr
+Kondit
+PARADOX
+intl
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+close()
+endMethod 
+pushButton
+ENDE
+LiefNr.recno+" von "+LiefNr.nrecords
+calcField
+ALLESCHALTER
+ndern
+method pushButton(var eventInfo Event)
+var 
+neueNr  Number
+endvar
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+neueNr = 0
+neueNr.view("Bitte Lieferanten-Nr. eingeben:")
+if neueNr <> 0 then
+if not LiefNr.locate("LiefNr", neueNr)
+then
+msgStop(neueNr, "nicht vorhanden!")
+endif
+action(DataBeginEdit)
+moveto(MC)
+endif
+endMethod
+pushButton
+ndern
+method pushButton(var eventInfo Event)
+neueNr
+Number
+Form
+endvar
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+neueNr = 0
+neueNr.view("Bitte Lieferanten-Nr eingeben!")
+if neueNr <> 0 then
+if LiefNr.locate("LiefNr", neueNr)
+then
+msgStop(neueNr, " Lieferant bereits vorhanden!")
+else
+action(DataBeginEdit)
+action(DataInsertRecord)
+mc.moveto()
+      doDefault
+plf.attach(":PRG:dekolief.fdl")
+LiefNr.Value = neueNr
+endif
+endif
+endMethod
+pushButton
+   Neu     
+SearchGRP
+WeiterSuchen
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+action(DataSearchNext)
+endMethod
+pushButton
+Suchen
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+action(DataSearch)
+endMethod
+pushButton
+Suchen
+LiefNr
+LiefNr.
+Match
+Name1
+Name1
+Name2
+Name2
+Stra
+Strasse
+Postfach
+Postfach
+PlzPostf
+PlzPofa
+PlzStrasse
+PlzStr
+Land
+method depart(var eventInfo MoveEvent)
+if Lieferantenstamm.editing=true then
+self.value=format("cu",Self)
+endIf
+endmethod
+depart
+Land
+Kondit
+Zahlart
+ZahlKond
+LiKdNr
+KdNr
+Vereinbarungen
+Vereinbarungen:
+TelefaxNr
+Fax1  
+TelefaxNr2
+Fax2
+AnsprechPartner1
+AnsprPartner1
+TelefonNr1
+TelNr 1
+Ansprechpartner2
+AnsprPartner2
+TelefonNr2
+TelNr2
+DIBACKZ
+DIBACKZ : 
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Windows Zahl),W.W,ENWDWLW
+N(Allgemein),W.2,ED,T
+N(Integer),S-
+:PRG:bbwy.ldl
+Bitte Lieferanten-Nr eingeben!
+LiefNr
+ Lieferant bereits vorhanden!
+:PRG:dekolief.fdl
+Bitte Lieferanten-Nr. eingeben:
+nicht vorhanden!
+ von 

@@ -1,0 +1,154 @@
+This program must be run under Microsoft Windows.
+JPJ
+START
+LIBENTRY
+ENDE
+STAMM
+EINKAUF
+DIENST
+KASSEN
+LISTEN
+BESTUPD
+BISHERGRP
+BESTMSG
+GESAMTGRP
+QUERY
+:PRIVAT:EINUPD.db |ArtikelNr|Menge                 |LGNr |MM   |JJJJ |
+                  |check    |rechne summe als Menge|check|check|check|
+    ENDQUERY
+BISHER
+GESAMTGRP
+BISHERGRP
+GESSATZ
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Text
+Line
+Button
+Group
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+BestUpd
+Startmen
+keyPhysical
+C:\PDOXWIN\DEFAULT.FT
+Hauptmen
+ Sopo-Filiale
+HL DEKO FACHMARKT GMBH
+Stamm
+pushButton
+Stamm01
+Einkauf
+pushButton
+Einkauf1
+Kassen
+pushButton
+SopoVK
+Stammdatenpflege
+Einkauf - Buchhaltung
+Daten-Transfer  Kassen
+Ende
+pushButton
+ ENDE 
+Ende Hauptmen
+Dienst
+pushButton
+Dienst
+Dienstprogramme
+Listendruck
+Listen
+pushButton
+Listen
+BisherGrp
+bisher
+Bisher :
+GesamtGrp
+GesSatz
+Gesamt:
+BestUpd
+pushButton
+BestUpd
+BestUpd
+Aktualisieren Best
+BestMsg
+Aktualisierung Best
+           Verkauf...
+MomentMsg
+Einen Moment bitte...
+Arial
+Arial
+Arial
+ 6 x"D
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+F:\PDOXDATA\SOPOFIL\SVorbest.db
+Fehler
+Kann auf Datei 
+  nicht zugreifen !
+Bestand!Keine Best
+nde zu aktualisieren !
+Bestand Update
+Update starten
+F:\PDOXDATA\SOPOFIL\SVORBEST.db
+Abverk
+ufe sind verbucht !
+:PRIVAT:EINUPD.DB
+F:\PDOXDATA\SOPOFIL\SVORBEST.DB
+:PRIVAT:EINUPD.db
+Full
+Halt!
+Kann Tabelle 
+ nicht sperren.
+ArtikelNr
+LGNr
+ArtLgnr
+LGNR
+F:\PDOXDATA\SOPOFIL\SBESTAND.DB
+ARTIKELNR
+Best
+MENGE
+Datei(n) nicht gefunden
+Listen.fdl
+Dienst.fdl
+sopovk.fdleinkauf1.fdl
+stamm01.fdl

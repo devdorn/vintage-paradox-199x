@@ -1,0 +1,182 @@
+This program must be run under Microsoft Windows.
+sysmen7
+LIBENTRY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Group
+Field
+Line
+Text
+Button
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+init
+Uses
+Type
+Const
+Proc
+HAUPTMEN
+|/-\
+Type 
+     FileBrowserInfo = RUses
+|/-\
+Type 
+ Var
+|/-\
+Type 
+     FileBrowserInfo = Record   
+     x, y, w, h      LongInt 
+     WindowStyle     LongInt 
+ Title           String  
+ Options
+     LongInt 
+  AllowableTypes  LongInt 
+  SelectedType    LongInt 
+  FileFilters     String  
+  CustomFilter
+  String  
+  Alias           String  
+  Path            Striopen
+|/-\
+Type 
+     FileBrowserInfo = Record   
+     x, y, w, h      LongInt 
+     WindowStyle     LongInt 
+ Title           String  
+ Options
+     LongInt 
+  AllowableTypes  LongInt 
+  SelectedType    LongkeyPhysical
+C:\PDOXWIN\DEFAULT.FT
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Auswahl :
+anwahl
+|/-\
+Type 
+     FileBrowserInfo = Record   
+     x, y, w, h      LongInt 
+     WindowStyle     LongInt 
+ Title           String  
+ Options
+     LongInt 
+  AllowableTypes  LongInt 
+  SelectedType    LongInt 
+  FileFilters     String  
+  CustomFilter
+  String  
+  Alias           String  
+  Path            String  
+  Drive
+  String  
+  DefaultExt
+  String  
+  PathOnly        Logical 
+  EndRecord
+                                
+ReportOpenInfo = Record      
+      x, y, w, h           LongInt 
+   name                 String   ; name of report to open (preView)     
+   masterTable          String   ; master table name                    
+   queryString          String   ; run this query (actual query string) 
+   restartOptions       SmallInt ; restart Options                      
+winStyle             LongInt  ; style of form 
+   endRecord 
+depart
+ALLESCHALTER
+PB2GRP
+|/-\
+Type 
+     FileBrowserInfo = Record   
+     x, y, w, h      LongInt 
+     WindowStyle     LongInt 
+ Title      pushButton
+Zahl
+Benutzer anlegen
+PB1GRP
+|/-\
+Type 
+     FileBrowserInfo = Record   
+     x, y, w, h      LongInt 
+     WindowStyle     LongInt 
+ Title      pushButton
+Zahl
+DV-Datenerfassung
+PBEGRP
+Ende Men
+|/-\
+Type 
+     FileBrowserInfo = Record   
+     x, y, w, h      LongInt 
+     WindowStyle     LongInt 
+ Title           String  
+ Options
+     LongInt 
+  AllowableTypes  LongInt 
+  SelectedType    LongInt 
+  FileFilterspushButton
+Zahl
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+LEISTE
+ZAHL
+SELF
+ZAHL
+SELF
+ZAHL
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+:SYSTEM:steuer7.ldl
+Beenden
+ck zu Windows
+ck zu Paradox
+:SYSTEM:System7.fdl
+:SYSTEM:User7.fdl
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : 

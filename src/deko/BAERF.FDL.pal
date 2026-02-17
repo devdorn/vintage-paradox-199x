@@ -1,0 +1,387 @@
+This program must be run under Microsoft Windows.
+BAERF
+LIBENTRY
+LEISTE
+BBWY
+STEUER
+ACTIVE
+POSTBL
+WENUMMER
+ENDE
+BBWY
+BAERFASSUNG
+RGNR
+VORZEICHEN
+WENUMMER
+RGDATUM
+RGDATUM
+WENUMMER
+BAERFASSUNG
+REKLADAT
+NETTODM
+WENUMMER
+RGDATUM
+REKLADAT
+MONAT
+BAERFASSUNG
+JAHR
+BEGR
+NDUNG
+BAERFASSUNG
+WENUMMER
+FILIALE
+BRUTTODM
+NETTODM
+MWSTDM
+MWSTP
+BAERFASSUNG
+VORZEICHEN
+WENUMMER
+BEGR
+NDUNG
+MWSTDM
+MWSTP
+SUMME
+NETTODM
+MENGE
+POSWERT
+EKPREIS
+BAERFASSUNG
+BRUTTODM
+MENGE
+BAERFASSUNG
+VORZEICHEN
+WENUMMER
+REKLADAT
+RGDATUM
+RGNR
+MENGE
+LIEFERANT
+FILIALE
+ARTNR
+EKPREIS
+BAERFASSUNG
+JJJJ
+BAERFASSUNG
+BBWY
+POSTBL
+FILIALE
+BBWY
+FILIALE
+BAERFASSUNG
+LIEFERANT
+WENUMMER
+POSTBL
+LAND
+LIEFERANT
+BAERFASSUNG
+MWSTP1
+BAERFASSUNG
+SELF
+VORZEICHEN
+RGNR
+WENUMMER
+VORZEICHEN
+BAERFASSUNG
+FILIALE
+VORZMELD
+WENUMMER
+POSTBL
+WENUMMER
+CANCEL2
+CANCEL1
+BAERFASSUNG
+ARTNR
+RGNR
+POSTBL
+VORZEICHEN
+FILIALE
+mSBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Group
+Field
+Text
+Button
+Line
+TableFrame
+Header
+Record
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX1
+BAErfassung
+open
+keyPhysical
+close
+Uses
+C:\PDOXWIN\DORN.FT
+:LOKAL:BAKOP.DB
+Lieferant
+Filiale
+BANr
+Vorzeichen
+BruttoDM
+NettoDM
+MWStP
+MWStDM
+RGNr
+RGDatum
+ReklaDat
+WENummer
+Begr
+ndung
+JJJJ
+PARADOX
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+MarktName
+PARADOX
+intl
+:SERVER:DEKOLIF.DB
+LiefNr
+Name1
+Name2
+Land
+PARADOX
+intl
+:SERVER:DEKOMA.DB
+Name
+PARADOX
+intl
+:SERVER:DEKOVORZ.DB
+Vorzeichen
+Bezeichnung
+PARADOX
+intl
+:LOKAL:BAPOS.DB
+BANr
+ArtNr
+Menge
+EKPreis
+PosWert
+PARADOX
+intl
+:SERVER:DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+PARADOX
+intl
+:SERVER:DEKOSTRG.DB
+Monat
+Jahr
+MwStP
+PARADOX
+intl
+Seite1
+Formular
+Datum_Zeit
+Nutzer
+Datei
+open
+WENummer
+WENummer
+depart
+Vorzeichen
+depart
+depart
+Lieferant
+depart
+Lieferant
+Filiale
+depart
+arrive
+Filiale
+Ende
+pushButton
+ENDE
+BANr
+MarktName
+pushButton
+Name
+F3 = Lieferantenstamm
+PosTbl
+ArtNr
+Menge
+EKPreis
+PosWert
+ArtikelBezeichnung
+ArtNr
+depart
+arrive
+Menge
+depart
+EKPreis
+depart
+PosWert
+ArtikelBezeichnung
+BruttoDM
+BruttoDM
+NettoDM
+depart
+NettoDM
+MwstDM
+MwstDM
+MwSt%
+MWStP
+Begr
+ndung
+depart
+Begr
+ndung
+Summe
+Summe
+ReklaDat
+depart
+ReklaDatum
+RGDatum
+depart
+RGDatum
+RGNr
+depart
+RGNr.
+8 = Bonus-GS
+9 = Bonus-RG
+   * 6 = BA-GS
+      7 = BA-RG
+VorzMeld
+cancel2
+cancel1
+JJJJ
+calcField
+Name1
+Name2
+Land
+( aktivieren / deaktivieren: [SHIFT][F2]/[F2] )
+MwStP1
+Jahr
+Monat
+F1 = Artikelstamm
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+N(Integer),S-
+N(Windows Kurz),DWSMSDSYSOS
+buffer
+:PRG:bbwy.ldl
+VK_ADD
+VK_NEXT
+VK_PRIOR
+VK_F1
+:PRG:ARTSTAMM.fdl
+VK_F3
+:PRG:DEKOLIEF.fdl
+ von 
+Fehler
+Bitte RGNr eingeben!
+Bitte RG-Datum eingeben!
+ Bitte Rekla-Datum eingeben!* Rechnungs-Datum und Rekla-Dat identisch !
+Reklamation vor Rechnung !?)Reklamation betrifft nicht dieses Jahr !?
+Falscher Monat !?:LOKAL:BAKop
+JJJJ
+EingabeEingabe o.k.
+Weiter
+Weitere BA erfassen?
+ Bitte DM Netto eingeben!
+ Preis vergessen !
+ Menge vergessen ! Keine Menge ohne Artikel-Nr. !!!
+:SERVER:dekoart.db
+ArtikelNrArtikel-Nr. 
+ nicht vorhanden!
+EKPREIS:LOKAL:BAPOS
+FILIALE
+Lieferant
+RGNr
+RGDatum
+ReklaDat
+WENummer
+:SERVER:Dekostrg.db
+write
+Halt!)Ein anderer Benutzer bearbeitet Tabelle  
+ !!!
+BANR
+BANr:LOKAL:BAKOP
+BuchDat
+User
+Filiale. vergessen!
+:SERVER:dekofil.db
+Filiale
+Filiale nicht vorhanden!
+KostStelle
+KOSTELLE
+EingKto
+WARKTO
+LiefNr. vergessen!
+:SERVER:dekolif.db
+LiefNr
+Lieferant-Nr. nicht vorhanden!
+ZahlZiel
+ZAHLART
+Land
+LAND
+MWSTP
+Benutzerk
+rzel vergessen!
+:SERVER:dekoma.db
+Mitarbeiter. nicht vorhanden!
+Vorzeichen vergessen!
+ACHTUNG
+Vorzeichen nur 6 - 9 ! *Bei Bonus mu
+ Filiale 10 eingegeben werden
+Vorzeichen
+WENummer vorhanden 
+RechnArt
+WENummer mu
+ 6stellig sein !
+ Falscher Markt ???
+:SERVER:invWE.db
+WENUMMER"Wareneingang ist nach Inventur !!!
+' Es sind schon Positionen vorhanden !!!
+:SERVER:DEKOSTRG.db
+ Bitte andere BA erfassen !!!
+.WENummer bei diesem Vorzeichen nicht zul
+ssig!
+Es sind Positionen vorhanden

@@ -1,0 +1,108 @@
+This program must be run under Microsoft Windows.
+ifxmon
+LIBENTRY
+}(Borland Standard File
+Report
+Form
+UIManager
+UIContainer
+UIObject
+Band
+FormObj
+Text
+Field
+Line
+Group
+EditRegion
+TableFrame
+Header
+Record
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+init
+Uses
+Type
+Const
+Proc
+C:\PDOXWIN\DEFAULT.FP
+F:\EDV\MONAT\HANDEL\IFXMON.DB
+GNUMMER
+hren
+Einheiten
+PARADOX
+nicht leer , nicht "TR010" 
+intl
+#Report_Kopfbereich
+#Seite_Kopfbereich
+Seite *
+Seitennummer
+Heutiges_Datum
+Auswertung PC-FAX
+Monat :
+DATUM
+KST : 
+#Datensatz_Abschnitt
+AUSWERT
+Einheiten.
+hren
+GNUMMER
+Einheiten
+hren
+GNUMMER
+Group2
+Einheiten
+Summe Einheiten :
+hren
+Summe Geb
+hren :
+#Seite_Fu
+bereich
+#Report_Fu
+bereich
+Bitte an die entsprechenden Kst. weiterberechnen, zu Gunsten Kst. Telekom.
+Summen R
+hl Unternehmensgruppe
+Group1
+Group2
+Einheiten
+Summe Einheiten :
+hren
+Summe Geb
+hren :
+Arial
+Arial
+=W6,
+Arial
+Arial
+N(Integer),W.0
+N(Windows Lang),DWLMLDLYLOL
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW

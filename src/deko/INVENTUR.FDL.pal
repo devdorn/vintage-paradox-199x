@@ -1,0 +1,530 @@
+This program must be run under Microsoft Windows.
+"ZP"Z
+INVENTUR
+LIBENTRY
+LEISTE
+BBWY
+STEUER
+ENDE
+BBWY
+BBWY
+ZAHL
+SELF
+MSGEND
+QUERY
+            :LOKAL:K30inv.db| ArtikelNr                   | Filiale | Menge    |InvMon |
+          
+                | Check _Verbindung1 | Check| check _menge  | Check  rechne _Menge*_e als WWert |  
+:SERVER:DEKOART.DB | ArtikelNr    | EkPreis      |
+                      | _Verbindung1 |Check  _e ,als EK|
+ENDQUERY
+BBWY
+SELF
+ZAHL
+BBWY
+SELF
+ZAHL
+MSGEND
+R&L
+MSGEND
+BBWY
+QUERY
+:SERVER:BESTAND.DB | ArtikelNr                  | Best | Mon|WW| Best99 | Mon99  | Mktnr |
+                       | Check _Verbindung1 | Check  | Check | Check  | Check  | Check |check|
+:SERVER:BESTAND.DB | WWert  | MeDiff |WeDiff|
+                       | Check  | Check  |check|
+:SERVER:DEKOART.DB | ArtikelNr    | EkPreis |
+                       | _Verbindung1 | Check   |
+ENDQUERY
+QUERY
+                | Mktnr        |
+                       |aendernzu |
+ENDQUERY
+MSGEND
+ZAHL
+SELF
+BBWY
+MSGEND
+SELF
+ZAHL
+QUERY
+ | ArtikelNr |Filiale| Menge                  |
+        | Check     | Check | rechne summe als Menge |
+ | EKGes                       |InvMon|
+        | rechne summe als WWert | check|
+ ENDQUERY
+QUERY
+ | InvMon              |
+       
+|aendernzu  |
+ENDQUERY
+QUERY
+ | ArtikelNr |Filiale| Menge                  |
+        | Check     | Check | rechne summe als Menge |
+ | WWert                       |InvMon|
+        | rechne summe als WWert | check|
+ ENDQUERY
+QUERY
+| ArtikelNr| Menge  |  WWert|InvMon|
+              | _Art     | _Menge |  _Wert |_invmon|
+ | ArtikelNr| Best99                        |
+            | _Art     | _best, aendernzu _best+_Menge |
+| WWert                  
+ |Mon99
+          | _ww, aendernzu _ww+_Wert|aendernzu _invmon|
+ENDQUERY
+QUERY
+| ArtikelNr| Menge  | WWert|InvMon
+                  | _Art     | _Menge |  _Wert |_invmon
+ | ArtikelNr| Best99                        |
+        | _Art     | _best, aendernzu _best+_Menge |
+ | WWert                  
+ |Mon99
+           | _ww, aendernzu _ww+_Wert|aendernzu _invmon|
+ENDQUERY
+QUERY
+ |ArtikelNr|Best       
+ |WW          | Best99            |Mon99|WWert
+  |MeDiff                           
+  |WeDiff                                             |
+|check    |check _AltBest |check _AltWert|check _InvBest |check |check _InvWert|rechne _InvBest-_AltBest als MeDiff|rechne  _InvWert-_AltWert als WeDiff|
+ENDQUERY
+BBWY
+MSGEND
+SELF
+ZAHL
+QUERY
+ |ArtikelNr                    |Best                |WW              |Best99                |Mon99                 |WWert               |MeDiff   |WeDiff|
+           |check _Verbindung1   |check als SollBest  |check als SollWert|check als IstBest |check als InvDat|check als IstWert|check rechne  als Filiale |check nicht 0|
+:SERVER:DEKOART.DB | ArtikelNr    | WG|Lieferant|
+                      | _Verbindung1 |nicht 6|nicht 84686|
+ENDQUERY
+QUERY
+ |ArtikelNr                    |Best                |WW              |Best99                |Mon99                 |WWert               |MeDiff   |WeDiff|
+           |check _Verbindung1   |check als SollBest  |check als SollWert|check als IstBest |check als InvDat|check als IstWert|check rechne  als Filiale |check nicht 0|
+:SERVER:DEKOART.DB | ArtikelNr        | WG             |UWGP2|Lieferant|
+                      | _Verbindung1 |check nicht 6| check   |84686|
+ENDQUERY
+BBWY
+MSGEND
+SELF
+ZAHL
+QUERY
+ |ArtikelNr                    |Best                |WW              |Best99                |Mon99                 |WWert               |MeDiff   |WeDiff|
+           |check _Verbindung1   |check als SollBest  |check als SollWert|check als IstBest |check als InvDat|check als IstWert|check rechne  als Filiale |check nicht 0|
+:SERVER:DEKOART.DB | ArtikelNr    | WG|
+                      | _Verbindung1 |nicht 6|
+ENDQUERY
+BBWY
+MSGEND
+MSGEND
+SELF
+ZAHL
+QUERY
+ |ArtikelNr|Best99                   |Mon99|WWert                               |
+        |check  _Verbindung1   |check nicht 0, nicht leer|check|check rechne  als Filiale       |
+:SERVER:DEKOART.DB | ArtikelNr    | WG |
+                      | _Verbindung1 | nicht 6   |
+ENDQUERY
+BBWY
+QUERY
+:SERVER:BESTAND.DB | Best      | Mon      |WW        |
+                       | aendernzu leer|aendernzu leer|aendernzu leer|
+ENDQUERY
+MSGEND
+SELF
+ZAHL
+BBWY
+MSGEND
+SELF
+ZAHL
+QUERY
+ | ArtikelNr| Best99 | Mon99 | WWert |
+           | check   | check | check  | check nicht  0,nicht leer|
+ENDQUERY
+QUERY
+ | ArtikelNr| Best99 | Mon99 | WWert |
+        | _Art     | _Menge | _Mon  | _Wert |
+ | ArtikelNr|Best                 |Mon       |WW               |
+              | _Art     | _best, aendernzu _Menge |aendernzu _Mon| _ww, aendernzu _Wert|
+ENDQUERY
+BBWY
+ZAHL
+SELF
+MSGEND
+~&\
+BBWY
+QUERY
+ | Block  | Seite  | Filiale | Pos    | ArtikelNr | Menge  | VK     | EK     |
+              | Check  | Check  | Check   | Check | Check     | Check  | Check  | Check  |
+ | AbwKz   | AbwProz | EKNeu  | ListEK | EKGes  |
+              | Check J | Check   | Check  | Check  |  Check  |
+ENDQUERY
+QUERY
+ | Block  | Seite  | Filiale | Pos    | ArtikelNr | Menge  | VK     | EK     |
+                 | Check  | Check  | Check   | Check | Check     | Check  | Check  | Check  |
+ | AbwKz   | AbwProz | EKNeu  | ListEK | EKGes  |
+                 | Check J | Check   | Check  | Check  |  Check  |
+ENDQUERY
+MSGEND
+SELF
+ZAHL
+QUERY
+:LOKAL:ABWERT.DB | Filiale | ArtikelNr  
+  | VK |
+          | 73      | _Verbindung1 | _v |
+:LOKAL:ABWERT.DB | ListEK                                      |
+          | aendernzu _v*100/115 - (_v*100/115 *20/100) |
+:SERVER:DEKOART.DB | ArtikelNr    | WG | UWGP2 |
+                       | _Verbindung1 | 5  | 11    |
+ENDQUERY
+QUERY
+:LOKAL:ABWERT.DB | Filiale | ArtikelNr  
+  | VK |
+          | nicht 73      | _Verbindung1 | _v |
+:LOKAL:ABWERT.DB | ListEK                                                        |
+          | aendernzu _v*100/115 - (_v*100/115 *_lv/100) |
+:SERVER:DEKOART.DB | ArtikelNr        | WG | UWGP2 |ListVar|
+                       | _Verbindung1 | 5     | 11          |_lv      |
+ENDQUERY
+QUERY
+:LOKAL:ABWERT.DB | Menge | ListEK  
+  |EKGes|AbwDM|
+          | _M    | _LEK | _EKG|aendernzu _M*_LEK-_EKG|
+ENDQUERY
+QUERY
+:LOKAL:ABWERT.DB | Filiale|AbwDM|
+          | check|rechne summe als AbwDM|
+ENDQUERY
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+BBWY
+b0Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Group
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+DskEin
+EANLad
+ZeigBest
+ZusFas
+VerArb
+Printdiff1
+PrintDiff2
+PrintDiff
+PrintBest
+BestUpd
+Bestand
+Abwert
+Report2
+Report1
+INVENTUR
+open
+keyPhysical
+Uses
+close
+C:\PDOXWIN\DEFAULT.FT
+Ende
+pushButton
+ENDE
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Auswahl :
+anwahl
+depart
+ALLESCHALTER
+PB12GRP
+Liste aller Abwertungen
+PB12
+pushButton
+Abwert
+Report2
+Report1
+Zahl
+PB11GRP
+PB11
+pushButton
+Bestand
+Zahl
+Anzeige Bestand nach Verbuchung/Ende Inventur
+PB10GRP
+PB10
+pushButton
+BestUpd
+Zahl
+Aktualisieren Best
+PB9GRP
+pushButton
+Zahl
+Alte Best
+nde l
+schen ( nur bei  kpl. Inventur )
+pushButton
+PrintBest
+Zahl
+Aktuelle Bestandsliste 
+PB6GRP
+pushButton
+PrintDiff
+Zahl
+Differenzliste
+PB7GRP
+pushButton
+Printdiff1
+PrintDiff2
+Zahl
+Differenzliste aufgeteilt 
+PB5GRP
+Zusammenf
+hren EAN-Datei/man.Erfassung 
+pushButton
+ZusFas
+VerArb
+Zahl
+PB4GRP
+pushButton
+Zahl
+Aufbau Inventurdatei 
+PB3GRP
+pushButton
+ZeigBest
+Zahl
+Bestandswert Inventur-Aufnahme anzeigen/ausdrucken
+PB2GRP
+pushButton
+Zahl
+Manuelle Inventurerfassung
+PB1GRP
+pushButton
+DskEin
+EANLad
+Zahl
+Einlesen EAN-Diskette
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+:PRG:bbwy.ldl
+EANDSK_einlesen
+Inventur-Diskette
+Inventur-Diskette einspielen
+a:\k30.dat
+:LOKAL:K30.txt
+:SERVERINV:EAN
+:SERVERINV:Inv
+End.DB
+Inventur
+Inventur f
+r Filiale 
+ ist schon beendet!
+EAN-Aufnahme f
+r Filiale 
+ wurde schon eingelesen !
+Aufbau EAN-Datei f
+r Filiale 
+C:\PDOXWIN\DEKO\INVCOB1.pif
+:LOKAL:k31.txt
+:LOKAL:k30inv.db
+:PRG:k30invl.db
+:LOKAL:k30.txt
+Datei nicht gefunden
+:LOKAL:k30inv.DB
+FILIALE
+Full
+Halt!
+Kann Tabelle 
+ nicht sperren.
+ArtikelNr
+Filiale
+Einlesen#Einlesen der EAN-Datei f
+r Filiale 
+ beendet !
+Inventurerfassung
+Bitte Filial-Nr. eingeben:
+:SERVER:DEKOFIL
+Fehler
+Filiale 
+ nicht vorhanden !!
+:SERVERINV:INV
+:PRG:MAN.DB
+:SERVERINV:MAN%Inventurdatei f
+r manuelle Erfassung 
+ fehlt !&Inventur-Tabellen EAN/MAN f
+r Filiale 
+ sind schon zusammengefasst !
+:LOKAL:invstatu.db
+:PRG:Invman.fdl
+filiale0Es existieren noch Erfassungs-Daten von Filiale 
+ !!Anzeige_Bestand_Inventurerfassung
+EAN/Man-Aufnahme f
+r Filiale 
+ sind noch nicht erfasst !
+einen Moment bitte...
+Menge
+WWert
+EKGes
+Anzeige
+Bestandswert f
+r Filiale 
+ anzeigen
+Bestands-Werte f
+r  Filiale 
+Gesamt-Menge : 
+Gesamt-Wert : 
+Ausdruck
+Bestandswert f
+r  Filiale 
+ ausdrucken
+:LOKAL:BestWert.db
+BestMenge
+BestWert
+:PRG:Bestwert.rdl
+Aufbau_Inventurdatei
+:SERVER:DEKOFIL.DB
+Inventurdatei f
+r Filiale 
+ ist schon aufgebaut!
+ aufbauen"Aufbau Inventurdatei f
+r  Filiale 
+Aufbau
+ Invenurdatei f
+r Filiale 
+ ist aufgebaut !
+Zusammenf_Man_EAN
+:PRIVAT:ManZus.db
+ ist nicht aufgebaut !
+0Es wurden noch keine Aufnahmebelege f
+r Filiale 
+ erfasst !
+ wurde noch nicht eingelesen !
+ zusammenfassen
+ sind zusammengefasst
+InvMon
+Differenzliste_aufgeteilt
+PB7&Bitte erst Inventur-Datei f
+r Filiale 
+ aufbauen !" wurde noch nicht zusammengefa
+Differenzliste f
+r Filiale 
+ drucken
+:LOKAL:invdiff1.db
+:PRG:InvDifl1.rdl
+:LOKAL:invdiff2.db
+:PRG:InvDifl2.rdl
+Differenzliste_Standard
+invdiff.db
+:PRG:InvDifli.rdl
+Bestandsliste
+PB8 Bitte erst Inventur f
+r Filiale 
+ beginnen !
+Bestandsliste f
+r Filiale 
+einen Moment bitte..
+:LOKAL:invBest.db
+:PRG:InvBest.rdl
+schen_alte_Best
+!Bitte geben Sie das Passwort ein:
+inventur
+Falsches Passwort
+ ist schon beendet !
+Inventurdateien f
+r Filiale 
+ sind noch nicht aufgebaut!" sind noch nicht zusammengefasst !
+Alter Bestand von Filiale 
+schen
+:SERVER:BESTAND.DB
+write)Ein anderer Benutzer bearbeitet Tabelle  
+ !!!!l
+sche alte Best
+nde von Filiale 
+buffer
+Alte Best
+nde F
+r Filiale 
+ sind gel
+scht !
+Aktualisieren_Best
+PB10
+B.DB
+Best
+nde f
+r Filiale 
+ sind schon aktualisiert!
+ aktualisieren"aktualisiere Best
+nde von Filiale 
+ sind aktualisiert
+Anzeige_Best
+nde_nach_Buchung
+PB11
+ beenden !
+Best
+Liste_aller_Abwertungen
+PB12
+ Inventur-Abwertungen ermitteln ?
+:LOKAL:abw1.db
+:LOKAL:Abwert.db 
+einen Moment bitte... >  
+MARKTNAME
+Abwertung
+Einzelaufstellung drucken ?
+Summenaufstellung drucken ?
+:LOKAL:abwert2.db
+:LOKAL:Abwert.db
+:LOKAL:Abwert2.db
+:PRG:abwert2.rdl
+:PRG:abwert1.rdl
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : 

@@ -1,0 +1,209 @@
+This program must be run under Microsoft Windows.
+DEKOFIB
+LIBENTRY
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+BBWY
+MSGEND
+ZAHL
+SELF
+QUERY 
+           |Firma|KundenNR|Filiale|Vorzeichen|BruttoDM|NettoDM|MWST%     |MWSTDM |RechNr|RechDat|Erl
+sKto|ZahlungsZiel|RechnArt|ValutaDat|KostStelle|MM |JJJJ |
+                  |_fa  |_kdnr   |_fil   |_vorz     |_bruttdm|_nettdm|_mwstproz |_mwstdm|_rgnr  |_rgdat |_erlkto |_zahlziel   |_rgart  |_valdat  |_kststel  |_mm|_jjjj|
+     :SERVER:FIBARCH.DB  |Firma|Filiale|RechDat|KundenNR|RechNr|Vorzeichen|BruttoDM|NettoDM|MWST%    |MWSTDM |Erl
+sKto|ZahlungsZiel|RechnArt|ValutaDat|KostStelle|MM |JJJJ |
+              EINFUEGEN  |_fa  |_fil   |_rgdat |_kdnr   |_rgnr |_vorz     |_bruttdm|_nettdm|_mwstproz|_mwstdm|_erlkto |_zahlziel   |_rgart  |_valdat  |_kststel  |_mm|_jjjj|
+    ENDQUERY
+BBWY
+ZAHL
+SELF
+BBWY
+SELF
+ZAHL
+BBWY
+SELF
+ZAHL
+6>-$
+QUERY 
+                                                                                                                                                                                                     
+        |Firma|KundenNR          |Filiale     |Vorzeichen|BruttoDM|NettoDM|MWST%  |MWSTDM |RechNr|RechDat|Erl
+sKto                  |ZahlungsZiel                     |RechnArt|ValutaDat|KostStelle                     |MM   |JJJJ |
+              |check|check _BSP01      |check_BSP02 |check     |check   |check  |check  |check  |check |check  |Rechne_erlkto als Erl
+sKto|Rechne _zahlziel als ZahlungsZiel|check   |check    |Rechne _kststel als KostStelle |check|check|
+     :SERVER:DEKOFIL.DB  |Filiale|KoStelle|UmsKto |
+                         |_BSP02 |_kststel|_erlkto|  
+                                                                                                                                                                                                        
+     :SERVER:DEKOKUN.DB  |KundNr|ZA       |Fil   |
+                         |_BSP01|_zahlziel|_BSP02|
+    ENDQUERY
+QUERY 
+           |Firma|KundenNR|Filiale|Vorzeichen|BruttoDM|NettoDM|MWST%    |MWSTDM |RechNr|RechDat|Erl
+sKto|ZahlungsZiel|RechnArt|ValutaDat|KostStelle|MM |JJJJ |
+                  |_fa  |_kdnr   |_fil   |_vorz     |_bruttdm|_nettdm|_mwstproz|_mwstdm|_rgnr  |_rgdat |_erlkto |_zahlziel   |_rgart  |_valdat  |_kststel  |_mm|_jjjj|
+                                                                                                                                                                                                   
+         :LOKAL: DEKOKKK.DB  |Firma|KundenNR|Filiale|Vorzeichen|BruttoDM|NettoDM|MWST%     |MWSTDM |RechNr|RechDat|Erl
+sKto|ZahlungsZiel|RechnArt|ValutaDat|KostStelle|MM |JJJJ |
+                   EINFUEGEN |_fa  |_kdnr   |_fil   |_vorz     |_bruttdm|_nettdm|_mwstproz |_mwstdm|_rgnr  |_rgdat |_erlkto |_zahlziel   |_rgart  |_valdat  |_kststel  |_mm|_jjjj|
+    ENDQUERY
+BBWY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+Group
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+FibArch
+VerArb
+DskAus
+Report
+DskEin
+DskWdhlg
+FIBUDISKETTEN
+keyPhysical
+Uses
+open
+close
+C:\PDOXWIN\DEFAULT.FT
+Ende
+pushButton
+ENDE
+Formular
+Datum_Zeit
+Nutzer
+Datei
+ALLESCHALTER
+PB1GRP
+pushButton
+DskEin
+DskWdhlg
+VerArb
+Zahl
+FIBU-Diskette einspielen
+PB2GRP
+pushButton
+Report
+Zahl
+Rechnungsliste drucken
+PB3GRP
+pushButton
+VerArb
+DskAus
+Zahl
+FIBU-Diskette ausspielen
+PB4GRP
+bergabe in Archivdatei
+pushButton
+FibArch
+Zahl
+Auswahl :
+anwahl
+depart
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+S?fS?f@
+:PRG:bbwy.ldl
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : Archivierung
+:LOKAL:DEKOKKK.db
+:SERVER:FibARCH.DB
+Fibu-Archiv
+Keine Fibu-Daten eingespielt !
+write
+Halt!)Ein anderer Benutzer bearbeitet Tabelle  
+ !!!
+Archiv
+Fibu-Daten archivieren
+Archivierung l
+uft...
+bergabe in Archiv
+Fibudatei ist archiviert !
+:SERVER:Fibarch.db
+Diskette ausspielen
+PB3Fibu-Ausgabe
+FIBU-Diskette ? 
+Fibu-Daten ausspielen ?
+:LOKAL:DEKOKKK.DB
+:LOKAL:DEKOKKK.TXT
+:PRG:DEKOFIBC.DB
+C:\PDOXWIN\DEKO\FIBKA50.PIFFibudiskette*Bitte Fibudiskette in Laufwerk A: einlegen
+:LOKAL:DEKA400
+a:\DEKA400/Bitte Fibudiskette SAVE in Laufwerk A: einlegen
+Fibudikette
+Ausspielung Fibu-Daten erledigt
+Datei(n) nicht gefunden
+RG-Liste drucken
+Rechnungsliste
+Rechnungsliste ausdrucken
+:PRG:rglist.rdl
+Diskette einspielen
+PB1FIBUDISKETTE
+Fibudiskette einspielen
+:LOKAL:D-MC-KK.FIL
+:LOKAL:D-MC-FIB.DAT
+:LOKAL:DEKOINP.TXT
+a:\d-mc-fib.dat
+:LOKAL:d-mc-fib.dat
+C:\PDOXWIN\DEKO\ladfib.pif
+Weiter ? 
+Weitere Diskette einlesen ?
+:LOKAL:FIBVOR.DB
+C:\PDOXWIN\DEKO\FIBKE10.PIF
+:PRG:DEKOFIBL.DB Vorbereitung Fibu-Daten erledigt
+ !Bitte Rechnungsliste ausdrucken !

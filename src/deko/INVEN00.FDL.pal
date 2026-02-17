@@ -1,0 +1,247 @@
+This program must be run under Microsoft Windows.
+Z0PZ0"
+INVEN00
+LIBENTRY
+5>-$
+5>-$
+|&t
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+tabkopy
+aufbauinv
+loeschetab
+neunamen
+bildeindexx
+ausgabemktnr
+tabzufug2
+rechnebest
+bestladen
+filpr
+loesch2x0
+C:\PDOXWIN\DEFAULT.FT
+arrive
+pushButton
+rechnebest
+bestladen
+filpr
+loesch2x0
+INVLAD
+pushButton
+INVDIFF
+pushButton
+INVKORR
+pushButton
+INVLOES
+Aufbau Inventurdatei f
+r Filiale XX
+Einlesen Inventurdaten f
+r Filiale XX
+Inventurabgleich- und Differenzliste f
+r Filiale XX
+Korrektur Inventurdaten f
+r Filiale XX
+Best
+nde l
+schen  nur bei  kpl. Inventur f
+r Filiale XX
+pushButton
+INVAKTU
+Aktualisieren Artikelbest
+nde f
+r Filiale XX
+pushButton
+INVLIST
+Aktuelle Inventurliste f
+r Filiale XX
+pushButton
+INVDEL
+schen Inventurdateien f
+r Filiale XX
+pushButton
+ ENDE 
+tabkopy
+aufbauinv
+loeschetab
+pushButton
+neunamen
+bildeindexx
+ausgabemktnr
+tabzufug2
+INVNEU
+Inventur - Programme
+Arial
+Arial
+Arial
+Arial
+R0r
+:privat:invtxx.db
+MKTNR
+Inventur)Zur Zeit keine Inventurdateien vorhanden!
+:privat:inventur.db
+Tabelle kopieren
+berschreiben
+Bitte Markt-Nr. eingeben:
+Tabelle wir neu aufgebaut!
+invt50.qbe
+invt52.qbe
+invt54.qbe
+invt56.qbe
+invt60.qbe
+invt61.qbe
+invt63.qbe
+invt70.qbe
+invt72.qbe
+invt73.qbe
+invt74.qbe
+invt79.qbe
+invt85.qbe
+invt86.qbe
+invt87.qbe
+MarktNr ung
+ltig!
+:PRIVAT:INVTXX.DB
+:privat:invtzz.db# Bitte haben sie Geduld. Der Aufbau/ aller Inv.Dateien nimmt etwas Zeit in Anspruch
+! Die Inventur-Datei ist aufgebaut
+Best
+tigung
+ ist# vorhanden. Soll sie 
+berschrieben 
+werden?
+Operation abgebrochen.
+ umbenannt in 
+Halt!
+Kann Tabelle 
+ nicht finden.
+Index wird aufgebaut!
+ArtikelNr
+PRIMARY
+MAINTAINED
+FULL
+Marktnr wird 
+bertragen!
+:PRIVAT:INVTZZ.DB
+k30inv.db% Tabellen INVTXX und K30INV gel
+scht." Die Inventur ist hiermit beendet.%Drucken der aktuellen Bestandsliste, 
+ dauert etwas l
+nger !invbest1.rdl! Bitte  viel Geduld! Der Bestand 
+ wird aktualisiert
+ARTIKELNR
+F:\PDOXDATA\BESTAND.DB
+MON99
+BEST50
+BEST99
+MON50
+BEST52
+MON52
+BEST54
+MON54
+BEST56
+MON56
+BEST60
+MON60
+BEST61
+MON61
+BEST63
+MON63
+BEST70
+MON70
+BEST72
+MON72
+BEST73
+MON73
+BEST74
+MON74
+BEST79
+MON79
+BEST85
+MON85
+BEST86
+MON86
+BEST87
+MON87
+Achtung!
+ Falsche MarktNr !!!
+!Bitte geben Sie das Passwort ein:
+inventur
+Bestand wird nicht gel
+scht, 
+ Passwort ist falsch !!
+F:\PDOXDATA\bestand.db
+Alter Bestand wird nun gel
+scht
+MarktNr. nicht existent!!!
+invkorr.fdl$Druck der Differenzliste. Sie d
+rfen. die folgenden Men
+punkte erst dann aufrufen, $ wenn alle Differenzen gekl
+rt sind!invdifli.rdl
+k30.txt
+k31.txt
+Bitte Diskette K30.TXT $ f
+r den angezeigten Markt einlegen!
+c:\pdoxwin\dekoinv\ladinv.bat
+C:\PDOXWIN\DEKOinv\INVCOB1.pif
+k30invl.db%Warenwert der Inventur wird errechnet$ und die Mengendifferenzen ermittelt
+:PRIVAT:invtxx.db
+Mktnr
+WWERT
+EKPREIS
+MEDIFF
+BEST
+Inventurdatei wird geladen
+k30inv.DB
+INVART
+INVFIL
+INVMEN
+INVMON
+Achtung
+Falsche Filiale geladen !!!' Inventur bitte bei der 1. Men
+Pos. neu
+ beginnen !
+ Alle S
+tze alter Bestand und , neuer Bestand NULL werden aus Platzgr
+nden 
+ gel
+scht
+inv2x0.qbe

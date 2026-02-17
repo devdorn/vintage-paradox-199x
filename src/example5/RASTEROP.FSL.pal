@@ -1,0 +1,608 @@
+This program must be run under Microsoft Windows.
+PX3F9F31
+LIBENTRY
+MOREINFOBOX
+SELF
+MOREINFOBOX
+SELF
+MOREINFOBOX
+MOREINFOBOX.MOREINFO
+RASTERMODE
+FISHMASK
+SELF
+FISH
+SELF
+SELF
+NOTES
+FISHMASK
+SELF
+FISH
+FISHMASK
+SELF
+RASTERMODE
+STARTBUTTON
+SELF
+SELF
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Group
+Bitmap
+Field
+Button
+Text
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+method close(var eventInfo Event)
+if eventInfo.isPreFilter()
+then
+ ; Anweisungen f
+r jedes Objekt im Formular. 
+else
+; Anweisungen nur f
+r das Formular.
+moreInfoBox.position = point(400,4*1440)
+endIf
+endMethod
+close
+Rasteroperationen
+smallint
+point
+longInt
+longInt
+flag
+logical
+endVar
+method open(var eventInfo Event)
+flag = FALSE
+endmethod
+open
+Colorboxes
+White
+Black
+Blue
+Green
+Fishmask
+method open(var eventInfo Event)
+self.position = point(5545,1380)
+endMethod
+open
+Fish
+method timer(var eventInfo TimerEvent)
+if i<100 then
+if RasterMode.value = "BitMask" then
+delayScreenUpdates(TRUE)
+self.position = point(x-i*50,y)
+FishMask.position = point(x-i*50,y)
+delayScreenUpdates(FALSE)
+else
+self.position = point(x-i*50,y)
+endIf
+i=i+1
+else
+delayScreenUpdates(TRUE)
+self.killtimer()
+sleep(1000)
+self.position = p
+self.rasterOperation = SourceCopy
+StartButton.LabelText = "Starten"
+flag = FALSE
+if Rastermode = "BitMask" then
+FishMask.position = p
+FishMask.visible = FALSE
+endIf
+delayScreenUpdates(FALSE)
+endIf
+endMethod
+timer
+method open(var eventInfo Event)
+self.position = point(5545,1380)
+self.RasterOperation = SourceCopy
+endMethod
+open
+xwww
+wwww
+xwwwwwx
+wwwwww
+ffff
+DDDDp
+wwwwwwwwp
+vffffff
+tDDDDDp
+wwwwwwwx
+wwwp
+fffffffp
+tDDDDDD
+wwwwwwwwx
+xffffffffg
+tDDDDDDp
+wwwwwwww
+fffffffffp
+tDDDDDD
+wwwwwwwww
+ffffffffffp
+DDDDDD
+wwwwwwwwxw
+fffffffff
+DDDDDD
+xwwwwwwwwxp
+fffffffffg
+DDDDDDG
+wwww
+xwwwwwwwww
+ffffffffffg
+DDDDDDw
+wwwwwwwwp
+ffffffffffg
+DDDDDp
+wwwwwwxp
+fffffffffg
+xDDDDG
+wwwwx
+vfffffffffp
+ffffffffhp
+fffffff
+vfffffffp
+wwww
+ffffffg
+xffffg
+xwwww
+wwww
+wwxpwp
+xwww
+xwwwp
+3303
+wwww
+7ww{
+www}
+0330
+0333
+33330
+33000
+0003
+3333
+33333
+3300
+0333
+RasterMode
+method open(var eventInfo Event)
+dodefault
+self.value = "SourceCopy"
+endmethod
+open
+method newValue(var eventInfo Event)
+string
+endVar
+DoDefault
+v = self.value
+Switch
+Case v = "SourceCopy":
+Notes = "Kopiert Quelle unver
+ndert zum Ziel."
+Case v = "SourcePaint":
+Notes = "Kombiniert Quelle und Ziel durch logische ODER-Verkn
+pfung."
+Case v = "SourceAnd":
+Notes = "Kombiniert Quelle und Ziel durch logische UND-Verkn
+pfung."
+Case v = "SourceInvert":
+Notes = "Kombiniert Quelle und Ziel durch logische EXKLUSIV-ODER-Verkn
+pfung."
+Case v = "SourceErase":
+Notes = "Invertiert das Ziel und kombiniert Quelle und Ziel durch logische UND-Verkn
+pfung."
+Case v = "NotSourceCopy":
+Notes = "Invertiert die Quelle und kopiert sie zum Ziel."
+Case v = "NotSourceErase":
+Notes = "Kombiniert Quelle und Ziel and invertiert das Resultat mit logischer ODER-Verkn
+pfung."
+Case v = "MergePaint":
+Notes = "Invertiert die Quelle und kombiniert Sie mit dem Ziel mit logischer ODER-Verkn
+pfung."
+Case v = "BitMask":
+Notes = "Verwendet ein Bitmap und eine Bitmaske. Mehr Informationen erhalten Sie durch Wahl des gleichnamigen Schalters."
+endSwitch
+if flag then
+if v = "BitMask" then
+delayScreenUpdates(TRUE)
+Fish.position = point(x-i*50,y)
+FishMask.position = point(x-i*50,y)
+FishMask.visible = TRUE
+delayScreenUpdates(FALSE)
+Fish.RasterOperation = SourceAnd
+FishMask.RasterOperation = SourcePaint
+else
+delayScreenUpdates(TRUE)
+FishMask.position = point(5545,1380)
+FishMask.visible = FALSE
+delayScreenUpdates(FALSE)
+Fish.RasterOperation = v
+endif
+endIf
+endMethod
+newValue
+SourceCopy
+SourceCopy
+SourcePaint
+SourcePaint
+SourceInvert
+SourceInvert
+SourceErase
+SourceErase
+NotSourceCopy
+NotSourceCopy
+NotSourceErase
+NotSourceErase
+MergePaint
+MergePaint
+SourceAnd
+SourceAnd
+BitMask
+BitMaske
+TitleText
+Demo Rasteroperationen
+StartButton
+method pushButton(var eventInfo Event)
+{ RasterModes:
+SourceCopy
+SourcePaint
+SourceAnd
+SourceInvert
+SourceErase
+NotSourceCopy
+NotSourceErase
+MergePaint
+Note: BitMask ist kein RasterMode, es ist eine Kombination einer
+Bitmaske, die SourceAnd verwendet und einer Bitmaske, die
+         SourcePaint verwendet.
+Der Bildschirm Mehr Informationen enth
+lt weitere Hinweise.
+switch
+case self.LabelText = "Starten":
+If isBlank(rasterMode) then
+return
+endIf
+p = fish.position
+y = p.y()
+x = p.x()
+i = 1
+if RasterMode.value = "BitMask" then
+Fish.RasterOperation = SourceAnd
+FishMask.RasterOperation = SourcePaint
+FishMask.visible = TRUE
+else
+Fish.RasterOperation = RasterMode.value
+FishMask.visible = FALSE
+endIf
+Self.LabelText = "Pause"
+flag = TRUE
+Fish.setTimer(75)
+case self.LabelText = "Fortsetzen":
+Fish.setTimer(75)
+Self.LabelText = "Pause"
+case self.LabelText = "Pause":
+Fish.killTimer()
+Self.labelText = "Fortsetzen"
+endSwitch
+endMethod
+pushButton
+method close(var eventInfo Event)
+self.labelText = "Starten"
+endMethod
+close
+Starten
+MoreButton
+method pushButton(var eventInfo Event)
+if flag then
+Beep()
+else
+MoreInfoBox.position = point(400,1100)
+MoreInfoBox.MoreInfo.scroll = point(0,0)
+MoreInfoBox.visible = TRUE
+endIf
+endMethod
+pushButton
+Mehr Informationen
+Notes
+Verwendet ein Bitmap und eine Bitmaske. Mehr Informationen erhalten Sie durch Wahl des gleichnamigen Schalters.
+moreInfoBox
+method mouseDown(var eventInfo MouseEvent)
+self.visible = FALSE
+moreinfoBox.position = point(1440,4*1440)
+endMethod
+mouseDown
+method open(var eventInfo Event)
+self.visible = FALSE
+endMethod
+open
+MoreInfo
+Erkl
+rung der Rasteroperationen
+Die Eigenschaft RasterOperation umfa
+t alle Interaktionsformen eines Bitmaps mit dem Hintergrund, auf dem es gezeichnet wird. Die spezielle Wirkung h
+ngt von der Art der logischen Operation ab, die bei der Kombination der Farbwerte eingesetzt wird. Abgesehen von der Erzeugung psychedelischer Wirkungen, ist die Verwendung der Eigenschaft RasterOperation insbesondere dann sinnvoll, wenn Sie einen "transparenten" Bereich in einem Bitmap definieren wollen. Hierzu brauchen Sie nur ein zweites Bitmap (auch Bitmaske genannt) zu erstellen, das dem Original entspricht. Dadurch k
+nnen Sie einen speziellen Bereich festlegen, in dem sich sich beim 
+berlagern der beiden Bitmap-Bilder die Wirkung einstellt, da
+ das Bild im Vordergrund nicht das im Hintergrund verdeckt.
+Eine Bitmaske erstellen Sie mit Hilfe des Windows-Programms Paintbrush auf folgende Weise:
+Laden Sie das gew
+nschte Bitmap in Paintbrush.
+Kopieren Sie das Bitmap.
+hlen Sie Trickkasten/Invers aus dem Men
+. Dies invertiert die Farben des Objekts.
+Die Bitmaske mu
+ dort schwarz sein, wo das Original-Bitmap transparent werden soll 
+      und wei
+, wo Originalbereiche deckend werden sollen. Setzen Sie zur Ver
+nderung der 
+Farben den Farbradierer ein. 
+      Hinweis: Falls Sie gro
+e oder viele Bitmasken einsetzen, k
+nnen Sie den erforderlichen 
+Speicherplatz f
+r die Bitmasken minimieren, wenn Sie diese statt als Farbbild als 
+schwarz/wei
+es Bild speichern. Hierf
+r wird statt einem Byte nur ein Bit pro 
+Pixel ben
+tigt. 
+gen Sie das Original-Bitmap und die Bitmaske in separate Grafikobjekte Ihres 
+Formularentwurfs ein.
+Hinweis: Bei der Auswahl der Bereiche f
+r das Original-Bitmap und die Bitmaske in 
+Paintbrush sollten Sie darauf achten, exakt dieselben Bereiche zu markieren. Dadurch 
+wird deren Ausrichtung im Formular erleichtert.
+berpr
+fen Sie, ob sich das Original "vor" der Bitmaske befindet.
+Setzen Sie die Eigenschaft RasterOperation f
+r das Original auf "Source And" und f
+die Bitmaske auf "SourcePaint".
+Richten Sie Bitmap und Bitmaske aus. Dies erreichen Sie einfach mit Hilfe der 
+option Ausrichten des Entwurf-Men
+s. Richten Sie zuerst die oberen und danach die 
+linken Kanten aus.
+Fassen Sie Bitmap und Bitmaske mit Hilfe der Men
+option Gruppe des Entwurf-Men
+s zu 
+einer Gruppe zusammen.
+Das war
+s! Jetzt k
+nnen Sie die Objekte in der Gruppe wie ein einzelnes Bitmap 
+einsetzen, das sich so verh
+lt, als seien Bereiche von ihm transparent.
+moreinfoPromptBox
+moreInfoPromptText
+Klicken Sie das Textfeld an, um zur Anwendung RasterOperationen zur
+ckzukehren.
+MS Sans Serif
+System
+pRG#
+System
+pRG#
+Arial
+$>~7E
+Arial
+Arial
+$>~7E
+Arial
+Arial
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+#FORM1
+#PAGE2
+MOREINFOBOX
+MOREINFOPROMPTBOX
+MOREINFOPROMPTTEXT
+MOREINFO
+NOTES
+MOREBUTTON
+#TEXT9
+STARTBUTTON
+#TEXT14
+TITLETEXT
+#BOX142
+RASTERMODE
+#BUTTON40
+#TEXT41
+#BUTTON38
+#TEXT39
+#BUTTON36
+#TEXT37
+#BUTTON34
+#TEXT35
+#BUTTON32
+#TEXT33
+#BUTTON19
+#TEXT31
+#BUTTON7
+#TEXT18
+#BUTTON5
+#TEXT6
+#BUTTON3
+<#
+#TEXT4
+0fO
+#BOX148
+FISH
+FISHMASK
+COLORBOXES
+GREEN
+BLUE
+BLACK
+WHITE
+FILEBROWSERINFO
+WINDOWSTYLE
+ALLOWABLETYPES
+SELECTEDTYPE
+FILEFILTERS
+ALIAS
+PATH
+WINDOWSTYLE
+ALLOWABLETYPES
+SELECTEDTYPE
+FILEFILTERS
+ALIAS
+PATH
+REPORTOPENINFO
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+REPORTPRINTINFO
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+PRINTBACKWARDS
+MAKECOPIES
+PANELOPTIONS
+NCOPIES
+STARTPAGE
+ENDPAGE
+PAGEINCREMENT
+XOFFSET
+YOFFSET
+ORIENT
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+PRINTBACKWARDS
+MAKECOPIES
+PANELOPTIONS
+NCOPIES
+STARTPAGE
+ENDPAGE
+PAGEINCREMENT
+XOFFSET
+YOFFSET
+ORIENT
+FORMOPENINFO
+NAME
+MASTERTABLE
+QUERYSTRING
+WINSTYLE
+NAME
+MASTERTABLE
+QUERYSTRING
+WINSTYLE
+FLAG
+CLOSE
+METHOD_SELFE
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+OPEN
+METHOD_SELFE
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+MOUSEDOWN
+METHOD_SELFZ
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+OPEN
+METHOD_SELFE
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+PUSHBUTTON
+METHOD_SELFE
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+PUSHBUTTON
+METHOD_SELFE
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+CLOSE
+METHOD_SELFE
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+OPEN
+METHOD_SELFE
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+NEWVALUE
+METHOD_SELFE
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+TIMER
+METHOD_SELF
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+OPEN
+METHOD_SELFE
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+OPEN
+METHOD_SELFE
+EVENTINFO
+METHOD_SELF
+EVENTINFO
+Starten
+BitMask
+Pause
+Fortsetzen
+SourceCopy$Kopiert Quelle unver
+ndert zum Ziel.
+SourcePaint;Kombiniert Quelle und Ziel durch logische ODER-Verkn
+pfung.
+SourceAnd:Kombiniert Quelle und Ziel durch logische UND-Verkn
+pfung.SourceInvertDKombiniert Quelle und Ziel durch logische EXKLUSIV-ODER-Verkn
+pfung.
+SourceEraseRInvertiert das Ziel und kombiniert Quelle und Ziel durch logische UND-Verkn
+pfung.
+NotSourceCopy
+/Invertiert die Quelle und kopiert sie zum Ziel.
+NotSourceEraseVKombiniert Quelle und Ziel and invertiert das Resultat mit logischer ODER-Verkn
+pfung.
+MergePaintUInvertiert die Quelle und kombiniert Sie mit dem Ziel mit logischer ODER-Verkn
+pfung.oVerwendet ein Bitmap und eine Bitmaske. Mehr Informationen erhalten Sie durch Wahl des gleichnamigen Schalters.

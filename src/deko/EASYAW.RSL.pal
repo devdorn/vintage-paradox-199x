@@ -1,0 +1,107 @@
+This program must be run under Microsoft Windows.
+EASYAW
+LIBENTRY
+ Borland Standard File
+Report
+Form
+UIManager
+UIContainer
+UIObject
+Band
+FormObj
+Text
+Field
+Line
+TableFrame
+Header
+Record
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX23
+GENPROCXX24
+GENPROCXX25
+GENPROCXX26
+C:\PDOXWIN\DEKO\PXTOOLS.FT
+EASYPAY.DB
+Datum
+Anzahl von TraceNr
+Brutto_Umsatz_EP
+Anzahl_Ges
+Brutto_Umsatz_Ges
+PARADOX
+intl
+#Report_Kopfbereich
+#Seite_Kopfbereich
+Seite *
+Seitennummer
+Heutiges_Datum
+EASYPAY - Auswertung
+#Datensatz_Abschnitt
+EASYPAY
+Datum
+Anzahl von TraceNr
+Brutto_Umsatz_EP
+Anzahl_Ges
+Brutto_Umsatz_Ges
+% Anteil
+% Anteil
+Datum
+Anzahl_von_TraceNr
+Brutto_Umsatz_EP
+Anzahl_Ges
+Brutto_Umsatz_Ges
+100*[EASYPAY.Anzahl von TraceNr]/[EASYPAY.Anzahl_Ges]
+calcField
+100*[EASYPAY.Brutto_Umsatz_EP]/[EASYPAY.Brutto_Umsatz_Ges]
+calcField
+Summe_TraceNr
+Summe_Anzahl_Ges
+100*Summe_TraceNr/Summe_Anzahl_Ges
+calcField
+Summe_Umsatz_EP
+Summe_Umsatz_Ges
+100*Summe_Umsatz_EP/Summe_Umsatz_Ges
+calcField
+#Seite_Fu
+bereich
+#Report_Fu
+bereich
+Arial
+Arial
+N(Integer),S-
+N(Windows Lang),DWLMLDLYLOL
+N(Windows Kurz),DWSMSDSYSOS
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW

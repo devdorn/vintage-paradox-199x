@@ -1,0 +1,419 @@
+This program must be run under Microsoft Windows.
+FAKTUR
+LIBENTRY
+BARCHSONDERGRP
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+BBWY
+MSGEND
+QUERY 
+                :LOKAL:DEKOKKK.DB|Firma|KundenNR|Filiale|Vorzeichen|BruttoDM|NettoDM|MWST%     |MWSTDM |RechNr|RechDat|Erl
+sKto|ZahlungsZiel|RechnArt|ValutaDat|KostStelle|MM |JJJJ |
+                             |_fa  |_kdnr   |_fil   |_vorz     |_bruttdm|_nettdm|_mwstproz |_mwstdm|_rgnr  |_rgdat |_erlkto |_zahlziel   |_rgart  |_valdat  |_kststel  |_mm|_jjjj|
+     :SERVER:FIBARNJ.DB|Firma|Filiale|RechDat|KundenNR|RechNr|Vorzeichen|BruttoDM|NettoDM|MWST%    |MWSTDM |Erl
+sKto|ZahlungsZiel|RechnArt|ValutaDat|KostStelle|MM |JJJJ |
+                  EINFUEGEN  |_fa  |_fil   |_rgdat |_kdnr   |_rgnr |_vorz     |_bruttdm|_nettdm|_mwstproz|_mwstdm|_erlkto |_zahlziel   |_rgart  |_valdat  |_kststel  |_mm|_jjjj|
+    ENDQUERY
+BBWY
+MSGEND
+QUERY 
+                 :LOKAL:DEKOKKK.DB|Firma|KundenNR|Filiale|Vorzeichen|BruttoDM|NettoDM|MWST%     |MWSTDM |RechNr|RechDat|Erl
+sKto|ZahlungsZiel|RechnArt|ValutaDat|KostStelle|MM |JJJJ |
+                             |_fa  |_kdnr   |_fil   |_vorz     |_bruttdm|_nettdm|_mwstproz |_mwstdm|_rgnr  |_rgdat |_erlkto |_zahlziel   |_rgart  |_valdat  |_kststel  |_mm|_jjjj|
+     :SERVER:FIBARNI.DB  |Firma|Filiale|RechDat|KundenNR|RechNr|Vorzeichen|BruttoDM|NettoDM|MWST%    |MWSTDM |Erl
+sKto|ZahlungsZiel|RechnArt|ValutaDat|KostStelle|MM |JJJJ |
+                  EINFUEGEN  |_fa  |_fil   |_rgdat |_kdnr   |_rgnr |_vorz     |_bruttdm|_nettdm|_mwstproz|_mwstdm|_erlkto |_zahlziel   |_rgart  |_valdat  |_kststel  |_mm|_jjjj|
+    ENDQUERY
+BBWY
+MSGEND
+SELF
+ZAHL
+QUERY 
+              :LOKAL:umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr           |Menge |VKPreis|Umsatz|Kennz|LGNr |VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|Rabatt                       |RabB         |RabK        |UBNetto |EKB  |UBNutzen |UBNutzenProz|UKNetto |EKK  |UKNutzen  |UKNutzenProz |ListDiff  |MM   |JJJJ |
+                           |check  |check |check  |checkPlus nicht 100|check |check  |check |check |check|check  |check   |check |check|check  |RECHNE _rabB+_rabK als Rabatt|check _rabB  |check _rabK |check   |check|check    |check       |check   |check|check     |check        |check     |check|check|
+    ENDQUERY
+QUERY 
+             :PRIVAT:ANTWORT.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |LGNr|KundenNr|Kasse|Uhrzeit|Rabatt|UBNetto |EKB |UBNutzen |UBNutzenProz|UKNetto |EKK |UKNutzen  |UKNutzenProz |ListDiff  |MM |JJJJ |
+                                |_bel   |_verk |_dat   |_BSP01   |_menge|_vk    | _ums |_kennz |_lg |_kund   |_kass|_uhr   |_rab  |_UBNetto|_EKB|_UBNutzen|_UBNPROZ    |_UKNetto|_EKK|_UKNutzen |_UKNPROZ     | _ListDiff|_MM|_JJJJ|
+    :SERVER:dekoart.db |ArtikelNr|Lieferant|            
+                           |_BSP01   |_lief    |
+              
+    :SERVER:umsarch.db |LGNr|VKDatum|KundenNr|BelegNr|ArtikelNr|Lieferant|VerkNr|Menge |VKPreis|Umsatz|Kennz  |Kasse|Uhrzeit|Rabatt|UBNetto |EKB |UBNutzen |UBNutzenProz|UKNetto |EKK |UKNutzen |UKNutzenProz|ListDiff   |MM |JJJJ |
+                 EINFUEGEN |_lg |_dat   |_kund   |_bel   |_BSP01   |_lief    |_verk |_menge|_vk    | _ums |_kennz |_kass|_uhr   |_rab  |_UBNetto|_EKB|_UBNutzen|_UBNPROZ    |_UKNetto|_EKK|_UKNutzen|_UKNPROZ    |  _ListDiff|_MM|_JJJJ|
+    ENDQUERY
+QUERY 
+               :LOKAL:DEKOKKK.DB|Firma|KundenNR|Filiale|Vorzeichen|BruttoDM|NettoDM|MWST%     |MWSTDM |RechNr|RechDat|Erl
+sKto|ZahlungsZiel|RechnArt|ValutaDat|KostStelle|MM |JJJJ |
+                             |_fa  |_kdnr   |_fil   |_vorz     |_bruttdm|_nettdm|_mwstproz |_mwstdm|_rgnr  |_rgdat |_erlkto |_zahlziel   |_rgart  |_valdat  |_kststel  |_mm|_jjjj|
+     :SERVER:FIBARCH.DB  |Firma|Filiale|RechDat|KundenNR|RechNr|Vorzeichen|BruttoDM|NettoDM|MWST%    |MWSTDM |Erl
+sKto|ZahlungsZiel|RechnArt|ValutaDat|KostStelle|MM |JJJJ |
+                  EINFUEGEN  |_fa  |_fil   |_rgdat |_kdnr   |_rgnr |_vorz     |_bruttdm|_nettdm|_mwstproz|_mwstdm|_erlkto |_zahlziel   |_rgart  |_valdat  |_kststel  |_mm|_jjjj|
+    ENDQUERY
+QUERY 
+:LOKAL:UMSATZ.DB | ArtikelNr    | Menge        | Kennz   | LGNr          |
+          | _Verbindung1 | _Verbindung2 | nicht K | _Verbindung4  |
+          | _Verbindung7 | _Verbindung8 | K       | _Verbindung10 |
+:LOKAL:UMSATZ.DB | EKB          | EKK          | MM            | JJJJ          |
+          | _Verbindung3 |              | _Verbindung5  | _Verbindung6  |
+          |              | _Verbindung9 | _Verbindung11 | _Verbindung12 |
+:SERVERINFO:VORBESTA.DB | ArtikelNr    | Menge        | EK           |
+Einfuegen                      | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+Einfuegen                      | _Verbindung7 | _Verbindung8 | _Verbindung9 |
+:SERVERINFO:VORBESTA.DB | LGNr          | MM            | JJJJ          |
+                        | _Verbindung4  | _Verbindung5  | _Verbindung6  |
+                        | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+ENDQUERY
+BBWY
+SELF
+ZAHL
+QUERY 
+:LOKAL:DEKOKKK.DB | KundenNr     | BruttoDM | NettoDM | MWSTDM | RechNr | RechDat | 
+           | _Verbindung1 | Check    | Check   | Check  | Check  | Check   | 
+:SERVER:DEKOKUN.DB | KundNr             | Match  | Name1  | Name2  | Name3  | 
+                   | Check _Verbindung1 | Check  | Check  | Check  | Check  | 
+:SERVER:DEKOKUN.DB | Strasse | Plz    | Ort    | ZA     | Fil    | DIBACKZ   | 
+                   | Check   | Check  | Check  | Check  | Check  | Check "*" | 
+ENDQUERY
+BBWY
+SELF
+ZAHL
+ANWAHL
+ORIENTATION
+PAPERSIZE
+PAPERWIDTH
+PAPERLENGTH
+SCALE
+COPIES
+DEFAULTSOURCE
+PRINTQUALITY
+COLOR
+DUPLEX
+ORIENTATION
+PAPERSIZE
+PAPERWIDTH
+PAPERLENGTH
+SCALE
+COPIES
+DEFAULTSOURCE
+PRINTQUALITY
+COLOR
+DUPLEX
+DRIVERNAME
+DEVICENAME
+PORTNAME
+DEFAULTPRINTER
+BBWY
+SELF
+ZAHL
+BBWY
+SELF
+ZAHL
+QUERY 
+               :LOKAL:umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz        | LGNr |KundenNr|Kasse|Rabatt|RabB |RabK |UBNetto|UBNutzen|UBNutzenProz|UKNetto|UKNutzen|UKNutzenProz|ListDiff|  
+                                 |check  |check |check  |checkPLUS |check |check  |check |check nicht K|check |check   |check|check |check|check|check  |check   |check < 25  |check  |check   |check       |check nicht 0,00| 
+                                 |check  |check |check  |checkPLUS|check |check  |check |check K      |check |check   |check|check |check|check|check  |check   |check       |check  |check   |check < 25  |check nicht 0,00| 
+    ENDQUERY
+QUERY 
+                                                                                                                                                                                                       
+              :LOKAL:KredPos.db |RechNr|RechDat|ArtikelNr|Menge |VKPreis|GesVK |VkArt1|VkArt2|Filiale|KundenNr|Rabatt|MM |JJJJ |
+                             |_bel  |_dat   |_art     |_menge|_vk    | _ums |_va1  |_va2  |_lg    |_kund   |_rab  |_MM|_JJJJ|
+              :LOKAL:umsvor.db |BelegNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz |VkArt1|VkArt2|LGNr|KundenNr|Rabatt|MM |JJJJ |
+                 EINFUEGEN |_bel   |_dat   |_art     |_menge|_vk    | _ums ||_va1  |_va2  |_lg |_kund   |_rab  |_MM|_JJJJ|
+    ENDQUERY
+QUERY 
+ :LOKAL:umsvor.db |BelegNr|VerkNr|VKDatum|ArtikelNr |Menge       |VKPreis    |Umsatz|Kennz |LGNr |KundenNr|Kasse |Uhrzeit|Rabatt     |RabB |RabK                              |UNetto|EKGes|UNutzen|UNutzenProz|ListDiff|MM   |JJJJ |
+               |check  |check |check  |checkPlus |check _meng |check _vk  |check |check |check|check   |check |check  |check _rab |check|Rechne _meng*_vk*_rab/100 als RabK|check |check|check  |check      |check   |check|check|
+   ENDQUERY
+QUERY 
+           :PRIVAT:ANTWORT.db|BelegNr|VerkNr|VKDatum|ArtikelNr               |Menge            |VKPreis  |Umsatz       |Kennz   |LGNr |KundenNr|Kasse|Uhrzeit|Rabatt    |RabB |RabK         |UNetto                             |EKGes                                       |UNutzen                                                  |UNutzenProz                                                                   |ListDiff                                                           |MM   |JJJJ |
+    
+              |check   |check |check     |checkPlus _BSP01|check _menge|check _vk|check _ums|check K |check|check     |check|check  |check    |check|check _rabk|RECHNE _ums als UNetto|RECHNE _ek*_menge als EKGes|RECHNE _ums-(_ek*_menge) als UNutzen|RECHNE 100*(_ums-(_ek*_menge))/_ums als UnutzenProz |RECHNE (_ums*)/_menge -_vkl als ListDiff|check|check| 
+          :SERVER:dekoart.DB|ArtikelNr|VPreis0|EkPreis|
+                            |_BSP01   |_vkl   |_ek    |
+   ENDQUERY
+QUERY 
+                :LOKAL:umskred.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |LGNr|KundenNr|Kasse|Uhrzeit|RabK |UNetto |EKGes  |UNutzen |UNutzenProz|ListDiff |MM |JJJJ |
+                               |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_lg |_kund   |_kass|_uhr   |_rab |_UNetto|_EKK   |_UNutzen|_UNPROZ    |_ListDiff|_MM|_JJJJ|
+           :LOKAL:umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |LGNr|KundenNr|Kasse|Uhrzeit|RabK|UKNetto |EKK   |UKNutzen|UKNutzenProz|ListDiff  |MM |JJJJ|
+                    EINFUEGEN |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_lg |_kund   |_kass|_uhr   |_rab|_UNetto |_EKK  |_UNutzen|_UNPROZ     | _ListDiff|_MM|_JJJJ|
+    ENDQUERY
+QUERY 
+                                                                                                                                                                                                       
+   :LOKAL:umsatz.db |ArtikelNr|UKNetto |EKK                                          |UKNutzen                                |UKNutzenProz                 |
+                    |_BSP01 |_UKNetto|_EKK,aendernzu _UKNetto-(_UKNetto *_RE /100) |_UKNutzen, aendernzu _UKNetto *_RE /100 |_UKNutzenProz, aendernzu _RE |
+      :SERVER:dekoart.DB|ArtikelNr|WG|UWGP2|ListVar|
+                        |_BSP01 |5    |11  |_RE    |
+    ENDQUERY
+r*<
+BBWY
+SELF
+ZAHL
+QUERY
+               :LOKAL:KredKop.DB|RechNr |Firma|KundenNR|Filiale|Vorzeichen|BruttoDM|NettoDM|MWST%    |MWSTDM |RechDat|UmsKto  |ZA          |RechnArt|ValutaDat|KoStelle|MM |JJJJ |
+                            |_rgnr  |_fa  |_kdnr   |_fil   |_vorz     |_bruttdm|_nettdm|_mwstproz|_mwstdm|_rgdat |_erlkto |_zahlziel   |_rgart  |_valdat  |_kststel|_mm|_jjjj|
+          :LOKAL:DEKOKKK.DB|Firma|KundenNR|Filiale|Vorzeichen|BruttoDM|NettoDM|MWST%    |MWSTDM |RechNr|RechDat|Erl
+sKto|ZahlungsZiel|RechnArt|ValutaDat|KostStelle|MM |JJJJ |
+                  EINFUEGEN  |_fa  |_kdnr   |_fil   |_vorz     |_bruttdm|_nettdm|_mwstproz|_mwstdm|_rgnr  |_rgdat |_erlkto |_zahlziel   |_rgart  |_valdat  |_kststel  |_mm|_jjjj|
+                                                                                                                                                                                                        
+    ENDQUERY
+MSGEND
+QUERY 
+                                                                                                                                                                                                       
+                   :LOKAL:umsatz.db |ArtikelNr|LGNr|UBNetto |EKB                                         |UBNutzen                                 |UBNutzenProz                                                          |UKNetto |EKK                                          |UKNutzen                                |UKNutzenProz                                                           |
+                              |_BSP01   |73  |_UBNetto|_EKB,aendernzu _UBNetto-(_UBNetto * 1 /100)| _UBNutzen, aendernzu _UBNetto * 1 /100 |_UBNutzenProz, aendernzu 100 *(_UBNetto-(_UBNetto * 1 /100))/_UBNetto|_UKNetto|_EKK,aendernzu _UKNetto-(_UKNetto * 1 /100) |_UKNutzen, aendernzu _UKNetto * 1 /100 |_UKNutzenProz, aendernzu 100 *(_UKNetto-(_UKNetto * 1 /100))/_UKNetto |
+          :SERVER:dekoart.DB|ArtikelNr|WG|UWGP2|
+                            |_BSP01 |5    |11
+    ENDQUERY
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+BBWY
+T&Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Group
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+bArch
+FibArch
+VorBest
+VerArb
+DskAus
+Anlage
+Print2
+print
+REPr
+Kredit
+Fibu
+FFOKred
+Seitennum
+FAKTURIERUNG
+keyPhysical
+Uses
+open
+close
+C:\PDOXWIN\DEFAULT.FT
+Ende
+pushButton
+ENDE
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Auswahl :
+anwahl
+depart
+ALLESCHALTER
+PB1GRP
+VerArb
+Kredit
+pushButton
+Fibu
+FFOKred
+Seitennum
+Zahl
+Fakturierung 
+PB2GRP
+pushButton
+REPr
+Zahl
+RE-Pr
+fung 
+PB3GRP
+Druck Protokolle  
+pushButton
+Print
+Zahl
+PB4GRP
+Druck Rechnungen  
+pushButton
+Print2
+print
+Zahl
+PB5GRP
+Ausgabe Fibu-Diskette  
+pushButton
+VerArb
+DskAus
+Anlage
+Zahl
+PB6GRP
+pushButton
+bArch
+FibArch
+VorBest
+Zahl
+bergabe Archiv 
+bArchSonderGRP
+bArchNIGRP
+bergabe in vorl
+ufiges Archiv n. Inventur
+bArchNI
+pushButton
+bArch
+FibArch
+bArch
+bArchNJgrp
+bergabe in vorl
+ufiges Archiv neuse Jahr 
+bArchVorl
+pushButton
+bArch
+FibArch
+bArch
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+VK_F5
+:PRG:bbwy.ldl
+:LOKAL:Kredpos.db
+:LOKAL:UMSATZ.DB
+:SERVER:UMSATZNJ.DB
+:SERVER:FIBARNJ.DBFakturierung%Bitte erstmal Fakturierung beginnen !
+vorl. Archiv-
+bergabe
+Keine Rechnungen erfasst !
+write
+Halt!)Ein anderer Benutzer bearbeitet Tabelle  
+ !!!
+bergabe in vorl
+ufiges Archiv
+Archivierung l
+uft...'Dateien (Umsatz/Fibu) sind archiviert !
+:LOKAL:Umsatz.DB
+:SERVER:Umsatznj.DB
+:LOKAL:KREDPOS.DB
+:SERVER:FibarNJ.db
+:LOKAL:DEKOKKK.db
+:LOKAL:KREDKOP.DB
+:SERVER:UMSATZNI.DB
+:SERVER:FIBARNI.DB
+:SERVER:Umsatzni.DB
+:SERVER:FibarNI.db
+bergabe_Archiv
+Archiv-
+bergabe
+:SERVERINFO:vorbesta.DB
+:SERVER:UMSARCH.DB
+:SERVER:FIBARCH.DB
+bergabe in Archiv
+vorbereiten Best
+nde...
+:PRIVAT:ANTWORT.db
+:SERVER:Umsarch.db
+:LOKAL:umsatz.db
+:SERVER:Fibarch.db
+:SERVERINFO:VORBESTA.DB
+Ausgabe_Fibu_Diskette
+w2, el2
+JJJJ
+FUEB
+.L08
+Disketten f
+r Fibu ausgeben
+:LOKAL:DEKOKKK.DB
+:LOKAL:DEKOKKK.TXT
+:PRG:DEKOFIBC.DB
+C:\PDOXWIN\DEKO\FIBKA50.PIF
+DEKOKKK.TXTFibudiskette*Bitte Fibudiskette in Laufwerk A: einlegen
+:LOKAL:DEKA400
+a:\DEKA400
+a:\/Bitte Fibudiskette SAVE in Laufwerk A: einlegen
+Fibudikette
+Ausspielung Fibu-Daten erledigt
+Datei(n) nicht gefunden
+:LOKAL:Diback.dbKundenanlage0ACHTUNG Kunden m
+ssen in DIBAC angelegt werden !
+:LOKAL:DIBACK.RDL
+Druck_Rechnungen
+Rechnungslauf
+Rechnungen ausdrucken
+,'Epson LQ-870 ESC/P 2,ESCP2MS,LPT2:,true
+:PRG:RECHNLQ.rdl,Konnte Druckereinstellungen nicht vornehmen.
+:PRG:RECHNUNG.RDL
+Druck_Protokolle
+Protokolle
+Protokolle ausdrucken
+:PRG:umsatz.rdl
+:PRG:RGLIST.rdl
+RE_Pr
+fung
+:LOKAL:UMSATZ.db
+:LOKAL:Listdiff.db
+Info
+Kein Rohertrag unter 25%
+ACHTUNG!Rohertrag unter 25 % gefunden !!!
+Differenzliste
+Differenzliste ausdrucken
+:PRG:listdiff.rdl
+RECHNR
+:LOKAL:Umvor.db
+:LOKAL:Umskred.db
+:LOKAL:Umsatz.db
+:LOKAL:umskred.db
+:LOKAL:umsvor.db
+Fakturierung_starten
+:LOKAL:KredPos.db%Bitte erst Fakturierung abschlie
+en !
+Fakturierung beginnen
+einen Moment bitte...
+:SERVER:DEKOSTRG.DB
+Mwstp
+1,16
+Verarbeitung abgeschlossen !
+&Bitte Rechnungen/Protokolle ausdrucken
+SEITE
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : 

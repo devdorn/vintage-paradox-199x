@@ -1,0 +1,196 @@
+This program must be run under Microsoft Windows.
+PX78DB82
+LIBENTRY
+Borland Standard File
+Library
+Form
+UIManager
+UIContainer
+UIObject
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Dial
+method Dial(comPort SmallInt,PhoneNumber String,Tone Logical)
+Commstr,DialStr String
+InQ,OutQ SmallInt
+Result,nCid,Size Smallint
+endvar
+Commstr= "COM" +string(ComPort) +":"
+nCid =OpenComm(Commstr,32,32)
+if Tone
+then
+DialStr="ATDT"+PhoneNumber+chr(13)
+else
+DialStr="ATDP"+PhoneNumber+chr(13)
+endif
+Size=DialStr.Size()
+Result=WriteComm(nCid,DialStr,Size)
+CloseComm(nCid)
+endmethod
+{ short explanation:
+**********************************************************************
+int OpenComm(LPSTR lpComName,WORD wInQ,WORD wOutQ)
+return : is the Comm "Magic Cookie" Identifier. 
+An error specified by negative number:
+-1   (IE_BADID) : invalid or unsupported ID
+-10  (IE_HARDWARE) : Hardware not present
+  (IE_MEMORY)
+: Unable to allocate Q's
+  (IE_NOPEN) : Device not open
+-2   (IE_OPEN) : device already opened
+********************************************************************************
+int WriteComm(int nCid,LPSTR lpBuf,int nSize)
+return value: number of characters written. 
+If negative, error .absolute value = number of characters written
+If Q is not big enough, will delete characters. 
+Warning : this function puts the lpBuf in the output Q. It returns immediately. 
+********************************************************************************
+int ReadComm(int nCid,LPSTR lpBuf,int nSize)
+return value: number of characters read. If equal to nSize then there 
+are more characters in the Q
+If negative, error. absolute value = number of characters read
+If Q is not big enough, will delete characters. 
+**********************************************************************************
+int CloseComm(int nCid)
+return value: zero if succesful. negative if error
+*********************************************************************************
+Dial
+Uses USER ;
+OpenComm(lpComName CPTR,InQ CWORD,outQ CWORD) CWORD;
+WriteComm(nCid CWORD, lpBuf CPTR,nSize CWORD) CWORD;
+ReadComm(nCid CWORD, lpBuf CPTR,nSize CWORD) CWORD;
+CloseComm(nCid CWORD) CWORD;
+endUses
+Uses
+CLOSECOMM
+USER
+WRITECOMM
+USER
+OPENCOMM
+USER_
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+#LIBRARY1
+FILEBROWSERINFO
+WINDOWSTYLE
+ALLOWABLETYPES
+SELECTEDTYPE
+FILEFILTERS
+ALIAS
+PATH
+WINDOWSTYLE
+ALLOWABLETYPES
+SELECTEDTYPE
+FILEFILTERS
+ALIAS
+PATH
+REPORTOPENINFO
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+REPORTPRINTINFO
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+PRINTBACKWARDS
+MAKECOPIES
+PANELOPTIONS
+NCOPIES
+STARTPAGE
+ENDPAGE
+PAGEINCREMENT
+XOFFSET
+YOFFSET
+ORIENT
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+PRINTBACKWARDS
+MAKECOPIES
+PANELOPTIONS
+NCOPIES
+STARTPAGE
+ENDPAGE
+PAGEINCREMENT
+XOFFSET
+YOFFSET
+ORIENT
+FORMOPENINFO
+NAME
+MASTERTABLE
+QUERYSTRING
+WINSTYLE
+NAME
+MASTERTABLE
+QUERYSTRING
+WINSTYLE
+USER
+OPENCOMM
+LPCOMNAME
+OUTQ
+WRITECOMM
+NCID
+LPBUF
+NSIZE
+READCOMM
+NCID
+LPBUF
+NSIZE
+CLOSECOMM
+NCID
+DIAL
+METHOD_SELF
+COMPORT
+PHONENUMBER
+TONE
+METHOD_SELF
+COMPORT
+PHONENUMBER
+TONE
+COMMSTR
+DIALSTR
+OUTQ
+RESULT
+NCID
+SIZE
+ATDT
+ATDP

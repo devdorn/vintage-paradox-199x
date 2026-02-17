@@ -1,0 +1,271 @@
+This program must be run under Microsoft Windows.
+DEKOWG
+LIBENTRY
+NDERN
+WEITERSUCHEN
+SUCHEN
+ENDE
+BBWY
+LEISTE
+BBWY
+STEUER
+BBWY
+BBWY
+BBWY
+BBWY
+BEZEICHNUNG
+BBWY
+)Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Group
+Field
+TableFrame
+Header
+Record
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+WGSTAMM
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "N" then
+         disableDefault
+         pushButton(Neu)
+        else      
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "S" then
+         disableDefault
+         pushButton(SUCHEN) 
+        else
+    if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "W" then
+         disableDefault
+         pushButton(WeiterSuchen) 
+        else 
+    if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "D" then
+         disableDefault
+         pushButton(
+ndern) 
+        else 
+ if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endIf
+endIf
+endIf
+endIf
+endIf
+endmethod
+keyPhysical
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+Library
+endVar
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+D:\PDOX50\DEFAULT.FT
+:SERVER:DEKOHWG.DB
+Bezeichnung
+PARADOX
+intl
+:SERVER:DEKOUWG.DB
+Bezeichnung
+PARADOX
+intl
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+close()
+endMethod 
+pushButton
+ENDE
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Tabelle
+DEKOUWG
+Bezeichnung
+Bezeichnung1
+Unterwarengruppe
+ALLEFELDER
+Bezeichnung
+Hauptwarengruppe
+ALLESCHALTER
+ndern
+method pushButton(var eventInfo Event)
+var 
+wg   number
+   form Form
+endvar
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+wg = 0
+wg.view("Bitte Hauptwarengruppe eingeben:")
+if wg <> 0 then
+if not HWG.locate("HWG", wg)
+then
+msgStop("Fehler","Warengruppe nicht vorhanden!")
+   else
+action(DataBeginEdit)
+doDefault
+form.attach("dekoWG.fdl")
+Bezeichnung.moveto()
+endif
+endif
+endMethod
+pushButton
+ndern 
+method pushButton(var eventInfo Event)
+Number
+endvar
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+   Hwg.moveTo()
+wg = 0
+wg.view("Bitte Hauptwarengruppe eingeben!")
+if wg <> 0 then
+if not HWG.locate("HWG", wg)
+then
+msgStop("Fehler", " Warengruppe nicht vorhanden!")
+else
+      UWG.moveTo()
+action(DataBeginEdit)
+doDefault
+endif
+endif
+endMethod
+pushButton
+   Neu  
+SearchGRP
+WeiterSuchen
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+action(DataSearchNext)
+endMethod
+pushButton
+Suchen
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+action(DataSearch)
+endMethod
+pushButton
+Suchen
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Allgemein),W.2,ED,T
+:PRG:bbwy.ldl Bitte Hauptwarengruppe eingeben!
+Fehler
+ Warengruppe nicht vorhanden! Bitte Hauptwarengruppe eingeben:
+Warengruppe nicht vorhanden!
+dekoWG.fdl

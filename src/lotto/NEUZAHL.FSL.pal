@@ -1,0 +1,107 @@
+This program must be run under Microsoft Windows.
+NEUZAHL
+LIBENTRY
+ENDE
+6!Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+TableFrame
+Header
+Text
+Record
+Field
+Button
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende)
+        else      
+endif
+endif
+endmethod
+keyPhysical
+C:\PDOXWIN\DEFAULT.FT
+MEINZAHL.DB
+Kasten1
+Kasten2
+Kasten3
+Kasten4
+Kasten5
+Kasten6
+Kasten7
+Kasten8
+Kasten9
+Kasten10
+Kasten11
+Kasten12
+PARADOX
+intl
+Lotttbl
+Kasten1
+Kasten2
+Kasten3
+Kasten4
+Kasten5
+Kasten6
+Kasten7
+Kasten8
+Kasten9
+Kasten10
+Kasten11
+Kasten12
+Datensatz_Nr_
+Ende
+method pushButton(var eventInfo Event)
+close()
+endmethod
+pushButton
+Ende
+Tabellenname
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T

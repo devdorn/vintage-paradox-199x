@@ -1,0 +1,79 @@
+This program must be run under Microsoft Windows.
+SCHEN
+LIBENTRY
+ARTNR
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+schenArtikel
+action
+open
+schen Artikel
+C:\PDOXWIN\DEFAULT.FT
+SCHUNG.DB
+PARADOX
+intl
+Seite
+open
+Ende
+pushButton
+menuAction
+ENDE
+ArtNr
+action
+Datensatzanzahl
+Arial
+Arial
+Arial Rounded MT Bold
+N(Integer),S-
+Problem
+Artikel-Nr. existiert bereits
+Nobeweg.db
+schung.db
+ArtikelNr
+FEHLER
+Is schon erfasst !!!
+Gibts net !!!
+ARTIKELNR

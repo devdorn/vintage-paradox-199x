@@ -1,0 +1,290 @@
+This program must be run under Microsoft Windows.
+_1P_11
+SOPOVK
+LIBENTRY
+UMSPROT
+UMSL
+LTPR
+UMSDSK
+ENDE
+BARCH
+UMSEMPTY
+UMSL
+REPR
+UMSEMPTYGRP
+MOMENTMSG
+6>-$
+QUERY 
+                                                                                                                                                                                                       
+                 ums.db      |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|Rabatt|Konst |Kurzel|Debitor|MM |JJJJ |
+                             |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab  |_konst|_kurz |_debi  |_MM|_JJJJ|
+                 umsvor.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|Rabatt|Konst |Kurzel|Debitor|MM |JJJJ |
+                 EINFUEGEN |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab  |_konst|_kurz |_debi  |_MM|_JJJJ|
+    ENDQUERY
+MOMENTMSG
+QUERY 
+                      umsvor.db |BelegNr|VerkNr|VKDatum|ArtikelNr |Menge |VKPreis|Umsatz|Kennz|KassNr|VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse |Uhrzeit|Rabatt|Konst |Kurzel|Debitor|UNetto|EKGes|UNutzen|UNutzenProz|ListDiff|MM   |JJJJ |
+                                |check  |check |check  |checkPlus |check |check  |check |check|check |check |check |check|check |check   |check |check |check  |check |check |check |check |check  |check|check  |check      |check   |check|check|
+    ENDQUERY
+QUERY 
+          :PRIVAT:ANTWORT.db    |BelegNr|VerkNr|VKDatum|ArtikelNr                    |Menge       |VKPreis  |Umsatz    |Kennz |KassNr|VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse |Uhrzeit|Rabatt    |Konst|Kurzel|Debitor|UNetto                            |EKGes                      |UNutzen                                              |UNutzenProz                                                                      | ListDiff                     |MM   |JJJJ |
+                                |check  |check |check  |checkPlus _BSP01, nicht 150 |check _menge|check _vk|check _ums |check |check |check |check |check|check |check   |check |check |check  |check _rab|check|check |check  |RECHNE (_ums +_rab)/1,15 als UNetto|RECHNE _ek*_menge als EKGes|RECHNE ((_ums +_rab)/1,15)-(_ek*_menge) als UNutzen|RECHNE 100*(((_ums +_rab)/1,15)-(_ek*_menge))/((_ums +_rab)/1,15) als UnutzenProz |  RECHNE _vk -_vkl als ListDiff|check|check| 
+          F:\PDOXDATA\SOPOFIL\SOPOart.db|ArtikelNr|VPreis0|EkPreis|
+                                        |_BSP01   |_vkl   |_ek   |
+    ENDQUERY
+QUERY 
+                    umsbar.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|Rabatt|Konst |Kurzel|Debitor|UNetto |EKGES |UNutzen |UNutzenProz|ListDiff |MM |JJJJ |
+                              |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab  |_konst|_kurz |_debi  |_UNetto|_EKB  |_UNutzen|_UNPROZ    |_ListDiff|_MM|_JJJJ|
+                                                                                                                                                                                                       
+                    umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|Rabatt|Konst |Kurzel|Debitor|UBNetto |EKB |UBNutzen|UBNutzenProz|ListDiff |MM |JJJJ |
+                    EINFUEGEN |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab  |_konst|_kurz |_debi  |_UNetto |_EKB|_UNutzen|_UNPROZ     |_ListDiff|_MM|_JJJJ|
+    ENDQUERY
+QUERY 
+                      umsvor.db |LGNr    |
+                      loeschen  |nicht 77|
+   ENDQUERY
+QUERY 
+                 umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz        | LGNr |KundenNr|Kasse|Rabatt|UBNetto|UBNutzen|UBNutzenProz|ListDiff|  
+                           |check  |check |check  |checkPLUS|check |check  |check |check nicht K|check |check   |check|check |check  |check   |check < 25  |check nicht 0,00 | 
+                 
+    ENDQUERY
+QUERY
+               UMSATZ.DB |VKDatum| LGNr |
+         
+LOESCHEN
+ | |  | 
+ENDQUERY
+ARCHIVMSG
+VORBESTMSG
+QUERY 
+                 umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz |LGNr |KundenNr|Kasse|Uhrzeit|Rabatt|UBNetto |EKB  |UBNutzen |UBNutzenProz|ListDiff  |MM   |JJJJ |
+                           |check  |check |check  |checkPlus|check |check  |check |check |check|check   |check|check  |check |check   |check|check    |check       |check     |check|check|
+    ENDQUERY
+QUERY 
+             :PRIVAT:ANTWORT.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |LGNr|KundenNr|Kasse|Uhrzeit|Rabatt|UBNetto |EKB |UBNutzen |UBNutzenProz|ListDiff  |MM |JJJJ |
+                                |_bel   |_verk |_dat   |_BSP01   |_menge|_vk    | _ums |_kennz |_lg |_kund   |_kass|_uhr   |_rab  |_UBNetto|_EKB|_UBNutzen|_UBNPROZ    | _ListDiff|_MM|_JJJJ|
+    F:\PDOXDATA\SOPOFIL\Sumsarch.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |LGNr|KundenNr|Kasse|Uhrzeit|Rabatt|UBNetto |EKB |UBNutzen |UBNutzenProz|ListDiff   |MM |JJJJ |
+                         EINFUEGEN |_bel   |_verk |_dat   |_BSP01   |_menge|_vk    | _ums |_kennz |_lg |_kund   |_kass|_uhr   |_rab  |_UBNetto|_EKB|_UBNutzen|_UBNPROZ     |  _ListDiff|_MM|_JJJJ|
+    ENDQUERY
+QUERY 
+                 umsatz.db |ArtikelNr|Menge |LGNr |MM  |JJJJ |
+                           |_art     |_menge|_lg  |_MM |_JJJJ|
+   F:\PDOXDATA\SOPOFIL\SVorBest.db |ArtikelNr|Menge |LGNr |MM  |JJJJ |
+                       EINFUEGEN   |_art     |_menge|_lg  |_MM |_JJJJ|
+   ENDQUERY
+QUERY 
+                   umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge|VKPreis|Umsatz|Kennz  |KassNr|VkArt1|VkArt2|LGNr |VertrNr| KundenNr         |Faktor|Kasse|Uhrzeit|Rabatt|Konst|Kurzel|Debitor|UKNetto|UKNutzen|ListDiff|
+                             |check  |check |check  |check    |check|check  |check |check K|check |check |check |check|check  | checkPlus _BSP01!|check |check|check  |check |check|check |check  |check  |check   |check   |
+       F:\PDOXDATA\dekoKun.db|KundNr          |
+                             |_BSP01, ANZAHL=0|
+    ENDQUERY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+Group
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+DskEin
+DskWdhlg
+VerArb
+LocateL
+REPr
+umsL
+ArchUms
+VorBest
+KundFehl
+LocateK
+ltPr
+DEKOVK
+keyPhysical
+Umsatz-Disketten-Abwicklung
+C:\PDOXWIN\DEFAULT.FT
+ltPr
+pushButton
+KundFehl
+LocateK
+ltPr
+ltPr
+UmsProt
+pushButton
+UmsProt
+Umsatz-Diskette einspielen
+ltigkeitspr
+fung Kd.-Nr.
+Umsatz-Protokoll drucken
+bArch
+pushButton
+ArchUms
+VorBest
+bArch
+bergabe in Archivdatei
+Ende
+pushButton
+menuAction
+ENDE
+berschrift
+Umsatz-Disketten Sopo-Filiale
+ArchivMsg
+Archivierung l
+uft.....
+RE-Pr
+fung (< 25%)
+UmsL
+UmsL
+pushButton
+umsL
+UmsL
+Umsl
+Umsatz l
+schen
+VorBestMsg
+Vorbereitung Best
+nde...
+MomentMsg
+Einen Moment bitte...
+UmsEmptyGrp
+UmsEmpty
+pushButton
+UmsLeer
+Umsatztabelle leeren
+REPr
+pushButton
+REPr
+REPr
+UmsDsk
+pushButton
+DskEin
+DskWdhlg
+VerArb
+LocateL
+UmsDsk
+Arial
+Arial
+Arial
+Arial
+.7Zr
+5*7Z5*7Z
+*7Zp
+a+7Za+7Z6
+7 7Z7 7Z>
+u!7Zu!7Z
+7ZC
+VK_F1Artklein.fdl
+VK_F7
+UMSATZDISKETTE
+Umsatzdiskette einspielen
+ARCHIVK.TXT
+D-MC-PR.KAS
+D-MC-PR
+a:\d-mc-pr
+d-mc-pr"C:\PDOXWIN\DEKO\SOPOFIL\LADKAS.PIF
+Datei(n) nicht gefunden
+Weiter ? 
+Weitere Diskette einlesen ?
+D-MC-PR.Kas
+Kasse01
+Keine Ums
+tze eingespielt#C:\PDOXWIN\DEKO\SOPOFIL\KASSE01.PIF
+UMS.DB
+DEKOKASL.DB
+Umsvor.db
+UMSVOR.DB
+:PRIVAT:ANTWORT.db
+Umsbar.db
+Umsatz.db
+umsbar.db
+umsvor.db
+LGNr
+UMSATZ.db
+RE-Pr
+fung
+Keine Ums
+tze eingespielt !
+Listdiff.db
+Info
+Kein Rohertrag unter 25%
+ACHTUNG
+!Rohertrag unter 25 % gefunden !!!
+Differenzliste
+Differenzliste ausdruckenlistdiff.rdl
+Umsatztabelle
+Umsatzdatei wirklich leeren
+umsatz.db
+Umsatztabelle wurde geleert !
+Umsatz l
+schen
+Bitte Datum eingeben
+:ARBEIT:Umsatz.DB
+VKDatum
+Fehler
+Datum 
+ nicht vorhanden
+Bitte Filial-Nr. eingeben
+Filiale 
+SCHEN"angeforderte Datens
+tze gel
+scht !
+Archiv-
+bergabe
+tze archivieren
+bergabe in Archiv
+Umsatzdatei ist archiviert !
+F:\PDOXDATA\SOPOFIL\SUmsarch.db
+F:\PDOXDATA\SOPOFIL\SVORBEST.DB
+Umsatzprotokoll
+Umsatz-Protokolle ausdrucken
+umsatz.rdl
+ltigkeitspr
+fung
+berpr
+fung Kd.-Nr.
+Es fehlen Kunden !
+Bitte Protokoll drucken
+FEHLER-PROTOKOLL
+Protokoll ausdruckenkundfehl.rdl
+Kundfehl.db
+UMSATZ.DB
+Kennz
+Kredit-Kunden
+Keine Kreditverk
+ufe vorhanden
+Alle Kunden vorhanden !

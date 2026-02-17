@@ -1,0 +1,879 @@
+This program must be run under Microsoft Windows.
+Z0PZ0"
+INVEN00
+LIBENTRY
+5>-$
+5>-$
+|&t
+`Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+tabkopy
+aufbauinv
+loeschetab
+neunamen
+bildeindexx
+ausgabemktnr
+tabzufug2
+rechnebest
+bestladen
+filpr
+loesch2x0
+ filnr
+number
+endVar
+C:\PDOXWIN\DEFAULT.FT
+method arrive(var eventInfo MoveEvent)
+tcursor
+endvar
+if istable(":privat:invtxx.db")
+then
+tc.open(":privat:invtxx.db")
+filnr = tc.mktnr
+else
+msginfo("Inventur", "Zur Zeit keine Inventurdateien vorhanden!")
+return
+endif
+tc.close()
+endmethod
+arrive
+method pushButton(var eventInfo Event)
+filesystem
+filsn1
+   string
+filsn2
+string
+marktxx
+number
+endvar
+filsn1 = "k30.txt"
+filsn2 = "k31.txt"
+marktxx = filnr
+msgStop(marktxx, "Bitte Diskette K30.TXT " + 
+       " f
+r den angezeigten Markt einlegen!")
+execute("c:\\pdoxwin\\dekoinv\\ladinv.bat", YES, WinStyleDefault)
+execute("C:\\PDOXWIN\\DEKOinv\\INVCOB1.pif",Yes,WinStyleDefault)
+importASCIIFix("k31.txt", "k30inv.db", "k30invl.db", False)
+fsl.delete(filsn1)
+fsl.delete(filsn2)
+bestladen()
+filpr
+fen()
+loesch2x0()
+rechnebest()
+endmethod
+pushButton
+method rechnebest()
+ausTc
+TCursor
+ausnr
+number
+endvar
+msginfo(filnr, "Warenwert der Inventur wird errechnet" +
+        " und die Mengendifferenzen ermittelt")
+ausTc.open(":PRIVAT:invtxx.db")
+ausTc.edit()
+ausnr =austc."Mktnr"
+scan ausTc:
+switch
+case ausnr = 50: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+   case ausnr = 52: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+case ausnr = 54: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+case ausnr = 56: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+case ausnr = 60: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+   case ausnr = 61: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+case ausnr = 63: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+case ausnr = 70: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+case ausnr = 72: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+case ausnr = 73: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+   case ausnr = 74: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+case ausnr = 79: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+case ausnr = 85: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+case ausnr = 86: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+case ausnr = 87: austc.Wwert = austc.Best99 * austc.EkPreis
+  austc.Mediff = austc.Best99 - austc.Best
+endswitch
+endscan
+austc.endedit()
+austc.close()
+endmethod
+rechnebest
+method bestladen()
+einTc
+TCursor
+ausTc
+TCursor
+ausnr
+number
+einnr
+number
+tab1
+table
+endvar
+msginfo(filnr, "Inventurdatei wird geladen")
+einTc.open("k30inv.DB")
+einnr = eintc.invart
+scan einTc:
+ausNr = eintc.invfil
+austc.open(":privat:invtxx.db")
+austc.edit()
+tab1.attach(":privat:invtxx.db")
+austc.locate("ArtikelNr", eintc.Invart)
+movetoRecord(austc)
+switch
+case ausnr = 50: if einTc.invfil = 50 then
+ausTc.Best99 = ausTc.Best99 + eintc.invmen
+ausTc.mon99 = eintc.invmon
+austc.wwert = austc.best99 * austc.ekpreis
+  endif
+case ausnr = 52: if einTc.invfil = 52 then
+ausTc.Best99 = ausTc.Best99 + eintc.invmen
+austc.wwert = austc.best99 * austc.ekpreis
+ausTc.mon99 = eintc.invmon
+  endif
+case ausnr = 54: if einTc.invfil = 54 then
+ausTc.Best99 = ausTc.Best99 + eintc.invmen
+austc.wwert = austc.best99 * austc.ekpreis
+ausTc.mon99 = eintc.invmon
+  endif
+case ausnr = 56: if einTc.invfil = 56 then
+ausTc.Best99 = ausTc.Best99 + eintc.invmen
+austc.wwert = austc.best99 * austc.ekpreis
+ausTc.mon99 = eintc.invmon
+  endif
+case ausnr = 60: if einTc.invfil = 60 then
+ausTc.Best99 = ausTc.Best99 + eintc.invmen
+austc.wwert = austc.best99 * austc.ekpreis
+ausTc.mon99 = eintc.invmon
+  endif
+case ausnr = 61: if einTc.invfil = 61 then
+ausTc.Best99 = ausTc.Best99 + eintc.invmen
+austc.wwert = austc.best99 * austc.ekpreis
+ausTc.mon99 = eintc.invmon
+  endif
+case ausnr = 63: if einTc.invfil = 63 then
+ausTc.Best99 = ausTc.Best99 + eintc.invmen
+austc.wwert = austc.best99 * austc.ekpreis
+ausTc.mon99 = eintc.invmon
+  endif
+case ausnr = 70: if einTc.invfil = 70 then
+ausTc.Best99 = ausTc.Best99 + eintc.invmen
+austc.wwert = austc.best99 * austc.ekpreis
+ausTc.mon99 = eintc.invmon
+  endif
+case ausnr = 72: if einTc.invfil = 72 then
+ausTc.Best99 = ausTc.Best99 + eintc.invmen
+austc.wwert = austc.best99 * austc.ekpreis
+ausTc.mon99 = eintc.invmon
+  endif
+case ausnr = 73: if einTc.invfil = 73 then
+ausTc.Best99 = ausTc.Best99 + eintc.invmen
+austc.wwert = austc.best99 * austc.ekpreis
+ausTc.mon99 = eintc.invmon
+  endif
+case ausnr = 74: if einTc.invfil = 74 then
+ausTc.Best99 = ausTc.Best99 + eintc.invmen
+austc.wwert = austc.best99 * austc.ekpreis
+ausTc.mon99 = eintc.invmon
+  endif
+case ausnr = 79: if einTc.invfil = 79 then
+ausTc.Best99 = ausTc.Best99 + eintc.invmen
+austc.wwert = austc.best99 * austc.ekpreis
+ausTc.mon99 = eintc.invmon
+  endif
+case ausnr = 85: if einTc.invfil = 85 then
+ausTc.Best99 = ausTc.Best99 + eintc.invmen
+austc.wwert = austc.best99 * austc.ekpreis
+ausTc.mon99 = eintc.invmon
+  endif
+case ausnr = 86: if einTc.invfil = 86 then
+ausTc.Best99 = ausTc.Best99 + eintc.invmen
+austc.wwert = austc.best99 * austc.ekpreis
+ausTc.mon99 = eintc.invmon
+  endif
+case ausnr = 87: if einTc.invfil = 87 then
+ausTc.Best99 = ausTc.Best99 + eintc.invmen
+austc.wwert = austc.best99 * austc.ekpreis
+ausTc.mon99 = eintc.invmon
+  endif   
+endswitch
+endscan
+austc.endedit()
+eintc.close()
+austc.close()
+endmethod
+bestladen
+; ..............................
+; Pr
+fung, ob die richtige Filial-
+; inventurdatei geladen wurde
+;.............................
+method filpr
+fen()
+marktx
+number
+tcursor
+endvar
+marktx = filnr
+if istable("k30inv.db")
+then
+tc.open("k30inv.db")
+if tc.invfil <> marktx
+then
+msgstop("Achtung", "Falsche Filiale geladen !!!" +
+              " Inventur bitte bei der 1. Men
+Pos. neu" +
+              " beginnen !")
+   return
+endif
+tc.close()
+endif
+endmethod
+filpr
+method loesch2x0()
+qvar
+query
+endvar
+msginfo("Inventur", " Alle S
+tze alter Bestand und " +
+        " neuer Bestand NULL werden aus Platzgr
+nden " +
+        " gel
+scht")
+qvar.readfromfile("inv2x0.qbe")
+  qvar.executeQbe()
+endmethod
+loesch2x0
+INVLAD
+method pushButton(var eventInfo Event)
+liste
+report
+endvar
+msginfo(filnr, "Druck der Differenzliste. Sie d
+rfen" +
+       " die folgenden Men
+punkte erst dann aufrufen, " +
+       " wenn alle Differenzen gekl
+rt sind!")
+liste.open("invdifli.rdl")
+endmethod
+pushButton
+INVDIFF
+method pushButton(var eventInfo Event)
+form
+endvar
+fm.open("invkorr.fdl")
+endmethod
+pushButton
+INVKORR
+method pushButton(var eventInfo Event)
+tcursor
+mktnr
+number
+pword
+string
+endvar
+pword = ""
+pword.view("Bitte geben Sie das Passwort ein:")
+if pword <> "inventur"
+then
+msginfo(filnr, "Bestand wird nicht gel
+scht, " +
+           " Passwort ist falsch !!")
+;close()
+return
+else
+tc.open("F:\\PDOXDATA\\bestand.db")
+mktnr = filnr
+msginfo(mktnr, "Alter Bestand wird nun gel
+scht")
+tc.edit()
+scan tc:
+switch
+case mktnr = 50: tc.Best50 = 0
+  tc.Mon50 = 0
+case mktnr = 52: tc.Best52 = 0
+  tc.Mon52 = 0
+case mktnr = 54: tc.Best54 = 0
+  tc.Mon54 = 0
+case mktnr = 56: tc.Best56 = 0
+  tc.Mon56 = 0
+case mktnr = 60: tc.Best60 = 0
+  tc.Mon60 = 0
+case mktnr = 61: tc.Best61 = 0
+  tc.Mon61 = 0
+case mktnr = 63: tc.Best63 = 0
+  tc.Mon63 = 0
+case mktnr = 70: tc.Best70 = 0
+  tc.Mon70 = 0
+case mktnr = 72: tc.Best72 = 0
+  tc.Mon72 = 0
+case mktnr = 73: tc.Best73 = 0 
+  tc.Mon73 = 0
+case mktnr = 74: tc.Best74 = 0
+  tc.Mon74 = 0
+case mktnr = 79: tc.Best79 = 0
+  tc.Mon79 = 0
+case mktnr = 85: tc.Best85 = 0
+  tc.Mon85 = 0
+case mktnr = 86: tc.Best86 = 0
+  tc.Mon86 = 0
+case mktnr = 87: tc.Best87 = 0
+  tc.Mon87 = 0
+otherwise: msginfo(mktnr, "MarktNr. nicht existent!!!")
+endswitch
+endscan
+tc.endedit()
+tc.close()
+endif
+endmethod
+pushButton
+INVLOES
+Aufbau Inventurdatei f
+r Filiale XX
+Einlesen Inventurdaten f
+r Filiale XX
+Inventurabgleich- und Differenzliste f
+r Filiale XX
+Korrektur Inventurdaten f
+r Filiale XX
+Best
+nde l
+schen  nur bei  kpl. Inventur f
+r Filiale XX
+method pushButton(var eventInfo Event)
+;.......................................
+; Aktualisierung Bestandsdatei mit Inventur
+;.......................................
+einTc
+TCursor
+ausTc
+TCursor
+ausnr
+number
+einnr
+number
+tab1
+table
+endvar
+msginfo("Inventur", " Bitte  viel Geduld! Der Bestand " +
+        " wird aktualisiert")
+einTc.open(":PRIVAT:INVTXX.DB")
+einTc.edit()
+einnr = eintc.Artikelnr
+scan einTc:
+ausNr = eintc.MktNr
+austc.open("F:\\PDOXDATA\\BESTAND.DB")
+austc.edit()
+tab1.attach("F:\\PDOXDATA\\BESTAND.DB")
+austc.locate("ArtikelNr", eintc.ArtikelNr)
+movetoRecord(austc)
+switch
+case ausnr = 50: if eintc.mktnr = 50 and einTc.Mon99 < 9999 then
+ausTc.Best50 = einTc.Best99
+austc.Mon50 = eintc.Mon99 
+einTc.Mon99 = 9999
+  endif
+case ausnr = 52: if eintc.mktnr = 52 and einTc.Mon99 < 9999 then
+ausTc.Best52 = einTc.Best99
+austc.Mon52 = eintc.Mon99 
+einTc.Mon99 = 9999
+  endif
+case ausnr = 54: if eintc.mktnr = 54 and einTc.Mon99 < 9999 then
+ausTc.Best54 = einTc.Best99
+austc.Mon54 = eintc.Mon99 
+einTc.Mon99 = 9999
+  endif
+case ausnr = 56: if eintc.mktnr = 56 and einTc.Mon99 < 9999 then
+ausTc.Best56 = einTc.Best99
+austc.Mon56 = eintc.Mon99 
+einTc.Mon99 = 9999
+  endif
+case ausnr = 60: if eintc.mktnr = 60 and einTc.Mon99 < 9999 then
+ausTc.Best60 = einTc.Best99
+austc.Mon60 = eintc.Mon99 
+einTc.Mon99 = 9999
+  endif
+case ausnr = 61: if eintc.mktnr = 61 and einTc.Mon99 < 9999 then
+ausTc.Best61 = einTc.Best99
+austc.Mon61 = eintc.Mon99 
+einTc.Mon99 = 9999
+  endif
+case ausnr = 63: if eintc.mktnr = 63 and einTc.Mon99 < 9999 then
+ausTc.Best63 = einTc.Best99
+austc.Mon63 = eintc.Mon99 
+einTc.Mon99 = 9999
+  endif
+case ausnr = 70: if eintc.mktnr = 70 and einTc.Mon99 < 9999 then
+ausTc.Best70 = einTc.Best99
+austc.Mon70 = eintc.Mon99 
+einTc.Mon99 = 9999
+  endif
+case ausnr = 72: if eintc.mktnr = 72 and einTc.Mon99 < 9999 then
+ausTc.Best72 = einTc.Best99
+austc.Mon72 = eintc.Mon99 
+einTc.Mon99 = 9999
+  endif
+case ausnr = 73: if eintc.mktnr = 73 and einTc.Mon99 < 9999 then
+ausTc.Best73 = einTc.Best99
+austc.Mon73 = eintc.Mon99 
+einTc.Mon99 = 9999
+  endif
+case ausnr = 74: if eintc.mktnr = 74 and einTc.Mon99 < 9999 then
+ausTc.Best74 = einTc.Best99
+austc.Mon74 = eintc.Mon99 
+einTc.Mon99 = 9999
+  endif
+case ausnr = 79: if eintc.mktnr = 79 and einTc.Mon99 < 9999 then
+ausTc.Best79 = einTc.Best99
+austc.Mon79 = eintc.Mon99 
+einTc.Mon99 = 9999
+  endif
+case ausnr = 85: if eintc.mktnr = 85 and einTc.Mon99 < 9999 then
+ausTc.Best85 = einTc.Best99
+austc.Mon85 = eintc.Mon99 
+einTc.Mon99 = 9999
+  endif
+case ausnr = 86: if eintc.mktnr = 86 and einTc.Mon99 < 9999 then
+ausTc.Best86 = einTc.Best99
+austc.Mon86 = eintc.Mon99 
+einTc.Mon99 = 9999
+  endif
+case ausnr = 87: if eintc.mktnr = 87 and einTc.Mon99 < 9999 then
+ausTc.Best87 = einTc.Best99
+austc.Mon87 = eintc.Mon99 
+einTc.Mon99 = 9999
+  endif
+   otherwise: msginfo("Achtung!", " Falsche MarktNr !!!")
+endswitch
+endscan
+austc.endedit()
+eintc.close()
+austc.close()
+endmethod
+pushButton
+INVAKTU
+Aktualisieren Artikelbest
+nde f
+r Filiale XX
+method pushButton(var eventInfo Event)
+liste
+report
+endvar
+msginfo(filnr, "Drucken der aktuellen Bestandsliste, " +
+        " dauert etwas l
+nger !")
+liste.open("invbest1.rdl")
+endmethod
+pushButton
+INVLIST
+Aktuelle Inventurliste f
+r Filiale XX
+method pushButton(var eventInfo Event)
+filesystem
+filsname
+string
+filsname1
+string
+endvar
+filsname = ":PRIVAT:INVTXX.DB"
+filsname1 = "k30inv.db"
+fs1.delete(filsname)
+fs1.delete(filsname1)
+msginfo("Inventur", " Tabellen INVTXX und K30INV gel
+scht." +
+         " Die Inventur ist hiermit beendet.")
+endmethod
+pushButton
+INVDEL
+schen Inventurdateien f
+r Filiale XX
+method pushButton(var eventInfo Event)
+close()
+endmethod
+pushButton
+ ENDE 
+;................................
+; Leertabelle invtxx.db wird erstellt
+;.....................................
+method tabkopy()
+var 
+  srcTbl  Table
+  destTbl String
+endVar
+destTbl = ":privat:invtxx.db"
+srcTbl.attach(":privat:inventur.db")
+if isTable(destTbl) then       
+  if msgQuestion("Tabelle kopieren", " 
+berschreiben" + 
+                 destTbl + " ") <> "Ja" then
+    return
+  endIf
+endIf
+srcTbl.copy(destTbl)    ; Kopiert inventur.db nach invtxx.db.
+endMethod
+tabkopy
+method aufbauinv()
+;----------------------------------------------
+; Ausgabe INVTXX.DB f
+r Filiale xx
+; Diese Tabelle wird sp
+ter umbenannt in INVTZZ.DB
+; ---------------------------------------------
+qvar
+Query
+mktnrx
+number
+endvar
+mktnrx = 0
+mktnrx.view("Bitte Markt-Nr. eingeben:")
+filnr = mktnrx
+msginfo("Inventur", "Tabelle wir neu aufgebaut!")
+switch
+case mktnrx = 50: qvar.readfromfile("invt50.qbe")
+  qvar.executeQbe()
+case mktnrx = 52: qvar.readfromfile("invt52.qbe")
+  qvar.executeQbe()
+case mktnrx = 54: qvar.readfromfile("invt54.qbe")
+  qvar.executeqbe()
+case mktnrx = 56: qvar.readfromfile("invt56.qbe")
+  qvar.executeqbe()
+case mktnrx = 60: qvar.readfromfile("invt60.qbe")
+  qvar.executeqbe()
+case mktnrx = 61: qvar.readfromfile("invt61.qbe")
+  qvar.executeQbe()
+case mktnrx = 63: qvar.readfromfile("invt63.qbe")
+  qvar.executeQbe()
+case mktnrx = 70: qvar.readfromfile("invt70.qbe")
+  qvar.executeqbe()
+case mktnrx = 72: qvar.readfromfile("invt72.qbe")
+  qvar.executeqbe()
+case mktnrx = 73: qvar.readfromfile("invt73.qbe")
+  qvar.executeqbe()
+case mktnrx = 74: qvar.readfromfile("invt74.qbe")
+  qvar.executeQbe()
+case mktnrx = 79: qvar.readfromfile("invt79.qbe")
+  qvar.executeQbe()
+case mktnrx = 85: qvar.readfromfile("invt85.qbe")
+  qvar.executeqbe()
+case mktnrx = 86: qvar.readfromfile("invt86.qbe")
+  qvar.executeqbe()
+case mktnrx = 87: qvar.readfromfile("invt87.qbe")
+  qvar.executeqbe()
+otherwise: msgInfo(mktnrx, "MarktNr ung
+ltig!")
+endswitch
+neunamen()
+endmethod
+aufbauinv
+method loeschetab()
+filesystem
+filsname
+string
+filsname1
+string
+endvar
+filsname = ":PRIVAT:INVTXX.DB"
+filsname1 = ":privat:invtzz.db"
+  if istable(filsname)
+then
+       fs1.delete(filsname)
+   if istable(filsname1)
+ then
+ fs1.delete(filsname1)
+  else
+    return
+   endif
+  endif
+endmethod
+loeschetab
+method pushButton(var eventInfo Event)
+msginfo("Inventur", " Bitte haben sie Geduld. Der Aufbau" +
+        " aller Inv.Dateien nimmt etwas Zeit in Anspruch")
+loeschetab()
+aufbauinv()
+tabkopy()
+tabzufug2()
+bildeindexx()
+ausgabemktnr()
+msginfo("Inventur", " Die Inventur-Datei ist aufgebaut")
+endmethod
+pushButton
+method neunamen()
+  tblVar Table
+  oldName, newName String  
+endVar
+oldName = ":privat:invtxx.db"
+newName = ":privat:invtzz.db"
+tblVar.attach(oldName)
+if tblVar.isTable() then
+  if isTable(newName) then
+    if msgQuestion("Best
+tigung", newName + " ist" + 
+ " vorhanden. Soll sie 
+berschrieben " +
+                   "werden?") <> "Ja" then
+      message("Operation abgebrochen.")
+      return
+    endIf
+  endIf
+  tblVar.rename(newName)
+  message(oldName + " umbenannt in " + newName)
+else
+  msgStop("Halt!", "Kann Tabelle " + oldName + 
+                   " nicht finden.")
+endIf
+endMethod
+neunamen
+method bildeindexx()
+stTbName
+String
+tbCust
+Table
+arFieldNames
+Array[1] String
+dyAttrib
+DynArray[]AnyType
+endVar
+msginfo("Inventur", "Index wird aufgebaut!")
+stTbName = ":privat:invtxx.db"
+arFieldNames[1] = "ArtikelNr"
+dyAttrib["PRIMARY"]    = TRUE
+dyAttrib["MAINTAINED"] = true
+if isTable(stTbName) then
+  tbCust.attach(stTbName)
+if not tbCust.lock("FULL") then
+errorShow()
+return
+endIf
+if not tbCust.createIndex(dyAttrib, arFieldNames) then
+errorShow()
+endIf
+endif
+endMethod
+bildeindexx
+method ausgabemktnr()
+;..................................
+; Makrtnr in invtxx.db hinterlegen
+;..................................
+    empTC TCursor
+endVar
+msginfo("Inventur", "Marktnr wird 
+bertragen!")
+empTC.open(":privat:invtxx.db")   
+                           
+empTC.edit()               
+scan empTC for empTC.mktnr = 0:   
+                                           
+   empTC.mktnr = filnr
+endScan
+empTC.endEdit()
+empTC.close()
+endmethod
+ausgabemktnr
+method tabzufug2()
+  fs
+filesystem
+  zufugtb
+string
+  vorhand
+string
+endVar
+   zufugtb = ":PRIVAT:INVTZZ.DB" 
+   vorhand = ":PRIVAT:INVTXX.DB"   
+   zufugtb.add(vorhand, true, false)
+   fs.delete(zufugtb)           
+endMethod
+tabzufug2
+INVNEU
+Inventur - Programme
+Arial
+Arial
+Arial
+Arial
+R0r
+:privat:invtxx.db
+MKTNR
+Inventur)Zur Zeit keine Inventurdateien vorhanden!
+:privat:inventur.db
+Tabelle kopieren
+berschreiben
+Bitte Markt-Nr. eingeben:
+Tabelle wir neu aufgebaut!
+invt50.qbe
+invt52.qbe
+invt54.qbe
+invt56.qbe
+invt60.qbe
+invt61.qbe
+invt63.qbe
+invt70.qbe
+invt72.qbe
+invt73.qbe
+invt74.qbe
+invt79.qbe
+invt85.qbe
+invt86.qbe
+invt87.qbe
+MarktNr ung
+ltig!
+:PRIVAT:INVTXX.DB
+:privat:invtzz.db# Bitte haben sie Geduld. Der Aufbau/ aller Inv.Dateien nimmt etwas Zeit in Anspruch
+! Die Inventur-Datei ist aufgebaut
+Best
+tigung
+ ist# vorhanden. Soll sie 
+berschrieben 
+werden?
+Operation abgebrochen.
+ umbenannt in 
+Halt!
+Kann Tabelle 
+ nicht finden.
+Index wird aufgebaut!
+ArtikelNr
+PRIMARY
+MAINTAINED
+FULL
+Marktnr wird 
+bertragen!
+:PRIVAT:INVTZZ.DB
+k30inv.db% Tabellen INVTXX und K30INV gel
+scht." Die Inventur ist hiermit beendet.%Drucken der aktuellen Bestandsliste, 
+ dauert etwas l
+nger !invbest1.rdl! Bitte  viel Geduld! Der Bestand 
+ wird aktualisiert
+ARTIKELNR
+F:\PDOXDATA\BESTAND.DB
+MON99
+BEST50
+BEST99
+MON50
+BEST52
+MON52
+BEST54
+MON54
+BEST56
+MON56
+BEST60
+MON60
+BEST61
+MON61
+BEST63
+MON63
+BEST70
+MON70
+BEST72
+MON72
+BEST73
+MON73
+BEST74
+MON74
+BEST79
+MON79
+BEST85
+MON85
+BEST86
+MON86
+BEST87
+MON87
+Achtung!
+ Falsche MarktNr !!!
+!Bitte geben Sie das Passwort ein:
+inventur
+Bestand wird nicht gel
+scht, 
+ Passwort ist falsch !!
+F:\PDOXDATA\bestand.db
+Alter Bestand wird nun gel
+scht
+MarktNr. nicht existent!!!
+invkorr.fdl$Druck der Differenzliste. Sie d
+rfen. die folgenden Men
+punkte erst dann aufrufen, $ wenn alle Differenzen gekl
+rt sind!invdifli.rdl
+k30.txt
+k31.txt
+Bitte Diskette K30.TXT $ f
+r den angezeigten Markt einlegen!
+c:\pdoxwin\dekoinv\ladinv.bat
+C:\PDOXWIN\DEKOinv\INVCOB1.pif
+k30invl.db%Warenwert der Inventur wird errechnet$ und die Mengendifferenzen ermittelt
+:PRIVAT:invtxx.db
+Mktnr
+WWERT
+EKPREIS
+MEDIFF
+BEST
+Inventurdatei wird geladen
+k30inv.DB
+INVART
+INVFIL
+INVMEN
+INVMON
+Achtung
+Falsche Filiale geladen !!!' Inventur bitte bei der 1. Men
+Pos. neu
+ beginnen !
+ Alle S
+tze alter Bestand und , neuer Bestand NULL werden aus Platzgr
+nden 
+ gel
+scht
+inv2x0.qbe

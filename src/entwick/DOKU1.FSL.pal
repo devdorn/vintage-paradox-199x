@@ -1,0 +1,1237 @@
+This program must be run under Microsoft Windows.
+d;Pd;
+DOKU1
+LIBENTRY
+*>-$
+RSLTEXT
+FSLTEXT
+FSLCIR
+PROBOX
+RSLCIR
+QUERY
+          ATTRIBUT.DB | Name    | Size        | Date      |
+                                   | _BSP01 | _BSP02 | _BSP03 |
+          KOMPLETT.DB | Datei   | Size                            | Datum                      |
+                                    | _BSP01 | aendernzu _BSP02  | aendernzu _BSP03 |
+      ENDQUERY
+UILIST
+UIFIELD
+PRNCHOICE
+SCLIST
+SCFIELD
+LISTDRK
+LDRK
+TSLIST
+TSFIELD
+PROBOX
+SCLIST
+TSLIST
+UILIST
+PRNCHOICE
+QBEBUTT
+SSLBUTT
+LSLBUTT
+RSLBUTT
+FSLBUTT
+DBBUTT
+CUSTDIR
+OBJ_BOX
+SCGROUP
+TSGROUP
+PRN_GROUP
+PRNCHOICE
+UIGROUP
+CUSTDIR
+OBJ_BOX
+CUSTDIR
+V_BAR
+TABTEXT
+LISTDRK
+PRN_GROUP
+UIFIELD
+SCFIELD
+TSFIELD
+PRNCHOICE
+PASBUTT
+UILIST
+UIGROUP
+SCLIST
+SCGROUP
+TSLIST
+TSGROUP
+PRN_GROUP
+OBJ_BOX
+TABTEXT
+LISTDRK
+PASBUTT
+CUSTDIR
+V_BAR
+SELF
+SELF
+SELF
+SELF
+OBJ_BOX
+SELF
+SELF
+OBJ_BOX
+BALKEN
+ANZEIGE
+SELF
+ANZEIGE
+BALKEN
+SELF
+SELF
+BALKBOX
+SELF
+SSLCIR
+LSLCIR
+RSLCIR
+FSLCIR
+DBCIR
+QBECIR
+SSLBUTT
+LSLBUTT
+RSLBUTT
+FSLBUTT
+DBBUTT
+QBEBUTT
+SELF
+PRNCHOICE
+UITEXT
+LDRK
+SELF
+UITEXT
+PRNCHOICE
+SELF
+SCTEXT
+PRNCHOICE
+SELF
+PRNCHOICE
+SCTEXT
+LDRK
+SELF
+PRNCHOICE
+TSTEXT
+LDRK
+SELF
+TSTEXT
+PRNCHOICE
+SELF
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+PRINTBACKWARDS
+MAKECOPIES
+PANELOPTIONS
+NCOPIES
+STARTPAGE
+ENDPAGE
+STARTPAGENUM
+PAGEINCREMENT
+XOFFSET
+YOFFSET
+ORIENT
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Group
+Field
+List
+Line
+EditRegion
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+dbstruc
+fslstruc
+lslstruc
+kompltb
+wgdoc
+datatt
+tbl_create
+ins_quelltbl
+enum_choice
+print_report
+sort_table
+make_doc
+finished_doc
+messages
+report_details
+ShowListen
+HideListen
+CloseList
+ShowListDrk
+start
+progress
+cir_false
+butt_false
+Set_Position
+   fs                                               FileSystem
+   csi                                             DynArray[] AnyType
+   uio, butt, uif                               UIObject
+   showTS, showSC, showUI       Logical
+   showprn                                    Logical
+   pwd                                           String
+   atc, btc, ctc                              TCursor
+   atb                                            Table
+   afm                                            Form
+   alb                                             Library
+   arp                                             Report
+   repinf                                         ReportPrintInfo
+   abfrage                                      Query
+   pfad, text, frage, df                    String
+   tbname, datnam                        String
+   n, i, y, z                                     Number
+   tz, mnr                                       SmallInt
+   ; PRN_GROUP
+   p1                                             Point
+   a, b, c, d                                   SmallInt
+   ; PROGRESS
+   totalSize, currSize                     Point
+   lastPercent, thisPercent            SmallInt
+endVar
+method open(var eventInfo Event)
+   if eventInfo.isPreFilter() then                    ; Anweisungen f
+r jedes Objekt im Formular.
+   else                                                         ; Anweisungen nur f
+r das Formular.
+      DelayScreenUpdates(Yes)
+      formatSetDateDefault("Windows kurz")
+      pfad = ""
+      pwd = ""
+      showTS = false
+      showSC = false
+      showUI = false
+      showprn = false
+      DK = true
+   endIf
+endMethod
+open
+method dbstruc()
+   ; TABELLENSTRUKTUR ERSTELLEN
+   try
+   text = tbname
+   atb.attach(pfad + fs.name())
+   kompltb()
+   tbname = "T" + format("W2, EZ", n) + tbname + ".DB"
+   if atb.enumFieldStruct(tbname) then
+      atc.open(tbname)
+      atc.edit()
+      scan atc for not atc."Type".isblank() :
+         if atc."Type" <> "MONEY" then
+            atc."Type" = substr(atc."Type",1,1)
+         else
+            atc."Type" = "W"
+         endif
+      endScan
+      atc.home()
+      scan atc for not atc."_Required Value".isblank() :
+         atc."_Required Value" = "*"
+      endScan
+      atc.close()
+      atc.open("TSQUELLE.DB")
+      ins_quelltbl()
+      if not isEmpty(atc) then
+         showTS = true
+      endif
+      atc.close()
+   else
+      fail()
+   endif
+   onFail
+      atc.open("KOMPLETT.DB")
+      atc.edit()
+      if atc.locate("Datei", text) then
+         atc.DeleteRecord()
+      endif
+      atc.close()
+      atb.unAttach()
+      messages(7)
+   endTry
+endMethod
+dbstruc
+method close(var eventInfo Event)
+   if eventInfo.isPreFilter() then                         ; Anweisungen f
+r jedes Objekt im Formular.
+   else                                                              ; Anweisungen nur f
+r das Formular.
+      DelayScreenUpdates(No)
+      if fs.findFirst("*.DB") then
+         atb.attach(fs.name())
+         atb.delete()
+         while fs.findNext()
+            atb.attach(fs.name())
+            atb.delete()
+         endWhile
+      endif
+      removeAllPasswords()
+   endIf
+endMethod
+close
+method fslstruc()
+   try
+   if afm.load(pfad + fs.name(), WinStyleMinimize) then
+      compilerTimeInfo(csi)
+      kompltb()
+      tbname = "F" + format("W2, EZ", n) + tbname + ".DB"
+      afm.enumSource(tbname, true)
+      atc.open("SCQUELLE.DB")
+      ins_quelltbl()
+      if not isEmpty(atc) then
+         showSC = true
+      endif
+      tbname = "U" + substr(tbname, 2, size(tbname) - 1)
+      afm.enumUIObjectNames(tbname)
+      atc.open("UIQUELLE.DB")
+      ins_quelltbl()
+      if not isEmpty(atc) then
+         showUI = true
+      endif
+      atc.close()
+      afm.close()
+   else
+      fail()
+   endif
+   onFail
+   afm.close()
+   messages(8)
+  endTry
+endMethod
+fslstruc
+method lslstruc()
+   try
+   if alb.open(pfad + fs.name()) then
+      kompltb()
+      tbname = "L" + format("W2, EZ", n) + tbname + ".DB"
+      alb.enumSource(tbname, true)
+      atc.open("SCQUELLE.DB")
+      ins_quelltbl()
+      if not isEmpty(atc) then
+         showSC = true
+      endif
+      atc.close()
+      alb.close()
+   else
+      fail()
+   endif
+   onFail
+      alb.close()
+      messages(9)
+  endTry
+endMethod
+lslstruc
+method kompltb()
+   atc.open("KOMPLETT.DB")
+   atc.edit()
+   atc.end()
+   atc.insertAfterRecord()
+   atc."Datei" = tbname
+   tbname = substr(tbname,1, (tbname.search(".") - 1))
+   atc."Name" = tbname
+   atc."Art" = df
+   if df = "FSL" then
+      atc."CS" = csi["CodeSize"]
+   endif
+   atc.close()   
+   if size(tbname) > 5 then
+      tbname = substr(tbname,1,5)
+   endif
+endMethod
+kompltb
+method wgdoc()
+   if pfad.substr(pfad.size() ,1) <> ":" then
+      pfad = pfad + "\\"
+   endif
+   if fs.findFirst(pfad + "*.FSL") then
+      FSLTEXT.color = DarkCyan
+      sleep(1)
+      i = 1
+      while fs.findNext()
+         i = i + 1
+      endWhile
+      fs.findFirst(pfad + "*.FSL")
+      PROBOX.start()
+      n = 1
+      afm.load(pfad + fs.name(), WinStyleMinimize)
+      afm.deliver()
+      afm.close()
+      PROBOX.progress(n)
+      while fs.findNext()
+         n = n + 1
+         afm.load(pfad + fs.name(), WinStyleMinimize)
+         afm.deliver()
+         afm.close()
+         PROBOX.progress(n)
+      endWhile
+      FSLCIR.color = Green
+      FSLTEXT.color = Transparent
+      PROBOX.visible = false
+   else
+      FSLCIR.color = Red
+   endif
+   if fs.findFirst(pfad + "*.RSL") then
+      RSLTEXT.color = DarkCyan
+      sleep(1)
+      i = 1
+      while fs.findNext()
+         i = i + 1
+      endWhile
+      fs.findFirst(pfad + "*.RSL")
+      PROBOX.start()
+      n = 1
+      arp.load(pfad + fs.name(), WinStyleMinimize)
+      arp.deliver()
+      arp.close()
+      PROBOX.progress(n)
+      while fs.findNext()
+         n = n + 1
+         arp.load(pfad + fs.name(), WinStyleMinimize)
+         arp.deliver()
+         arp.close()
+         PROBOX.progress(n)
+      endWhile
+      RSLCIR.color = Green
+      RSLTEXT.color = Transparent
+      PROBOX.visible = false
+   else
+      RSLCIR.color = Red
+   endif
+endMethod
+wgdoc
+method datatt()
+   if fs.findFirst(datnam) then
+      fs.enumFileList(datnam, "ATTRIBUT.DB")
+      atc.open("ATTRIBUT.DB")
+      atc.edit()
+      scan atc :
+         if atc."Date".size() = 9 then
+           atc."Date" = "0" + atc."Date"
+         endif
+         atc."Date" = string(date(substr(atc."Date",4,3) + substr(atc."Date",1,3) + substr(atc."Date",7,4)))
+      endScan
+      atc.close()
+      abfrage = Query
+          ATTRIBUT.DB | Name    | Size        | Date      |
+                                   | _BSP01 | _BSP02 | _BSP03 |
+          KOMPLETT.DB | Datei   | Size                            | Datum                      |
+                                    | _BSP01 | aendernzu _BSP02  | aendernzu _BSP03 |
+      EndQuery
+      executeQBE(abfrage)
+   endif
+endMethod
+datatt
+method tbl_create()
+      if fs.findFirst("*.DB") then
+         atb.attach(fs.name())
+         atb.delete()
+         while fs.findNext()
+            atb.attach(fs.name())
+            atb.delete()
+         endWhile
+         atb.unAttach()
+      endif
+      atb = create("STRUKTUR.DB") with
+               "DB- / Feldname" : "A25" ,
+               "Typ" : "A1" ,
+               "L
+nge" : "S" ,
+               "Dec" : "S" ,
+               "Index" : "A1" ,
+               "Erforderlich" : "A1" ,
+               "Min" : "A10" ,
+               "Max" : "A10" ,
+               "Vorgabe" : "A10" ,
+               "Maske" : "A30" ,
+               "Nachschlag" : "A15" ,
+               "Typ Nachschlag" : "A1" ,
+               "Feld Nr" : "S"
+      endCreate
+      atb = create("KOMPLETT.DB") with
+               "Datei" : "A12",
+               "Name" : "A8" ,
+               "Art" : "A3",
+               "Size" : "N",
+               "CS" : "N",
+               "Datum" : "A10"
+      endCreate
+      atb = create("SCQUELLE.DB") with
+               "Quelltabelle" : "A11" ,
+               "Ursprung" : "A12"
+      endCreate
+      atb = create("UIQUELLE.DB")
+               like "SCQUELLE.DB"
+      endCreate
+      atb = create("TSQUELLE.DB")
+               like "SCQUELLE.DB"
+      endCreate
+      atb = create("QUELCODE.DB") with
+               "Objekt" : "A128" ,
+               "Methode" : "A128",
+               "Text" : "M64"
+      endCreate
+      atb = create("OBJNAMES.DB") with
+               "Object" : "A128" ,
+               "Class" : "A32"
+      endCreate
+endMethod
+tbl_create
+method ins_quelltbl()
+   atb.attach(tbname)
+   if isEmpty(atb) then
+      atb.delete()
+   else
+      atc.edit()
+      if not atc.locate("Quelltabelle", tbname) then
+         atc.insertRecord()
+      endIf
+      atc."Quelltabelle" = tbname
+      atc."Ursprung" = fs.name()
+      atc.postRecord()
+   endIf
+   atb.unAttach()
+endMethod
+ins_quelltbl
+method enum_choice()
+      tbname = fs.name()
+      switch
+         case df = "DB" :
+            dbstruc()
+         case df = "FSL" :
+            fslstruc()
+         case df = "LSL" :
+            lslstruc()
+         otherwise :
+            kompltb()
+      endSwitch
+endMethod
+enum_choice
+method print_report()
+   if LDRK then
+     text = pfad
+     arp.open("KOMPLETT", WinStyleMinimize)
+     arp.Head_line = upper(text)
+     repinf.name = "KOMPLETT"
+     repinf.orient = PrintPortrait
+     arp.open(repinf)
+     arp.print()
+     arp.close()
+     LDRK = false
+     showprn = false
+     ListDrk.visible = false
+   else
+     if not PRNCHOICE.isBlank() then
+       switch
+         case df = "TS" :
+            tbname = "TSQUELLE.DB"
+            datnam = "STRUKTUR.DB"
+            repinf.name = "STRUKTUR"
+            repInf.orient = PrintLandscape
+            report_details()
+            TSField.Blank()
+            TSList.DataSource = "[TSQUELLE.Ursprung]"
+         case df = "SC" :
+            tbname = "SCQUELLE.DB"
+            datnam = "QUELCODE.DB"
+            repinf.name = "QUELCODE"
+            repinf.orient = PrintPortrait
+            report_details()
+            SCField.Blank()
+            SCList.DataSource = "[SCQUELLE.Ursprung]"
+         case df = "UI" :
+            tbname = "UIQUELLE.DB"
+            datnam = "OBJNAMES.DB"
+            repinf.name = "OBJNAMES"
+            repinf.orient = PrintLandscape
+            report_details()
+            UIField.Blank()
+            UIList.DataSource = "[UIQUELLE.Ursprung]"
+       endSwitch
+     else
+        beep()
+        messages(3)
+     endif
+   endif
+endMethod
+print_report
+method sort_table()
+   sort atb
+      on "Ursprung"
+   endSort
+endMethod
+sort_table
+method make_doc()
+   if pfad.substr(pfad.size() ,1) <> ":" then
+      pfad = pfad + "\\"
+   endif
+   for tz from 1 to 6
+      switch
+         case tz = 1:
+            df = "DB"
+         case tz = 2:
+            df = "FSL"
+         case tz = 3:
+            df = "RSL"
+         case tz = 4:
+            df = "LSL"
+         case tz = 5:
+            df = "SSL"
+         case tz = 6:
+            df = "QBE"
+      endSwitch
+      butt.attach(df + "BUTT")
+      if butt then
+         datnam = upper(pfad + "*." + df)
+         if fs.findFirst(datnam) then
+            uio.attach(df + "TEXT")
+            uio.color = DarkCyan
+            sleep(1)
+            i = 1
+            while fs.findNext()
+               i = i + 1
+            endWhile
+            fs.findFirst(datnam)
+            PROBOX.start()
+            n = 1
+            enum_choice()
+            PROBOX.progress(n)
+            while fs.findNext()
+               n = n + 1
+               enum_choice()
+               PROBOX.progress(n)
+            endWhile
+            uio.attach(df + "CIR")
+            uio.color = Green
+            uio.attach(df + "TEXT")
+            uio.color = Transparent
+            PROBOX.visible = false
+         else
+            uio.attach(df + "CIR")
+            uio.color = Red
+         endif
+         datatt()
+      endIf
+   endFor
+   finished_doc()
+endMethod
+make_doc
+method finished_doc()
+   atb.attach("KOMPLETT.DB")
+   if not atb.isEmpty() then
+      sort atb
+         on "Art", "Name"
+      endSort
+      showprn = true
+   else
+      showprn = false
+   endif
+   if showTS then
+      atb.attach("TSQUELLE.DB")
+      sort_table()
+      TSList.DataSource = "[TSQUELLE.Ursprung]"
+   endif
+   if showSC then
+      atb.attach("SCQUELLE.DB")
+      sort_table()
+      SCList.DataSource = "[SCQUELLE.Ursprung]"
+   endif
+   if showUI then
+      atb.attach("UIQUELLE.DB")
+      sort_table()
+      UIList.DataSource = "[UIQUELLE.Ursprung]"
+   endif
+   atb.unAttach()
+endMethod
+finished_doc
+method mouseEnter(var eventInfo MouseEvent)
+   if eventInfo.isPreFilter() then                            ; Anweisungen f
+r jedes Objekt im Formular.
+      eventInfo.getTarget(uif)
+      if uif.Class = "Field" then
+         disableDefault
+      endif
+   else                                                                 ; Anweisungen nur f
+r das Formular.
+   endIf
+endMethod
+mouseEnter
+method messages(const mnr SmallInt)
+   switch
+      case mnr = 1 :
+         msgStop("F E H L E R", "
+        Kein Pfad angeben !")
+      case mnr = 2 :
+            msgStop("F E H L E R", "
+Das Arbeitsverzeichnis kann
+nicht dokumentiert werden !")
+      case mnr = 3 :
+         msgStop("F E H L E R", "
+        Keine Auswahl angegeben !")
+      case mnr = 4 :
+         msgStop("F E H L E R", "
+Verzeichnis nicht vorhanden :
+" + upper(pfad))
+      case mnr = 5 :
+         frage = msgQuestion("D O K U M E N T A T I O N", "
+" + upper(pfad) + "
+Dokumentation erstellen ?")
+      case mnr = 6 :
+         frage = msgQuestion("W E I T E R G A B E", "
+" + upper(pfad) + "
+Weitergabe durchf
+hren ?")
+      case mnr = 7 :
+         msgStop("F E H L E R", "Tabellenstruktur f
+ " + pfad + fs.name() + "
+kann nicht erstellt werden !")
+      case mnr = 8 :
+         msgStop("F E H L E R", "QuellCode f
+r Formular
+ " + pfad + fs.name() + "
+kann nicht geschrieben werden !")
+      case mnr = 9 :
+         msgStop("F E H L E R", "QuellCode f
+r Bibliothek
+  " + pfad + fs.name() + "
+kann nicht geschrieben werden !")
+   endSwitch
+endMethod
+messages
+method report_details()
+   atc.open(tbname)
+   atc.locate("Ursprung", PRNCHOICE)
+   text = atc."Quelltabelle"
+   ctc.open(text)
+   btc.open(datnam)
+   ctc.add(btc, true, false)
+   btc.close()
+   ctc.close()
+   text = PRNCHOICE
+   arp.open(repinf.name, WinStyleMinimize)
+   arp.head_Line = upper(text)
+   arp.print(repInf)
+   arp.close()
+   atc.edit()
+   atc.locate("Ursprung", PRNCHOICE)
+   atc.deleteRecord()
+   atc.close()
+endMethod
+report_details
+Anwendungs-Dokumentation
+C:\PDOXWIN\DEFAULT.FT
+Page2
+ENDBUTT
+method pushButton(var eventInfo Event)
+  close()
+endMethod
+pushButton
+Ende
+PASBUTT
+method pushButton(var eventInfo Event)
+   doDefault
+   pwd.view("Passwort eingeben")
+   addPassword(pwd)
+endMethod
+pushButton
+Passwort
+method ShowListen()
+      PRNCHOICE.visible = true
+      PRN_GROUP.visible = true
+      p1.setXY(124, 124)
+      a = 0
+      c = 0
+      uio.attach(TSGROUP)
+      if showTS then
+         PRN_GROUP.Set_Position()
+      else
+         uio.visible = false
+      endif
+      uio.attach(SCGROUP)
+      if showSC then
+         PRN_GROUP.Set_Position()
+      else
+         uio.visible = false
+      endif
+      uio.attach(UIGROUP)
+      if showUI then
+         PRN_GROUP.Set_Position()
+      else
+         uio.visible = false
+      endif
+endMethod
+ShowListen
+method open(var eventInfo Event)
+   CUSTDIR.moveTo()
+endMethod
+open
+method HideListen()
+   R6.CloseList()
+   PRNCHOICE.visible = false
+   PRNCHOICE.Blank()
+   TSField.Blank()
+   SCField.Blank()
+   UIField.Blank()
+   PRN_GROUP.visible = false
+   ListDrk.visible = false
+   tabtext = "Start"
+   DRK = false
+   v_bar.visible = true
+   CUSTDIR.visible = true
+   Obj_Box.cir_false()
+   Obj_Box.butt_false()
+   Obj_Box.visible = true
+   PASBUTT.visible = true
+   CUSTDIR.moveTo()
+endMethod
+HideListen
+method CloseList()
+      if TSGROUP.visible = true then
+        if TSList.Focus then
+           TSList.action(EditDropDownList)
+        endif
+      endif
+      if SCGROUP.visible = true then
+        if SCList.Focus then
+           SCList.action(EditDropDownList)
+        endif
+      endif
+      if UIGROUP.visible = true then
+        if UIList.Focus then
+           UIList.action(EditDropDownList)
+        endif
+      endif
+     PRN_GROUP.visible = false
+endMethod
+CloseList
+method ShowListDrk()
+      Obj_Box.visible = false
+      v_bar.visible = false
+      CUSTDIR.visible = false
+      PASBUTT.visible = false
+      DK = false
+      WG = false
+      Obj_Box.cir_false()
+      Obj_Box.butt_false()
+      ListDrk.visible = true
+      tabtext = "Drucken"
+      self.moveTo()
+endMethod
+ShowListDrk
+PRN_GROUP
+method open(var eventInfo Event)
+   self.visible = false
+endMethod
+open
+method Set_Position()
+   uio.setPosition(p1.x() + a + c, p1.y(), 1695, 540)
+   uio.getPosition(a, b, c, d)
+   uio.visible = true
+endMethod
+Set_Position
+TSGROUP
+TSField
+method arrive(var eventInfo MoveEvent)
+   LDRK = false
+   df = "TS"
+   TSTEXT.color = Red
+   PRNCHOICE = self.value
+endMethod
+arrive
+method depart(var eventInfo MoveEvent)
+   TSTEXT.color = DarkCyan
+endMethod
+depart
+method newValue(var eventInfo Event)
+     PRNCHOICE = self.value
+endMethod
+newValue
+TSList
+TSText
+Tabellenstruktur
+SCGROUP
+SCField
+method depart(var eventInfo MoveEvent)
+   SCTEXT.color = DarkCyan
+endMethod
+depart
+method newValue(var eventInfo Event)
+   PRNCHOICE = self.value
+endMethod
+newValue
+method arrive(var eventInfo MoveEvent)
+   LDRK = false
+   df = "SC"
+   SCTEXT.color = Red
+   PRNCHOICE = self.value
+endMethod
+arrive
+SCList
+SCText
+Quell-Code
+UIGROUP
+UIField
+method arrive(var eventInfo MoveEvent)
+   LDRK = false
+   df = "UI"
+   UITEXT.color = Red
+   PRNCHOICE = self.Value
+endMethod
+arrive
+method depart(var eventInfo MoveEvent)
+   UITEXT.color = DarkCyan
+endMethod
+depart
+method newValue(var eventInfo Event)
+   PRNCHOICE = self.value
+endMethod
+newValue
+UIList
+UIText
+UIObjekt-Listen
+v_bar
+Obj_Box
+method cir_false()
+   DBCIR.color = Transparent
+   FSLCIR.color = Transparent
+   RSLCIR.color = Transparent
+   LSLCIR.color = Transparent
+   SSLCIR.color = Transparent
+   QBECIR.color = Transparent
+endMethod
+cir_false
+method butt_false()
+   DBBUTT = false
+   FSLBUTT = false
+   RSLBUTT = false
+   LSLBUTT = false
+   SSLBUTT = false
+   QBEBUTT = false
+endMethod
+butt_false
+OBJ_GROUP
+DBBUTT
+method pushButton(var eventInfo Event)
+   if WG then
+      beep()
+      disableDefault
+   endif
+endMethod
+pushButton
+DBTEXT
+Tabellen 
+RSLBUTT
+RSLTEXT
+Reports 
+FSLBUTT
+FSLTEXT
+Formulare 
+LSLBUTT
+method pushButton(var eventInfo Event)
+   if WG then
+      beep()
+      disableDefault
+   endif
+endMethod
+pushButton
+LSLTEXT
+Bibliotheken 
+SSLBUTT
+method pushButton(var eventInfo Event)
+   if WG then
+      beep()
+      disableDefault
+   endif
+endMethod
+pushButton
+SSLTEXT
+Programme 
+QBEBUTT
+method pushButton(var eventInfo Event)
+   if WG then
+      beep()
+      disableDefault
+   endif
+endMethod
+pushButton
+QBETEXT
+Abfragen 
+DBCIR
+FSLCIR
+RSLCIR
+LSLCIR
+SSLCIR
+QBECIR
+CUSTDIR
+method open(var eventInfo Event)
+   self = "C:\\"
+   action(EditEnterFieldView)
+endMethod
+open
+method mouseRightUp(var eventInfo MouseEvent)
+   disableDefault
+endMethod
+mouseRightUp
+Pfad  /  Alias des Anwendungsverzeichnisses :
+PROBOX
+method start()
+   currSize.setX(0)
+   lastPercent = 0
+   BALKEN.size = currSize
+   ANZEIGE = "0 %"
+   self.visible = true
+   sleep(1)
+endMethod
+start
+method progress(const num Number)
+   if self.visible then
+      thisPercent = SmallInt((num / i) * 100 + 0.5)
+      if thisPercent <> lastPercent then
+         lastPercent = thisPercent
+         currSize.setX(totalSize.x() * num / i)
+         BALKEN.size = currSize
+         ANZEIGE = string(thisPercent) + " %"
+         sleep(1)
+      endif
+   endif
+endMethod
+progress
+method open(var eventInfo Event)
+   self.visible = false
+   totalSize = BALKBOX.size
+   currSize = BALKBOX.size
+endMethod
+open
+BALKBOX
+BALKEN
+ANZEIGE
+100 %
+Job_choice
+method pushButton(var eventInfo Event)
+   if not self then
+      switch
+         case DRK :
+            R6.HideListen()
+         case WG :
+            Obj_Box.cir_false()
+            Obj_Box.butt_false()
+            WG = false
+      endSwitch
+   else
+      disableDefault
+   endif
+endMethod
+pushButton
+ Dokumentation 
+method pushButton(var eventInfo Event)
+   if not self then
+      if showprn then
+         R6.ShowListDrk()
+         if showTS or showSC or showUI then
+            R6.ShowListen()
+         endif
+      else
+         disableDefault
+      endif
+   else
+      disableDefault
+   endIf
+endMethod
+pushButton
+ Drucken 
+method pushButton(var eventInfo Event)
+   if not self then
+      switch
+         case DRK :
+            R6.HideListen()
+         case DK :
+            Obj_Box.cir_false()
+            Obj_Box.butt_false()
+            DK = false
+      endSwitch
+   else
+      disableDefault
+   endif
+endMethod
+pushButton
+ Weitergabe 
+ListDrk
+method open(var eventInfo Event)
+   self.visible = false
+endMethod
+open
+LDRK
+Druck Dokumentationsliste
+PRNCHOICE
+method open(var eventInfo Event)
+   self.visible = false
+endMethod
+open
+Druck von :
+TABBUTT
+method pushButton(var eventInfo Event)
+   if DRK = true then
+      print_report()
+   else
+      R6.CloseList()
+      Obj_Box.cir_false()
+      if CUSTDIR.isBlank() then
+         beep()
+         messages(1)
+      else
+         pfad = upper(CUSTDIR)
+         while pfad.substr(pfad.size() ,1) = "\\"
+            pfad = pfad.substr(1, pfad.size() -1)
+         endWhile
+         if upper(workingDir()) = pfad
+ then
+            beep()
+            messages(2)
+         else
+            if isDir(pfad) then
+               if DK then
+                  if DBBUTT or FSLBUTT or RSLBUTT or LSLBUTT or SSLBUTT or QBEBUTT then
+                     beep()
+                     messages(5)
+                     if frage = "Yes" then
+                        showTS = false
+                        showSC = false
+                        showUI = false
+                        showprn = false
+                        tbl_create()
+                        make_doc()
+                     endIf
+                  else
+                     beep()
+                     messages(3)
+                  endif
+               else
+                  if FSLBUTT or RSLBUTT or LSLBUTT then
+                     beep()
+                     messages(6)
+                     if frage = "Yes" then
+                        wgdoc()
+                     endif
+                  else
+                     beep()
+                     messages(3)
+                  endif
+               endif
+            else
+               beep()
+               messages(4)
+            endif
+         endif ;  workingDir()
+      endif   ; CUSTDIR = blank
+   endif
+endMethod
+pushButton
+tabtext
+Start
+MS Sans Serif
+MS Sans Serif
+N(Windows Zahl),W.W,ENWDWLW
+0Windows kurz
+W2, EZ
+Type
+MONEY
+_Required Value
+TSQUELLE.DB
+KOMPLETT.DB
+Datei
+*.DB
+SCQUELLE.DB
+UIQUELLE.DB
+Name
+CodeSize
+*.FSL
+*.RSL
+ATTRIBUT.DB
+Date
+STRUKTUR.DB
+DB- / Feldname
+IndexErforderlich
+Vorgabe
+Maske
+Nachschlag
+Typ Nachschlag
+Feld Nr
+Size
+DatumQuelltabelle
+Ursprung
+QUELCODE.DB
+Objekt
+A128
+Methode
+Text
+OBJNAMES.DB
+Object
+Class
+KOMPLETT
+HEAD_LINE
+STRUKTUR
+[TSQUELLE.Ursprung]
+QUELCODE
+[SCQUELLE.Ursprung]
+OBJNAMES
+[UIQUELLE.Ursprung]
+BUTT
+TEXT
+Field
+F E H L E R
+        Kein Pfad angeben !<
+Das Arbeitsverzeichnis kann
+nicht dokumentiert werden !
+        Keine Auswahl angegeben !#
+Verzeichnis nicht vorhanden :
+D O K U M E N T A T I O N
+Dokumentation erstellen ?
+W E I T E R G A B E
+Weitergabe durchf
+hren ?
+Tabellenstruktur f
+kann nicht erstellt werden !
+QuellCode f
+r Formular
+kann nicht geschrieben werden !
+QuellCode f
+r Bibliothek
+Start
+Drucken
+Passwort eingeben

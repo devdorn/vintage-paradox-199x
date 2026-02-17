@@ -1,0 +1,125 @@
+This program must be run under Microsoft Windows.
+REPTEST
+LIBENTRY
+ARTIKELBEZEICHNUNG
+GEBINDE
+BELEGNR
+BELEGNR
+!Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Field
+Button
+Text
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+C:\PDOXWIN\DORN.FT
+UMSATZ.DB
+BelegNr
+BelegArt
+BelegKZ
+User
+Datum
+Uhrzeit
+ArtikelNr
+Menge
+Rabatt
+Skonto
+GesVK
+MwStP
+KundenNr
+Filiale
+JJJJ
+PARADOX
+intl
+:SERVER:DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+Gebinde
+PARADOX
+intl
+BelegNr
+BelegArt
+BelegKZ
+User
+Datum
+Uhrzeit
+ArtikelNr
+Menge
+Rabatt
+Skonto
+GesVK
+MwStP
+KundenNr
+Filiale
+JJJJ
+pushButton
+Ende
+pushButton
+report
+pushButton
+Textstream Kopf
+pushButton
+Hexinfo
+pushButton
+Textstream Pos
+Gebinde
+ArtikelBezeichnung
+pushButton
+Schneiden
+Arial
+N(Windows Zahl),W.W,ENWDWLW
+N(Integer),S-
+N(Windows Kurz),DWSMSDSYSOS
+N(Windows Zeit),THWMWSWNWOW
+0:KASSE:Beleg
+c:\pdoxwin\kasse\print2.pif
+ARTIKELNR
+c:\pdoxwin\kasse\print1.bat&Der zu konvertierende Hexadezimalwert.(----------------------------------------
+DEKO ZENTRALE
+61381 Friedrichsdorf
+06172/733-155
+BARVERKAUF
+000001/02
+17.06.1997
+/ 15:00
+Kasse : 1
+c:\pdoxwin\kasse\print1.pif
+:KASSE:temp.db
+:KASSE:Beleg.rsl

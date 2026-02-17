@@ -1,0 +1,588 @@
+This program must be run under Microsoft Windows.
+DEKOVK
+LIBENTRY
+PB7GRP
+PB6GRP
+ENDE
+BARCHSONDERGRP
+LEISTE
+BBWY
+STEUER
+BBWY
+BBWY
+SELF
+ZAHL
+QUERY
+            :LOKAL:UMSATZ.DB |VKDatum| LGNr |Kennz|
+         
+LOESCHEN
+ | |  | nicht K|
+ENDQUERY
+QUERY
+           :LOKAL:UMSATZ.DB |VKDatum| LGNr |Kennz|
+         
+LOESCHEN
+ | |  |  K|
+ENDQUERY
+BBWY
+SELF
+ZAHL
+BBWY
+SELF
+ZAHL
+DIFFZ
+HLER
+6>-$
+6>-$
+6>-$
+QUERY 
+                                                                                                                                                                                                       
+          :LOKAL:ums.db|BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|Rabatt|Konst |Kurzel|Debitor|MM |JJJJ |
+                             |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab  |_konst|_kurz |_debi  |_MM|_JJJJ|
+         :LOKAL:umsvor.db|BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|Rabatt|Konst |Kurzel|Debitor|MM |JJJJ |
+                 EINFUEGEN |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab  |_konst|_kurz |_debi  |_MM|_JJJJ|
+    ENDQUERY
+MSGEND
+QUERY 
+          :LOKAL:umsvor.db |BelegNr|VerkNr|VKDatum|ArtikelNr |Menge |VKPreis|Umsatz|Kennz |KassNr|VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse |Uhrzeit|Rabatt     |RabB                |RabK |Konst |Kurzel|Debitor|UNetto|EKGes|UNutzen|UNutzenProz|ListDiff|MM   |JJJJ |
+                                |check  |check |check  |checkPlus |check |check  |check |check |check |check |check |check|check |check   |check |check |check  |check _rab |Rechne _rab als RabB|check|check |check |check  |check |check|check  |check      |check   |check|check|
+   ENDQUERY
+QUERY 
+           :PRIVAT:ANTWORT.db|BelegNr|VerkNr|VKDatum|ArtikelNr                               |Menge            |VKPreis  |Umsatz       |Kennz           |KassNr|VkArt1|VkArt2|LGNr |VertrNr|KundenNr|Faktor|Kasse |Uhrzeit |Rabatt |RabB        |RabK |Konst|Kurzel|Debitor|UNetto                                               |EKGes                                       |UNutzen                                                                      |UNutzenProz                                                                                                             | ListDiff                                                                      |MM   |JJJJ |
+                        
+         |check   |check |check     |checkPlus _BSP01, nicht 150 |check _menge|check _vk|check _ums|check nicht K|check  |check |check  |check|check |check      |check |check |check  | check |check _rab|check|check|check |check |RECHNE (_ums +_rab)/ als UNetto|RECHNE _ek*_menge als EKGes|RECHNE ((_ums +_rab)/)-(_ek*_menge) als UNutzen|RECHNE 100*(((_ums +_rab)/)-(_ek*_menge))/((_ums +_rab)/) als UnutzenProz |  RECHNE ((_ums +_rab)/_menge)-_vkl als ListDiff|check|check| 
+        :SERVER:dekoart.db|ArtikelNr|VPreis0|EkPreis|
+                              |_BSP01   |_vkl   | _ek   |
+    ENDQUERY
+QUERY 
+             :LOKAL:umsvor.db |BelegNr|VerkNr|VKDatum|ArtikelNr |Menge |VKPreis|Umsatz|Kennz |KassNr|VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse |Uhrzeit|Rabatt     |RabB |RabK                |Konst |Kurzel|Debitor|UNetto|EKGes|UNutzen|UNutzenProz|ListDiff|MM   |JJJJ |
+                                |check  |check |check  |checkPlus |check |check  |check |check |check |check |check |check|check |check   |check |check |check  |check _rab |check|Rechne _rab als RabK|check |check |check  |check |check|check  |check      |check   |check|check|
+   ENDQUERY
+QUERY 
+             :PRIVAT:ANTWORT.db |BelegNr|VerkNr|VKDatum|ArtikelNr                  |Menge       |VKPreis  |Umsatz    |Kennz   |KassNr|VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|Rabatt|RabB |RabK      |Konst|Kurzel|Debitor|UNetto                     |EKGes                      |UNutzen                                    |UNutzenProz                                                     
+ |ListDiff                           |MM   |JJJJ |
+                                |check  |check |check  |checkPlus _BSP01, nicht 150 |check _menge|check _vk|check _ums|check K |check |check |check |check|check |check   |check |check|check  |check |check|check _rab|check|check |check  |RECHNE _ums+_rab als UNetto|RECHNE _ek*_menge als EKGes|RECHNE (_ums+_rab)-(_ek*_menge) als UNutzen|RECHNE 100*((_ums +_rab)-(_ek*_menge))/(_ums +_rab) als UnutzenProz |  RECHNE (((_ums +_rab)*)/_menge)-_vkl als ListDiff|check|check| 
+          :SERVER:dekoart.DB|ArtikelNr|VPreis0|EkPreis|
+                                |_BSP01   |_vkl   |_ek    |
+   ENDQUERY
+QUERY 
+                :LOKAL:umskred.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|RabK |Konst |Kurzel|Debitor|UNetto |EKGes  |UNutzen |UNutzenProz|ListDiff |MM |JJJJ |
+                               |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab |_konst|_kurz |_debi  |_UNetto|_EKK   |_UNutzen|_UNPROZ    |_ListDiff|_MM|_JJJJ|
+                 :LOKAL:umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|RabK|Konst |Kurzel|Debitor|UKNetto |EKK   |UKNutzen|UKNutzenProz|ListDiff  |MM |JJJJ|
+                    EINFUEGEN |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab|_konst|_kurz |_debi  |_UNetto |_EKK  |_UNutzen|_UNPROZ     | _ListDiff|_MM|_JJJJ|
+    ENDQUERY
+QUERY 
+                :LOKAL:umsbar.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|RabB |Konst |Kurzel|Debitor|UNetto |EKGes |UNutzen |UNutzenProz|ListDiff |MM |JJJJ |
+                              |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab |_konst|_kurz |_debi  |_UNetto|_EKB  |_UNutzen|_UNPROZ    |_ListDiff|_MM|_JJJJ|
+                                                                                                                                                                                                       
+                 :LOKAL:umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|RabB|Konst |Kurzel|Debitor|UBNetto |EKB |UBNutzen|UBNutzenProz|ListDiff |MM |JJJJ |
+                    EINFUEGEN |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab|_konst|_kurz |_debi  |_UNetto |_EKB|_UNutzen|_UNPROZ     |_ListDiff|_MM|_JJJJ|
+    ENDQUERY
+QUERY 
+                                                                                                                                                                                                       
+               :LOKAL:umsatz.db |ArtikelNr|UBNetto |EKB                                         |UBNutzen                                 |UBNutzenProz               |UKNetto |EKK                                          |UKNutzen                                |UKNutzenProz                |
+                                    |_BSP01   |_UBNetto|_EKB,aendernzu _UBNetto-(_UBNetto * 1 /100)| _UBNutzen, aendernzu _UBNetto * 1 /100 |_UBNutzenProz, aendernzu 1|_UKNetto|_EKK,aendernzu _UKNetto-(_UKNetto * 1 /100) |_UKNutzen, aendernzu _UKNetto * 1 /100 |_UKNutzenProz, aendernzu 1 |
+          :SERVER:dekoart.DB|ArtikelNr |WG|UWGP2|
+                                                 |_BSP01 |5    |11        |
+    ENDQUERY
+QUERY 
+                                                                                                                                                                                                       
+             :LOKAL:umsatz.db |ArtikelNr|LGNr    |UBNetto |EKB                                         |UBNutzen                                 |UBNutzenProz                |UKNetto |EKK                                          |UKNutzen                                |UKNutzenProz                |
+                                    |_BSP01 |nicht 73|_UBNetto|_EKB,aendernzu _UBNetto-(_UBNetto *_RE /100)| _UBNutzen, aendernzu _UBNetto *_RE /100 |_UBNutzenProz, aendernzu _RE|_UKNetto|_EKK,aendernzu _UKNetto-(_UKNetto *_RE /100) |_UKNutzen, aendernzu _UKNetto *_RE /100 |_UKNutzenProz, aendernzu _RE|
+          :SERVER:dekoart.DB|ArtikelNr|WG|UWGP2|ListVar|
+                                                |_BSP01 |5    |11        |_RE    |
+    ENDQUERY
+QUERY 
+                                                                                                                                                                                                       
+               :LOKAL:umsatz.db |ArtikelNr|UBNetto |EKB                                         |UBNutzen                                 |UBNutzenProz                |UKNetto |EKK                                          |UKNutzen                                |UKNutzenProz                |
+                              |_BSP01   |_UBNetto|_EKB,aendernzu _UBNetto-(_UBNetto *_RE /100)| _UBNutzen, aendernzu _UBNetto *_RE /100 |_UBNutzenProz, aendernzu _RE|_UKNetto|_EKK,aendernzu _UKNetto-(_UKNetto *_RE /100) |_UKNutzen, aendernzu _UKNetto *_RE /100 |_UKNutzenProz, aendernzu _RE|
+          :SERVER:dekoart.DB|ArtikelNr|WG|UWGP2|ListVar|
+                                                |_BSP01 |5    |11
+       |_RE    |
+    ENDQUERY
+QUERY 
+                 :LOKAL:umsvor.db |BelegNr|VerkNr|VKDatum|ArtikelNr |Menge |VKPreis|Umsatz|Kennz|KassNr|VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse |Uhrzeit|Rabatt     |RabB                |RabK  |Konst |Kurzel|Debitor|UNetto|EKGes|UNutzen|UNutzenProz|ListDiff|MM   |JJJJ |
+                                |check  |check |check  |checkPlus |check |check  |check |check|check |check |check |check|check |check   |check |check |check  |check _rab |Rechne _rab als RabB|check |check |check |check  |check |check|check  |check      |check   |check|check|
+    ENDQUERY
+QUERY 
+          :PRIVAT:ANTWORT.db|BelegNr|VerkNr|VKDatum|ArtikelNr                                |Menge            |VKPreis  |Umsatz    |Kennz |KassNr|VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse |Uhrzeit|Rabatt|RabB      |RabK |Konst|Kurzel|Debitor    |UNetto                            |EKGes                      |UNutzen                                              
+|UNutzenProz                                                                   
+  | ListDiff                                                                      |MM   |JJJJ |
+                            
+  |check  |check |check 
+   |checkPlus _BSP01, nicht 150 |check _menge|check _vk|check _ums |check |check |check |check |check|check |check   |check |check |check   |check |check _rab|check|check|check |check  |RECHNE (_ums +_rab)/ als UNetto|RECHNE _ek*_menge als EKGes|RECHNE ((_ums +_rab)/)-(_ek*_menge) als UNutzen|RECHNE 100*(((_ums +_rab)/)-(_ek*_menge))/((_ums +_rab)/) als UnutzenProz |   RECHNE ((_ums +_rab)/_menge)-_vkl als ListDiff|check|check|  
+          :SERVER:dekoart.db|ArtikelNr|VPreis0|EkPreis|
+                                |_BSP01   |_vkl   |_ek   |
+    ENDQUERY
+QUERY 
+             :LOKAL:umsbar.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|RabB|Konst |Kurzel|Debitor|UNetto |EKGES |UNutzen |UNutzenProz|ListDiff |MM |JJJJ |
+                              |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab|_konst|_kurz |_debi  |_UNetto|_EKB  |_UNutzen|_UNPROZ    |_ListDiff|_MM|_JJJJ|
+                                                                                                                                                                                                       
+              :LOKAL:umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|RabB|Konst |Kurzel|Debitor|UBNetto |EKB |UBNutzen|UBNutzenProz|ListDiff |MM |JJJJ |
+                    EINFUEGEN |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab|_konst|_kurz |_debi  |_UNetto |_EKB|_UNutzen|_UNPROZ     |_ListDiff|_MM|_JJJJ|
+    ENDQUERY
+QUERY 
+                                                                                                                                                                                                       
+              :LOKAL:Umsatz.db |ArtikelNr|UBNetto |EKB                                         |UBNutzen                                 |UBNutzenProz                |
+                              |_BSP01   |_UBNetto|_EKB,aendernzu _UBNetto-(_UBNetto * 1 /100)| _UBNutzen, aendernzu _UBNetto * 1 /100 |_UBNutzenProz, aendernzu 1 |
+          :SERVER:dekoart.DB|ArtikelNr|WG|UWGP2|
+                                          |_BSP01 |5   |11
+    ENDQUERY
+QUERY 
+             :LOKAL:umsatz.db |ArtikelNr|LGNr    |UBNetto |EKB                                         |UBNutzen                                 |UBNutzenProz                |
+                              |_BSP01   |nicht 73|_UBNetto|_EKB,aendernzu _UBNetto-(_UBNetto *_RE /100)| _UBNutzen, aendernzu _UBNetto *_RE /100 |_UBNutzenProz, aendernzu _RE|
+        :SERVER:dekoart.DB|ArtikelNr|WG|UWGP2|ListVar|
+                                        |_BSP01 |5    |11       |_RE    |
+    ENDQUERY
+QUERY 
+                                                                                                                                                                                                       
+                 :LOKAL:umsatz.db|ArtikelNr|UBNetto |EKB                                         |UBNutzen                                 |UBNutzenProz                |
+                              |_BSP01   |_UBNetto|_EKB,aendernzu _UBNetto-(_UBNetto *_RE /100)| _UBNutzen, aendernzu _UBNetto *_RE /100 |_UBNutzenProz, aendernzu _RE|
+        :SERVER:dekoart.DB|ArtikelNr|WG|UWGP2|ListVar|
+                                              |_BSP01 |5    |11
+      |_RE    |
+    ENDQUERY
+6>-$
+6>-$
+6>-$
+MSGEND
+6>-$
+WINDOWSTYLE
+ALLOWABLETYPES
+SELECTEDTYPE
+FILEFILTERS
+ALIAS
+PATH
+PATHONLY
+QUERY
+ |BEWDatum|
+  LOESCHEN   |nicht |
+ENDQUERY
+MSGEND
+QUERY
+:LOKAL:STUER.DBF | ANR          | VKPREIS      | VKMENGE      | FIL          |     
+          | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+:LOKAL:STUER.DBF | BEWDATUM     | UMSUMVK      | ZEIT         |BELEGNR     |VKNR|
+          | _Verbindung5 | _Verbindung6 | _Verbindung7 |_Verbindung8|_Verbindung9|
+:LOKAL:UMSVOR.DB | VKDatum      | ArtikelNr    | Menge        | VkPreis      |
+Einfuegen | _Verbindung5 | _Verbindung1 | _Verbindung3 | _Verbindung2 |
+:LOKAL:UMSVOR.DB | Umsatz       | LGNr         | Uhrzeit      |BelegNr     |VerkNr|
+          | _Verbindung6 | _Verbindung4 | _Verbindung7 |_Verbindung8|_Verbindung9|
+ENDQUERY
+6>-$
+MSGEND
+QUERY 
+          :LOKAL:umsvor.db |BelegNr|VKDatum|ArtikelNr   |
+                           |check  |check  |check_BSP01!|
+      :SERVER:dekoart.db|ArtikelNr       |
+                             |_BSP01, ANZAHL=0|
+    ENDQUERY
+h&V
+DIFFZ
+HLER
+BBWY
+MSGEND
+SELF
+ZAHL
+QUERY 
+            :LOKAL:umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz |LGNr |KundenNr|Kasse|Uhrzeit|Rabatt                       |RabB         |RabK        |UBNetto |EKB  |UBNutzen |UBNutzenProz|UKNetto |EKK  |UKNutzen  |UKNutzenProz |ListDiff  |MM   |JJJJ |
+                           |check  |check |check  |checkPlus|check |check  |check |check |check|check   |check|check  |RECHNE _rabB+_rabK als Rabatt|check _rabB  |check _rabK |check   |check|check    |check       |check   |check|check     |check        |check     |check|check|
+    ENDQUERY
+QUERY 
+             :PRIVAT:ANTWORT.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |LGNr|KundenNr|Kasse|Uhrzeit|Rabatt|UBNetto |EKB |UBNutzen |UBNutzenProz|UKNetto |EKK |UKNutzen  |UKNutzenProz |ListDiff  |MM |JJJJ |
+                                |_bel   |_verk |_dat   |_BSP01   |_menge|_vk    | _ums |_kennz |_lg |_kund   |_kass|_uhr   |_rab  |_UBNetto|_EKB|_UBNutzen|_UBNPROZ    |_UKNetto|_EKK|_UKNutzen |_UKNPROZ     | _ListDiff|_MM|_JJJJ|
+    :SERVER:Dekoart.db |ArtikelNr|Lieferant|            
+                                       |_BSP01   |_lief    |
+                
+    :SERVER:umsarch.db |LGNr|VKDatum|KundenNr|BelegNr|ArtikelNr|Lieferant|VerkNr|Menge |VKPreis|Umsatz|Kennz  |Kasse|Uhrzeit|Rabatt|UBNetto |EKB |UBNutzen |UBNutzenProz|UKNetto |EKK |UKNutzen |UKNutzenProz|ListDiff   |MM |JJJJ |
+                 EINFUEGEN |_lg |_dat   |_kund   |_bel   |_BSP01   |_lief    |_verk |_menge|_vk    | _ums |_kennz |_kass|_uhr   |_rab  |_UBNetto|_EKB|_UBNutzen|_UBNPROZ    |_UKNetto|_EKK|_UKNutzen|_UKNPROZ    |  _ListDiff|_MM|_JJJJ|
+    ENDQUERY
+QUERY 
+:LOKAL:UMSATZ.DB | ArtikelNr    | Menge        | Kennz   | LGNr          |
+          | _Verbindung1 | _Verbindung2 | nicht K | _Verbindung4  |
+          | _Verbindung7 | _Verbindung8 | K       | _Verbindung10 |
+:LOKAL:UMSATZ.DB | EKB          | EKK          | MM            | JJJJ          |
+          | _Verbindung3 |              | _Verbindung5  | _Verbindung6  |
+          |              | _Verbindung9 | _Verbindung11 | _Verbindung12 |
+:SERVERINFO:VORBESTA.DB | ArtikelNr    | Menge        | EK           |
+Einfuegen               | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+Einfuegen               | _Verbindung7 | _Verbindung8 | _Verbindung9 |
+:SERVERINFO:VORBESTA.DB | LGNr          | MM            | JJJJ          |
+                        | _Verbindung4  | _Verbindung5  | _Verbindung6  |
+                        | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+ENDQUERY
+BBWY
+MSGEND
+MSGEND
+SELF
+ZAHL
+QUERY 
+          :LOKAL:umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz        | LGNr |KundenNr|Kasse|Rabatt|RabB |RabK |UBNetto|UBNutzen|UBNutzenProz|UKNetto|UKNutzen|UKNutzenProz|ListDiff|  
+                           |check  |check |check  |checkPLUS|check |check  |check |check nicht K|check |check   |check|check |check|check|check  |check   |check < 25  |check  |check   |check       |check nicht 0,00 | 
+                           |check  |check |check  |checkPLUS|check |check  |check |check K      |check |check   |check|check |check|check|check  |check   |check       |check  |check   |check < 25  |check nicht 0,00 | 
+    ENDQUERY
+QUERY 
+              :LOKAL:umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr       |Menge |VKPreis|Umsatz|Kennz        | LGNr |KundenNr|Kasse|Rabatt|RabB |RabK |UBNetto|UBNutzen|UBNutzenProz|UKNetto|UKNutzen|UKNutzenProz|ListDiff         |  
+                         |check  |check |check  |checkPLUS _BSP01 |check |check  |check |check nicht K|check |check   |check|check |check|check|check  |check   |check < 25  |check  |check   |check       |check nicht 0,00 | 
+                      |check  |check |check  |checkPLUS _BSP02 |check |check  |check |check K      |check |check   |check|check |check|check|check  |check   |check       |check  |check   |check < 25  |check nicht 0,00 | 
+ :SERVER:dekoart.DB|ArtikelNr|WG    |UWGP2|
+      
+             |_BSP01 |nicht 5|nicht 11|
+            
+       |_BSP02 |nicht 5|nicht 11|
+    ENDQUERY
+BBWY
+SELF
+ZAHL
+BBWY
+SELF
+ZAHL
+QUERY 
+                :LOKAL:umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge|VKPreis|Umsatz|Kennz  |KassNr|VkArt1|VkArt2|LGNr |VertrNr| KundenNr         |Faktor|Kasse|Uhrzeit|Rabatt|Konst|Kurzel|Debitor|UKNetto|UKNutzen|ListDiff|
+                             |check  |check |check  |check    |check|check  |check |check K|check |check |check |check|check  | checkPlus _BSP01!|check |check|check  |check |check|check |check  |check  |check   |check   |
+           :SERVER:dekoKun.db|KundNr          |
+                             |_BSP01, ANZAHL=0|
+    ENDQUERY
+BBWY
+MSGEND
+BBWY
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+BBWY
+4*Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+Field
+Group
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+umsL
+DskEin
+DskWdhlg
+VerArb
+BarKred
+LocateK
+Stuer
+StuerGo
+StuerVer
+LocateArt
+RabPr
+SkontPr
+ArchUms
+VorBest
+REPr
+REPr
+fFFO
+KundFehl
+ltPr
+UMSATZDISKETTEN
+keyPhysical
+Uses
+open
+close
+C:\pdoxwin\deko\
+Ende
+pushButton
+ENDE
+DiffZ
+hler
+Auswahl :
+anwahl
+depart
+Formular
+Datum_Zeit
+Nutzer
+Datei
+ALLESCHALTER
+barchSonderGrp
+bArchNIGRP
+bArchNI
+pushButton
+bArch
+bergabe in vorl
+ufige Archivdatei n. Inventur
+bArchNJgrp
+bArchNJ
+pushButton
+bArch
+bergabe in vorl
+ufige Archivdatei neues Jahr
+PB2GRP
+pushButton
+KundFehl
+LocateK
+ltPr
+Zahl
+ltigkeitspr
+fung Kd.-Nr.
+PB3GRP
+pushButton
+Zahl
+Umsatz-Protokoll drucken
+PB4GRP
+RE-Pr
+fung
+pushButton
+REPr
+REPr
+fFFO
+Zahl
+PB5GRP
+pushButton
+ArchUms
+VorBest
+Zahl
+bergabe in Archivdatei
+PB1GRP
+Umsatz-Diskette einspielen
+pushButton
+DskEin
+DskWdhlg
+VerArb
+BarKred
+LocateK
+Stuer
+StuerGo
+StuerVer
+LocateArt
+RabPr
+SkontPr
+Zahl
+PB7GRP
+pushButton
+Zahl
+Umsatztabelle leeren
+PB6GRP
+pushButton
+umsL
+Zahl
+Umsl
+Umsatz l
+schen
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T)
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+VK_F1Artstamm.fdl
+VK_F7
+VK_F5
+:PRG:bbwy.ldl
+Umsatz_l
+schen
+:LOKAL:UMSATZ.db
+Umsatz l
+schen
+Keine Ums
+tze eingespielt !
+Bitte Datum eingeben
+:LOKAL:Umsatz.DB
+VKDatum
+Fehler
+Datum 
+ nicht vorhanden
+Bitte Filial-Nr. eingeben
+LGNr
+Filiale 
+schen
+Barverkauf
+SCHEN"angeforderte Datens
+tze gel
+scht !
+Kreditverkauf
+Umsatz_Tabelle_leeren
+Umsatztabelle
+Umsatzdatei wirklich leeren
+:LOKAL:umsatz.db Umsatztabelle ist bereits leer !
+Umsatztabelle wurde geleert !
+Diskette_einspielen
+UMSATZDISKETTE
+Umsatzdiskette einspielen
+:SERVER:DEKOSTRG.DB
+Mwstp
+1,16
+:LOKAL:ARCHIVK.TXT
+:LOKAL:D-MC-PR.KAS
+:LOKAL:D-MC-PR
+:LOKAL:Umsatz.DBF
+a:\d-mc-pr
+a:\d-mc-kr
+:LOKAL:d-mc-pr
+A:\x??????.??
+:LOKAL:d-mc-pr.kas
+Bitte Duhm-Diskette einlegen
+Stuer.dbf
+C:\PDOXWIN\DEKO\LADKAS.PIF
+Bitte Stuer-Diskette einlegen
+Datei(n) nicht gefunden
+ oder 
+Stuer.DBF&Keine Ums
+tze zum Verarbeiten gefunden
+Weiter ? 
+Weitere Diskette einlesen ?
+:LOKAL:STUER.DBF
+:LOKAL:D-MC-PR.Kas
+Kasse01
+Keine Ums
+tze eingespielt
+C:\PDOXWIN\DEKO\KASSE01.PIF
+einen Moment bitte...
+:LOKAL:UMS.DB
+:PRG:DEKOKASL.DB
+:LOKAL:Umsvor.db
+:PRIVAT:ANTWORT.db
+:LOKAL:Umsbar.db
+:LOKAL:Umskred.db
+:LOKAL:Umsatz.db
+:LOKAL:UMSATZ.DB
+:LOKAL:umsbar.db
+:LOKAL:umskred.db
+:LOKAL:umsvor.db
+:LOKAL:UMSVOR.DB
+Kennz
+x??????.??
+Fehlende Auswahl
+:LOKAL:
+Falsche Auswahl !
+einen Moment bitte..*Diskette defekt, Kopieren fehlgeschlagen !
+C:\PDOXWIN\DEKO\STUERZIP.PIF
+:LOKAL:UMSATZ.DBF#Entpacken der Datei fehlgeschlagen!
+:LOKAL:Umsatz.dbf
+:LOKAL:Stuer.dbf
+BEWDatum#Geben Sie das gew
+nschte Datum ein.
+ nicht gefunden !
+:LOKAL:Stuer.DBF
+BELEGNR
+Zeit
+ZEIT
+:LOKAL:Stuerfld.db
+Field Name
+Type
+NUMERIC
+VKNR
+:LOKAL:NewStuer.DBF
+DBase
+VKPREIS
+VKMENGE
+BEWDATUM
+UMSUMVK
+Kann Struktur nicht einlesen
+:LOKAL:Umsvor.DB
+JJJJ
+Kann Tabelle nicht finden
+:PRIVAT:Antwort.db
+:PRIVAT:ANTWORT.DB
+:PRG:FehlArt.fdl
+:LOKAL:ums.db
+ArtikelNr
+MENGE
+UMSATZ
+RabattArchivierung
+Archiv-
+bergabe
+tze archivieren
+:SERVER:UMSARCH.DB
+write
+Halt!)Ein anderer Benutzer bearbeitet Tabelle  
+ !!!
+:SERVERINFO:VORBESTA.DB
+vorbereiten Best
+nde...
+Archivierung l
+uft...
+bergabe in Archiv
+Umsatzdatei ist archiviert !
+:SERVER:Umsarch.db
+RE_Pr
+fung
+RE-Pr
+fung
+:LOKAL:Listdiff.db
+Info
+Kein Rohertrag unter 25%
+ACHTUNG!Rohertrag unter 25 % gefunden !!!
+Differenzliste
+Differenzliste ausdrucken
+:PRG:listdiff.rdl
+Umsatz_Protokoll
+Umsatzprotokoll
+Umsatz-Protokolle ausdrucken
+:PRG:umsatz.rdl
+Kunden_Pr
+fung
+ltigkeitspr
+fung
+berpr
+fung Kd.-Nr.
+Es fehlen Kunden !
+Bitte Protokoll drucken
+FEHLER-PROTOKOLL
+Protokoll ausdrucken
+:PRG:kundfehl.rdl
+:LOKAL:Kundfehl.db
+Kredit-Kunden
+Keine Kreditverk
+ufe vorhanden
+Alle Kunden vorhanden !
+:SERVER:UmsatzNJ.DB
+Vorl
+ufige Archiv-
+bergabe
+tze vorl
+ufig archivieren
+Vorl
+ufige 
+bergabe in Archiv
+:SERVER:Umsatzni.DB
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : 

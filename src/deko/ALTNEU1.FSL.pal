@@ -1,0 +1,121 @@
+This program must be run under Microsoft Windows.
+ALTNEU1
+LIBENTRY
+VKNEU
+VPREIS0
+BISHER
+PFEIL
+GESSATZ
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Field
+Line
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+C:\PDOXWIN\DORN.FT
+:SERVER:DEKOART.DB
+ArtikelNr
+VPreis0
+VKNeu
+PARADOX
+intl
+method pushButton(var eventInfo Event)
+x1,tabelle String
+TCURSOR
+hler Number
+x AnyType
+endVar
+if msgQuestion("WEITER","  Wirklich abfeuern")= "Yes" then
+tabelle =":SERVER:DEKOART.db"
+tc.open(Tabelle)
+hler = tc.nRecords()
+GesSatz.Value = Z
+hler 
+tc.close()
+Pfeil.Color = Red
+Action(DATABEGINEDIT)
+for i from 1 to Z
+hler
+bisher.Value = i
+x =VPreis0.value
+;x=format("W.W", x)
+VKNeu.value=x
+Action(DATAnextRecord)
+endFor
+Pfeil.Color = Black
+Pfeil.LineEnds = ArrowOneEnd
+;execute("C:\\PDOXWIN\\DEKO\\Meldung.PIF", No, ExeShowMinimizedNoActivate)  
+;msgInfo("FERTISCH", "Ich w
+dann fertisch !")
+Test
+EANX = EAN1.Value
+EANA.Value = EANX.substr(1, 2)
+EANB.Value = EANX.substr(3, 5)
+LiefArtNr.Value = EANX.substr(8, 5)
+---------------------------------
+fs = "\"cc\",\"hUND.\""
+formatField = format("cc","hUND.")                   
+ Anzeige: Hund.
+fs.view()
+endIf
+endmethod
+pushButton
+LABEL
+Box1
+VKNeu
+ArtikelNr
+Pfeil
+Anzahl S
+tze     :
+GesSatz
+bisher
+tze bearbeitet :
+ Alt 
+ Neu 
+VPreis0
+Arial
+Arial
+N(Windows Zahl),W.W,ENWDWLW
+N(Allgemein),W.2,ED,T
+WEITER
+  Wirklich abfeuern
+:SERVER:DEKOART.db

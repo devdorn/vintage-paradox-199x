@@ -1,0 +1,374 @@
+This program must be run under Microsoft Windows.
+LISTEN
+LIBENTRY
+UMSCHLAG
+ARTDRCK
+MONDRCK
+RGABLG
+KDDRCK
+RENNLIEFUMS
+RENNLIEF
+RENNWG
+ARTLIST
+TAPDRCK
+PREISERH
+ENDE
+BBWY
+STEUER
+BBWY
+BBWY
+BBWY
+MOMENTMSG
+QUERY
+:SERVER:UMSARCH.DB | LGNr   | Rabatt                  |
+                       | Check  | rechne summe als GesRab |
+:SERVER:UMSARCH.DB | UBNetto                    | EKB                     |
+                       | rechne summe als GesBNetto | rechne Summe als GesEKB |
+:SERVER:UMSARCH.DB | UBNutzen                    | UKNetto                    |
+                       | rechne Summe als GesBNutzen | rechne summe als GesKNetto |
+:SERVER:UMSARCH.DB | EKK                     | UKNutzen                    |
+                       | Rechne Summe als GesEKK | rechne summe als GesKNutzen |
+:SERVER:UMSARCH.DB | MM        | JJJJ   |
+                       | Check | Check   |
+ENDQUERY
+BBWY
+QUERY
+:SERVER:EKFRECH.DB | Fil    | WeNum  | RechDat | LifNr        | RechNr |
+                       | Check  | Check  | Check   | Check  | Check  |
+:SERVER:EKFRECH.DB | Brutto | Netto  | MProz  | MWSt   | MM     | JJJJ   |
+                       | Check  | Check  | Check  | Check  | Check  | Check  |
+:SERVER:EKFRECH.DB | Land   |
+                       | Check  |
+ENDQUERY
+MOMENTMSG
+BBWY
+QUERY
+:SERVERINFO:ELIEF.DB | Lieferant            | Umsatz                  |JJJJ|
+                                      | Check nicht 200.. | rechne Summe als Umsatz |check|
+ENDQUERY
+MOMENTMSG
+BBWY
+QUERY
+:SERVERINFO:VART.DB | ArtikelNr| Menge                  |
+                           | Check    | rechne summe als Menge |
+:SERVERINFO:VART.DB | Umsatz                  |JJJJ      |
+                           | rechne summe als Umsatz |check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | ArtikelNr          | Menge                  |
+                   | Check _Verbindung1 | rechne summe als Menge |
+:PRIVAT:ANTWORT.DB| Umsatz                  |JJJJ |
+                  | rechne summe als Umsatz |check |
+:SERVER:DEKOART.DB | ArtikelNr    | Lieferant|
+                       | _Verbindung1 | check|
+                      
+ENDQUERY
+MOMENTMSG
+BBWY
+QUERY
+:SERVERINFO:VART.DB | ArtikelNr| Menge                  |
+                         | Check    | rechne summe als Menge |
+:SERVERINFO:VART.DB | Umsatz                             |JJJJ      |
+                          | rechne summe als Umsatz |check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | ArtikelNr          | Menge                  |
+                    | Check _Verbindung1 | rechne summe als Menge |
+:PRIVAT:ANTWORT.DB | Umsatz                             |JJJJ|
+               | rechne summe als Umsatz |check|
+:SERVER:DEKOART.DB | ArtikelNr  
+  | WG   |UWGP2|
+                       | _Verbindung1|check  |check    |
+                      
+ENDQUERY
+MOMENTMSG
+BBWY
+QUERY
+:SERVER:DEKOART.DB | ArtikelNr | ArtikelBezeichnung | VPreis0 |
+                       | Check     | Check              | Check   |
+                       | Check     | Check              | Check   |
+:SERVER:DEKOART.DB | EkPreis | MWSt   | WG     |
+  | Check   | Check  | Check  |
+  | Check   | Check  | Check  |
+:SERVER:DEKOART.DB | Gebinde | Lieferant| EAN1   |
+                       | Check   | Check    | Check  |
+                       | Check   | Check    | Check  |
+:SERVER:DEKOART.DB | EAN2   | LiefArtNr |
+                       | Check  | Check     |
+                       | Check  | Check     |
+:SERVER:DEKOART.DB | ListFix         | ListVar | UWGP2  |EinlDatum     |AendDatum      |DskDatum|KZ   |
+                       | Check nicht "*" | Check   | Check  |check > -1|check          |check   |check|
+                       | Check nicht "*" | Check   | Check  |check         |check > -1 |check   |check|
+ENDQUERY
+MOMENTMSG
+BBWY
+QUERY
+:SERVER:DEKOART.DB | ArtikelNr | ArtikelBezeichnung | VPreis0 |
+                       | Check     | Check              | Check   |
+:SERVER:DEKOART.DB | VPreis1 | Preh   | FMin   | FMax   | DatumAb |
+                       | Check   | Check  | Check  | Check  | Check   |
+:SERVER:DEKOART.DB | EkPreis | MWSt   | WG                               | X      | VPreis2 |
+                       | Check   | Check  | Check 19 oder 20 oder 21 oder 70 | Check  | Check   |
+:SERVER:DEKOART.DB | VPreis3 | Gebinde | Lieferant| EAN1   |
+                       | Check   | Check   | Check    | Check  |
+:SERVER:DEKOART.DB | EAN2   | GGVS   | Gewicht | LiefArtNr |
+                       | Check  | Check  | Check   | Check     |
+:SERVER:DEKOART.DB | ListFix         | ListVar | UWGP2  |
+                       | Check nicht "*" | Check   | Check  |
+ENDQUERY
+MOMENTMSG
+BBWY
+QUERY
+:SERVER:DEKOART.DB | ArtikelNr | ArtikelBezeichnung | VPreis0 |
+                       | Check     | Check              | Check   |
+:SERVER:DEKOART.DB | VPreis1 | Preh   | FMin   | FMax   | DatumAb |
+                       | Check   | Check  | Check  | Check  | Check   |
+:SERVER:DEKOART.DB | EkPreis | MWSt   | WG     | X      | VPreis2 |
+                       | Check   | Check  | Check  | Check  | Check   |
+:SERVER:DEKOART.DB | VPreis3 | Gebinde | Lieferant   | EAN1   |
+                       | Check   | Check   | Check   | Check  |
+:SERVER:DEKOART.DB | EAN2   | GGVS   | Gewicht | LiefArtNr |
+                       | Check  | Check  | Check   | Check     |
+:SERVER:DEKOART.DB | ListFix         | ListVar | UWGP2  |
+                       | Check nicht "*" | Check   | Check  |
+ENDQUERY
+MOMENTMSG
+BBWY
+QUERY
+:SERVER:DEKOART.DB | ArtikelNr | ArtikelBezeichnung | VPreis0 |
+                       | Check     | Check              | Check   |
+:SERVER:DEKOART.DB | VPreis1 | Preh   | FMin   | FMax   | DatumAb |
+                       | Check   | Check  | Check  | Check  | Check   |
+:SERVER:DEKOART.DB | EkPreis | MWSt   | WG     | X      | VPreis2 |
+                       | Check   | Check  | Check  | Check  | Check   |
+:SERVER:DEKOART.DB | VPreis3 | Gebinde | Lieferant   | EAN1   |
+                       | Check   | Check   | Check   | Check  |
+:SERVER:DEKOART.DB | EAN2   | GGVS   | Gewicht | LiefArtNr |
+                       | Check  | Check  | Check   | Check     |
+:SERVER:DEKOART.DB | ListFix         | ListVar | UWGP2  |
+                       | Check nicht "*" | Check   | Check  |
+ENDQUERY
+MOMENTMSG
+BBWY
+QUERY
+          :SERVER:DEKOKUN.DB|KundNr|Fil      |
+        
+           
+|check|check|
+ENDQUERY
+MOMENTMSG
+BBWY
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+PRINTBACKWARDS
+MAKECOPIES
+PANELOPTIONS
+NCOPIES
+STARTPAGE
+ENDPAGE
+STARTPAGENUM
+PAGEINCREMENT
+XOFFSET
+YOFFSET
+ORIENT
+R(Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Text
+Button
+Group
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+Mondrk
+drkwdh
+LISTEN
+keyPhysical
+Uses
+open
+close
+C:\PDOXWIN\DEFAULT.FT
+Listen-Druck
+Ende
+pushButton
+ENDE
+MomentMsg
+Einen Moment bitte...
+KdDrckGRP
+KdDrck
+pushButton
+KdDrck
+Kunden 
+ArtDrckGRP
+Artikel 
+ArtDrck
+pushButton
+ArtDrck
+PreiserhGRP
+Preiserh
+pushButton
+Preiserh
+Artikel-Liste f
+r Preiserh
+hung (EKNeu/VKNeu)
+TapDrckGRP
+TapDrck
+pushButton
+TapDrck
+Tapeten 
+ArtListGRP
+ArtList
+pushButton
+ArtList
+Einlistungs-/
+nderungsprotokoll Artikel 
+RennWGGRP
+RennWG
+pushButton
+RennWG
+Renner/WG
+RennLiefGRP
+Renner/Lieferant
+RennLief
+pushButton
+RennLief
+RennLiefUmsGRP
+RennLiefUms
+pushButton
+RennLUms
+Renner/Lieferantenums
+RGAblgGRP
+RGAblg
+pushButton
+RGAblg.
+Rechnungsablage/Lieferant
+MonDrckGRP
+Monatsliste 
+MonDrck
+pushButton
+Mondrk
+drkwdh
+MonDrck
+UmschlagGRP
+Umschlag
+pushButton
+Umschlag
+Liste Umschlagsh
+ufigkeit/WG
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+:PRG:bbwy.ldl
+Ausdruck
+Umschlagsliste ausdrucken
+:PRG:Umschlag.rdl
+DATUM
+Bitte Monat eingeben
+Bitte Jahr eingeben
+w2, el2
+:SERVER:
+.DBMonats-Liste
+Druck wiederholen
+Umsatzberechnung neu starten
+Umsatzberechnung starten
+:LOKAL:Monat.db
+Liste drucken
+:PRG:Monat.rdl
+Rechnungs-Ablage Lieferant
+Bitte Lieferanten-Nr. eingeben
+:LOKAL:RGAbl.db
+:PRG:RGAbl.rdlRenner-Liste
+Fehler
+Jahr 
+ nicht vorhanden
+:LOKAL:Renner.db
+:PRG:RENNER3.rdl
+Bitte Lieferant eingeben
+:SERVER:DEKOLIF.DB
+LiefNr
+Lieferant 
+:PRIVAT:ANTWORT.DB
+Full
+Halt!
+Kann Tabelle 
+ nicht sperren.
+ArtikelNr
+:PRG:RENNER2.rdl Bitte Haupt-Warengruppe eingeben
+:SERVER:dekohwg.db
+HWG  Bitte Unter-Warengruppe eingeben
+:SERVER:dekouwg.db
+:PRG:RENNER1.rdl
+Listungs-Protokoll
+Bitte Datum eingeben
+:LOKAL:AendArt.db
+:PRG:AendArt2.rdl
+Tapeten-Liste
+:PRG:ATAPETEN.rdl
+Artikel-Liste
+:SERVER:DEKOLif.DB
+Lieferant nicht vorhanden
+:LOKAL:Artlist.db
+:PRG:Listsort.fdl
+AART
+:PRG:Partlist.rdl
+ABEZ
+:PRG:Pbezlist.rdl
+:PRG:Pbglist.rdl
+ALIF
+:PRG:Pliflist.rdl
+ABBRUCH
+Abbruch
+Ausdruck wurde abgebrochen !
+:PRG:Aartlist.rdl
+:PRG:Abezlist.rdl
+:PRG:Abglist.rdl
+AEKP
+:PRG:Aekplist.rdl
+:PRG:Aliflist.rdlKunden-Liste
+Bitte Filial-Nr. eingeben
+:SERVER:DEKOFIL.DB
+Filiale
+Filiale nicht vorhanden
+:LOKAL:Kundsel.db
+:PRG:Kunden.rdl

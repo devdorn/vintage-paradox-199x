@@ -1,0 +1,210 @@
+This program must be run under Microsoft Windows.
+TEPPICH
+LIBENTRY
+WEITERSUCHEN
+SUCHEN
+NDERN
+DRUCKEN
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+BBWY
+BBWY
+BBWY
+QUERY
+          :SERVER:TEPPICH.DB|LieferantNr|Pos   |ArtikelNr|ArtikelBezeichnung|Ma
+e |Eigenschaft|EkPreis|VPreis0|
+         
+                 |check |check |check    |check             |check|check      |check  |check  |  
+ENDQUERY
+BBWY
+LIEFNUM
+BBWY
+TEPPICHFORM
+ARTIKELBEZEICHNUNG
+ARTIKELNR
+TEPPICHFORM
+TEPPICHFORM
+LIEFNUM
+f=Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Field
+EditRegion
+Text
+TableFrame
+Header
+Record
+Button
+Group
+Line
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX62
+TeppichForm
+keyPhysical
+open
+Uses
+close
+C:\PDOXWIN\DEFAULT.FT
+:SERVER:DEKOLIF.DB
+LiefNr
+Name1
+Name2
+Stra
+PlzStrasse
+LiKdNr
+TelefaxNr
+PARADOX
+intl
+:SERVER:TEPPVERT.DB
+LieferantNr
+VertrName
+VertrStr
+VertrPLZ
+VertrOrt
+VertTel
+VertFax
+VertAutTel
+PARADOX
+intl
+:SERVER:TEPPICH.DB
+LieferantNr
+ArtikelNr
+ArtikelBezeichnung
+Eigenschaft
+EkPreis
+VPreis0
+PARADOX
+intl
+:SERVER:DEKOART.DB
+ArtikelNr
+PARADOX
+intl
+liefNum
+depart
+Lieferanten-Nr :
+TEPPICH
+ArtikelNr
+ArtikelBezeichnung
+Eigenschaft
+ArtikelNr
+depart
+arrive
+ArtikelBezeichnung
+Eigenschaft
+Ende
+pushButton
+ENDE
+Telefax :
+Kunden-Nr :
+TelefaxNr
+LiKdNr
+PlzStrasse
+Stra
+Name2
+Name1
+LiefNr
+VertrName
+VertAutTel
+VertFax
+VertTel
+VertrPLZ
+VertrStr
+Name :
+Stra
+Ort :
+Tel.:
+Fax :
+Auto :
+VertrOrt
+PLZ :
+ALLESCHALTER
+ndern
+pushButton
+Neu/
+ndern
+Drucken
+pushButton
+Drucken
+SearchGRP
+WeiterSuchen
+pushButton
+SUCHEN
+pushButton
+Suchen
+calcField
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW)
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+:PRG:bbwy.ldl
+ von 
+Teppich-Liste
+Liste drucken
+Bitte Lieferant-Nr. eingeben
+:SERVER:DEKOLIF.DB
+LiefNr
+Fehler
+Lieferanten-Nr. nicht vorhanden
+:LOKAL:TEPPSEL.db
+:PRG:Teppich.rdl
+:SERVER:DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+EkPreis
+VPreis0Artikel-Nr. 
+ nicht vorhanden !
+VertrName
+Lieferant-Nr. nicht vorhanden !
+LiefNum

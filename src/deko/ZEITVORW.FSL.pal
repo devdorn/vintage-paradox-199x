@@ -1,0 +1,111 @@
+This program must be run under Microsoft Windows.
+ZEITVORW
+LIBENTRY
+SELF
+STARTZEIT
+TEST
+AKTUZEIT
+AKTUZEIT
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Field
+Button
+Text
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+C:\PDOXWIN\DORN.FT
+:LOKAL:ZEITVORW.DB
+StartZeit
+EndZeit
+PARADOX
+intl
+AktuZeit
+method pushButton(var eventInfo Event)
+const
+min =60000
+endConst
+start Number
+endVar
+if StartZeit < AktuZeit
+then
+MsgINfo("Fehler","Zeit schon abgelaufen")
+else
+Test="Zeitlauf aktiviert !!"
+Start=number(StartZeit-time(AktuZeit))/60000
+Start=Start*min
+self.setTimer(Start,false)
+endIf
+endMethod 
+pushButton
+method timer(var eventInfo TimerEvent)
+TCursor
+form
+Form
+endVar
+tc.open(":LOKAL:ZeitVorW.DB")
+tc.edit()
+tc.EndZeit=AktuZeit
+form.open(":LOKAL:Autostrt.fsl")
+form.programm="Testprogramm"
+sleep(1500)
+form.close()
+form.open(":LOKAL:DEKOVK.FSL")
+SendKeys("~",false)
+form.PB1.pushbutton()
+;MenuAction(MenuFilePrinterSetup)
+endmethod
+timer
+Start
+StartZeit
+#[#]:#{#:00}
+EndZeit
+Test
+Arial
+N(Zeit),TO(%H:%M:%S))
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Windows Zeit),THWMWSWNWOW
+Fehler
+Zeit schon abgelaufen
+Zeitlauf aktiviert !!
+:LOKAL:ZeitVorW.DB
+ENDZEIT
+:LOKAL:Autostrt.fsl
+PROGRAMMTestprogramm
+:LOKAL:DEKOVK.FSL

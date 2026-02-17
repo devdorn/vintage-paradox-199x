@@ -1,0 +1,392 @@
+This program must be run under Microsoft Windows.
+DEKORD
+LIBENTRY
+BESTELL_STORNO
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+BBWY
+QUERY
+ :SERVER:ORDERARK |OrderNr |Liefdat                     |BuchDat            |KZ|
+     
+    |       |aendernzu "gel
+scht"|aendernzu today|aendernzu L|
+ENDQUERY
+MSGEND
+ZAHL
+SELF
+BBWY
+QUERY 
+:SERVER:ORDERARK.DB|WENummer|KZ|
+    |check   |B|
+                                                                                                                                                                                           
+    ENDQUERY
+MSGEND
+SELF
+ZAHL
+QUERY
+:SERVER:ORDERARK.DB | OrderNr      | WENummer | RGNummer | RGDatum |KZ|
+                    | _Verbindung1 | _we      | _rg      | _rgd    |B|
+:SERVER:ORDERARP.DB | OrderNr      | WENummer      | RGNr          | RGDatum        |
+            | _Verbindung1 | aendernzu _we | aendernzu _rg | aendernzu _rgd |
+ENDQUERY
+QUERY
+:SERVER:ORDERARK.DB | Firma        | Filiale      | Lieferant    |
+                    | _Verbindung1 | _Verbindung3 | _Verbindung4 |
+:SERVER:ORDERARK.DB | Vorzeichen   | BruttoDM     | NettoDM      |
+                    | _Verbindung5 | _Verbindung6 | _Verbindung7 |
+:SERVER:ORDERARK.DB | MWStP        | MWStDM       | MM            |
+                    | _Verbindung8 | _Verbindung9 | _Verbindung16 |
+:SERVER:ORDERARK.DB | JJJJ          | Land          | User          |
+                    | _Verbindung17 | _Verbindung18 | _Verbindung20 |
+:SERVER:ORDERARK.DB | BuchDat       | WENummer                 |
+     
+               | _Verbindung19 | nicht leer,_Verbindung21 |
+:SERVER:ORDERARK.DB | RGNummer                 | RGDatum                          |KZ|DskKZ|
+                    | nicht leer,_Verbindung11 | nicht leer,_Verbindung10 |B| _DKZ|
+:LOKAL:ERFEINRE.DB | Firma        | Lieferant    | Marktnr      |
+Einfuegen          | _Verbindung1 | _Verbindung4 | _Verbindung3 |
+:LOKAL:ERFEINRE.DB | Vorzeichen   | BruttoDM     | NettoDM      |
+                   | _Verbindung5 | _Verbindung6 | _Verbindung7 |
+:LOKAL:ERFEINRE.DB | MWStP        | MWStDM       | RechDat       |
+                   | _Verbindung8 | _Verbindung9 | _Verbindung10 |
+:LOKAL:ERFEINRE.DB | RechNr        | WENummer      | MM            |
+                   | _Verbindung11 | _Verbindung21 | _Verbindung16 |
+:LOKAL:ERFEINRE.DB | JJJJ          | Land          | BuchDat       |
+                   | _Verbindung17 | _Verbindung18 | _Verbindung19 |
+:LOKAL:ERFEINRE.DB | MA                 |DskKZ|
+                   | _Verbindung20 |_DKZ|
+ENDQUERY
+QUERY
+:SERVER:ORDERARK.DB | WENummer        | RGNummer      | RGDatum          |KZ|
+       
+| _WE, nicht leer | nicht leer,_RG | nicht leer,_RGDAT|B|
+                
+:SERVER:ORDERARP.DB | OrderNr | Pos    | Filiale | Lieferant | ArtikelNr | 
+               | Check   | Check  | Check   | Check     | Check     | 
+:SERVER:ORDERARP.DB | OrderDat | ArtikelBezeichnung | VE     | VEAnz  | 
+               | Check    | Check              | Check  | Check  | 
+:SERVER:ORDERARP.DB | VEEinheit | VEFakt | BestMenge | LiefMenge | EKPreis | 
+              
+      | Check     | Check  | Check     | Check nicht 0    | Check   | 
+:SERVER:ORDERARP.DB | PosWert | LiefDiff | MM     | JJJJ   | WENummer | 
+                    | Check   | Check    | Check  | Check  | Check _WE| 
+:SERVER:ORDERARP.DB | RGNr      | RGDatum | 
+                    | Check _RG | Check _RGDAT| 
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB  | Filiale      | Lieferant    | ArtikelNr    |
+                    | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+:PRIVAT:ANTWORT.DB  | LiefMenge    | EKPreis      | PosWert      |
+                    | _Verbindung4 | _Verbindung9 | _Verbindung5 |
+:PRIVAT:ANTWORT.DB  | MM           | JJJJ         | WENummer     |
+                    | _Verbindung6 | _Verbindung7 |_Verbindung8 |
+:PRIVAT:ANTWORT.DB  | RGNr         | RGDatum       |
+                   |_Verbindung10 | _Verbindung11 |
+:LOKAL:ERFEINPO.DB | RechnNr       | MarktNr      | Lieferant    |
+Einfuegen          | _Verbindung10 | _Verbindung1 | _Verbindung2 |
+:LOKAL:ERFEINPO.DB | RechDat       | ArtNr        | PosMen       |
+                   | _Verbindung11 | _Verbindung3 | _Verbindung4 |
+:LOKAL:ERFEINPO.DB | Poswert      | WENummer     | MM           |
+                   | _Verbindung5 | _Verbindung8 | _Verbindung6 |
+:LOKAL:ERFEINPO.DB | JJJJ         | EKPreis      |
+                   | _Verbindung7 | _Verbindung9 |
+ENDQUERY
+QUERY
+:SERVER:ORDERARK.DB | OrderNr      | WENummer | RGNummer | RGDatum |KZ|
+                    | _Verbindung1 | _we      | _rg      | _rgd    |B|
+:SERVER:ORDERARP.DB | OrderNr      | WENummer      | RGNr          | RGDatum        |LiefMenge|
+            | _Verbindung1 | aendernzu _we | aendernzu _rg | aendernzu _rgd |nicht 0|
+ENDQUERY
+QUERY
+:SERVER:ORDERARK.DB | KZ            | WENummer   | RGNummer   | RGDatum    |
+                    | B,aendernzu "R" | nicht leer | nicht leer | nicht leer |
+ENDQUERY
+QUERY
+:LOKAL:ERFEINRE.DB | Lieferant    | Marktnr      | Vorzeichen |
+                   | _Verbindung4 | _Verbindung1 | 10         |
+:LOKAL:ERFEINRE.DB | EingKto                | ZahlZiel               |
+                   | aendernzu _Verbindung2 | aendernzu _Verbindung5 |
+:LOKAL:ERFEINRE.DB | KostStelle             |
+                   | aendernzu _Verbindung3 |
+:SERVER:DEKOFIL.DB | Filiale      | KoStelle     | WarKto       |
+                   | _Verbindung1 | _Verbindung3 | _Verbindung2 |
+:SERVER:DEKOLIF.DB | LiefNr       | Zahlart      |
+                   | _Verbindung4 | _Verbindung5 |
+ENDQUERY
+QUERY
+:LOKAL:ERFEINRE.DB | Vorzeichen      | RechnArt    |
+                   | 10, aendernzu 0 | aendernzu 0 |
+ENDQUERY
+QUERY
+:SERVER:ORDERARK.DB | OrderNr            | Firma  | Filiale | Lieferant |
+                    | Check _Verbindung1 | Check  | Check   | Check     |
+:SERVER:ORDERARK.DB | Vorzeichen | BruttoDM | NettoDM | MWStP  | MWStDM |
+                    | Check      | Check    | Check   | Check  | Check  |
+:SERVER:ORDERARK.DB | OrderDat | LiefDat | Bemerkung | MM     | JJJJ   |
+                    | Check    | Check   | Check     | Check  | Check  |
+:SERVER:ORDERARK.DB | Land   | User   | BuchDat | KZ      |
+                    | Check  | Check  | Check   | Check B | 
+:SERVER:ORDERARP.DB | OrderNr      | LiefMenge |
+                    | _Verbindung1 | 0         |
+ENDQUERY
+QUERY
+:SERVER:ORDERARK.DB | OrderNr      | KZ |
+                    | _Verbindung1 | B  |
+:SERVER:ORDERARP.DB | OrderNr            | Pos    | Filiale | Lieferant |
+                    | Check _Verbindung1 | Check  | Check   | Check     |
+:SERVER:ORDERARP.DB | ArtikelNr | OrderDat | ArtikelBezeichnung | VE     |
+                    | Check     | Check    | Check              | Check  |
+:SERVER:ORDERARP.DB | VEAnz  | VEEinheit | VEFakt | BestMenge | LiefMenge |
+                    | Check  | Check     | Check  | Check     | Check 0   |
+:SERVER:ORDERARP.DB | EKPreis | PosWert | LiefDiff | MM     | JJJJ   |
+                    | Check   | Check   | Check    | Check  | Check  |
+ENDQUERY
+QUERY
+:PRIVAT:Antwort1.DB| BestMenge | EKPreis |PosWert                    |LiefMenge         |LiefDiff|
+           |_Best
+    |_ek
+   |aendernzu _Best*_ek|aendernzu _Best|aendernzu leer|
+ENDQUERY
+QUERY
+:PRIVAT:Antwort1.DB|OrderNr           |PosWert |
+           | |rechne summe als NettoDM|
+ENDQUERY
+QUERY
+:PRIVAT:Antwort1.DB|OrderNr|
+           |, aendernzu  |
+ENDQUERY
+QUERY
+ORDERKOP.DB | OrderNr      | Firma        | Filiale      | Lieferant    |
+Einfuegen   | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+ORDERKOP.DB | Vorzeichen   | BruttoDM     | NettoDM      | MWStP        |
+            | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+ORDERKOP.DB | MWStDM       | OrderDat      | LiefDat       | MM            |
+            | _Verbindung9 | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+ORDERKOP.DB | JJJJ          | Land          | User          | BuchDat       | KZ            |
+            | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 | _Verbindung17 |
+:PRIVAT:ANTWORT.DB | OrderNr      | Firma        | Filiale      |
+                   | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+:PRIVAT:ANTWORT.DB | Lieferant    | Vorzeichen   | BruttoDM     |
+                   | _Verbindung4 | _Verbindung5 | _Verbindung6 |
+:PRIVAT:ANTWORT.DB | NettoDM      | MWStP        | MWStDM       |
+                   | _Verbindung7 | _Verbindung8 | _Verbindung9 |
+:PRIVAT:ANTWORT.DB | OrderDat      | LiefDat       | MM            |
+                   | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+:PRIVAT:ANTWORT.DB | JJJJ          | Land          | User          |
+                   | _Verbindung13 | _Verbindung14 | _Verbindung15 |
+:PRIVAT:ANTWORT.DB | BuchDat       | KZ            | 
+                   | _Verbindung16 | _Verbindung17 |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT1.DB | OrderNr      | Filiale      | Lieferant    |
+                    | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+:PRIVAT:ANTWORT1.DB | ArtikelNr    | OrderDat     | ArtikelBezeichnung |
+                    | _Verbindung4 | _Verbindung5 | _Verbindung6       |
+:PRIVAT:ANTWORT1.DB | VE           | VEAnz        | VEEinheit    |
+                    | _Verbindung7 | _Verbindung8 | _Verbindung9 |
+:PRIVAT:ANTWORT1.DB | VEFakt        | BestMenge     | LiefMenge     |
+                    | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+:PRIVAT:ANTWORT1.DB | EKPreis       | PosWert       | LiefDiff      |
+                    | _Verbindung13 | _Verbindung14 | _Verbindung15 |
+:PRIVAT:ANTWORT1.DB | MM            | JJJJ          |
+                    | _Verbindung16 | _Verbindung17 |
+ORDERPOS.DB | OrderNr      | Filiale      | Lieferant    | ArtikelNr    |
+Einfuegen   | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+ORDERPOS.DB | OrderDat     | ArtikelBezeichnung | VE           | VEAnz        |
+            | _Verbindung5 | _Verbindung6       | _Verbindung7 | _Verbindung8 |
+ORDERPOS.DB | VEEinheit    | VEFakt        | BestMenge     | LiefMenge     |
+            | _Verbindung9 | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+ORDERPOS.DB | EKPreis       | PosWert       | LiefDiff      | MM            |
+            | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 |
+ORDERPOS.DB | JJJJ          |
+            | _Verbindung17 |
+ENDQUERY
+BBWY
+QUERY 
+:SERVER:ORDERARK.DB|KZ       |
+     
+                  |check B|
+                                                                                                                                                                                           
+  ENDQUERY
+ZAHL
+SELF
+BBWY
+ZAHL
+SELF
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+BBWY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+Group
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+berGab
+Nachlieferung
+HolBestNr
+NeuSum
+KopUebern
+PosUebern
+BESTELL
+BERNAHME
+keyPhysical
+Uses
+open
+close
+C:\PDOXWIN\DEFAULT.FT
+Ende
+pushButton
+ENDE
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Auswahl :
+anwahl
+depart
+ALLESCHALTER
+PB1GRP
+pushButton
+Zahl
+RG/WE-Nummern zuordnen 
+PB2GRP
+pushButton
+Zahl
+Liste offene Bestellungen
+PB3GRP
+bergabe in Rechnungsbearbeitung
+pushButton
+berGab
+Nachlieferung
+HolBestNr
+NeuSum
+KopUebern
+PosUebern
+Zahl
+Bestell_Storno
+pushButton
+Storno
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+?wlr
+>wld
+A;wlA;wl
+2wlq
+VK_F7
+:PRG:bbwy.ldl
+Bestell_Storno
+Bitte Bestell-Nr. eingeben
+schen
+Bestellung l
+schen
+buffer
+:SERVER:ORDERARK.DB
+OrderNr
+Fehler
+Bestellung nicht vorhandenBestellung  
+ wirklich l
+schen ???
+Bestellung 
+ wird gel
+scht...
+ ist gel
+scht ! 
+bergabe_in_Rechnungsbearbeitung
+bergabe$Daten an Rechnungsprogramm 
+bergeben
+:PRIVAT:ANTWORT.DB Keine Bestellungen freigegeben !
+einen Moment bitte...
+:LOKAL:ERFEINRE.DB 
+:PRIVAT:ANTWORT.DB 
+:LOKAL:ERFEINPO.DB 
+:SERVER:ORDERARP.DB
+Daten sind 
+bergeben!
+:PRIVAT:Antwort.DB
+#Nachlieferungen werden ermittelt...
+:PRIVAT:Antwort1.DB
+:PRIVAT:ANTWORT1.DB
+:PRIVAT:ANTWORT2.DB
+:SERVER:Dekostrg.db
+write
+Halt!)Ein anderer Benutzer bearbeitet Tabelle  
+ !!!
+Filiale
+FILIALE
+ORDERNR
+BESTNR
+NETTODM
+BEMERKUNG
+'********** Nachlieferung zu Bestellung 
+ **********
+MWSTP
+MWSTDM
+BRUTTODM
+:PRIVAT:Antwort2.DB
+:LOKAL:ORDERKOP.DB
++Bestellnummern-Zuordnung ist fehlgeschlagen
+:LOKAL:ORDERPOS.DB
+Liste_offene_Bestellungen
+Offene Bestellunge"Liste offener Bestellungen drucken
+Keine Bestellungen offen !
+:PRG:ORDEROFF.RDL
+Bestell_Zuordnung
+:PRG:ORDER
+BN.fdl
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : 

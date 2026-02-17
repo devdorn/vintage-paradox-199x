@@ -1,0 +1,108 @@
+This program must be run under Microsoft Windows.
+BEST95
+LIBENTRY
+G*Borland Standard File
+Report
+Form
+UIManager
+UIContainer
+UIObject
+Band
+FormObj
+Field
+Text
+Line
+Group
+EditRegion
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+C:\PDOXWIN\DEFAULT.FP
+:WORK:BEST95.DB
+Summe von WW50
+Summe von WW56
+Summe von WW60
+Summe von WW61
+Summe von WW63
+Summe von WW70
+Summe von WW72
+Summe von WW73
+Summe von WW74
+Summe von WW79
+Summe von WW85
+Summe von WW86
+Summe von WW87
+PARADOX
+intl
+#Report_Kopfbereich
+#Seite_Kopfbereich
+Heutiges_Datum
+Tabellenname
+Seite *
+Seitennummer
+#Datensatz_Abschnitt
+Summe_von_WW50
+Summe von WW50 : 
+Summe_von_WW56
+Summe von WW56 : 
+Summe_von_WW60
+Summe von WW60 : 
+Summe_von_WW61
+Summe von WW61 : 
+Summe_von_WW63
+Summe von WW63 : 
+Summe_von_WW70
+Summe von WW70 : 
+Summe_von_WW72
+Summe von WW72 : 
+Summe_von_WW73
+Summe von WW73 : 
+Summe_von_WW74
+Summe von WW74 : 
+Summe_von_WW79
+Summe von WW79 : 
+Summe_von_WW85
+Summe von WW85 : 
+Summe_von_WW86
+Summe von WW86 : 
+Summe_von_WW87
+Summe von WW87 : 
+#Seite_Fu
+bereich
+#Report_Fu
+bereich
+Arial
+N(Windows Lang),DWLMLDLYLOL
+N(Integer),S-
+N(Windows Zahl),W.W,ENWDWLW

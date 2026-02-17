@@ -1,0 +1,513 @@
+This program must be run under Microsoft Windows.
+IBAKORR
+LIBENTRY
+CHSTERG
+SUCHEN
+POSL
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+BBWY
+RGNR
+ARTNR
+BBWY
+NDERPOS
+BBWY
+NDERPOS
+BBWY
+EKPREIS
+LISTWERT
+IBAPREIS
+POSMEN
+POSWERT
+POSMEN
+IBAPREIS
+WENUMMER
+SELF
+RGNR
+RGNR
+SELF
+CANCEL2
+CANCEL1
+MARKTNR
+WENUMMER
+RGNR
+POSITION
+$YBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Group
+Field
+Text
+Line
+EditRegion
+TableFrame
+Header
+Record
+Button
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX3
+GENPROCXX4
+GENPROCXX5
+GENPROCXX6
+IBAKorrektur
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+       ; else      
+   if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "L" then
+         disableDefault
+         pushButton(PosL
+sch) 
+        else
+   if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "S" then
+         disableDefault
+         pushButton(Suchen) 
+        else
+    if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "R" then
+         disableDefault
+         pushButton(N
+chsteRG) 
+        else
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+        else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endif
+endif
+endif
+endif
+endmethod
+keyPhysical
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+User,User1
+string
+TCursor
+Library
+endVar
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+C:\PDOXWIN\DEFAULT.FT
+:SERVERINFO:RUEKOPF.DB
+RechNr
+BruttoDM
+NettoDM
+MWStDM
+RechDat
+WENummer
+MarktNr
+ZahlZiel
+DskKz
+PARADOX
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+MarktName
+KoStelle
+WarKto
+PARADOX
+intl
+:SERVER:DEKOKON.DB
+ZalNr
+Kondit
+PARADOX
+intl
+:SERVERINFO:RUEPOS.DB
+RechNr
+Position
+ArtNr
+PosMen
+IBAPreis
+PosWert
+ListWert
+PARADOX
+intl
+:SERVER:DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+EkPreis
+PARADOX
+intl
+Formular
+Datum_Zeit
+Nutzer
+Datei
+RechDat
+RechDat
+RG-Nr.
+Brutto
+MWSt
+Netto
+MWStDM
+NettoDM
+BruttoDM
+WeNr
+WENummer
+method depart(var eventInfo MoveEvent)
+var 
+tc TCUrsor 
+WEN,User1,User String
+ Date
+endvar
+if WENummer=0 then
+msgSTop("Fehler", " WE-Nr. vergessen !!")
+DisableDefault
+WENummer.moveto()
+else
+WEN = WENummer.Value
+      if WEN.substr(1, 2) <> MarktNr then
+msgStop("Fehler", " Falsche Filiale ???")
+DisableDefault
+WENummer.moveto()
+    else
+    if WEN.size() <> 6 then
+    msgStop("Fehler", "WENummer mu
+ 6stellig sein !")
+DisableDefault
+WENummer.moveto()
+else
+    
+tc.open(":SERVER:invWE.db")
+if tc.isempty() then
+If MsgQuestion("Korrektur","Positionen korrigieren")="Yes"then
+   Position.moveto()
+  else
+RGNr.moveto()
+Dat=today()
+User1=getNetUserName()
+     User=User1.substr(1, 2) 
+     dmput(":SERVERINFO:Ruekopf", "BuchDat", Dat)
+dmput(":SERVERINFO:Ruekopf", "MA", User)
+   action(DataInsertRecord)
+endIf
+else
+ if not tc.locate("Filiale",Marktnr.value) then
+If MsgQuestion("Korrektur","Positionen korrigieren")="Yes"then
+   Position.moveto()
+   else
+   RGNr.moveto()
+   action(DataInsertRecord)
+ endIf
+else
+   if WENummer.value > tc.WENummer then
+  Cancel1.visible =true
+  Cancel2.visible =true
+  MsgStop("ACHTUNG","Wareneingang ist nach Inventur !!!"+"\n"+
+      " Bitte andere Rechnung freigeben !!!")
+   RGNr.moveto()
+  WENummer.value =blank()
+  Action(dataPostRecord)
+  Action(dataInsertRecord)
+  Cancel1.visible =false
+  Cancel2.visible =false
+   return
+endIf
+If MsgQuestion("Korrektur","Positionen korrigieren")="Yes"then
+   Position.moveto()
+   else
+   RGNr.moveto()
+   action(DataInsertRecord)
+endIf
+endIf    
+endIf
+endIf    
+endIf    
+endIf    
+    
+    
+endmethod
+depart
+KoStelle
+WarKto
+Zart
+Fil.
+Kondit
+MarktName
+ZahlZiel
+MarktNr
+RGNr
+method depart(var eventInfo MoveEvent)
+tc TCursor
+endVar
+if not self.isblank()
+then
+tc.open(":SERVERINFO:RUEKOPF.DB")
+if tc.locate("RechNr",RGNr.value) then
+tc.moveToRecord()
+tc.close()
+action(DataBeginEdit)
+doDefault
+else
+disableDefault
+MsgStop("Fehler",String(RGNr)+" nicht vorhanden !")
+action(DataEndEdit)
+RGNr.moveto()
+endIf
+else
+disableDefault
+RGNr.moveto()
+endIf
+endmethod
+depart
+ListNetto
+Summe
+Summe([RUEPOS.ListWert])
+calcField
+Summe([RUEPOS.ListWert])*116/100
+calcField
+Summe([RUEPOS.ListWert])*16/100
+calcField
+MWSt
+Brutto
+DskKz
+DskKz
+method depart(var eventInfo MoveEvent)
+self.value=format("cu",Self)
+If self.value="N" or 
+  self.value= blank() then
+WENummer.moveto()
+else
+MsgStop("Fehler"," DskKz darf nur leer oder [N] beinhalten !!! ")
+disableDefault
+self.value= blank() 
+RGNr.moveTo()
+endIf
+endmethod
+depart
+nderPos
+ArtNr
+ArtikelBezeichnung
+PosMen
+ListEK
+EKPreis
+PosWert
+LABEL
+ArtNr
+method arrive(var eventInfo MoveEvent)
+Action(DataLockRecord)
+endmethod
+arrive
+ArtikelBezeichnung
+PosMen
+method depart(var eventInfo MoveEvent)
+if PosMen=0 then
+msgStop("Fehler", " Menge vergessen !")
+DisableDefault
+PosMen.moveto()
+else
+IBAPreis.moveto()
+endif
+endmethod
+depart
+EkPreis
+IBAPreis
+method depart(var eventInfo MoveEvent)
+Poswert = PosMen * IBAPreis
+ListWert= PosMen * EkPreis
+action(DataPostRecord)
+;Position.moveto()
+endMethod
+depart
+Position
+PosWert
+ListWert
+cancel1
+cancel2
+WENummer.recno+" von "+WENummer.nrecords
+calcField
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+      action(DataEndEdit)
+   close()
+endMethod
+pushButton
+ ENDE 
+Suchen
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+nderPos.Focus =true then
+action(DataEndEdit)
+action(DataSearch)
+else
+MsgStop("Fehler","Bitte erst in die Positionen gehen")
+endIf
+endMethod
+pushButton
+  Suchen  
+PosL
+method pushButton(var eventInfo Event)
+TCursor
+endVar
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+nderPos.Focus =true then
+If MsgQuestion("L
+SCHEN","Position wirklich l
+schen ???")="Yes"
+then
+tc.attach(
+nderPos)
+nderPos.action(DataEndEdit)
+nderPos.action(DataBeginEdit)
+nderPos.action(DataDeleteRecord)
+nderPos.action(DataEndEdit)
+endIf
+else
+MsgStop("Fehler","Bitte erst in die Positionen gehen")
+endIf
+endmethod
+pushButton
+PosL
+chsteRG
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+ArtNr.moveto()
+Action(DataEndEdit)
+RGNr.moveTo()
+action(DataBeginEdit)
+action(DataInsertRecord)
+endmethod
+pushButton
+chste RG
+Arial
+Arial
+Eo>,
+Arial
+Arial
+Arial
+Arial
+Eo>,
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Windows Kurz),DWSMSDSYSOS
+N(Windows Zahl),W.W,ENWDWLW
+N(Allgemein),W.2,ED,T
+YGkYGk
+:PRG:bbwy.ldl
+SCHEN
+Position wirklich l
+schen ???
+Fehler"Bitte erst in die Positionen gehen
+ von 
+ Menge vergessen !
+N- DskKz darf nur leer oder [N] beinhalten !!! 
+:SERVERINFO:RUEKOPF.DB
+RechNr
+ nicht vorhanden !
+ WE-Nr. vergessen !!
+ Falsche Filiale ???
+WENummer mu
+ 6stellig sein !
+:SERVER:invWE.db
+Korrektur
+Positionen korrigieren
+:SERVERINFO:Ruekopf
+BuchDat
+Filiale
+WENUMMER
+ACHTUNG"Wareneingang ist nach Inventur !!!
+$ Bitte andere Rechnung freigeben !!!

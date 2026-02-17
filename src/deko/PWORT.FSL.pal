@@ -1,0 +1,122 @@
+This program must be run under Microsoft Windows.
+PWORT
+LIBENTRY
+PASSWORD
+PASSWORD
+SELF
+PASSWORDMASK
+SELF
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Text
+Field
+Bitmap
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+Password
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// This code executes for each object on the form:
+switch
+case eventInfo.vChar() = "VK_ESCAPE":
+disableDefault
+formReturn("")
+close()
+case eventInfo.vChar() = "VK_RETURN":
+disableDefault
+formReturn(Password)
+close()
+endSwitch
+else
+;// This code executes only for the form:
+endif
+endmethod
+keyPhysical
+C:\DB\PDOXWIN5\GRAYS.FT
+Passwort:
+Password
+method keyPhysical(var eventInfo KeyEvent)
+doDefault
+PasswordMask.value = fill(maskChar,size(Self.value))
+endmethod
+keyPhysical
+Const
+maskChar = "*"
+endConst
+Const
+PasswordMask
+method close(var eventInfo Event)
+Self.value = ""
+endmethod
+close
+method mouseClick(var eventInfo MouseEvent)
+formReturn(Password)
+close()
+endmethod
+mouseClick
+B$Gwx
+""Dww
+""$Gwx
+"""Dww
+"""$Gwx
+""""Dww
+""""$Gwx
+""Dww
+"$Gwx
+""Dwx
+"$Gw
+""Gwx
+"Dww
+"$Gwx
+"Dww
+"$Gwx
+"Dwx
+"$Gx
+Cansel
+method mouseClick(var eventInfo MouseEvent)
+formReturn("")
+close()
+endmethod
+mouseClick
+Arial
+Arial
+Arial
+VK_ESCAPE
+VK_RETURN

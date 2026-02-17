@@ -1,0 +1,229 @@
+This program must be run under Microsoft Windows.
+ARTSTAKP
+LIBENTRY
+LEISTE
+BBWY
+STEUER
+ARTFELD
+WEITERSUCHEN
+SUCHEN
+ENDE
+BBWY
+BBWY
+BBWY
+BBWY
+VKPREIS
+LISTVAR
+SELF
+ARTNUM
+ARTIKELNR
+ARTFELD
+ARTSTAMM
+NDERNPREIS
+BEZEICHNUNG
+ARTIKELNR
+ARTNUM
+ARTFELD
+ARTFELD
+GEBINDE
+VKPREIS
+SELF
+VKPREIS
+ARTIKELNR
+AENDDATUM
+EKPREIS
+SELF
+ARTIKELNR
+EKDAT
+EKPREIS
+ARTNUM
+ABorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Field
+EditRegion
+Text
+Group
+Button
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX1
+ArtStamm
+ndernPreis
+action
+open
+keyPhysical
+close
+Uses
+C:\PDOXWIN\DEFAULT.FT
+:SERVER:DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+VPreis0
+EkPreis
+MWSt
+Gebinde
+Lieferant
+EAN1
+EAN2
+GGVS
+Gewicht
+LiefArtNr
+ListFix
+ListVar
+UWGP2
+EinlDatum
+AendDatum
+DskDatum
+EKDat
+PARADOX
+intl
+Seite
+EkPreis
+arrive
+removeFocus
+EKPreis : 
+MWSt
+action
+MWSt : 
+Lieferant
+arrive
+removeFocus
+Lieferant : 
+EAN2
+arrive
+removeFocus
+EAN2 : 
+GGVS
+action
+GGVS : 
+Gewicht
+action
+Gewicht : 
+LiefArtNr
+arrive
+removeFocus
+LiefArtNr : 
+arrive
+depart
+UWG : 
+Bezeichnung
+arrive
+removeFocus
+Bezeichnung : 
+VKPreis
+arrive
+removeFocus
+VKPreis : 
+arrive
+depart
+HWG : 
+Gebinde
+arrive
+removeFocus
+Gebinde : 
+EAN1
+arrive
+removeFocus
+EAN1 : 
+AendDatum
+Letzte VK-
+nderung :
+Letzte Ausspielung :
+Einlistung :    
+DskDatum
+EinlDatum
+ListVar
+depart
+arrive
+removeFocus
+RE %  : 
+ListFix
+arrive
+removeFocus
+action
+ListFix : 
+artikelgrp
+artNum
+removeFocus
+setFocus
+arrive
+artfeld
+ArtikelNr :
+ArtikelNr
+EKDat
+Letzte EK-
+nderung :
+calcField
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Ende
+pushButton
+ENDE
+WeiterSuchen
+pushButton
+Suchen
+pushButton
+Suchen
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Windows Zahl),W.W,ENWDWLW
+N(Allgemein),W.2,ED,T
+N(Windows Kurz),DWSMSDSYSOS)
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+buffer
+:PRG:bbwy.ldl
+VK_INSERT
+ von 
+ArtikelNr
+INFO
+Artikel-Nr. nicht vorhanden !
+:SERVER:ARTPRUEF.DB
+ARTNR
+AENDERUNG
+DATUM

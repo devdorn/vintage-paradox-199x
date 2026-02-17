@@ -1,0 +1,116 @@
+This program must be run under Microsoft Windows.
+ARTVK
+LIBENTRY
+BEZEICHNUNG
+ARTNUM
+ARTSTAMM
+NDERN
+VKPREIS
+ARTNUM
+GEBINDE
+ARTNUM
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+Field
+EditRegion
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+ArtStamm
+ndern
+action
+open
+Artikelstamm 
+ndern
+C:\PDOXWIN\DEFAULT.FT
+F:\PDOXDATA\DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+VPreis0
+EkPreis
+Gebinde
+PARADOX
+intl
+Seite
+Ende
+pushButton
+menuAction
+ENDE
+WeiterSuchen
+pushButton
+SUCHEN
+pushButton
+Suchen
+ndern  Artikel-Stamm
+EkPreis
+action
+EKPreis : 
+Bezeichnung
+action
+Bezeichnung : 
+VKPreis
+action
+VKPreis : 
+Gebinde
+action
+Gebinde : 
+artNum
+removeFocus
+ArtikelNr
+action
+removeFocus
+ArtikelNr : 
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Windows Zahl),W.W,ENWDWLW
+N(Allgemein),W.2,ED,T
+Problem
+Artikel-Nr. existiert bereits
+ArtikelNr
+VKPreis
+INFO
+Artikel-Nr. nicht vorhanden !
+artNum

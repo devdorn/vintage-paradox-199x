@@ -1,0 +1,1368 @@
+This program must be run under Microsoft Windows.
+DEKOBA
+LIBENTRY
+BARCHSONDERGRP
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+BBWY
+MSGEND
+MSGEND
+QUERY
+ | BANr         | Pos          | Filiale      | Lieferant    |
+      | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+   | ReklaDat      | ArtNr        | Menge        | EKPreis       |
+         | _Verbindung14 | _Verbindung6 | _Verbindung7 | _Verbindung12 |
+  | PosWert      | WENummer     | MM            | JJJJ          |
+         | _Verbindung8 | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+ | RechnNr      | Position     | MarktNr      | Lieferant    |
+Einfuegen   | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+ | RechDat       | ArtNr        | PosMen       | Poswert      |
+            | _Verbindung14 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+  | WENummer     | MM            | JJJJ          | EKPreis       |
+            | _Verbindung9 | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+ENDQUERY
+QUERY
+ | Firma        | Lieferant    | Filiale      | BANr         |
+         | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung9 |
+  | Vorzeichen   | BruttoDM     | NettoDM      | MWStP        |
+         |<8, _Verbindung4 | _Verbindung5 | _Verbindung6 | _Verbindung7 |
+ | MWStDM       | ReklaDat      | EingKto       | ZahlZiel      |
+         | _Verbindung8 | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+  | Valutadat     | RechnArt      | KostStelle    | WENummer      |
+         | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 |
+ | MM            | JJJJ          | Land          | User          |
+         | _Verbindung17 | _Verbindung18 | _Verbindung19 | _Verbindung21 |
+  | BuchDat       |
+         | _Verbindung20 |
+| Firma        | Lieferant    | Marktnr      | Vorzeichen   |
+Einfuegen   | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+| BruttoDM     | NettoDM      | MWStP        | MWStDM       |
+            | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+| RechDat       | RechNr       | EingKto       | ZahlZiel      |
+            | _Verbindung10 | _Verbindung9 | _Verbindung11 | _Verbindung12 |
+| Valutadat     | RechnArt      | KostStelle    | WENummer      |
+            | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 |
+| MM            | JJJJ          | Land          | BuchDat       |
+            | _Verbindung17 | _Verbindung18 | _Verbindung19 | _Verbindung20 |
+| MA            |
+            | _Verbindung21 |
+ENDQUERY
+BBWY
+MSGEND
+MSGEND
+QUERY
+ | BANr         | Pos          | Filiale      | Lieferant    |
+      | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+   | ReklaDat      | ArtNr        | Menge        | EKPreis       |
+         | _Verbindung14 | _Verbindung6 | _Verbindung7 | _Verbindung12 |
+  | PosWert      | WENummer     | MM            | JJJJ          |
+         | _Verbindung8 | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+ | RechnNr      | Position     | MarktNr      | Lieferant    |
+Einfuegen   | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+ | RechDat       | ArtNr        | PosMen       | Poswert      |
+            | _Verbindung14 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+  | WENummer     | MM            | JJJJ          | EKPreis       |
+            | _Verbindung9 | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+ENDQUERY
+QUERY
+ | Firma        | Lieferant    | Filiale      | BANr         |
+         | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung9 |
+  | Vorzeichen   | BruttoDM     | NettoDM      | MWStP        |
+         |<8, _Verbindung4 | _Verbindung5 | _Verbindung6 | _Verbindung7 |
+ | MWStDM       | ReklaDat      | EingKto       | ZahlZiel      |
+         | _Verbindung8 | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+  | Valutadat     | RechnArt      | KostStelle    | WENummer      |
+         | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 |
+ | MM            | JJJJ          | Land          | User          |
+         | _Verbindung17 | _Verbindung18 | _Verbindung19 | _Verbindung21 |
+  | BuchDat       |
+         | _Verbindung20 |
+| Firma        | Lieferant    | Marktnr      | Vorzeichen   |
+Einfuegen   | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+| BruttoDM     | NettoDM      | MWStP        | MWStDM       |
+            | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+| RechDat       | RechNr       | EingKto       | ZahlZiel      |
+            | _Verbindung10 | _Verbindung9 | _Verbindung11 | _Verbindung12 |
+| Valutadat     | RechnArt      | KostStelle    | WENummer      |
+            | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 |
+| MM            | JJJJ          | Land          | BuchDat       |
+            | _Verbindung17 | _Verbindung18 | _Verbindung19 | _Verbindung20 |
+| MA            |
+            | _Verbindung21 |
+ENDQUERY
+BBWY
+MSGEND
+MSGEND
+MSGEND
+SELF
+ZAHL
+QUERY 
+:LOKAL:BaPos.db | Filiale      | ArtNr        | Menge       | Poswert      |
+            | _Verbindung4 | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+:LOKAL:BaPos.db| MM           | JJJJ         |
+               | _Verbindung5 | _Verbindung6 |
+  | ArtikelNr    | Menge        | EK           |
+Einfuegen | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+  | LGNr         | MM           | JJJJ         |
+          | _Verbindung4 | _Verbindung5 | _Verbindung6 |
+ENDQUERY
+QUERY
+ | BANr      | Filiale      | Lieferant    | ReklaDat      |
+      | _Verbindung3 | _Verbindung1 | _Verbindung5 | _Verbindung2 |
+| ArtNr        | Menge       | Poswert      | WENummer     |
+     | _Verbindung6 | _Verbindung7 | _Verbindung8 | _Verbindung4 |
+| MM           | JJJJ          | EKPreis       |
+     | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+ | MarktNr      | RechDat      | RechnNr      |
+Einfuegen| _Verbindung1 | _Verbindung2 | _Verbindung3 |
+ | WENummer     | Lieferant    | ArtNr        |
+         | _Verbindung4 | _Verbindung5 | _Verbindung6 |
+ | PosMen       | Poswert      | MM           |
+         | _Verbindung7 | _Verbindung8 | _Verbindung9 |
+ | JJJJ          | EKPreis       |
+         | _Verbindung10 | _Verbindung11 |
+ENDQUERY
+QUERY
+ | Firma        | Lieferant    | Filiale      | Vorzeichen   |            
+| _Verbindung1 | _Verbindung3 | _Verbindung2 |< 8, _Verbindung7 |
+ | BruttoDM     | NettoDM      | MWStP         | MWStDM        |
+      | _Verbindung8 | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+ | ReklaDat      | BANr       | EingKto       | ZahlZiel      |
+      | _Verbindung5 | _Verbindung6 | _Verbindung12 | _Verbindung13 |
+ | Valutadat     | RechnArt      | KostStelle    | WENummer     |
+      | _Verbindung14 | _Verbindung15 | _Verbindung16 | _Verbindung4 |
+ | MM            | JJJJ          | Land                 |BuchDat         |User                |
+      | _Verbindung17 | _Verbindung18 | _Verbindung19 |_Verbindung20|_Verbindung21|
+ | Firma        | Fil          | WeNum        |
+Einfuegen| _Verbindung1 | _Verbindung2 | _Verbindung4 |
+ | RechDat      | LifNr        | RechNr       |
+         | _Verbindung5 | _Verbindung3 | _Verbindung6 |
+ | VZ           | Brutto       | Netto        |
+         | _Verbindung7 | _Verbindung8 | _Verbindung9 |
+ | MProz         | MWSt          | WarKto        |
+         | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+ | Zs            | Valuta        | Ra            |
+         | _Verbindung13 | _Verbindung14 | _Verbindung15 |
+ | Kostel        | MM            | JJJJ          |
+         | _Verbindung16 | _Verbindung17 | _Verbindung18 |
+ | Land          |BuchDat         |MA                |
+         | _Verbindung19 |_Verbindung20|_Verbindung21|
+ENDQUERY
+BBWY
+QUERY
+                :LOKAL:Bakop.DB|Firma|Lieferant|Filiale                 |Vorzeichen      |BruttoDM|NettoDM|MWStP  |MWStDM |BuchDat      |BaNr                      |EingKto|ZahlZiel|Valutadat|RechnArt|KostStelle|WENummer|MM    |JJJJ  |Land  |
+                               |check|check   |check als Marktnr|check 6 oder 7  |check     |check   |check     |check      |check als RechDat|check als RechNr   |check  |check   |check    |check     |check      |check         |check |check|check|
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB|Vorzeichen      |
+                  | 6,aendernzu 1 |
+   |7, aendernzu 0|
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB|RechnArt
+                  | 6, aendernzu 1|
+   | 7, aendernzu 0|
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB|Firma|Lieferant|Marktnr|Vorzeichen        |BruttoDM|NettoDM|MWStP  |MWStDM |RechDat|RechNr|EingKto|ZahlZiel|Valutadat|RechnArt|KostStelle|WENummer|MM   |JJJJ  |Land  |
+                                  |check|check   |check   |check 0 oder 1  |check     |check    |check     |check       |check   |check  |check   |check   |check    |check     |check      |check         |check|check|check|
+ENDQUERY
+5>-$
+5>-$
+SELF
+ZAHL
+QUERY 
+:LOKAL:BAKOP.DB | Lieferant    | Filiale | BruttoDM | NettoDM | MWStDM | RGDatum | 
+            | _Verbindung1 | Check   | Check    | Check   | Check  | Check   | 
+:LOKAL:BAKOP.DB | RGNr | 
+            | Check  | 
+:SERVER:DEKOLIF.DB | LiefNr             | Name1  | Name2  | Stra
+e | 
+                   | Check _Verbindung1 | Check  | Check  | Check  | 
+:SERVER:DEKOLIF.DB | PlzStrasse | Ort    | Zahlart | DIBACKZ   | 
+                   | Check      | Check  | Check   | Check "*" | 
+ENDQUERY
+BBWY
+ZAHL
+SELF
+BBWY
+SELF
+ZAHL
+ORIENTATION
+PAPERSIZE
+PAPERWIDTH
+PAPERLENGTH
+SCALE
+COPIES
+DEFAULTSOURCE
+PRINTQUALITY
+COLOR
+DUPLEX
+ORIENTATION
+PAPERSIZE
+PAPERWIDTH
+PAPERLENGTH
+SCALE
+COPIES
+DEFAULTSOURCE
+PRINTQUALITY
+COLOR
+DUPLEX
+DRIVERNAME
+DEVICENAME
+PORTNAME
+DEFAULTPRINTER
+ORIENTATION
+PAPERSIZE
+PAPERWIDTH
+PAPERLENGTH
+SCALE
+COPIES
+DEFAULTSOURCE
+PRINTQUALITY
+COLOR
+DUPLEX
+ORIENTATION
+PAPERSIZE
+PAPERWIDTH
+PAPERLENGTH
+SCALE
+COPIES
+DEFAULTSOURCE
+PRINTQUALITY
+COLOR
+DUPLEX
+DRIVERNAME
+DEVICENAME
+PORTNAME
+DEFAULTPRINTER
+BBWY
+ZAHL
+SELF
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+BBWY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Group
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+BaPos
+BaKop
+Vorbest
+diskaus
+Anlage
+Normal
+LocateBonus
+Bonus
+Print
+PrintBa
+PrintBonus
+BA_ERFASSUNG
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+     if eventInfo.vChar() = "VK_F5" then
+        disableDefault
+       if 
+bArchSondergrp.visible=False then
+          
+bArchSondergrp.visible = true
+       else
+         
+bArchSondergrp.visible =False
+       endIf
+       endIf
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+        else
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endif
+endMethod
+keyPhysical
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+Library
+Form
+form
+endVar
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+C:\PDOXWIN\DEFAULT.FT
+Page1
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+close()
+endMethod 
+pushButton
+ENDE
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Auswahl :
+anwahl
+method depart(var eventInfo MoveEvent)
+nummer String
+knopf,knopfGruppe
+UIOBJECT
+form Form
+ALLE,gruppe,formular string
+FileSystem
+endVar
+if Anwahl.value=Blank()
+then
+else
+nummer ="PB"+anwahl.value
+Gruppe="PB"+anwahl.value+"GRP"
+Alle
+="ALLESCHALTER"
+if knopf.attach(nummer)
+then
+knopfGruppe.attach(ALLE)
+if KnopfGruppe.visible=true
+  then
+knopfGruppe.attach(Gruppe)
+if KnopfGruppe.visible=true
+then
+knopf.pushButton()
+else
+lib.msg("Programm gesperrt : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+else
+lib.msg("Alle Programme gesperrt ! ")
+sleep(500)
+lib.msgEnd()
+endIf
+else
+formular=":PRG:"+self.value+".FDL"
+if fs.findfirst(formular)then
+form.open(formular)
+else
+lib.msg("Programm nicht existent : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+endIf
+endIf
+disableDefault
+anwahl.moveto()
+anwahl=blank()
+endmethod
+depart
+ALLESCHALTER
+PB1GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="BA buchen"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB1"
+form.open(":PRG:BAERF.fdl")
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+Buchen Belastungsanzeigen
+PB2GRP
+method pushButton(var eventInfo Event)
+rep Report
+tc    TCursor
+endvar
+zahl.Font.color=red
+self.name="BA drucken"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB2"
+if tc.open(":LOKAL:BAKop.DB") then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Belastungsanzeige", "Keine Buchungen vorhanden !")
+   else
+if tc.locate("Vorzeichen","8") or
+   tc.locate("Vorzeichen","9") then
+PrintBonus()
+endif
+if tc.locate("Vorzeichen","6") or
+  tc.locate("Vorzeichen","7") then
+PrintBa()
+endif
+tc.close()
+endIf
+endIf
+zahl.Font.color=black
+endMethod
+pushButton
+method Print()
+rep 
+Report
+endVar
+rep.open(":PRG:BaBellas.rdl")
+rep.print()
+rep.close()
+endmethod
+Print
+method PrintBa()
+printers                           Array[] String
+Treiber,Typ,Port,PrintInfo,PrintInfo1  String
+rep                                Report
+Paper,Qualy,Track                  LongInt
+drucker                            PrinterInfo
+prnOptions,prnOptions1        PrinterOptionInfo
+endVar
+;PrintInfo=("HP LaserJet 5P/5MP,hppcl5g,LPT1:,true")
+printerGetInfo(drucker)
+printerGetOptions(prnOptions1)
+Treiber = drucker.DriverName
+Typ =drucker.DeviceName
+Port =drucker.PortName
+PrintInfo=(""+Typ+","+Treiber+","+Port+"")
+;PrintInfo1=("Epson LQ-870 ESC/P 2,escp2,LPT2:,true")
+PrintInfo1=("Epson LQ-870 ESC/P 2,ESCP2MS,LPT2:,true")
+PrinterSetCurrent(PrintInfo1)
+SendKeys("~",false)
+MenuAction(MenuFilePrinterSetup)
+Paper=prnFanfoldStandardGerman
+Qualy=prnLow
+track=prnTractor
+prnOptions.DefaultSource=Track
+prnOptions.PrintQuality=Qualy
+prnOptions.PaperSize=Paper
+if printerSetOptions(prnOptions) then
+rep.open(":PRG:BaBel.rdl")
+rep.print()
+rep.close()
+PrinterSetCurrent(PrintInfo)
+printerSetOptions(prnOptions1)
+SendKeys("~",false)
+MenuAction(MenuFilePrinterSetup)
+ else
+errorShow("Konnte Druckereinstellungen nicht vornehmen.")
+endIf
+endMethod
+PrintBa
+method PrintBonus()
+printers                           Array[] String
+Treiber,Typ,Port,PrintInfo,PrintInfo1  String
+rep                                Report
+Paper,Qualy,Track                  LongInt
+drucker                            PrinterInfo
+prnOptions,prnOptions1        PrinterOptionInfo
+endVar
+;PrintInfo=("HP LaserJet 5P/5MP,hppcl5g,LPT1:,true")
+printerGetInfo(drucker)
+printerGetOptions(prnOptions1)
+Treiber = drucker.DriverName
+Typ =drucker.DeviceName
+Port =drucker.PortName
+PrintInfo=(""+Typ+","+Treiber+","+Port+"")
+;PrintInfo1=("Epson LQ-870 ESC/P 2,escp2,LPT2:,true")
+PrintInfo1=("Epson LQ-870 ESC/P 2,ESCP2MS,LPT2:,true")
+PrinterSetCurrent(PrintInfo1)
+SendKeys("~",false)
+MenuAction(MenuFilePrinterSetup)
+Paper=prnFanfoldStandardGerman
+Qualy=prnLow
+track=prnTractor
+prnOptions.DefaultSource=Track
+prnOptions.PrintQuality=Qualy
+prnOptions.PaperSize=Paper
+if printerSetOptions(prnOptions) then
+rep.open(":PRG:BonusBel.rdl")
+rep.print()
+rep.close()
+PrinterSetCurrent(PrintInfo)
+printerSetOptions(prnOptions1)
+SendKeys("~",false)
+MenuAction(MenuFilePrinterSetup)
+ else
+errorShow("Konnte Druckereinstellungen nicht vornehmen.")
+endIf
+endMethod
+PrintBonus
+Zahl
+Druck Belastungsanzeigen
+PB3GRP
+Ausdruck Kontroll-Listen Filialen/Buchhaltung
+method pushButton(var eventInfo Event)
+   tc       TCursor
+endvar
+zahl.Font.color=red
+self.name="KontrollLst drucken"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB3"
+if tc.open(":LOKAL:BAKop.DB") then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Kontrollisten", "Keine Buchungen vorhanden !")
+   else
+tc.close()
+If MsgQuestion("Kontrollisten","Listen ausdrucken")="Yes" then
+LocateBonus()
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endMethod
+pushButton
+method Normal()
+var 
+rep Report 
+TCursor
+endVar
+r Buchhaltung
+rep.open(":PRG:BAkop.rdl")
+rep.print()
+rep.close()
+r Filialen
+tc.open(":LOKAL:Bapos.db")
+if not tc.isempty() then
+rep.open(":PRG:BApos.rdl")
+rep.print()
+rep.close()
+endIf
+endmethod
+Normal
+method LocateBonus()
+tc TCursor
+rep Report
+ENDVAR
+tc.open(":LOKAL:BaKop.DB")
+if tc.locate("Vorzeichen","8") or
+   tc.locate("Vorzeichen","9") then
+Bonus()
+endIf
+if tc.locate("Vorzeichen","6") or
+  tc.locate("Vorzeichen","7") then
+Normal()
+endif
+tc.close()
+endmethod
+LocateBonus
+method Bonus()
+var 
+rep Report
+endVar
+rep.open(":PRG:BonusLst.rdl")
+rep.print()
+rep.close()
+endmethod
+Bonus
+Zahl
+PB4GRP
+Ausgabe Disketten f
+r Buchhaltung
+method pushButton(var eventInfo Event)
+TCursor
+q     Query
+Table
+endVar
+zahl.Font.color=red
+self.name="Disketten-Ausgabe"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB4"
+if tc.open(":LOKAL:Bakop.DB") then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Diskettenausgabe", "Keine Buchungen vorhanden !")
+   else
+;****** Erweiterung f
+r DIBAC !!! 24.03.1998
+MM=format("w2, el2", number(tc.mm))
+JJJJ=tc.JJJJ.substr(4,2)
+DIBACDAT="EUEB"+MM+JJJJ+".L08"
+;****** Erweiterung f
+r DIBAC ENDE
+tc.close()
+q=Query
+                :LOKAL:Bakop.DB|Firma|Lieferant|Filiale                 |Vorzeichen      |BruttoDM|NettoDM|MWStP  |MWStDM |BuchDat      |BaNr                      |EingKto|ZahlZiel|Valutadat|RechnArt|KostStelle|WENummer|MM    |JJJJ  |Land  |
+                               |check|check   |check als Marktnr|check 6 oder 7  |check     |check   |check     |check      |check als RechDat|check als RechNr   |check  |check   |check    |check     |check      |check         |check |check|check|
+endQuery
+if not executeQbe(q,":PRIVAT:ANTWORT.DB")then
+errorshow()
+else
+tbl.attach(":PRIVAT:ANTWORT.DB")
+if tbl.isempty()
+then
+MsgStop("Fehler","Bonus wird nicht per Diskette 
+bergeben !")
+else
+   if MsgQuestion("Diskettenausgabe","Disketten ausgeben")="Yes" then 
+anlage()
+q=Query
+:PRIVAT:ANTWORT.DB|Vorzeichen      |
+                  | 6,aendernzu 1 |
+   |7, aendernzu 0|
+endQuery
+if not executeQbe(q,":PRIVAT:ANTWORT.DB")then
+errorshow()
+else
+q=Query
+:PRIVAT:ANTWORT.DB|RechnArt
+                  | 6, aendernzu 1|
+   | 7, aendernzu 0|
+endQuery
+if not executeQbe(q,":PRIVAT:ANTWORT.DB")then
+errorshow()
+else
+q=Query
+:PRIVAT:ANTWORT.DB|Firma|Lieferant|Marktnr|Vorzeichen        |BruttoDM|NettoDM|MWStP  |MWStDM |RechDat|RechNr|EingKto|ZahlZiel|Valutadat|RechnArt|KostStelle|WENummer|MM   |JJJJ  |Land  |
+                                  |check|check   |check   |check 0 oder 1  |check     |check    |check     |check       |check   |check  |check   |check   |check    |check     |check      |check         |check|check|check|
+endQuery
+if not executeQbe(q,":PRIVAT:ANTWORT1.DB")then
+errorshow()
+else
+exportASCIIFix(":PRIVAT:ANTWORT1.DB", ":LOKAL:dekoweg.txt", ":PRG:ekfrechr.db", TRUE)
+execute("c:\\pdoxwin\\deko\\fibla60.pif", YES, WinStyleDefault)
+      msgInfo("DEKE400", "Bitte Diskette f
+r Buchaltung einlegen")
+diskaus()
+      msgInfo("DEKE400-SAVE", "Bitte Diskette SAVE einlegen")
+diskaus()
+msgInfo("Diskettenausgabe", "Fibu-Daten sind jetzt auf Diskette")
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endMethod
+pushButton
+method diskaus()
+FileSystem
+sorcf
+String
+destf
+String
+endvar
+sorcf = ":LOKAL:DEKE400"
+destf = "a:\\DEKE400"
+if fs.FindFirst(sorcf) then
+if fs.copy(sorcf, destf) then
+else
+msgStop(sorcf, "Kopieren fehlgeschlagen!")
+endif
+endif
+destf = "a:\\"+DIBACDAT
+if fs.FindFirst(sorcf) then
+if fs.copy(sorcf, destf) then
+else
+msgStop(sorcf, "Kopieren fehlgeschlagen!")
+endif
+endif
+endMethod
+diskaus
+MM, JJJJ, DIBACDAT String
+endVar
+method Anlage()
+Query
+TCursor
+rep Report
+endVar
+q = query 
+:LOKAL:BAKOP.DB | Lieferant    | Filiale | BruttoDM | NettoDM | MWStDM | RGDatum | 
+            | _Verbindung1 | Check   | Check    | Check   | Check  | Check   | 
+:LOKAL:BAKOP.DB | RGNr | 
+            | Check  | 
+:SERVER:DEKOLIF.DB | LiefNr             | Name1  | Name2  | Stra
+e | 
+                   | Check _Verbindung1 | Check  | Check  | Check  | 
+:SERVER:DEKOLIF.DB | PlzStrasse | Ort    | Zahlart | DIBACKZ   | 
+                   | Check      | Check  | Check   | Check "*" | 
+endQuery
+if not executeQBE(q,":LOKAL:DibacL.db") then
+   errorshow()
+else
+if tc.open(":LOKAL:DibacL.db") then
+   if not tc.isEmpty() then
+      tc.close()
+   MsgStop("Lieferantenanlage","ACHTUNG Lieferanten m
+ssen in DIBAC angelegt werden !")
+rep.open(":LOKAL:DIBACL.RDL")
+rep.print()
+rep.close()
+   else
+tc.close()
+endIf
+endIf
+endIf
+endmethod
+Anlage
+Zahl
+PB5GRP
+method pushButton(var eventInfo Event)
+TCursor
+endvar
+zahl.Font.color=red
+self.name="BA archivieren"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB5"
+if tc.open(":LOKAL:BAKop.DB") then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Archiv", "Keine BA-Buchungen vorhanden !")
+   else
+tc.close()
+if MsgQuestion("Archiv","BA-Buchungen archivieren")="Yes" then
+if tc.open(":LOKAL:BApos.DB") then
+   if not tc.isEmpty() then
+     
+  tc.close()
+Lib.msg("vorbereiten Best
+nde...") 
+VorBest()
+Lib.msgEnd()
+Lib.msg("Positionen werden archiviert...") 
+BAPOS()
+Lib.msgEnd()
+endIf
+Lib.msg("Kopfdaten werden archiviert...") 
+BAKOP()
+Lib.msgEnd()
+msgInfo("
+bergabe in Archiv", "BA-Buchungen sind archiviert !")
+endIf
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endMethod
+pushButton
+method Vorbest()
+q    Query
+table
+ArchTbl
+String
+endVar
+ArchTbl =":SERVERINFO:VORBESTE.DB"
+Tbl.Attach(ArchTbl)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + ArchTbl + " !!!")
+    return
+ else
+q = query 
+:LOKAL:BaPos.db | Filiale      | ArtNr        | Menge       | Poswert      |
+            | _Verbindung4 | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+:LOKAL:BaPos.db| MM           | JJJJ         |
+               | _Verbindung5 | _Verbindung6 |
+~ArchTbl  | ArtikelNr    | Menge        | EK           |
+Einfuegen | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+~ArchTbl  | LGNr         | MM           | JJJJ         |
+          | _Verbindung4 | _Verbindung5 | _Verbindung6 |
+EndQuery
+ if not executeQBE(q,ArchTbl) then
+   errorshow()
+return
+else
+endIf
+endIf
+endmethod
+Vorbest
+method BaPos()
+Archtbl,Archtbl1,BaPo String
+tbl,tbl1   Table
+q Query
+endVar
+ArchTbl =":SERVER:EKFPOSI.DB"
+ArchTbl1 =":SERVER:BAArchP.DB"
+BaPo=":LOKAL:BaPos.db"
+Tbl.Attach(ArchTbl)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + ArchTbl + " !!!")
+    return
+ else
+Tbl1.Attach(ArchTbl1)
+  if not tbl1.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + ArchTbl1 + " !!!")
+    return
+ else
+q=Query
+~BaPo | BANr      | Filiale      | Lieferant    | ReklaDat      |
+      | _Verbindung3 | _Verbindung1 | _Verbindung5 | _Verbindung2 |
+~BaPo| ArtNr        | Menge       | Poswert      | WENummer     |
+     | _Verbindung6 | _Verbindung7 | _Verbindung8 | _Verbindung4 |
+~BaPo| MM           | JJJJ          | EKPreis       |
+     | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+~ArchTbl | MarktNr      | RechDat      | RechnNr      |
+Einfuegen| _Verbindung1 | _Verbindung2 | _Verbindung3 |
+~ArchTbl | WENummer     | Lieferant    | ArtNr        |
+         | _Verbindung4 | _Verbindung5 | _Verbindung6 |
+~ArchTbl | PosMen       | Poswert      | MM           |
+         | _Verbindung7 | _Verbindung8 | _Verbindung9 |
+~ArchTbl | JJJJ          | EKPreis       |
+         | _Verbindung10 | _Verbindung11 |
+EndQuery
+if not executeQBE(q,ArchTbl) then
+   errorshow()
+else
+Tbl.Attach(ArchTbl)
+tbl.unlock("write") 
+Tbl.Attach(BaPo)
+Tbl.add(ArchTbl1, true, false)
+Tbl1.Attach(ArchTbl1)
+tbl1.unlock("write") 
+endIf
+endIf
+endIf
+endmethod
+BaPos
+method BaKop()
+Archtbl,Archtbl1,BaKo,BaPo String
+tbl,tbl1   Table
+q Query
+endVar
+BaKo=":LOKAL:BaKop.db"
+BaPo=":LOKAL:BaPos.db"
+ArchTbl =":SERVER:EKFRECH.DB"
+ArchTbl1 =":SERVER:BaArchK.DB"
+Tbl.Attach(ArchTbl)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + ArchTbl + " !!!")
+    return
+ else
+Tbl1.Attach(ArchTbl1)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + ArchTbl1 + " !!!")
+    return
+ else
+q=Query
+~BAKO | Firma        | Lieferant    | Filiale      | Vorzeichen   |            
+| _Verbindung1 | _Verbindung3 | _Verbindung2 |< 8, _Verbindung7 |
+~BAKO | BruttoDM     | NettoDM      | MWStP         | MWStDM        |
+      | _Verbindung8 | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+~BAKO | ReklaDat      | BANr       | EingKto       | ZahlZiel      |
+      | _Verbindung5 | _Verbindung6 | _Verbindung12 | _Verbindung13 |
+~BAKO | Valutadat     | RechnArt      | KostStelle    | WENummer     |
+      | _Verbindung14 | _Verbindung15 | _Verbindung16 | _Verbindung4 |
+~BAKO | MM            | JJJJ          | Land                 |BuchDat         |User                |
+      | _Verbindung17 | _Verbindung18 | _Verbindung19 |_Verbindung20|_Verbindung21|
+~ArchTbl | Firma        | Fil          | WeNum        |
+Einfuegen| _Verbindung1 | _Verbindung2 | _Verbindung4 |
+~ArchTbl | RechDat      | LifNr        | RechNr       |
+         | _Verbindung5 | _Verbindung3 | _Verbindung6 |
+~ArchTbl | VZ           | Brutto       | Netto        |
+         | _Verbindung7 | _Verbindung8 | _Verbindung9 |
+~ArchTbl | MProz         | MWSt          | WarKto        |
+         | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+~ArchTbl | Zs            | Valuta        | Ra            |
+         | _Verbindung13 | _Verbindung14 | _Verbindung15 |
+~ArchTbl | Kostel        | MM            | JJJJ          |
+         | _Verbindung16 | _Verbindung17 | _Verbindung18 |
+~ArchTbl | Land          |BuchDat         |MA                |
+         | _Verbindung19 |_Verbindung20|_Verbindung21|
+EndQuery
+if not executeQBE(q,ArchTbl) then
+   errorshow()
+else
+Tbl.Attach(ArchTbl)
+tbl.unlock("write") 
+tbl.attach(BaKo)
+Tbl.add(ArchTbl1, true, false)
+tbl.empty()
+tbl1.unlock("write") 
+Tbl.Attach(BaPo)
+tbl.empty()
+endIf
+endIf
+endIf
+endmethod
+BaKop
+Zahl
+Aktualisieren Archiv 
+bArchSonderGRP
+BArchNIGRP
+Aktualisieren Archiv EINKAUF n. Inventur
+BArchNI
+method pushButton(var eventInfo Event)
+TCursor
+endvar
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+if tc.open(":LOKAL:BAKop.DB") then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Vorl
+ufiges Archiv", "Keine BA-Buchungen vorhanden !")
+   else
+tc.close()
+if MsgQuestion("Vorl
+ufiges Archiv","BA-Buchungen archivieren")="Yes" then
+if tc.open(":LOKAL:BApos.DB") then
+   if not tc.isEmpty() then
+     
+  tc.close()
+Lib.msg("Positionen werden archiviert...") 
+BAPOS()
+Lib.msgEnd()
+endIf
+Lib.msg("Kopfdaten werden archiviert...") 
+BAKOP()
+Lib.msgEnd()
+msgInfo("
+bergabe in vorl
+ufiges Archiv", "BA-Buchungen sind archiviert !")
+endIf
+endIf
+endIf
+endIf
+endMethod
+pushButton
+method BaPos()
+Archtbl,Archtbl1,BaPo String
+tbl,tbl1   Table
+q Query
+endVar
+ArchTbl =":SERVER:ERFEIPNI.DB"
+ArchTbl1 =":SERVER:BAArchP.DB"
+BaPo=":LOKAL:BaPos.db"
+Tbl.Attach(ArchTbl)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + ArchTbl + " !!!")
+    return
+ else
+Tbl1.Attach(ArchTbl1)
+  if not tbl1.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + ArchTbl1 + " !!!")
+    return
+ else
+q=Query
+~BAPO | BANr         | Pos          | Filiale      | Lieferant    |
+      | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+~BAPO   | ReklaDat      | ArtNr        | Menge        | EKPreis       |
+         | _Verbindung14 | _Verbindung6 | _Verbindung7 | _Verbindung12 |
+~BAPO  | PosWert      | WENummer     | MM            | JJJJ          |
+         | _Verbindung8 | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+~ArchTbl | RechnNr      | Position     | MarktNr      | Lieferant    |
+Einfuegen   | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+~ArchTbl | RechDat       | ArtNr        | PosMen       | Poswert      |
+            | _Verbindung14 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+~ArchTbl  | WENummer     | MM            | JJJJ          | EKPreis       |
+            | _Verbindung9 | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+EndQuery
+if not executeQBE(q,ArchTbl) then
+   errorshow()
+else
+Tbl.Attach(ArchTbl)
+tbl.unlock("write") 
+Tbl.Attach(BaPo)
+Tbl.add(ArchTbl1, true, false)
+Tbl1.Attach(ArchTbl1)
+tbl1.unlock("write") 
+endIf
+endIf
+endIf
+endmethod
+BaPos
+method BaKop()
+Archtbl,Archtbl1,BaKo,BaPo String
+tbl,tbl1   Table
+q Query
+endVar
+BaKo=":LOKAL:BaKop.db"
+BaPo=":LOKAL:BaPos.db"
+ArchTbl =":SERVER:ERFEIRNI.DB"
+ArchTbl1 =":SERVER:BaArchK.DB"
+Tbl.Attach(ArchTbl)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + ArchTbl + " !!!")
+    return
+ else
+Tbl1.Attach(ArchTbl1)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + ArchTbl1 + " !!!")
+    return
+ else
+q=Query
+~BAKO | Firma        | Lieferant    | Filiale      | BANr         |
+         | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung9 |
+~BAKO  | Vorzeichen   | BruttoDM     | NettoDM      | MWStP        |
+         |<8, _Verbindung4 | _Verbindung5 | _Verbindung6 | _Verbindung7 |
+~BAKO | MWStDM       | ReklaDat      | EingKto       | ZahlZiel      |
+         | _Verbindung8 | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+~BAKO  | Valutadat     | RechnArt      | KostStelle    | WENummer      |
+         | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 |
+~BAKO | MM            | JJJJ          | Land          | User          |
+         | _Verbindung17 | _Verbindung18 | _Verbindung19 | _Verbindung21 |
+~BAKO  | BuchDat       |
+         | _Verbindung20 |
+~ArchTbl| Firma        | Lieferant    | Marktnr      | Vorzeichen   |
+Einfuegen   | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+~ArchTbl| BruttoDM     | NettoDM      | MWStP        | MWStDM       |
+            | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+~ArchTbl| RechDat       | RechNr       | EingKto       | ZahlZiel      |
+            | _Verbindung10 | _Verbindung9 | _Verbindung11 | _Verbindung12 |
+~ArchTbl| Valutadat     | RechnArt      | KostStelle    | WENummer      |
+            | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 |
+~ArchTbl| MM            | JJJJ          | Land          | BuchDat       |
+            | _Verbindung17 | _Verbindung18 | _Verbindung19 | _Verbindung20 |
+~ArchTbl| MA            |
+            | _Verbindung21 |
+EndQuery
+if not executeQBE(q,ArchTbl) then
+   errorshow()
+else
+Tbl.Attach(ArchTbl)
+tbl.attach(BaKo)
+Tbl.add(ArchTbl1, true, false)
+tbl.empty()
+tbl1.unlock("write") 
+Tbl.Attach(BaPo)
+tbl.empty()
+endIf
+endIf
+endIf
+endmethod
+BaKop
+bArch
+bArchNJGRP
+Aktualisieren Archiv EINKAUF neuse Jahr
+BArchNJ
+method pushButton(var eventInfo Event)
+TCursor
+endvar
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+if tc.open(":LOKAL:BAKop.DB") then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Vorl
+ufiges Archiv", "Keine BA-Buchungen vorhanden !")
+   else
+tc.close()
+if MsgQuestion("Vorl
+ufiges Archiv","BA-Buchungen archivieren")="Yes" then
+if tc.open(":LOKAL:BApos.DB") then
+   if not tc.isEmpty() then
+     
+  tc.close()
+Lib.msg("Positionen werden archiviert...") 
+BAPOS()
+Lib.msgEnd()
+endIf
+Lib.msg("Kopfdaten werden archiviert...") 
+BAKOP()
+Lib.msgEnd()
+msgInfo("
+bergabe in vorl
+ufiges Archiv", "BA-Buchungen sind archiviert !")
+endIf
+endIf
+endIf
+endIf
+endMethod
+pushButton
+method BaPos()
+Archtbl,Archtbl1,BaPo String
+tbl,tbl1   Table
+q Query
+endVar
+ArchTbl =":SERVER:ERFEIPNJ.DB"
+ArchTbl1 =":SERVER:BAArchP.DB"
+BaPo=":LOKAL:BaPos.db"
+Tbl.Attach(ArchTbl)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + ArchTbl + " !!!")
+    return
+ else
+Tbl1.Attach(ArchTbl1)
+  if not tbl1.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + ArchTbl1 + " !!!")
+    return
+ else
+q=Query
+~BAPO | BANr         | Pos          | Filiale      | Lieferant    |
+      | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+~BAPO   | ReklaDat      | ArtNr        | Menge        | EKPreis       |
+         | _Verbindung14 | _Verbindung6 | _Verbindung7 | _Verbindung12 |
+~BAPO  | PosWert      | WENummer     | MM            | JJJJ          |
+         | _Verbindung8 | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+~ArchTbl | RechnNr      | Position     | MarktNr      | Lieferant    |
+Einfuegen   | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+~ArchTbl | RechDat       | ArtNr        | PosMen       | Poswert      |
+            | _Verbindung14 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+~ArchTbl  | WENummer     | MM            | JJJJ          | EKPreis       |
+            | _Verbindung9 | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+EndQuery
+if not executeQBE(q,ArchTbl) then
+   errorshow()
+else
+Tbl.Attach(ArchTbl)
+tbl.unlock("write") 
+Tbl.Attach(BaPo)
+Tbl.add(ArchTbl1, true, false)
+Tbl1.Attach(ArchTbl1)
+tbl1.unlock("write") 
+endIf
+3If
+endIf
+endmethod
+BaPos
+method BaKop()
+Archtbl,Archtbl1,BaKo,BaPo String
+tbl,tbl1   Table
+q Query
+endVar
+BaKo=":LOKAL:BaKop.db"
+BaPo=":LOKAL:BaPos.db"
+ArchTbl =":SERVER:ERFEIRNJ.DB"
+ArchTbl1 =":SERVER:BaArchK.DB"
+Tbl.Attach(ArchTbl)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + ArchTbl + " !!!")
+    return
+ else
+Tbl1.Attach(ArchTbl1)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + ArchTbl1 + " !!!")
+    return
+ else
+q=Query
+~BAKO | Firma        | Lieferant    | Filiale      | BANr         |
+         | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung9 |
+~BAKO  | Vorzeichen   | BruttoDM     | NettoDM      | MWStP        |
+         |<8, _Verbindung4 | _Verbindung5 | _Verbindung6 | _Verbindung7 |
+~BAKO | MWStDM       | ReklaDat      | EingKto       | ZahlZiel      |
+         | _Verbindung8 | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+~BAKO  | Valutadat     | RechnArt      | KostStelle    | WENummer      |
+         | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 |
+~BAKO | MM            | JJJJ          | Land          | User          |
+         | _Verbindung17 | _Verbindung18 | _Verbindung19 | _Verbindung21 |
+~BAKO  | BuchDat       |
+         | _Verbindung20 |
+~ArchTbl| Firma        | Lieferant    | Marktnr      | Vorzeichen   |
+Einfuegen   | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+~ArchTbl| BruttoDM     | NettoDM      | MWStP        | MWStDM       |
+            | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+~ArchTbl| RechDat       | RechNr       | EingKto       | ZahlZiel      |
+            | _Verbindung10 | _Verbindung9 | _Verbindung11 | _Verbindung12 |
+~ArchTbl| Valutadat     | RechnArt      | KostStelle    | WENummer      |
+            | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 |
+~ArchTbl| MM            | JJJJ          | Land          | BuchDat       |
+            | _Verbindung17 | _Verbindung18 | _Verbindung19 | _Verbindung20 |
+~ArchTbl| MA            |
+            | _Verbindung21 |
+EndQuery
+if not executeQBE(q,ArchTbl) then
+   errorshow()
+else
+Tbl.Attach(ArchTbl)
+tbl.attach(BaKo)
+Tbl.add(ArchTbl1, true, false)
+tbl.empty()
+tbl1.unlock("write") 
+Tbl.Attach(BaPo)
+tbl.empty()
+endIf
+endIf
+endIf
+endmethod
+BaKop
+bArch
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+VK_F5
+:PRG:bbwy.ldl
+:LOKAL:BAKop.DB
+Vorl
+ufiges Archiv
+Keine BA-Buchungen vorhanden !
+BA-Buchungen archivieren
+:LOKAL:BApos.DB
+Positionen werden archiviert...
+Kopfdaten werden archiviert...
+bergabe in vorl
+ufiges Archiv
+BA-Buchungen sind archiviert !
+:SERVER:ERFEIPNJ.DB
+:SERVER:BAArchP.DB
+:LOKAL:BaPos.db
+write
+Halt!)Ein anderer Benutzer bearbeitet Tabelle  
+ !!!
+:LOKAL:BaKop.db
+:SERVER:ERFEIRNJ.DB
+:SERVER:BaArchK.DB
+:SERVER:ERFEIPNI.DB
+:SERVER:ERFEIRNI.DB
+BA archivieren
+Archiv
+vorbereiten Best
+nde...
+bergabe in Archiv
+:SERVERINFO:VORBESTE.DB
+:SERVER:EKFPOSI.DB
+:SERVER:EKFRECH.DB
+Disketten-Ausgabe
+:LOKAL:Bakop.DB
+Diskettenausgabe
+Keine Buchungen vorhanden !
+w2, el2
+JJJJ
+EUEB
+.L08
+:PRIVAT:ANTWORT.DB
+Fehler)Bonus wird nicht per Diskette 
+bergeben !
+Disketten ausgeben
+:PRIVAT:ANTWORT1.DB
+:LOKAL:dekoweg.txt
+:PRG:ekfrechr.db
+c:\pdoxwin\deko\fibla60.pif
+DEKE400&Bitte Diskette f
+r Buchaltung einlegenDEKE400-SAVE
+Bitte Diskette SAVE einlegen"Fibu-Daten sind jetzt auf Diskette
+:LOKAL:DEKE400
+a:\DEKE400
+Kopieren fehlgeschlagen!
+:LOKAL:DibacL.db
+Lieferantenanlage5ACHTUNG Lieferanten m
+ssen in DIBAC angelegt werden !
+:LOKAL:DIBACL.RDL
+KontrollLst drucken
+Kontrollisten
+Listen ausdrucken
+:PRG:BAkop.rdl
+:LOKAL:Bapos.db
+:PRG:BApos.rdl
+:LOKAL:BaKop.DB
+Vorzeichen
+:PRG:BonusLst.rdl
+BA drucken
+Belastungsanzeige
+:PRG:BaBellas.rdl
+,'Epson LQ-870 ESC/P 2,ESCP2MS,LPT2:,true
+:PRG:BaBel.rdl,Konnte Druckereinstellungen nicht vornehmen.
+:PRG:BonusBel.rdl
+BA buchen
+:PRG:BAERF.fdl
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : 

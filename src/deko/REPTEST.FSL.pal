@@ -1,0 +1,209 @@
+This program must be run under Microsoft Windows.
+REPTEST
+LIBENTRY
+ARTIKELBEZEICHNUNG
+GEBINDE
+BELEGNR
+BELEGNR
+)Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Field
+Button
+Text
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+C:\PDOXWIN\DORN.FT
+UMSATZ.DB
+BelegNr
+BelegArt
+BelegKZ
+User
+Datum
+Uhrzeit
+ArtikelNr
+Menge
+Rabatt
+Skonto
+GesVK
+MwStP
+KundenNr
+Filiale
+JJJJ
+PARADOX
+intl
+:SERVER:DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+Gebinde
+PARADOX
+intl
+BelegNr
+BelegArt
+BelegKZ
+User
+Datum
+Uhrzeit
+ArtikelNr
+Menge
+Rabatt
+Skonto
+GesVK
+MwStP
+KundenNr
+Filiale
+JJJJ
+method pushButton(var eventInfo Event)
+Close()
+endMethod 
+pushButton
+Ende
+method pushButton(var eventInfo Event)
+tcget,tcput
+TCursor
+Report
+endVar
+if not tcget.attach(BelegNr) then
+errorShow()
+endIf
+if not tcput.open(":KASSE:temp.db") then
+errorShow()
+endIf
+if not tcput.isEmpty() then
+tcput.empty()
+endIf
+tcput.edit()
+tcput.insertRecord(tcget)
+tcput.postRecord()
+rep.print(":KASSE:Beleg.rsl")
+endMethod 
+pushButton
+report
+method pushButton(var eventInfo Event)
+   ts TextStream
+endVar
+ts.create(":KASSE:Beleg")
+ts.home()
+ts.writeLine("----------------------------------------")
+ts.writeLine("DEKO ZENTRALE")
+ts.writeLine(" ")
+ts.writeString("61381 Friedrichsdorf")
+ts.writeLine(space(7)+"06172/733-155")
+ts.writeString("BARVERKAUF")
+ts.writeLine(space(21)+"000001/02")
+ts.writeString("17.06.1997")
+ts.writeString("/ 15:00")
+ts.writeLine(space(14)+"Kasse : 1")
+ts.writeLine("----------------------------------------")
+ts.close()                    
+execute("c:\\pdoxwin\\kasse\\print1.pif", Yes, ExeHidden)
+endMethod 
+pushButton
+Textstream Kopf
+method pushButton(var eventInfo Event)
+String
+LongInt
+endVar
+s.view("Der zu konvertierende Hexadezimalwert.")
+li = fromHex(s)
+li.view()
+li = 1789952
+s = toHex(li)
+s.view("Der zu konvertierende Hexadezimalwert.")
+endMethod
+pushButton
+Hexinfo
+method pushButton(var eventInfo Event)
+TCursor
+ts        TextStream
+ArtNr,Geb 
+String
+endVar
+if not tc.attach(BelegNr) then
+errorShow()
+endIf
+     ArtNr   = format("W9", tc.ArtikelNr)
+Geb=format("AR",gebinde)
+Geb=space(33)+Geb
+ts.create(":KASSE:Beleg")
+ts.setposition(229)
+ts.writeString(ArtNr)
+ts.writeLine(" "+ArtikelBezeichnung)
+ts.writeString(Geb)
+ts.close()                    
+execute("c:\\pdoxwin\\kasse\\print1.bat", Yes, ExeHidden)
+endMethod 
+pushButton
+Textstream Pos
+Gebinde
+ArtikelBezeichnung
+method pushButton(var eventInfo Event)
+   ts TextStream
+endVar
+ts.create(":KASSE:Beleg")
+ts.writeLine(" ")
+ts.writeLine(" ")
+ts.writeLine(" ")
+ts.writeLine(" ")
+ts.writeLine(" ")
+ts.close()                    
+execute("c:\\pdoxwin\\kasse\\print2.pif", Yes, ExeHidden)
+endMethod 
+pushButton
+Schneiden
+Arial
+N(Windows Zahl),W.W,ENWDWLW
+N(Integer),S-
+N(Windows Kurz),DWSMSDSYSOS
+N(Windows Zeit),THWMWSWNWOW
+0:KASSE:Beleg
+c:\pdoxwin\kasse\print2.pif
+ARTIKELNR
+c:\pdoxwin\kasse\print1.bat&Der zu konvertierende Hexadezimalwert.(----------------------------------------
+DEKO ZENTRALE
+61381 Friedrichsdorf
+06172/733-155
+BARVERKAUF
+000001/02
+17.06.1997
+/ 15:00
+Kasse : 1
+c:\pdoxwin\kasse\print1.pif
+:KASSE:temp.db
+:KASSE:Beleg.rsl

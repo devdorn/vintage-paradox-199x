@@ -1,0 +1,2116 @@
+This program must be run under Microsoft Windows.
+AUTOUPD
+LIBENTRY
+BBWY
+SELF
+QUERY
+:SERVER:EKFPOSI.DB | ArtNr                     | MarktNr             |PosMen                           |  JJJJ | MM |Poswert                             |
+                                    | Check als ArtikelNr | Check als LGNr | rechne summe als Menge | Check  | Check  | rechne Summe als Umsatz|
+ENDQUERY
+QUERY
+:SERVER:DEKOART.DB | WG                   | UWGP2          | ArtikelNr        |
+| check als HWG  |check als UWG| _Verbindung1 |
+:SERVER:EKFPOSI.DB | MarktNr              | ArtNr              | Poswert                           | JJJJ | MM  |
+                                    | Check als LGNr   | _Verbindung1 | rechne summe als Umsatz | Check  | Check  |
+                    
+ENDQUERY
+QUERY
+:SERVER:EKFRECH.DB | LifNr| Fil   | Netto      | JJJJ | MM |
+                       | Check als Lieferant| Check als LGNr | rechne summe als Umsatz |Check  | Check  |
+ENDQUERY
+QUERY
+:SERVERINFO:EART.DB | ArtikelNr | MM   | JJJJ     | Menge                  | Umsatz                  |
+                    | Check     | Check  | Check  | rechne summe als Menge | rechne summe als Umsatz |
+ENDQUERY
+QUERY
+:SERVERINFO:EART1.DB | ArtikelNr | JJJJ   | Menge                  | Umsatz                  |
+                     | Check     | Check|rechne summe als Menge | rechne summe als Umsatz |
+ENDQUERY
+QUERY
+:SERVERINFO:EART.DB | ArtikelNr | LGNr   | JJJJ   |Menge                  | Umsatz                  |
+                    | Check     | Check  | Check  | rechne summe als Menge | rechne summe als Umsatz |
+ENDQUERY
+QUERY
+:SERVERINFO:ELIEF.DB | Lieferant | MM   | JJJJ    | Umsatz                  |
+                   | Check     | Check  | Check  | rechne summe als Umsatz |
+ENDQUERY
+QUERY
+:SERVERINFO:ELIEF1.DB | Lieferant | JJJJ   | Umsatz                  |
+                      | Check     | Check  | rechne summe als Umsatz |
+ENDQUERY
+QUERY
+:SERVERINFO:ELIEF.DB | Lieferant | LGNr   | JJJJ   | Umsatz                  |
+                     | Check     | Check  | Check  | rechne summe als Umsatz |
+ENDQUERY
+QUERY
+:SERVERINFO:EWG.DB | HWG    |LGNr| MM   | JJJJ    | Umsatz                  |
+                    | Check  |check| Check  | Check  | rechne summe als Umsatz |
+ENDQUERY
+QUERY
+:SERVERINFO:EWG1.DB | HWG    |MM   |JJJJ   | Umsatz                  |
+                    | Check  |check| Check  | rechne summe als Umsatz |
+ENDQUERY
+QUERY
+:SERVERINFO:EWG2.DB | HWG    | JJJJ   | Umsatz                  |
+                    | Check  | Check  | rechne summe als Umsatz |
+ENDQUERY
+QUERY
+:SERVERINFO:EWG1.DB | HWG    | LGNr   | JJJJ   | Umsatz                  |
+                    | Check  | Check  | Check  | rechne summe als Umsatz |
+ENDQUERY
+QUERY
+:PRIVAT:EINUPDE.db |ArtikelNr|Menge                 |EK                     |LGNr |MM   |JJJJ |
+                   |check    |rechne summe als Menge|rechne summe als WWert |check|check|check|
+    ENDQUERY
+QUERY
+:PRIVAT:EINUPD.db |ArtikelNr|Menge                 |EK                     |LGNr |MM   |JJJJ |
+                  |check    |rechne summe als Menge|rechne summe als WWert |check|check|check|
+    ENDQUERY
+QUERY
+:SERVER:UMSARCH.DB | ArtikelNr |Menge                               | LGNr   | UBNetto                             | UKNetto                             |  JJJJ    |  MM     |EKB                             |EKK                              |
+                                      | Check     | rechne Summe als Menge |Check  | Rechne Summe als UBUms | Rechne Summe als UKums | Check  | Check  |Rechne Summe als EKB|Rechne Summe als EKK| 
+ENDQUERY
+QUERY
+:SERVERINFO:VART1.DB | ArtikelNr |LGNr   | JJJJ     | MM      | Menge                             | UBUms                                     | UKums |EKB|EKK                                   |
+                   | Check    |Check  | Check  | Check  | rechne summe als Menge| _ub, rechne _ub+_uk als umsatz | _uk      |_EB|_EK, rechne _EB+_EK als EK|
+ENDQUERY
+QUERY
+:SERVER:DEKOART.DB  |WG                   | UWGP2           | ArtikelNr        |
+       | check als HWG |check als UWG | _Verbindung1 |
+:SERVERINFO:VART1.DB | ArtikelNr       | LGNr    | JJJJ       |MM  | Umsatz                           | EK                            |
+                    | _Verbindung1| check | check  |Check |rechne Summe als Umsatz| rechne Summe als EK|
+ENDQUERY
+QUERY
+:SERVER:DEKOART.DB | Lieferant| ArtikelNr        |
+      |check     | _Verbindung1 | 
+:SERVERINFO:VART1.DB | ArtikelNr       | LGNr    | JJJJ      | MM     | Umsatz                      |    
+                    | _Verbindung1    |  check  |Check  |check  |rechne Summe als Umsatz| 
+ENDQUERY
+QUERY
+:SERVER:FIBARCH.DB | KundenNr | Filiale                  | NettoDM                 | JJJJ   | MM     |
+               | Check       | Check als LGNr  | rechne summe als Umsatz | Check  | Check  |
+ENDQUERY
+QUERY
+:SERVERINFO:VART.DB | ArtikelNr | MM   | JJJJ     | Menge                  |
+                    | Check     | Check  | Check  | rechne summe als Menge |
+:SERVERINFO:VART.DB | Umsatz                  | EK                    |
+                    | rechne summe als Umsatz | rechne summe als WEVK |
+ENDQUERY
+QUERY
+:SERVERINFO:VART1.DB | ArtikelNr | JJJJ   | Menge                  |
+                     | Check     | Check  | rechne summe als Menge |
+:SERVERINFO:VART1.DB | Umsatz                  | WEVK                  |
+                     | rechne summe als Umsatz | rechne summe als WEVK |
+ENDQUERY
+QUERY
+:SERVERINFO:VART.DB | ArtikelNr | LGNr   | JJJJ   | Menge                  |
+                    | Check     | Check  | Check  | rechne summe als Menge |
+:SERVERINFO:VART.DB | Umsatz                  | EK                    |
+                    | rechne summe als Umsatz | rechne summe als WEVK |
+ENDQUERY
+QUERY
+:SERVERINFO:VLIEF.DB | Lieferant |MM   | JJJJ   | Umsatz                  |
+                                       | Check     | Check  | Check  | rechne summe als Umsatz |
+ENDQUERY
+QUERY
+:SERVERINFO:VLIEF1.DB | Lieferant | JJJJ   | Umsatz                  |
+                      | Check     | Check  | rechne summe als Umsatz |
+ENDQUERY
+QUERY
+:SERVERINFO:VLIEF.DB | Lieferant | LGNr   | JJJJ   | Umsatz                  |
+                     | Check     | Check  | Check  | rechne summe als Umsatz |
+ENDQUERY
+QUERY
+:SERVERINFO:VWG.DB | HWG    |LGNr| MM   | JJJJ    | Umsatz                  |
+                    | Check  |check| Check  | Check  | rechne summe als Umsatz |
+:SERVERINFO:VWG.DB | EK                  |
+                    | rechne summe als WEVK |
+ENDQUERY
+QUERY
+:SERVERINFO:VWG1.DB | HWG    |MM   |JJJJ   | Umsatz                  |
+                    | Check  |check| Check  | rechne summe als Umsatz |
+:SERVERINFO:VWG1.DB | WEVK                  |
+                    | rechne summe als WEVK |
+ENDQUERY
+QUERY
+:SERVERINFO:VWG2.DB | HWG    | JJJJ   | Umsatz                  |
+                    | Check  | Check  | rechne summe als Umsatz |
+:SERVERINFO:VWG2.DB | WEVK                  |
+                    | rechne summe als WEVK |
+ENDQUERY
+QUERY
+:SERVERINFO:VWG1.DB | HWG    | LGNr   | JJJJ   | Umsatz                  |
+                    | Check  | Check  | Check  | rechne summe als Umsatz |
+:SERVERINFO:VWG1.DB | WEVK                  |
+                    | rechne summe als WEVK |
+ENDQUERY
+QUERY
+               |ArtikelNr           |Best                                              |WW                                              |
+                       | _Verbindung1   |nicht leer, rechne summe als BestMeng|nicht leer, rechne summe als BestWert |
+:SERVER:DEKOART.DB | ArtikelNr        | WG                    | UWGP2            |VPreis2|
+                                      | _Verbindung1 | Check als HWG  | Check als UWG |check als LGNr|
+ENDQUERY
+QUERY
+               |LGNr                     |
+                           |aendernzu        |
+ENDQUERY
+QUERY
+:SERVERINFO:VWG.DB| HWG     | UWG  | LGNr    | Umsatz                      | EK                            |JJJJ|
+                                     | Check  | Check | Check   | rechne Summe als VK |rechne summe als EK |check|
+ENDQUERY
+QUERY
+| HWG     | UWG  | LGNr    | VK                             | EK                           |JJJJ|
+         | Check  | Check | Check  | rechne Summe als VK |rechne summe als EK |check|
+ENDQUERY
+QUERY
+               |ArtikelNr           |Best                                              |WW                                              |
+                       | _Verbindung1   |nicht leer, rechne summe als BestMeng|nicht leer, rechne summe als BestWert |
+:SERVER:DEKOART.DB | ArtikelNr    | WG     | UWGP2    |VPreis2|
+                                            | _Verbindung1 | Check  | Check  |check als Fil|
+ENDQUERY
+QUERY
+               |Fil                         |
+                          |aendernzu        |
+ENDQUERY
+QUERY
+| WG                  | UWGP2               | Fil                 |
+           | Check _Verbindung1! | Check _Verbindung2! | Check _Verbindung3! |
+| BestMeng     | BestWert     |
+           | Check _best | Check _bestw |
+ | WG                | UWGP2         | LGNr             | Menge  |MengeJ|  VK        |EK|
+           | _Verbindung1 | _Verbindung2 | _Verbindung3 | Check  | Check  | Check_VK  |check _EK, rechne (_VK-_EK)*100/_VK als RE|
+ | EKJ                                                         | VKJ |
+          | Check _e, rechne _e/_bestw als Umschlag |check|
+ENDQUERY
+QUERY
+  | LGNr       | ArtikelNr    | Menge                  |
+           | Check     | _Verbindung1 | rechne summe als Menge |
+  | UBNetto                  | EKB                  |
+           | rechne summe als UBNetto | rechne summe als EKB |
+  | UKNetto                  | EKK                  |
+           | rechne summe als UKNetto | rechne Summe als EKK |
+:SERVER:DEKOART.DB | ArtikelNr    | WG     | UWGP2  |
+                                            | _Verbindung1 | Check  | Check  |
+ENDQUERY
+QUERY
+ | WG     | UWGP2  | LGNr   | Menge | UBNetto | EKB |
+           | Check  | Check  | Check   | check   | _ub     | _eb |
+ | UKNetto                    | EKK                        |
+          | _uk, rechne _ub+_uk als VK | _ek, rechne _ek+_eb als EK |
+ENDQUERY
+QUERY
+  | WG     | UWGP2  | LGNr   | Menge                                                     |
+          | Check  | Check    | Check  |check _m, rechne _m/ *12 als MengeJ |
+   | VK                                            | EK                         |
+           |check _v, rechne _v/*12 als VKJ |check _e, rechne _e/*12 als EKJ |
+ENDQUERY
+Borland Standard File
+Script
+FormData
+Form
+UIManager
+UIContainer
+UIObject
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+EKUPDATE
+EZufueg
+EUpdZeit
+EKBEST
+EBestUpd
+VKBEST
+VBestUpd
+VKUPDATE
+VZufueg
+VUpdZeit
+VUBest
+UMSCHLAGVL
+VUBestVL
+UMSCHLAG
+Bestand
+Umschlag2
+Verkauf
+HochRG
+DEKOSICH
+Nachtjob_Update
+method run(var eventInfo Event)
+addPassword("buffer")
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)
+self.name="Nachtjob_Update"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+DEKOSICH()
+EKBEST()
+EKUPDATE()
+VKBEST()
+VKUPDATE()
+;---> Umschlagsberechnung aufgrund der Archiv-Dateien ! AKTUELLE VERSION !!!
+UMSCHLAG()
+;*****************---> Umschlagsberechnung aufgrund der verdichteten Dateien !
+;**************UMSCHLAGVL()
+removePassword("buffer")
+form.open(":PRG:NACHTJOB.FDL")
+endmethod
+method EKUPDATE()
+NachtJ=":SERVER:Nachtjob.db"
+Prg="EKUPDATE"
+if not njtc.open(Nachtj) then
+return
+close()
+exit()
+else
+Beginn=time()
+message("Verdichtung Artikel Einkauf...")
+Prg="Verdichtung Artikel Einkauf..."
+q = Query
+:SERVER:EKFPOSI.DB | ArtNr                     | MarktNr             |PosMen                           |  JJJJ | MM |Poswert                             |
+                                    | Check als ArtikelNr | Check als LGNr | rechne summe als Menge | Check  | Check  | rechne Summe als Umsatz|
+EndQuery
+if not executeQBE(q,":SERVERINFO:EART1.DB") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Ende=time()
+njtc.Beginn=beginn
+return
+close()
+exit()
+else
+message("Verdichtung Warengruppen Einkauf...")
+Prg="Verdichtung Warengruppen Einkauf..."
+q = Query
+:SERVER:DEKOART.DB | WG                   | UWGP2          | ArtikelNr        |
+| check als HWG  |check als UWG| _Verbindung1 |
+:SERVER:EKFPOSI.DB | MarktNr              | ArtNr              | Poswert                           | JJJJ | MM  |
+                                    | Check als LGNr   | _Verbindung1 | rechne summe als Umsatz | Check  | Check  |
+                    
+EndQuery
+if not executeQBE(q,":SERVERINFO:EWG1.DB") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+message("Verdichtung Lieferant Einkauf nach Filialen auf Monats-/Jahresebene...")
+Prg="Verdichtung Lieferant Einkauf nach Filialen auf Monats-/Jahresebene..."
+q = Query
+:SERVER:EKFRECH.DB | LifNr| Fil   | Netto      | JJJJ | MM |
+                       | Check als Lieferant| Check als LGNr | rechne summe als Umsatz |Check  | Check  |
+EndQuery
+if not executeQBE(q,":SERVERINFO:ELief1.DB") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+message("Aktualisierung Statistik Einkauf...")
+PRG="Aktualisierung Statistik Einkauf..."
+EZuFueg()
+;****************************VERDICHTUNG ARTIKEL************************************
+message("Verdichtung Artikel Einkauf auf Monatsebene...")
+PRG="Verdichtung Artikel Einkauf auf Monatsebene..."
+q = Query
+:SERVERINFO:EART.DB | ArtikelNr | MM   | JJJJ     | Menge                  | Umsatz                  |
+                    | Check     | Check  | Check  | rechne summe als Menge | rechne summe als Umsatz |
+EndQuery
+if not executeQBE(q,":SERVERINFO:EArt1.DB") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+tbl.attach(":SERVERINFO:EArt1.DB")
+  index tbl
+    primary
+    on "ArtikelNr", "MM", "JJJJ"
+  endIndex
+message("Verdichtung Artikel Einkauf auf Jahresebene...")
+PRG="Verdichtung Artikel Einkauf auf Jahresebene..."
+q = Query
+:SERVERINFO:EART1.DB | ArtikelNr | JJJJ   | Menge                  | Umsatz                  |
+                     | Check     | Check|rechne summe als Menge | rechne summe als Umsatz |
+EndQuery
+if not executeQBE(q,":SERVERINFO:EArt2.DB") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+tbl.attach(":SERVERINFO:EArt2.DB")
+  index tbl
+    primary
+    on "ArtikelNr",  "JJJJ"
+  endIndex
+message("Verdichtung Artikel Einkauf nach Filialen auf Jahresebene...")
+PRG="Verdichtung Artikel Einkauf nach Filialen auf Jahresebene..."
+q = Query
+:SERVERINFO:EART.DB | ArtikelNr | LGNr   | JJJJ   |Menge                  | Umsatz                  |
+                    | Check     | Check  | Check  | rechne summe als Menge | rechne summe als Umsatz |
+EndQuery
+if not executeQBE(q,":SERVERINFO:EArt3.DB") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+tbl.attach(":SERVERINFO:EArt3.DB")
+  index tbl
+    primary
+    on "ArtikelNr", "LGNr", "JJJJ"
+  endIndex
+;****************************VERDICHTUNG LIEFERANT************************************
+message("Verdichtung Lieferant Einkauf auf Monatsebene...")
+PRG="Verdichtung Lieferant Einkauf auf Monatsebene..."
+q = Query
+:SERVERINFO:ELIEF.DB | Lieferant | MM   | JJJJ    | Umsatz                  |
+                   | Check     | Check  | Check  | rechne summe als Umsatz |
+EndQuery
+if not executeQBE(q,":SERVERINFO:ELief1.DB") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+tbl.attach(":SERVERINFO:ELief1.DB")
+  index tbl
+    primary
+    on "Lieferant", "MM", "JJJJ"
+  endIndex
+message("Verdichtung Lieferant Einkauf auf Jahresebene...")
+PRG="Verdichtung Lieferant Einkauf auf Jahresebene..."
+q = Query
+:SERVERINFO:ELIEF1.DB | Lieferant | JJJJ   | Umsatz                  |
+                      | Check     | Check  | rechne summe als Umsatz |
+EndQuery
+if not executeQBE(q,":SERVERINFO:ELief2.DB") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+tbl.attach(":SERVERINFO:ELief2.DB")
+  index tbl
+    primary
+    on "Lieferant",  "JJJJ"
+  endIndex
+message("Verdichtung Lieferant Einkauf nach Filialen auf Jahresebene...")
+PRG="Verdichtung Lieferant Einkauf nach Filialen auf Jahresebene..."
+q = Query
+:SERVERINFO:ELIEF.DB | Lieferant | LGNr   | JJJJ   | Umsatz                  |
+                     | Check     | Check  | Check  | rechne summe als Umsatz |
+EndQuery
+if not executeQBE(q,":SERVERINFO:ELief3.DB") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+tbl.attach(":SERVERINFO:ELief3.DB")
+  index tbl
+    primary
+    on "Lieferant", "LGNr", "JJJJ"
+  endIndex
+;*****************************VERDICHTUNG HAUPTWARENGRUPPE*******************************
+message("Verdichtung Warengruppe Einkauf Filialen auf Monatsebene...")
+Prg="Verdichtung Warengruppe Einkauf Filialen  auf Monatsebene..."
+q = Query
+:SERVERINFO:EWG.DB | HWG    |LGNr| MM   | JJJJ    | Umsatz                  |
+                    | Check  |check| Check  | Check  | rechne summe als Umsatz |
+EndQuery
+if not executeQBE(q,":SERVERINFO:EWG1.DB") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+tbl.attach(":SERVERINFO:EWG1.DB")
+  index tbl
+    primary
+    on "HWG", "LGNr", "MM", "JJJJ"
+  endIndex
+message("Verdichtung Hauptwarengruppe Einkauf auf Monatsebene...")
+Prg="Verdichtung Hauptwarengruppe Einkauf auf Monatsebene..."
+q = Query
+:SERVERINFO:EWG1.DB | HWG    |MM   |JJJJ   | Umsatz                  |
+                    | Check  |check| Check  | rechne summe als Umsatz |
+EndQuery
+if not executeQBE(q,":SERVERINFO:EWG2.DB") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+tbl.attach(":SERVERINFO:EWG2.DB")
+  index tbl
+    primary
+    on "HWG", "MM", "JJJJ"
+  endIndex
+message("Verdichtung Hauptwarengruppe Einkauf auf Jahresebene...")
+Prg="Verdichtung Hauptwarengruppe Einkauf auf Jahresebene..."
+q = Query
+:SERVERINFO:EWG2.DB | HWG    | JJJJ   | Umsatz                  |
+                    | Check  | Check  | rechne summe als Umsatz |
+EndQuery
+if not executeQBE(q,":SERVERINFO:EWG3.DB") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+tbl.attach(":SERVERINFO:EWG3.DB")
+  index tbl
+    primary
+    on "HWG", "JJJJ"
+  endIndex
+message("Verdichtung Hauptwarengruppe Einkauf Filialen auf Jahresebene...")
+Prg="Verdichtung Hauptwarengruppe Einkauf Filialen auf Jahresebene..."
+q = Query
+:SERVERINFO:EWG1.DB | HWG    | LGNr   | JJJJ   | Umsatz                  |
+                    | Check  | Check  | Check  | rechne summe als Umsatz |
+EndQuery
+if not executeQBE(q,":SERVERINFO:EWG4.DB") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+tbl.attach(":SERVERINFO:EWG4.DB")
+  index tbl
+    primary
+    on "HWG", "LGNr", "JJJJ"
+  endIndex
+EUpdZeit()
+Prg="EKUPDATE"
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status="O.K."
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endmethod
+EKUPDATE
+method EZufueg()
+tbl.attach(":SERVERINFO:EART1.DB")
+tbl.add(":SERVERINFO:EART.DB",true,true)
+tbl.delete()
+tbl.attach(":SERVERINFO:EWG1.DB")
+tbl.add(":SERVERINFO:EWG.DB",true,true)
+tbl.delete()
+tbl.attach(":SERVERINFO:ELIEF1.DB")
+tbl.add(":SERVERINFO:ELIEF.DB",true,true)
+tbl.delete()
+endmethod
+EZufueg
+method EUpdZeit()
+Datum=Today()
+Zeit=Time()
+tc.open(":SERVERINFO:UPDTime.db")
+tc.edit()
+tc.EKDatum=Datum
+tc.EKZeit=Zeit
+tc.close()
+endmethod
+EUpdZeit
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+Library
+prg,UBest, Best, UVK,Fil,FilBest,VorBestTBl,BestTBl,NachJ,
+Quelle,tempTbl,Feld1,Feld2,BestFeld,WWFeld,Umsa,Umschl
+String
+tab1,tbl,tbl1
+Table
+Query
+NJTC,tc, eintc,ausTc 
+ TCursor
+hler,PJahr,Jahr,Jahr1,Monat
+ AnyType
+fs    
+ FileSystem
+Datum,mm1
+ Date
+Zeit,Beginn
+ Time
+Form
+ form
+endVar
+method EKBEST()
+VorBestTBl=":SERVERINFO:VorbestE.db"
+BestTBl=":SERVER:Bestand.db"
+NachtJ=":SERVER:Nachtjob.db"
+prg="EKBEST"
+if not njtc.open(Nachtj) then
+return
+close()
+exit()
+else
+Beginn=time()
+message("Bestand Einkauf ...")
+if not tc.open(VorBestTBl) then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status="Tabelle "+VorbestTbl+" nicht ge
+ffnet"
+njtc.Datum=Date()
+njtc.beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+   if tc.isEmpty() then
+      tc.close()
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status="Bestand Einkauf : keine Best
+nde zu aktualisieren "
+njtc.Datum=Date()
+njtc.beginn=beginn
+njtc.Ende=time()
+   else
+tc.close()
+ tbl.attach(BestTbl)
+  if not tbl.lock("write") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status="Tabelle "+BestTbl+" nicht gesperrt"
+njtc.Datum=Date()
+njtc.beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+ tbl1.attach(VorBestTBl)
+ if not tbl1.lock("Full") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status="Tabelle "+VorBestTbl+" nicht gesperrt"
+njtc.Datum=Date()
+njtc.beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+EBestUpd()
+ tbl.attach(BestTbl)
+ tbl.unlock("write") 
+ tbl1.attach(VorBestTBl)
+ tbl1.empty()
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status="O.K. : "+String(Z
+hler)+"  Positionen gebucht"
+njtc.Datum=Date()
+njtc.beginn=beginn
+njtc.Ende=time()
+endIf
+endIf
+endIf
+endIf
+endIf
+endmethod
+EKBEST
+method EBestUpd()
+temptbl = ":PRIVAT:EINUPDE.DB"
+Quelle  =":SERVERINFO:VORBESTE.DB"
+NachtJ=":SERVER:Nachtjob.db"
+Prg="EKBEST"
+if not njtc.open(Nachtj) then
+return
+close()
+exit()
+else
+Beginn=time()
+if fs.findFirst(Quelle) then
+fs.copy(Quelle, temptbl) 
+q=Query
+:PRIVAT:EINUPDE.db |ArtikelNr|Menge                 |EK                     |LGNr |MM   |JJJJ |
+                   |check    |rechne summe als Menge|rechne summe als WWert |check|check|check|
+    endQuery
+ if not executeQBE(q,":PRIVAT:EINUPDE.db") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.beginn=Beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+  if not temptbl.lock("Full") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Tabelle" + temptbl+" nicht gesperrt"
+njtc.Datum=Date()
+njtc.beginn=Beginn
+njtc.Ende=time()
+return
+close()
+exit()
+ else
+ index temptbl
+  on "ArtikelNr","LGNr"  
+  to "ArtLgnr"             
+                               
+ endIndex
+tbl.attach(temptbl)
+hler = tbl.nRecords()
+einTc.open(temptbl)
+einTc.edit()
+scan einTc:
+austc.open(":SERVER:BESTAND.DB")
+austc.edit()
+austc.locate("ArtikelNr", eintc.ArtikelNr)
+movetoRecord(austc)
+Feld1 ="Best"
+Feld2 =eintc.LGNr
+Feld2 = format("W2", Feld2)
+Feld3 ="WW"
+BestFeld  =feld1+feld2
+WWFeld  =feld3+feld2
+ if einTc.MM < 99 then
+ausTc.(BestFeld) = ausTc.(BestFeld) + eintc.Menge
+ausTc.(WWFeld)   = ausTc.(WWFeld)  + eintc.WWert
+einTc.MM = 99
+  endif
+endscan
+austc.endedit()
+eintc.close()
+austc.close()
+endIf
+endIf
+else
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Datei(n) "+ Quelle+" nicht gefunden"
+njtc.Datum=Date()
+njtc.beginn=Beginn
+njtc.Ende=time()
+return
+close()
+exit()
+endIf
+endIf
+endmethod
+EBestUpd
+method VKBEST()
+VorBestTBl=":SERVERINFO:Vorbesta.db"
+BestTBl=":SERVER:Bestand.db"
+NachtJ=":SERVER:Nachtjob.db"
+Prg="VKBEST"
+if not njtc.open(Nachtj) then
+return
+close()
+exit()
+else
+Beginn=time()
+message("Bestand Verkauf ...")
+if not tc.open(VorBestTBl) then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status="Tabelle "+VorbestTbl+" nicht ge
+ffnet"
+njtc.Datum=Date()
+njtc.beginn=Beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+   if tc.isEmpty() then
+      tc.close()
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status="Bestand Verkauf : keine Best
+nde zu aktualisieren "
+njtc.Datum=Date()
+njtc.beginn=Beginn
+njtc.Ende=time()
+   else
+tc.close()
+ tbl.attach(BestTbl)
+  if not tbl.lock("write") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status="Tabelle "+BestTbl+" nicht gesperrt"
+njtc.Datum=Date()
+njtc.beginn=Beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+ tbl1.attach(VorBestTBl)
+  if not tbl1.lock("FULL") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status="Tabelle "+VorBestTbl+" nicht gesperrt"
+njtc.Datum=Date()
+njtc.beginn=Beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+VBestUpd()
+ tbl.attach(BestTbl)
+ tbl.unlock("write") 
+tbl1.attach(VorBestTbl)
+tbl1.empty()
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status="O.K. : "+String(Z
+hler)+"  Positionen gebucht"
+njtc.Datum=Date()
+njtc.beginn=Beginn
+njtc.Ende=time()
+endIf
+endIf
+endIf
+endIf
+endIf
+endmethod
+VKBEST
+method VBestUpd()
+temptbl = ":PRIVAT:EINUPD.DB"
+Quelle  =":SERVERINFO:VORBESTA.DB"
+NachtJ=":SERVER:Nachtjob.db"
+Prg="VKBEST"
+if not njtc.open(Nachtj) then
+return
+close()
+exit()
+else
+Beginn=time()
+if fs.findFirst(Quelle) then
+fs.copy(Quelle, temptbl) 
+q=Query
+:PRIVAT:EINUPD.db |ArtikelNr|Menge                 |EK                     |LGNr |MM   |JJJJ |
+                  |check    |rechne summe als Menge|rechne summe als WWert |check|check|check|
+    endQuery
+ if not executeQBE(q,":PRIVAT:EINUPD.db") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.beginn=Beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+  if not temptbl.lock("Full") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Tabelle" + temptbl+" nicht gesperrt"
+njtc.Datum=Date()
+njtc.beginn=Beginn
+njtc.Ende=time()
+return
+close()
+exit()
+ else
+ index temptbl
+  on "ArtikelNr","LGNr"  
+  to "ArtLgnr"             
+                               
+ endIndex
+tbl.attach(temptbl)
+hler = tbl.nRecords()
+einTc.open(temptbl)
+einTc.edit()
+scan einTc:
+ausLGnr = eintc.LGNr
+austc.open(":SERVER:BESTAND.DB")
+austc.edit()
+austc.locate("ArtikelNr", eintc.ArtikelNr)
+movetoRecord(austc)
+Feld1 ="Best"
+Feld2 =eintc.LGNr
+Feld2 = format("W2", Feld2)
+Feld3 ="WW"
+BestFeld  =feld1+feld2
+WWFeld  =feld3+feld2
+ if einTc.MM < 99 then
+ausTc.(BestFeld) = ausTc.(BestFeld) - eintc.Menge
+ausTc.(WWFeld)   = ausTc.(WWFeld)  - eintc.WWert
+einTc.MM = 99
+  endif
+endscan
+austc.endedit()
+eintc.close()
+austc.close()
+endIf
+endIf
+else
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Datei(n) "+ Quelle+" nicht gefunden"
+njtc.Datum=Date()
+njtc.beginn=Beginn
+njtc.Ende=time()
+return
+close()
+exit()
+endIf
+endIf
+endmethod
+VBestUpd
+method VKUPDATE()
+NachtJ=":SERVER:Nachtjob.db"
+Prg="VKUPDATE"
+if not njtc.open(Nachtj) then
+return
+close()
+exit()
+else
+Beginn=time()
+message("Verdichtung Artikel Verkauf...")
+Prg="Verdichtung Artikel Verkauf..."
+q = Query
+:SERVER:UMSARCH.DB | ArtikelNr |Menge                               | LGNr   | UBNetto                             | UKNetto                             |  JJJJ    |  MM     |EKB                             |EKK                              |
+                                      | Check     | rechne Summe als Menge |Check  | Rechne Summe als UBUms | Rechne Summe als UKums | Check  | Check  |Rechne Summe als EKB|Rechne Summe als EKK| 
+EndQuery
+if not executeQBE(q,":SERVERINFO:VART1.DB") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+q = Query
+:SERVERINFO:VART1.DB | ArtikelNr |LGNr   | JJJJ     | MM      | Menge                             | UBUms                                     | UKums |EKB|EKK                                   |
+                   | Check    |Check  | Check  | Check  | rechne summe als Menge| _ub, rechne _ub+_uk als umsatz | _uk      |_EB|_EK, rechne _EB+_EK als EK|
+EndQuery
+if not executeQBE(q,":SERVERINFO:VART1.DB") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+message("Verdichtung Warengruppen Verkauf...")
+Prg="Verdichtung Warengruppen Verkauf..."
+q=Query
+:SERVER:DEKOART.DB  |WG                   | UWGP2           | ArtikelNr        |
+       | check als HWG |check als UWG | _Verbindung1 |
+:SERVERINFO:VART1.DB | ArtikelNr       | LGNr    | JJJJ       |MM  | Umsatz                           | EK                            |
+                    | _Verbindung1| check | check  |Check |rechne Summe als Umsatz| rechne Summe als EK|
+EndQuery
+if not executeQBE(q,":SERVERINFO:VWG1.DB") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+message("Verdichtung Lieferant Verkauf...")
+Prg="Verdichtung Lieferant Verkauf..."
+q = Query
+:SERVER:DEKOART.DB | Lieferant| ArtikelNr        |
+      |check     | _Verbindung1 | 
+:SERVERINFO:VART1.DB | ArtikelNr       | LGNr    | JJJJ      | MM     | Umsatz                      |    
+                    | _Verbindung1    |  check  |Check  |check  |rechne Summe als Umsatz| 
+EndQuery
+if not executeQBE(q,":SERVERINFO:VLief1.DB") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.Datum=Date()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.beginn=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+message("Verdichtung Kunde...")
+Prg="Verdichtung Kunde..."
+q = Query
+:SERVER:FIBARCH.DB | KundenNr | Filiale                  | NettoDM                 | JJJJ   | MM     |
+               | Check       | Check als LGNr  | rechne summe als Umsatz | Check  | Check  |
+EndQuery
+if not executeQBE(q,":SERVERINFO:VKund1.DB") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+message("Aktualisierung Statistik Verkauf...")
+Prg="Aktualisierung Statistik Verkauf..."
+VZufueg()
+;*****************************VERDICHTUNG ARTIKEL*******************************
+message("Verdichtung Artikel Verkauf auf Monatsebene...")
+Prg="Verdichtung Artikel Verkauf auf Monatsebene..."
+q = Query
+:SERVERINFO:VART.DB | ArtikelNr | MM   | JJJJ     | Menge                  |
+                    | Check     | Check  | Check  | rechne summe als Menge |
+:SERVERINFO:VART.DB | Umsatz                  | EK                    |
+                    | rechne summe als Umsatz | rechne summe als WEVK |
+EndQuery
+if not executeQBE(q,":SERVERINFO:VArt1.DB") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+tbl.attach(":SERVERINFO:VArt1.DB")
+  index tbl
+    primary
+    on "ArtikelNr", "MM", "JJJJ"
+  endIndex
+message("Verdichtung Artikel Verkauf auf Jahresebene...")
+Prg="Verdichtung Artikel Verkauf auf Jahresebene..."
+q = Query
+:SERVERINFO:VART1.DB | ArtikelNr | JJJJ   | Menge                  |
+                     | Check     | Check  | rechne summe als Menge |
+:SERVERINFO:VART1.DB | Umsatz                  | WEVK                  |
+                     | rechne summe als Umsatz | rechne summe als WEVK |
+EndQuery
+if not executeQBE(q,":SERVERINFO:VArt2.DB") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+tbl.attach(":SERVERINFO:VArt2.DB")
+  index tbl
+    primary
+    on "ArtikelNr",  "JJJJ"
+  endIndex
+message("Verdichtung Artikel Verkauf nach Filialen auf Jahresebene...")
+Prg="Verdichtung Artikel Verkauf nach Filialen auf Jahresebene..."
+q = Query
+:SERVERINFO:VART.DB | ArtikelNr | LGNr   | JJJJ   | Menge                  |
+                    | Check     | Check  | Check  | rechne summe als Menge |
+:SERVERINFO:VART.DB | Umsatz                  | EK                    |
+                    | rechne summe als Umsatz | rechne summe als WEVK |
+EndQuery
+if not executeQBE(q,":SERVERINFO:VArt3.DB") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+tbl.attach(":SERVERINFO:VArt3.DB")
+  index tbl
+    primary
+    on "ArtikelNr", "LGNr", "JJJJ"
+  endIndex
+;*****************************VERDICHTUNG LIEFERANT*******************************
+message("Verdichtung Lieferant Verkauf auf Monatsebene...")
+Prg="Verdichtung Lieferant Verkauf auf Monatsebene..."
+q = Query
+:SERVERINFO:VLIEF.DB | Lieferant |MM   | JJJJ   | Umsatz                  |
+                                       | Check     | Check  | Check  | rechne summe als Umsatz |
+EndQuery
+if not executeQBE(q,":SERVERINFO:VLIEF1.DB") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+tbl.attach(":SERVERINFO:VLief1.DB")
+  index tbl
+    primary
+    on "Lieferant", "MM", "JJJJ"
+  endIndex
+message("Verdichtung Lieferant Verkauf auf Jahresebene...")
+Prg="Verdichtung Lieferant Verkauf auf Jahresebene..."
+q = Query
+:SERVERINFO:VLIEF1.DB | Lieferant | JJJJ   | Umsatz                  |
+                      | Check     | Check  | rechne summe als Umsatz |
+EndQuery
+if not executeQBE(q,":SERVERINFO:VLief2.DB") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+tbl.attach(":SERVERINFO:VLief2.DB")
+  index tbl
+    primary
+    on "Lieferant",  "JJJJ"
+  endIndex
+message("Verdichtung Lieferant Verkauf nach Filialen auf Jahresebene...")
+Prg="Verdichtung Lieferant Verkauf nach Filialen auf Jahresebene..."
+q = Query
+:SERVERINFO:VLIEF.DB | Lieferant | LGNr   | JJJJ   | Umsatz                  |
+                     | Check     | Check  | Check  | rechne summe als Umsatz |
+EndQuery
+if not executeQBE(q,":SERVERINFO:VLief3.DB") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+tbl.attach(":SERVERINFO:VLief3.DB")
+  index tbl
+    primary
+    on "Lieferant", "LGNr", "JJJJ"
+  endIndex
+;*****************************VERDICHTUNG HAUPTWARENGRUPPE*******************************
+message("Verdichtung Warengruppe Verkauf Filialen auf Monatsebene...")
+Prg="Verdichtung Warengruppe Verkauf Filialen  auf Monatsebene..."
+q = Query
+:SERVERINFO:VWG.DB | HWG    |LGNr| MM   | JJJJ    | Umsatz                  |
+                    | Check  |check| Check  | Check  | rechne summe als Umsatz |
+:SERVERINFO:VWG.DB | EK                  |
+                    | rechne summe als WEVK |
+EndQuery
+if not executeQBE(q,":SERVERINFO:VWG1.DB") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+tbl.attach(":SERVERINFO:VWG1.DB")
+  index tbl
+    primary
+    on "HWG", "LGNr", "MM", "JJJJ"
+  endIndex
+message("Verdichtung Hauptwarengruppe Verkauf auf Monatsebene...")
+Prg="Verdichtung Hauptwarengruppe Verkauf auf Monatsebene..."
+q = Query
+:SERVERINFO:VWG1.DB | HWG    |MM   |JJJJ   | Umsatz                  |
+                    | Check  |check| Check  | rechne summe als Umsatz |
+:SERVERINFO:VWG1.DB | WEVK                  |
+                    | rechne summe als WEVK |
+EndQuery
+if not executeQBE(q,":SERVERINFO:VWG2.DB") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+tbl.attach(":SERVERINFO:VWG2.DB")
+  index tbl
+    primary
+    on "HWG", "MM", "JJJJ"
+  endIndex
+message("Verdichtung Hauptwarengruppe Verkauf auf Jahresebene...")
+Prg="Verdichtung Hauptwarengruppe Verkauf auf Jahresebene..."
+q = Query
+:SERVERINFO:VWG2.DB | HWG    | JJJJ   | Umsatz                  |
+                    | Check  | Check  | rechne summe als Umsatz |
+:SERVERINFO:VWG2.DB | WEVK                  |
+                    | rechne summe als WEVK |
+EndQuery
+if not executeQBE(q,":SERVERINFO:VWG3.DB") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+tbl.attach(":SERVERINFO:VWG3.DB")
+  index tbl
+    primary
+    on "HWG", "JJJJ"
+  endIndex
+message("Verdichtung Hauptwarengruppe Verkauf Filialen auf Jahresebene...")
+Prg="Verdichtung Hauptwarengruppe Verkauf Filialen auf Jahresebene..."
+q = Query
+:SERVERINFO:VWG1.DB | HWG    | LGNr   | JJJJ   | Umsatz                  |
+                    | Check  | Check  | Check  | rechne summe als Umsatz |
+:SERVERINFO:VWG1.DB | WEVK                  |
+                    | rechne summe als WEVK |
+EndQuery
+if not executeQBE(q,":SERVERINFO:VWG4.DB") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+tbl.attach(":SERVERINFO:VWG4.DB")
+  index tbl
+    primary
+    on "HWG", "LGNr", "JJJJ"
+  endIndex
+VUpdZeit()
+Prg="VKUPDATE"
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status="O.K."
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endmethod
+VKUPDATE
+method VZufueg()
+tbl.attach(":SERVERINFO:VART1.DB")
+tbl.add(":SERVERINFO:VART.DB",true,true)
+tbl.delete()
+tbl.attach(":SERVERINFO:VWG1.DB")
+tbl.add(":SERVERINFO:VWG.DB",true,tru
+tbl.delete()
+tbl.attach(":SERVERINFO:VLIEF1.DB")
+tbl.add(":SERVERINFO:VLIEF.DB",true,true)
+tbl.delete()
+tbl.attach(":SERVERINFO:VKund1.DB")
+tbl.add(":SERVERINFO:VKund.DB",true,true)
+tbl.delete()
+endmethod
+VZufueg
+method VUpdZeit()
+Datum=Today()
+Zeit=Time()
+tc.open(":SERVERINFO:UPDTime.db")
+tc.edit()
+tc.VKDatum=Datum
+tc.VKZeit=Zeit
+tc.close()
+endmethod
+VUpdZeit
+method VUBest()
+message("Bestand...")
+q = Query
+              ~Best |ArtikelNr           |Best~Fil                                              |WW~Fil                                              |
+                       | _Verbindung1   |nicht leer, rechne summe als BestMeng|nicht leer, rechne summe als BestWert |
+:SERVER:DEKOART.DB | ArtikelNr        | WG                    | UWGP2            |VPreis2|
+                                      | _Verbindung1 | Check als HWG  | Check als UWG |check als LGNr|
+endQuery
+if not executeqbe(q,Filbest)then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.Datum=Date()
+njtc.beginn=time()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Ende=time()
+return
+close()
+exit()
+else
+q= Query
+              ~Filbest |LGNr                     |
+                           |aendernzu ~Fil       |
+endQuery
+if not executeqbe(q,Ubest)then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.Datum=Date()
+njtc.beginn=time()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Ende=time()
+return
+close()
+exit()
+else
+tbl.attach(FilBest)
+tbl.add(UBest,true,false)
+tbl.attach(FilBest)
+tbl.delete()
+endIf
+endIf
+endmethod
+VUBest
+method UMSCHLAGVL()
+NachtJ=":SERVER:Nachtjob.db"
+prg="UMSCHLAGVL"
+   UBest=":SERVERINFO:VUBest.DB"
+   Best=":SERVER:Bestand.DB" 
+   UVK=":SERVERINFO:VUVK.DB"
+PJahr=Today()
+PJahr=PJahr.Year()
+Jahr=PJahr
+if not njtc.open(Nachtj) then
+return
+close()
+exit()
+else
+  tbl.attach(UBest)
+  if not tbl.lock("write") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.Datum=Date()
+njtc.beginn=time()
+njtc.programm=prg
+njtc.status="Tabelle "+UBest+" nicht ge
+ffnet"
+njtc.Ende=time()
+return
+close()
+exit()
+else
+message("Verdichtung l
+uft...")
+q= Query
+:SERVERINFO:VWG.DB| HWG     | UWG  | LGNr    | Umsatz                      | EK                            |JJJJ|
+                                     | Check  | Check | Check   | rechne Summe als VK |rechne summe als EK |check~Jahr|
+endQuery
+if not executeqbe(q,UVK)then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.Datum=Date()
+njtc.beginn=time()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Ende=time()
+return
+close()
+exit()
+else
+q= Query
+~UVK| HWG     | UWG  | LGNr    | VK                             | EK                           |JJJJ|
+         | Check  | Check | Check  | rechne Summe als VK |rechne summe als EK |check~Jahr|
+endQuery
+if not executeqbe(q,UVK)then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.Datum=Date()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Ende=time()
+return
+close()
+exit()
+else
+  tbl.attach(UVK)
+  if not tbl.lock("Full") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.Datum=Date()
+njtc.beginn=time()
+njtc.programm=prg
+njtc.status="Tabelle "+UVK+" nicht gesperrt"
+njtc.Ende=time()
+return
+close()
+exit()
+else
+ index tbl
+  primary                              
+  on"HWG","UWG","LGNr"
+ endIndex
+tbl.unlock("Full")
+endIf
+endIf
+VUBestVL()
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.status="O.K."
+njtc.Ende=time()
+endIf
+endIf
+endIf
+endmethod
+UMSCHLAGVL
+method VUBestVL()
+tbl.attach(UBest)
+tbl.empty()
+einTC.open(":SERVERINFO:UFIL.DB")
+scan einTc:
+Fil=einTC.("Filiale")
+  Fil   = format("W2", Fil)
+  FilBest=":LOKAL:"+fil+"Best.DB"
+  VUBest()
+endscan
+eintc.close()
+endmethod
+VUBestVL
+method UMSCHLAG()
+NachtJ=":SERVER:Nachtjob.db"
+Prg="UMSCHLAG"
+if not njtc.open(Nachtj) then
+return
+close()
+exit()
+else
+Beginn=time()
+message("Vorbereitung Umschlagsh
+ufigkeit...")
+mm1=Today()
+Monat=mm1.month()
+   UVK=":SERVERINFO:UVK.DB"
+   UBest=":SERVERINFO:UBest.DB"
+   Best=":SERVER:Bestand.DB" 
+   Umsa=":SERVER:Umsarch.DB"
+   Umschl=":SERVERINFO:UMSCHLAG.DB"
+tbl.attach(Ubest)
+tbl.empty()
+einTC.open(":SERVERINFO:UFIL.DB")
+scan einTc:
+Fil=einTC.("Filiale")
+  Fil   = format("W2", Fil)
+  FilBest=":LOKAL:"+fil+"Best.DB"
+BESTAND()
+endscan
+eintc.close()
+VERKAUF()
+HOCHRG()
+UMSCHLAG2()
+Prg="UMSCHLAG"
+tbl.attach(":SERVERINFO:Umschlag.DB")
+  index tbl
+    primary
+    on "WG", "UWGP2", "Fil"
+  endIndex
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status="O.K."
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+endIf
+endmethod
+UMSCHLAG
+method Bestand()
+NachtJ=":SERVER:Nachtjob.db"
+Prg="UMSCHLAG BESTAND "
+message("Bestand...")
+q= Query
+              ~Best |ArtikelNr           |Best~Fil                                              |WW~Fil                                              |
+                       | _Verbindung1   |nicht leer, rechne summe als BestMeng|nicht leer, rechne summe als BestWert |
+:SERVER:DEKOART.DB | ArtikelNr    | WG     | UWGP2    |VPreis2|
+                                            | _Verbindung1 | Check  | Check  |check als Fil|
+endQuery
+if not executeqbe(q,Filbest)then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+q= Query
+              ~Filbest |Fil                         |
+                          |aendernzu ~Fil       |
+endQuery
+if not executeqbe(q,Filbest)then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+tbl.attach(FilBest)
+tbl.add(UBest)
+tbl.attach(FilBest)
+tbl.delete()
+endIf
+endIf
+endmethod
+Bestand
+method Umschlag2()
+NachtJ=":SERVER:Nachtjob.db"
+Prg="UMSCHLAG2"
+Beginn=time()
+message("Umschlag2...")
+q=Query
+~UBest| WG                  | UWGP2               | Fil                 |
+           | Check _Verbindung1! | Check _Verbindung2! | Check _Verbindung3! |
+~UBest| BestMeng     | BestWert     |
+           | Check _best | Check _bestw |
+~UVK | WG                | UWGP2         | LGNr             | Menge  |MengeJ|  VK        |EK|
+           | _Verbindung1 | _Verbindung2 | _Verbindung3 | Check  | Check  | Check_VK  |check _EK, rechne (_VK-_EK)*100/_VK als RE|
+~UVK | EKJ                                                         | VKJ |
+          | Check _e, rechne _e/_bestw als Umschlag |check|
+endQuery
+if not executeqbe(q,Umschl)then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+  tbl.attach(Umschl)
+  if not tbl.lock("Full") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status="Tabelle " + Umschl + " nicht gesperrt."
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+ index tbl
+  primary                              
+  on"WG","UWGP2","LGNr"
+ endIndex
+tbl.unlock("Full")
+endIf
+endIf
+endmethod
+Umschlag2
+method Verkauf()
+NachtJ=":SERVER:Nachtjob.db"
+Prg="UMSCHLAG VERKAUF "
+beginn=time()
+message("Verkauf...")
+q= Query
+  ~Umsa| LGNr       | ArtikelNr    | Menge                  |
+           | Check     | _Verbindung1 | rechne summe als Menge |
+  ~Umsa| UBNetto                  | EKB                  |
+           | rechne summe als UBNetto | rechne summe als EKB |
+  ~Umsa| UKNetto                  | EKK                  |
+           | rechne summe als UKNetto | rechne Summe als EKK |
+:SERVER:DEKOART.DB | ArtikelNr    | WG     | UWGP2  |
+                                            | _Verbindung1 | Check  | Check  |
+endQuery
+if not executeqbe(q,UVK)then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+q= Query
+~UVK | WG     | UWGP2  | LGNr   | Menge | UBNetto | EKB |
+           | Check  | Check  | Check   | check   | _ub     | _eb |
+~UVK | UKNetto                    | EKK                        |
+          | _uk, rechne _ub+_uk als VK | _ek, rechne _ek+_eb als EK |
+endQuery
+if not executeqbe(q,UVK)then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+  tbl.attach(UVK)
+  if not tbl.lock("Full") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status="Tabelle "+UVK+" nicht gesperrt"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+ index tbl
+  primary                              
+  on"WG","UWGP2","LGNr"
+ endIndex
+tbl.unlock("Full")
+endIf
+endIf
+endIf
+endmethod
+Verkauf
+method HochRG()
+NachtJ=":SERVER:Nachtjob.db"
+Prg="UMSCHLAG HOCHRECHNUNG "
+message("Hochrechnung...")
+Beginn=time()
+q= Query
+  ~UVK| WG     | UWGP2  | LGNr   | Menge                                                     |
+          | Check  | Check    | Check  |check _m, rechne _m/~Monat *12 als MengeJ |
+  ~UVK | VK                                            | EK                         |
+           |check _v, rechne _v/~Monat*12 als VKJ |check _e, rechne _e/~Monat*12 als EKJ |
+endQuery
+if not executeqbe(q,UVK)then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status= "Fehler aufgetreten, bitte 
+berpr
+fen !!!"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+  tbl.attach(UVK)
+  if not tbl.lock("Full") then
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status="Tabelle "+UVK+" nicht gesperrt"
+njtc.Datum=Date()
+njtc.Beginn=beginn
+njtc.Ende=time()
+return
+close()
+exit()
+else
+ index tbl
+  primary                              
+  on"WG","UWGP2","LGNr"
+ endIndex
+tbl.unlock("Full")
+endIf
+endIf
+endmethod
+HochRG
+method DEKOSICH()
+NachtJ=":SERVER:Nachtjob.db"
+prg="DEKOSICH"
+if not njtc.open(Nachtj) then
+return
+close()
+exit()
+else
+Beginn=time()
+message("DEKOSICHERUNG ...")
+execute("C:\\PDOXWIN\\DEKO\\DEKOSICH.pif",Yes,WinStyleDefault)
+njtc.edit()
+njtc.end()
+njtc.InsertAfterRecord()
+njtc.programm=prg
+njtc.status="Sicherung Deko beendet "
+njtc.Datum=Date()
+njtc.beginn=beginn
+njtc.Ende=time()
+endIf
+endmethod
+DEKOSICH
+C:\PDOXWIN\DEKO\PXTOOLS.FT
+HzoR^zoRr
+`!oR`!oR
+q'oRq'oR
+,oR 
+UToRUToR
+dUoRdUoR
+FeoRFeoR
+noRp
+yoRE
+buffer
+:PRG:bbwy.ldl
+Nachtjob_Update
+:PRG:NACHTJOB.FDL
+:SERVER:Nachtjob.db
+EKUPDATE
+Verdichtung Artikel Einkauf...
+:SERVERINFO:EART1.DB
+PROGRAMM
+STATUS(Fehler aufgetreten, bitte 
+berpr
+fen !!!
+DATUM
+ENDE
+BEGINN#Verdichtung Warengruppen Einkauf...
+:SERVERINFO:EWG1.DBFVerdichtung Lieferant Einkauf nach Filialen auf Monats-/Jahresebene...
+:SERVERINFO:ELief1.DB#Aktualisierung Statistik Einkauf....Verdichtung Artikel Einkauf auf Monatsebene...
+:SERVERINFO:EArt1.DB
+ArtikelNr
+JJJJ.Verdichtung Artikel Einkauf auf Jahresebene...
+:SERVERINFO:EArt2.DB<Verdichtung Artikel Einkauf nach Filialen auf Jahresebene...
+:SERVERINFO:EArt3.DB
+LGNr0Verdichtung Lieferant Einkauf auf Monatsebene...
+Lieferant
+0Verdichtung Lieferant Einkauf auf Jahresebene...
+:SERVERINFO:ELief2.DB>Verdichtung Lieferant Einkauf nach Filialen auf Jahresebene...
+:SERVERINFO:ELief3.DB;Verdichtung Warengruppe Einkauf Filialen auf Monatsebene...<Verdichtung Warengruppe Einkauf Filialen  auf Monatsebene...
+HWG7Verdichtung Hauptwarengruppe Einkauf auf Monatsebene...
+:SERVERINFO:EWG2.DB7Verdichtung Hauptwarengruppe Einkauf auf Jahresebene...
+:SERVERINFO:EWG3.DB@Verdichtung Hauptwarengruppe Einkauf Filialen auf Jahresebene...
+:SERVERINFO:EWG4.DB
+O.K.
+:SERVERINFO:EART.DB
+:SERVERINFO:EWG.DB
+:SERVERINFO:ELIEF1.DB
+:SERVERINFO:ELIEF.DB
+:SERVERINFO:UPDTime.db
+EKDATUM
+EKZEIT
+:SERVERINFO:VorbestE.db
+:SERVER:Bestand.db
+EKBEST
+Bestand Einkauf ...
+Tabelle 
+ nicht ge
+ffnet2Bestand Einkauf : keine Best
+nde zu aktualisieren 
+write
+ nicht gesperrt
+Full
+O.K. : 
+  Positionen gebucht
+:PRIVAT:EINUPDE.DB
+:SERVERINFO:VORBESTE.DB
+:PRIVAT:EINUPDE.db
+Tabelle
+ArtLgnr
+:SERVER:BESTAND.DB
+ARTIKELNR
+Best
+LGNR
+MENGE
+WWERT
+Datei(n) 
+ nicht gefunden
+:SERVERINFO:Vorbesta.db
+VKBEST
+Bestand Verkauf ...2Bestand Verkauf : keine Best
+nde zu aktualisieren 
+FULL
+:PRIVAT:EINUPD.DB
+:SERVERINFO:VORBESTA.DB
+:PRIVAT:EINUPD.db
+VKUPDATE
+Verdichtung Artikel Verkauf...
+:SERVERINFO:VART1.DB#Verdichtung Warengruppen Verkauf...
+:SERVERINFO:VWG1.DB Verdichtung Lieferant Verkauf...
+:SERVERINFO:VLief1.DB
+Verdichtung Kunde...
+:SERVERINFO:VKund1.DB#Aktualisierung Statistik Verkauf....Verdichtung Artikel Verkauf auf Monatsebene...
+:SERVERINFO:VArt1.DB.Verdichtung Artikel Verkauf auf Jahresebene...
+:SERVERINFO:VArt2.DB<Verdichtung Artikel Verkauf nach Filialen auf Jahresebene...
+:SERVERINFO:VArt3.DB0Verdichtung Lieferant Verkauf auf Monatsebene...
+:SERVERINFO:VLIEF1.DB0Verdichtung Lieferant Verkauf auf Jahresebene...
+:SERVERINFO:VLief2.DB>Verdichtung Lieferant Verkauf nach Filialen auf Jahresebene...
+:SERVERINFO:VLief3.DB;Verdichtung Warengruppe Verkauf Filialen auf Monatsebene...<Verdichtung Warengruppe Verkauf Filialen  auf Monatsebene...
+7Verdichtung Hauptwarengruppe Verkauf auf Monatsebene...
+:SERVERINFO:VWG2.DB7Verdichtung Hauptwarengruppe Verkauf auf Jahresebene...
+:SERVERINFO:VWG3.DB@Verdichtung Hauptwarengruppe Verkauf Filialen auf Jahresebene...
+:SERVERINFO:VWG4.DB
+:SERVERINFO:VART.DB
+:SERVERINFO:VWG.DB
+:SERVERINFO:VLIEF.DB
+:SERVERINFO:VKund.DB
+VKDATUM
+VKZEIT
+Bestand...
+UMSCHLAGVL
+:SERVERINFO:VUBest.DB
+:SERVER:Bestand.DB
+:SERVERINFO:VUVK.DB
+Verdichtung l
+uft...
+:SERVERINFO:UFIL.DB
+Filiale
+:LOKAL:
+Best.DB
+UMSCHLAG#Vorbereitung Umschlagsh
+ufigkeit...
+:SERVERINFO:UVK.DB
+:SERVERINFO:UBest.DB
+:SERVER:Umsarch.DB
+:SERVERINFO:UMSCHLAG.DB
+:SERVERINFO:Umschlag.DB
+UWGP2
+UMSCHLAG BESTAND 
+UMSCHLAG2Umschlag2...
+ nicht gesperrt.
+UMSCHLAG VERKAUF 
+Verkauf...
+UMSCHLAG HOCHRECHNUNG 
+Hochrechnung...
+DEKOSICH
+DEKOSICHERUNG ...
+C:\PDOXWIN\DEKO\DEKOSICH.pif
+Sicherung Deko beendet 

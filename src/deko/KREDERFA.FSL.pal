@@ -1,0 +1,801 @@
+This program must be run under Microsoft Windows.
+O!PO!/
+KREDERFA
+LIBENTRY
+LEISTE
+BBWY
+STEUER
+NDERN
+AUFTRAGERFASSUNG
+ACTIVE
+ENDE
+BBWY
+BBWY
+BBWY
+RECHDAT
+TABLEPOS
+AUFTRAGERFASSUNG
+RECHNR
+VORZEICHEN
+BBWY
+AUFTRAGERFASSUNG
+RECHNR
+QUERY
+:LOKAL:KREDPOS.DB | RechNr  |ArtikelNr|
+   LOESCHEN  | leer       |
+   |
+   LOESCHEN  |             |leer        |
+ENDQUERY
+QUERY
+:LOKAL:KREDKOP.DB | RechNr  |
+   LOESCHEN  | leer       |
+ENDQUERY
+QUERY
+:LOKAL:KREDKOP.DB | RechNr        |
+                      | check_Verbindung1! |
+:LOKAL:KREDPOS.DB | RechNr                |
+                      | _Verbindung1,anzahl=0 |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.db | RechNr        |
+                                   | check_Verbindung1 |
+:LOKAL:KREDKOP.DB | RechNr          |
+   LOESCHEN  | _Verbindung1 |
+ENDQUERY
+BEZEICHNUNG
+AUFTRAGERFASSUNG
+RECHDAT
+VORZEICHEN
+KUNDENNR
+VORZEICHEN
+AUFTRAGERFASSUNG
+FILIALE
+MWSTP
+KUNDENNR
+RABATT
+RABATTKZ
+AUFTRAGERFASSUNG
+RABATT
+AUFTRAGERFASSUNG
+MWSTDM
+MWSTPROZ
+POSNETTODM
+NETTODM
+GESVK
+RABATT
+VKPREIS
+MENGE
+BRUTTODM
+RABATT
+RABATTKZ
+VKPREIS
+ARTIKELNR
+AUFTRAGERFASSUNG
+VKPREIS
+MWSTP
+AUFTRAGERFASSUNG
+RABATTKZ
+MENGE
+ARTIKELNR
+AUFTRAGERFASSUNG
+VKPREIS
+MENGE
+AUFTRAGERFASSUNG
+VORZEICHEN
+VORZEICHEN
+MENGE
+ARTIKELNR
+VKPREIS
+AUFTRAGERFASSUNG
+MWSTP
+ARTIKELBEZEICHNUNG
+GEBINDE
+RECHNR
+KUNDENNR
+FILIALE
+RECHDAT
+koBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+TableFrame
+Header
+Text
+Record
+Field
+EditRegion
+Line
+Group
+Button
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+schPos
+Poswert
+VarF
+GENPROCXX10
+GENPROCXX11
+AuftragErfassung
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+addPassword("buffer")
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+endif
+endif
+endMethod
+open
+method keyPhysical(var eventInfo KeyEvent)
+var form Form endVar
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if AuftragErfassung.editing=true then
+ if eventInfo.vChar() = "VK_ADD" then
+        disableDefault
+ active.action(dataDitto)
+endIf
+endIf
+     if eventInfo.vChar() = "VK_F1" then
+        disableDefault
+        form.open(":PRG:Artstamm.fdl")
+        else   
+     if eventInfo.vChar() = "VK_F3" then
+        disableDefault
+        form.open(":PRG:Dekokun.fdl")
+        else   
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "D" then
+         disableDefault
+         pushButton(
+ndern) 
+        else
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "N" then
+         disableDefault
+         pushButton(Neu)
+        else      
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+        else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endIf
+endIf
+endIf
+endIf
+endIf
+endmethod
+keyPhysical
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+removePassword("buffer")
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+Library
+Form
+Form
+endVar
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+C:\PDOXWIN\DEFAULT.FT
+:LOKAL:KREDKOP.DB
+RechNr
+KundenNr
+LfsNr
+LfsDat
+Filiale
+Vorzeichen
+BruttoDM
+NettoDM
+MWST%
+MWSTDM
+RechDat
+PARADOX
+intl
+:SERVER:DEKOVORZ.DB
+Vorzeichen
+Bezeichnung
+PARADOX
+intl
+:SERVER:DEKOKUN.DB
+KundNr
+Name1
+Name2
+Rabatt
+PARADOX
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+MarktName
+PARADOX
+intl
+:LOKAL:KREDPOS.DB
+RechNr
+ArtikelNr
+ArtikelBezeichnung
+Gebinde
+Menge
+VKPreis
+GesVK
+Rabatt
+PARADOX
+intl
+:SERVER:DEKOART.DB
+ArtikelNr
+VPreis0
+RabattKZ
+PARADOX
+intl
+:SERVER:DEKOSTRG.DB
+MwStP
+PARADOX
+intl
+TablePos
+ArtikelNr
+ArtikelBezeichnung
+Menge
+VKPreis
+GesVK
+Rabatt%
+Gebinde
+ArtikelNr
+method depart(var eventInfo MoveEvent)
+tc TCursor
+String
+Number
+endVar
+if AuftragErfassung.editing=true then
+if ArtikelNr.value=Blank() then
+Pos.moveTo()
+else
+tc.open(":SERVER:DEKOART.DB")
+if not tc.locate("ArtikelNr",ArtikelNr.value) then
+disableDefault
+msgStop("Fehler","Artikel-Nr. " +string(ArtikelNr.value)+ " nicht vorhanden !")
+tc.close()
+ArtikelNr.moveTo()
+else
+VarF
+ll()
+Gebinde.Value=tc."Gebinde"
+ArtikelBezeichnung.Value=tc."ArtikelBezeichnung"
+y=(MWSTP+100)/100
+x=string(tc."VPreis0"/y)
+VKPreis.Value=formatStringToNumber(x,"W.W")
+{-----------vorl
+ufig rausgenommen, da noch abgekl
+rt werden mu
+ ob Rabatt ausgewiesen wird,
+  oder grunds
+tzlich Netto-Preise angegeben werden /15.07.1997
+If tc.RabattKz="N" then
+x=string(tc."VPreis0"/1.15)
+VKPreis.Value=formatStringToNumber(x,"W.W")
+else
+x=string((tc."VPreis0"/1.15)-(tc."VPreis0"/1.15*kdrabatt/100))
+VKPreis.Value=formatStringToNumber(x,"W.W")
+endIf
+if  tc."WG"= 5 and
+   tc."UWGP2"=11 or
+   tc."WG"= 6 then
+  ArtikelBezeichnung.moveTo()
+ else
+Menge.moveTo()
+endIf
+if Vorzeichen.Value =0 then
+dmput(":LOKAL:KredPos", "VKArt2", "R")
+endIf
+if Vorzeichen.Value = 1 then
+dmput(":LOKAL:KredPos", "VKArt2", "G")
+endIf
+endIf
+endIf
+else
+disableDefault
+endIf
+endMethod
+depart
+method VarF
+ll()
+dmput(":LOKAL:KredPos", "MM", Rechdat.month())
+dmput(":LOKAL:KredPos", "JJJJ", Rechdat.year())
+dmput(":LOKAL:KredPos", "Filiale", Filiale.value)
+dmput(":LOKAL:KredPos", "KundenNr", KundenNr.value)
+dmput(":LOKAL:KredPos", "RechNr", RechNr.Value)
+dmput(":LOKAL:KredPos", "RechDat",RechDat.Value)
+endmethod
+VarF
+method arrive(var eventInfo MoveEvent)
+action (DataLockRecord)
+endmethod
+arrive
+ArtikelBezeichnung
+Menge
+method depart(var eventInfo MoveEvent)
+if AuftragErfassung.editing=true then
+if ArtikelNr.Value ="100" then
+   doDefault
+   else
+   if Menge.Value = 0 then
+   DisableDefault
+   msgStop("FEHLER", "Keine Menge !")
+   Menge.moveTo()
+   else
+   VKPreis.moveTo()
+endif
+endif
+else
+disableDefault
+endIf
+endMethod
+depart
+method removeFocus(var eventInfo Event)
+Menge1 String
+endVar
+if AuftragErfassung.editing=true then
+Menge1=Menge.Value
+if Vorzeichen.Value =1 then
+if Menge >0 then
+Menge.Value = Menge.value * -1
+else
+doDefault
+endIf
+endIf
+endIf
+endmethod
+removeFocus
+VKPreis
+method depart(var eventInfo MoveEvent)
+if AuftragErfassung.editing=true then
+if ArtikelNr.Value ="100" then
+   doDefault
+   else
+ if VKPreis.Value = 0 then
+  DisableDefault
+   msgStop("FEHLER", "Kein Preis !")
+   VKPreis.moveTo()
+   else  
+   if RabattKZ="N"
+then
+Rabatt.Poswert()
+pos.moveto()
+action(dataNextRecord)
+else
+Rabatt.moveTo()
+endif
+endif
+endif
+else
+DisableDefault
+endIf
+endmethod
+depart
+method changeValue(var eventInfo ValueEvent)
+VK AnyType
+String
+Number
+endVar
+if AuftragErfassung.editing=true then
+y=(MWSTP+100)/100
+x=string(VKPreis/y)
+if RabattKZ="N"
+then
+vk = EventInfo.newValue()
+disableDefault
+VKPreis.Value=formatStringToNumber(x,"W.W")
+endIf
+endIf
+endmethod
+changeValue
+GesVK
+Rabatt
+method depart(var eventInfo MoveEvent)
+if AuftragErfassung.editing=true then
+if RabattKz="N" and
+  Rabatt.value <>0
+then
+Rabatt=blank()
+endIf
+Poswert()
+else
+DisableDefault
+endIf
+endMethod
+depart
+method changeValue(var eventInfo ValueEvent)
+rab AnyType
+endVar
+if AuftragErfassung.editing=true then
+rab = EventInfo.newValue()
+disableDefault
+Rabatt.Value = rab*-1
+else
+DisableDefault
+endIf
+endmethod
+changeValue
+method Poswert()
+MWStDMx,nettx String
+endVar
+nettx=string((Menge.Value*VKPreis.Value)+(Menge.Value*VKPreis.Value*Rabatt.Value/100) )
+GesVK.Value=formatStringToNumber(nettx,"W.W")
+NettoDM.value=PosNettoDM.Value
+MWStDMx=string(NettoDM.value*MWSTProz/100)
+MWSTDM=formatStringToNumber(MWStDMx,"W.W")
+BruttoDM=NettoDM.value+MWSTDM.Value
+endmethod
+Poswert
+Gebinde
+ALLEFELDER
+Filiale
+KundenNr
+method depart(var eventInfo MoveEvent)
+TCursor
+endVar
+if AuftragErfassung.editing=true then
+if KundenNr.Value=Blank() then
+ disableDefault
+KundenNr.moveTo()
+else
+tc.open(":SERVER:dekoKun.db")
+if not tc.locate("KundNr",KundenNr) then
+         disableDefault
+msgStop("Fehler", "Kunde nicht vorhanden !")
+KundenNr.moveTo()
+else
+    If tc.Lsp="J" then
+     
+   msgInfo("Achtung","Kunde hat Liefersperre")
+   endif
+          dmput(":LOKAL:Kredkop", "Filiale", tc."Fil")   
+     dmput(":LOKAL:Kredkop", "ZA", tc."ZA")   
+     dmput(":LOKAL:Kredkop","Mwst%", MwStP)   
+    action(DataPostRecord)   
+tc.open(":SERVER:DEKOFIL.DB")
+if not tc.locate("Filiale",Filiale) then
+     
+disableDefault
+msgStop("Fehler", "Hinterlegte Filiale existiert nicht !")
+KundenNr.moveTo()
+else
+ dmput(":LOKAL:Kredkop", "UmsKto", tc."UmsKto")   
+ dmput(":LOKAL:Kredkop", "KoStelle", tc."KoStelle")   
+       action(DataPostRecord)
+     
+   endif
+   endif
+endIf
+endIf
+endmethod
+depart
+Name1
+Name2
+MarktName
+RGDATTXT
+Rechnungs-Datum :
+RechDat
+Kunde :
+Filiale :
+      1 = Gutschrift
+   * 0 = Rechnung
+LfsDat
+method depart(var eventInfo MoveEvent)
+if msgQuestion("Erfassung","      Eingabe o.k.")="Yes"then
+action(DataPostRecord)
+doDefault
+else
+disableDefault
+Vorzeichen.moveTo()
+endIf
+endmethod
+depart
+LfsDat : 
+LfsNr
+method depart(var eventInfo MoveEvent)
+;LfsDat.moveTo()
+endmethod
+depart
+LfsNr : 
+Vorzeichen
+method depart(var eventInfo MoveEvent)
+if AuftragErfassung.editing=true then
+dmput(":LOKAL:KREDKOP", "RechnArt", Vorzeichen.Value )
+dmput(":LOKAL:KREDKOP", "MM", RechDat.month())
+dmput(":LOKAL:KREDKOP", "JJJJ",RechDat.year())
+dmput(":LOKAL:KredKop", "VA" ,Bezeichnung)
+action(DataPostRecord)
+Bezeichnung.visible=true
+KundenNr.moveTo()
+else
+DisableDefault
+endIf
+endMethod
+depart
+Vorzeichen : 
+MWSTDM
+BruttoDM
+method changeValue(var eventInfo ValueEvent)
+endMethod
+changeValue
+NettoDM
+Netto DM
+Brutto DM
+MwSt DM
+PosNettoDM
+Summe([KREDPOS.GesVK])
+calcField
+MWSTProz
+MwStP
+KDRabatt
+RechNr
+method canDepart(var eventInfo MoveEvent)
+disableDefault
+endmethod
+canDepart
+Bezeichnung
+F1 = Artikelstamm
+F3 = Kundenstamm
+VPreis0
+RechNr.recno+" von "+RechNr.nrecords
+calcField
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Ende
+method pushButton(var eventInfo Event)
+var 
+tc,tc1 TCursor
+endVar
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+If AuftragErfassung.editing=False
+then
+close()
+else
+if  pos.focus =true or
+RechNr.focus =true
+then
+schPos()
+close()
+else
+MsgStop("Fehler","Bitte erst Eingabe abschlie
+en ! ")
+endIf
+endIf
+endMethod 
+pushButton
+method L
+schPos()
+q Query
+endVar
+ q = Query
+:LOKAL:KREDPOS.DB | RechNr  |ArtikelNr|
+   LOESCHEN  | leer       |
+   |
+   LOESCHEN  |             |leer        |
+EndQuery
+if not executeQBE(q,":PRIVAT:ANTWORT.DB") then
+   errorshow()
+else
+ q = Query
+:LOKAL:KREDKOP.DB | RechNr  |
+   LOESCHEN  | leer       |
+EndQuery
+if not executeQBE(q,":PRIVAT:ANTWORT.DB") then
+   errorshow()
+else
+ q = Query
+:LOKAL:KREDKOP.DB | RechNr        |
+                      | check_Verbindung1! |
+:LOKAL:KREDPOS.DB | RechNr                |
+                      | _Verbindung1,anzahl=0 |
+EndQuery
+if not executeQBE(q,":PRIVAT:ANTWORT.db") then
+   errorshow()
+else
+ q = Query
+:PRIVAT:ANTWORT.db | RechNr        |
+                                   | check_Verbindung1 |
+:LOKAL:KREDKOP.DB | RechNr          |
+   LOESCHEN  | _Verbindung1 |
+EndQuery
+if not executeQBE(q,":PRIVAT:ANTWORT.DB") then
+   errorshow()
+else
+endIf
+endIf
+endIf
+endIf
+endmethod
+schPos
+ENDE
+ALLESCHALTER
+method pushButton(var eventInfo Event)
+RechNrTbl Table
+tc TCursor
+StrgTable
+String
+endVar
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+if AuftragErfassung.editing=true and
+  not Tablepos.focus=true 
+then
+DisableDefault
+MsgStop("Fehler","Bitte erst Eingabe abschlie
+en ! ")
+else
+RechNr.moveto()
+strgTable=":SERVER:Dekostrg.db"
+tc.open(strgTable)
+   if not tc.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + StrgTable + " !!!")
+    return
+ else
+action(DataBeginEdit)
+action(DataInsertRecord)
+tc.edit()
+tc.RGNr = tc.RGNr +1
+dmput(":LOKAL:KREDKOP","RechNr",  tc.RGNr )
+tc.endEdit()
+tc.close()
+RechDat.Value=Today()
+action(DataPostRecord)
+Vorzeichen.moveto()
+endIf
+endIf
+endMethod
+pushButton
+ndern
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+pos.moveTo()
+action(DataBeginEdit)
+endMethod
+pushButton
+ndern
+RabattKZ
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+N(Integer),S-
+N(Windows Kurz),DWSMSDSYSOS)
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+buffer
+:PRG:bbwy.ldl
+VK_ADD
+VK_F1
+:PRG:Artstamm.fdl
+VK_F3
+:PRG:Dekokun.fdl
+Fehler!Bitte erst Eingabe abschlie
+en ! 
+:SERVER:Dekostrg.db
+write
+Halt!
+)Ein anderer Benutzer bearbeitet Tabelle  
+ !!!
+RGNR
+:LOKAL:KREDKOP
+RechNr
+:PRIVAT:ANTWORT.DB
+:PRIVAT:ANTWORT.db
+ von 
+RechnArt
+JJJJ
+:LOKAL:KredKop
+Erfassung
+      Eingabe o.k.
+:SERVER:dekoKun.db
+KundNr
+Kunde nicht vorhanden !
+Achtung
+Kunde hat Liefersperre
+:LOKAL:Kredkop
+Filiale
+Mwst%
+:SERVER:DEKOFIL.DB%Hinterlegte Filiale existiert nicht !
+UmsKto
+KoStelle
+FEHLERKein Preis !
+Keine Menge !
+:SERVER:DEKOART.DB
+ArtikelNrArtikel-Nr. 
+ nicht vorhanden !
+Gebinde
+ArtikelBezeichnung
+VPreis0
+UWGP2
+:LOKAL:KredPos
+VKArt2
+KundenNr
+RechDat

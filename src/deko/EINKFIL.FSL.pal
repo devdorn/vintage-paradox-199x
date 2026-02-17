@@ -1,0 +1,708 @@
+This program must be run under Microsoft Windows.
+EINKFIL
+LIBENTRY
+EINKAUF
+ACTIVE
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+BBWY
+ABFIL
+BBWY
+QUERY
+ERFFILRE.DB | AbFil | ZuFil | WENummerZu | WENummerAb |BruttoDM|
+Loeschen        | leer  |          |                       |                        |
+Loeschen        |        | leer    |                       |                        |
+Loeschen        |        |          | leer                 |                        |
+Loeschen        |        |          |                       | leer                  |
+Loeschen        |        |          |                       |                        |leer
+ENDQUERY
+QUERY
+ERFFILPO.DB | WENummerZu | ZuFil | AbFil | WENummerAb |ArtNr|
+Loeschen        | leer                 |         |          |                        |
+Loeschen        |                       | leer   |          |                        |
+Loeschen        |                       |         | leer    |                        |
+Loeschen        |                       |         |          | leer                  |
+Loeschen        |                       |         |          |                        |leer 
+ENDQUERY
+QUERY
+ERFFILRE.DB | WENummerAb    |
+Loeschen        | _Verbindung1!     |
+ERFFILPO.DB | WENummerAb              |
+          
+ | _Verbindung1,anzahl=0 |
+ENDQUERY
+ABFIL
+ZUFIL
+CANCEL2
+CANCEL1
+WENUMMERZU
+RECHDAT
+EINKAUF
+ZUFIL
+ABFIL
+EINKAUF
+CANCEL2
+CANCEL1
+WENUMMERZU
+ABFIL
+WENUMMERAB
+EINKAUF
+RECHDAT
+ABFIL
+EINKAUF
+ABFIL
+EINKAUF
+POSWERT
+EKPREIS
+EINKAUF
+POSMEN
+POSMEN
+EINKAUF
+WENUMMERAB
+POSITION
+WENUMMERZU
+ARTNR
+RECHDAT
+ABFIL
+ZUFIL
+EINKAUF
+EKPREIS
+POSMEN
+WBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Group
+Field
+TableFrame
+Header
+Text
+Record
+Line
+Button
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+loeschpos
+GENPROCXX4
+UMBUCHUNG_FILIALEN
+method keyPhysical(var eventInfo KeyEvent)
+var form Form endVar
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Einkauf.editing=true then
+ if eventInfo.vChar() = "VK_ADD" then
+        disableDefault
+ active.action(dataDitto)
+endIf
+endIf
+     if eventInfo.vChar() = "VK_F1" then
+        disableDefault
+        form.open(":PRG:Artstamm.fdl")
+        else   
+     if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "N" then
+         disableDefault
+         pushButton(Neu)
+        else      
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+        else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endif
+endif
+endif
+endmethod
+keyPhysical
+method action(var eventInfo ActionEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endmethod
+action
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+brum
+number
+User,User1
+string
+TCursor
+Library
+endVar
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+C:\PDOXWIN\DEFAULT.FT
+:LOKAL:ERFFILRE.DB
+AbFil
+ZuFil
+RechDat
+WENummerZu
+WENummerAb
+PARADOX
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+MarktName
+PARADOX
+intl
+:SERVER:DEKOLIF.DB
+LiefNr
+Name2
+Zahlart
+PARADOX
+intl
+:SERVER:DEKOKON.DB
+ZalNr
+PARADOX
+intl
+:LOKAL:ERFFILPO.DB
+WENummerZu
+Position
+ArtNr
+PosMen
+Poswert
+EKPreis
+PARADOX
+intl
+:SERVER:DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+PARADOX
+intl
+:SERVER:DEKOSTRG.DB
+PARADOX
+intl
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Einkauf
+ArtNr
+ArtikelBezeichnung
+PosMen
+Poswert
+EKPreis
+Position
+ArtNr
+method arrive(var eventInfo MoveEvent)
+action (DataLockRecord)
+endmethod
+arrive
+method depart(var eventInfo MoveEvent)
+TCursor
+endvar
+if Einkauf.editing=true then
+if Artnr.value=blank() then
+disableDefault
+Position.moveto()
+else
+tc.open(":SERVER:dekoart.db")
+if not tc.locate("ArtikelNr",Artnr) then
+msgStop("Fehler", "Artikel-Nr. "+Artnr+" nicht vorhanden!")
+disableDefault
+ArtNr.moveto()
+       else
+EKPreis.value = tc.EKPreis
+            tc.close()
+dmput(":LOKAL:Erffilpo", "ZuFil", ZuFil.value)
+dmput(":LOKAL:Erffilpo", "AbFil", AbFil.value)
+dmput(":LOKAL:Erffilpo", "RechDat", Rechdat.value)
+dmput(":LOKAL:Erffilpo", "WENummerZu", WENummerZu.value)
+dmput(":LOKAL:Erffilpo", "WENummerAb",WENummerAb.value)
+dmput(":LOKAL:Erffilpo", "MM", Rechdat.month())
+dmput(":LOKAL:Erffilpo", "JJJJ", Rechdat.year())
+posmen.moveto()
+endIf
+endIf
+endif
+endMethod
+depart
+ArtikelBezeichnung
+PosMen
+method depart(var eventInfo MoveEvent)
+If Einkauf.editing=true
+then
+if PosMen=0 then
+msgStop("Fehler", " Menge vergessen !")
+DisableDefault
+PosMen.moveto()
+endif
+endIf
+endmethod
+depart
+Poswert
+EKPreis
+method depart(var eventInfo MoveEvent)
+MWStDMx,nett1,brut1,mwst1 String
+nett,brut,mwst Number
+endVar
+If Einkauf.editing=true
+then
+if EKPreis=0 then
+msgStop("Fehler", " Preis vergessen !")
+DisableDefault
+EKPreis.moveto()
+else
+Poswert = PosMen * EKPreis
+action(DataPostRecord)
+endif
+endIf
+endmethod
+depart
+ALLEFELDER
+AbFil
+method depart(var eventInfo MoveEvent)
+ TCursor
+lnr       number
+endvar
+if Einkauf.editing=true
+then
+if isblank(AbFil) then
+         DisableDefault
+AbFil.moveto()
+else
+lnr = AbFil.value
+tc1.open(":SERVER:dekolif.db")
+if not tc1.locate("LiefNr",AbFil) then
+msgStop("Fehler", "Filial-LiefNr. nicht Vorhanden!")
+DisableDefault
+AbFil.moveto()
+      else
+landx = tc1.Land
+            ZZiel = tc1.ZahlArt
+            tc1.close()
+endif
+endif
+endIf
+endMethod
+depart
+RechDat
+method depart(var eventInfo MoveEvent)
+tc, tc1
+TCursor
+endVar
+if einkauf.editing=true
+then
+if isblank(RechDat) then
+msgStop("Fehler", "RechDatum vergessen !")
+DisableDefault
+RechDat.moveto()
+else
+if msgQuestion("Erfassung","      Eingabe o.k.")="Yes"then
+tc.open(":SERVER:DEKOLIF.DB")
+tc1.open(":SERVER:DEKOSTRG.DB")
+tc.locate("Liefnr",Abfil)   
+User1=getNetUserName()
+   User=User1.substr(1, 2) 
+   dmput(":LOKAL:Erffilre", "MwstP", tc1."MwstP")
+   dmput(":LOKAL:Erffilre", "BuchDat", today())
+dmput(":LOKAL:Erffilre", "MA", User)
+dmput(":LOKAL:Erffilre", "Land", tc.land)
+dmput(":LOKAL:Erffilre", "ZahlZiel", tc.ZahlArt)
+dmput(":LOKAL:Erffilre", "MM", Rechdat.month())
+dmput(":LOKAL:Erffilre", "JJJJ", Rechdat.Year())
+dmput(":LOKAL:Erffilre", "Vorzeichen", "4")
+dmput(":LOKAL:Erffilre", "RechnArt", "4")
+action(DataPostRecord)
+doDefault
+else
+disableDefault
+AbFil.moveTo()
+endIf
+endif
+endif
+endMethod
+depart
+WENummerAb
+method depart(var eventInfo MoveEvent)
+tc TCUrsor 
+WEN,Fil   string
+endvar
+If Einkauf.editing=true
+then
+if isblank(WENummerAb) then
+msgSTop("Fehler", " WE-Nr. vergessen !!")
+DisableDefault
+WENummerAb.moveto()
+else
+WEN = WENummerAb.Value
+      if WEN.substr(1, 2) <> Abfil.substr(4, 2) then
+msgStop("Fehler", " Falsche Filiale ???")
+DisableDefault
+WENummerAb.moveto()
+else
+    if WEN.size() <> 6 then
+    msgStop("Fehler", "WENummer mu
+ 6stellig sein !")
+DisableDefault
+WENummerAb.moveto()
+else
+WEN = WENummerAb.Value
+Fil = WEN.substr(1, 2) 
+    
+tc.open(":SERVER:invWE.db")
+if tc.isempty() then
+tc.close()
+   WEnummerZu.moveto()
+   else
+if not tc.locate("Filiale",Fil) then
+  tc.close()
+ WEnummerZu.moveto()
+   else
+  if WENummerAb.value > tc.WENummer then
+  Cancel1.visible =true
+  Cancel2.visible =true
+  MsgStop("ACHTUNG","Warenausgang ist nach Inventur !!!"+"\n"+
+        " Bitte andere Umbuchung !!!")
+DisableDefault
+  AbFil.moveto()
+  Action(dataDeleteRecord)
+  action(DataEndEdit)
+  Cancel1.visible =false
+  Cancel2.visible =false
+tc.close()
+   return
+else
+tc.close()
+  WEnummerZu.moveto()
+endIf
+endIf
+endIf
+endIf    
+endIf        
+endIf
+endIf
+endmethod
+depart
+Name2
+RechDat
+WeNr
+Nach
+MarktName1
+ZuFil
+method depart(var eventInfo MoveEvent)
+TCursor
+endvar
+if Einkauf.editing=true
+then
+if ZuFil.Value = 0 then
+msgStop("Fehler", "ZuFilNr. vergessen !")
+disableDefault
+ZuFil.moveto()
+else
+tc.open(":SERVER:dekofil.db")
+if not tc.locate("Filiale", ZuFil) then
+msgStop("Fehler", "ZuFilNr. "+ZuFil+ " nicht vorhanden!")
+disableDefault
+ZuFil.moveto()
+else
+      if ZuFil.substr(1, 2) = Abfil.substr(4, 2) then
+msgStop("Fehler", " Filiale schon als Lieferant !")
+disableDefault
+AbFil.moveto()
+      else
+dmput(":LOKAL:ErfFilre", "KostStelle", tc.Kostelle)
+dmput(":LOKAL:ErfFilre", "EingKto", tc.Warkto)
+      tc.close()
+      
+endif
+endif
+endIf
+endIf
+endMethod
+depart
+WeNr
+WENummerZu
+method depart(var eventInfo MoveEvent)
+tc TCUrsor 
+WEN   string
+endvar
+if Einkauf.editing=true
+then
+    
+if isblank(WENummerZu) then
+msgSTop("Fehler", " WE-Nr. vergessen !!")
+DisableDefault
+WENummerZu.moveto()
+else
+WEN = WENummerZu.Value
+      if WEN.substr(1, 2) <> Zufil then
+msgStop("Fehler", " Falsche Filiale ???")
+DisableDefault
+WENummerZu.moveto()
+    else
+    if WEN.size() <> 6 then
+    msgStop("Fehler", "WENummer mu
+ 6stellig sein !")
+DisableDefault
+WENummerZu.moveto()
+else
+tc.open(":SERVER:invWE.db")
+if tc.isempty() then
+   RechDat.moveto()
+tc.close()
+  else
+ if not tc.locate("Filiale",ZuFil.value) then
+tc.close()
+   RechDat.moveto()
+  else
+  if WENummerZu.value > tc.WENummer then
+    Cancel1.visible =true
+    Cancel2.visible =true
+    MsgStop("ACHTUNG","Wareneingang ist nach Inventur !!!"+"\n"+
+            " Bitte andere Umbuchung !!!")
+    AbFil.moveto()
+    Action(dataDeleteRecord)
+    Action(dataEndEdit)
+    Cancel1.visible =false
+    Cancel2.visible =false
+    tc.close()
+return
+   else
+   RechDat.moveto()
+  tc.close()
+endIf
+endIf
+endIf
+endIf
+endif
+endif
+endif
+endmethod
+depart
+method action(var eventInfo ActionEvent)
+if eventInfo.errorCode()=peKeyViol then
+ msgstop("Fehler","Diese WEnummer wurde schon verwendet")
+;    AbFil.moveto()
+;    Action(dataDeleteRecord)
+;    Action(dataEndEdit)
+DisableDefault
+endif
+endmethod
+action
+cancel2
+cancel1
+F1 = Artikelstamm
+AbFil.recno+" von "+AbFil.nrecords
+calcField
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+      action(DataEndEdit)
+   close()
+endMethod
+pushButton
+method loeschpos()
+query
+endvar
+Q = Query
+ERFFILRE.DB | AbFil | ZuFil | WENummerZu | WENummerAb |BruttoDM|
+Loeschen        | leer  |          |                       |                        |
+Loeschen        |        | leer    |                       |                        |
+Loeschen        |        |          | leer                 |                        |
+Loeschen        |        |          |                       | leer                  |
+Loeschen        |        |          |                       |                        |leer
+EndQuery
+if not executeQBE(q,":PRIVAT:ANTWORT.DB") then
+   errorshow()
+else
+Q = Query
+ERFFILPO.DB | WENummerZu | ZuFil | AbFil | WENummerAb |ArtNr|
+Loeschen        | leer                 |         |          |                        |
+Loeschen        |                       | leer   |          |                        |
+Loeschen        |                       |         | leer    |                        |
+Loeschen        |                       |         |          | leer                  |
+Loeschen        |                       |         |          |                        |leer 
+EndQuery
+if not executeQBE(q,":PRIVAT:ANTWORT.DB") then
+   errorshow()
+else
+Q = Query
+ERFFILRE.DB | WENummerAb    |
+Loeschen        | _Verbindung1!     |
+ERFFILPO.DB | WENummerAb              |
+          
+ | _Verbindung1,anzahl=0 |
+EndQuery
+if not executeQBE(q,":PRIVAT:ANTWORT.DB") then
+   errorshow()
+else
+endIf
+endIf
+endIf
+endmethod
+loeschpos
+ ENDE 
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+action(DataEndEdit)
+AbFil.moveTo()
+action(DataBeginEdit)
+action(DataInsertRecord)
+endMethod
+pushButton
+  Neu  
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+N(Windows Kurz),DWSMSDSYSOS
+VK_ADD
+VK_F1
+:PRG:Artstamm.fdl
+:PRG:bbwy.ldl
+:PRIVAT:ANTWORT.DB
+ von 
+Fehler
+ WE-Nr. vergessen !!
+ Falsche Filiale ???
+WENummer mu
+ 6stellig sein !
+:SERVER:invWE.db
+Filiale
+WENUMMER
+ACHTUNG"Wareneingang ist nach Inventur !!!
+ Bitte andere Umbuchung !!!$Diese WEnummer wurde schon verwendet
+ZuFilNr. vergessen !
+:SERVER:dekofil.db
+ZuFilNr. 
+ nicht vorhanden!
+ Filiale schon als Lieferant !
+:LOKAL:ErfFilre
+KostStelle
+KOSTELLE
+EingKto
+WARKTO"Warenausgang ist nach Inventur !!!
+RechDatum vergessen !
+Erfassung
+      Eingabe o.k.
+:SERVER:DEKOLIF.DB
+:SERVER:DEKOSTRG.DB
+Liefnr
+:LOKAL:Erffilre
+MwstP
+BuchDat
+Land
+LAND
+ZahlZiel
+ZAHLART
+JJJJ
+Vorzeichen
+RechnArt
+:SERVER:dekolif.db
+LiefNr
+Filial-LiefNr. nicht Vorhanden!
+ Preis vergessen !
+ Menge vergessen !
+:SERVER:dekoart.db
+ArtikelNrArtikel-Nr. 
+EKPREIS
+:LOKAL:Erffilpo
+ZuFil
+AbFil
+RechDat
+WENummerZu
+WENummerAb

@@ -1,0 +1,730 @@
+This program must be run under Microsoft Windows.
+VKFREC01
+LIBENTRY
+KOSTELLE
+ZAHLART
+WARKTO
+KOSTELLE
+LIEFERANT
+LIEFERANT
+FIRMA
+LIEFERANT
+?>-$
+EINKPRS
+POSWERT
+POSMEN
+POSWERT
+EINKPRS
+POSMEN
+POSMEN
+POSMEN
+ARTNR
+POSITION
+MARKTNR
+WENUMMER
+RECHDAT
+LIEFERANT
+MARKTNR
+WENUMMER
+RECHNART
+RECHNR
+ZAHLART
+ZAHLART
+KONDIT
+RECHNR
+RECHDAT
+RECHDAT
+RECHDAT
+MWSTDM
+MWSTDM
+MWSTP
+BRUTTODM
+MWSTDM
+NETTODM
+NETTODM
+NETTODM
+BRUTTODM
+BRUTTODM
+MWSTP
+VORZEICHEN
+VORZEICHEN
+MARKTNR
+MARKTNR
+LIEFERANT
+hBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Field
+TableFrame
+Header
+Text
+Record
+Button
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+loeschpos
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+bergabevariablen f
+r Tabelle ERFEINPO
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+marnum
+number
+lfrnum
+number
+redatum
+date
+weinr
+number
+number
+jjjjy
+number
+number
+number
+brum
+number
+wkonz
+number
+wkosz
+number
+ekpx
+number
+landx
+string
+endVar
+C:\PDOXWIN\DEFAULT.FT
+ERFEINRE.DB
+Firma
+Lieferant
+Marktnr
+Vorzeichen
+BruttoDM
+NettoDM
+MWStP
+MWStDM
+RechDat
+RechNr
+Valutadat
+RechnArt
+WENummer
+PARADOX
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+KoStelle
+MarktName
+WarKto
+PARADOX
+intl
+:SERVER:DEKOLIF.DB
+LiefNr
+Name1
+Name2
+Zahlart
+PARADOX
+intl
+:SERVER:DEKOKON.DB
+ZalNr
+Kondit
+PARADOX
+intl
+ERFEINPO.DB
+RechnNr
+Position
+ArtNr
+PosMen
+Poswert
+PARADOX
+intl
+:SERVER:DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+PARADOX
+intl
+Lieferant
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+; Pr
+fung ob eine LiefNr eingegeben wurde und
+; ob diese existent ist
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method canDepart(var eventInfo MoveEvent)
+TCursor
+number
+endvar
+if isblank(Lieferant) then
+msgStop(Lieferant, "LiefNr. vergessen!")
+Lieferant.moveto()
+else
+lnr = Lieferant
+tc1.open("f:\\PDOXDATA\\dekolif.db")
+if not tc1.locate("LiefNr",Lieferant) then
+msgStop(Lieferant, "Lieferant nicht existent!")
+Lieferant.moveto()
+      else
+landx = tc1.Land
+            tc1.close()
+endif
+endif
+endMethod
+canDepart
+Marktnr
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+; Pr
+fen ob eine MarktNr eingegeben wurde 
+; und ob diese existent ist.
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method canDepart(var eventInfo MoveEvent)
+TCursor
+kon1
+Number
+endvar
+kon1 = 0
+if MarktNr = 0 then
+msgStop(MarktNr, "MarktNr. vergessen !")
+MarktNr.moveto()
+else
+kon1 = MArktNr
+tc2.open("f:\\PDOXDATA\\dekofil.db")
+if not tc2.locate("Filiale", MarktNr) then
+msgStop(MArktNr, "MarktNr. nicht existent!")
+MarktNr.moveto()
+tc2.close()
+endif
+endif
+endMethod
+canDepart
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+; Ermitteln der KontoNrn f
+r die Fibu
+; und Ausgabe in ERFEINRE.DB
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method depart(var eventInfo MoveEvent)
+TCursor
+kon1
+Number
+konx
+Number
+kony
+Number
+endvar
+kon1 = MarktNr
+tc3.open("F:\\PDOXDATA\\dekofil.db")
+konx = tc3.Warkto
+kony = tc3.Kostelle
+EingKto = konx
+KostSTelle = kony
+dmput("Erfeinre", "KostStelle", kony)
+dmput("Erfeinre", "EingKto", konx)
+;ZahlArt.moveto()
+tc3.close()
+endMethod
+depart
+Vorzeichen
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+; Pr
+fung ob Vorzeichen blank, < 0 oder > 1 ist
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method canDepart(var eventInfo MoveEvent)
+if isblank(Vorzeichen) then
+msgStop(Vorzeichen, " VZ mu
+ 0 oder 1 enthalten!")
+Vorzeichen.moveto()
+else
+if Vorzeichen < 0 or Vorzeichen > 1 then
+msgStop(Vorzeichen, "Vz mu
+ 0 oder 1 enthalten!")
+vorzeichen.moveto()
+endif
+endif
+endMethod
+canDepart
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+; Vz nach Var. vzy 
+bergeben 
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method depart(var eventInfo MoveEvent)
+vzy = Vorzeichen
+;RechnArt.moveto()
+endMethod
+depart
+BruttoDM
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+; Pr
+fen ob ein Brutto-Betrag eingegeben wurde.
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method canDepart(var eventInfo MoveEvent)
+if isblank(BruttoDM) then
+msgStop(BruttoDM, "Bitte Brutto DM eingeben !")
+BruttoDM.moveto()
+endif
+endMethod
+canDepart
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+; Feld MWST-Prozent anspringen
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method depart(var eventInfo MoveEvent)
+if vzy = 1 then
+BruttoDM = BruttoDM * -1
+brum = BruttoDM
+else
+BruttoDM = BruttoDM * 1
+brum = BruttoDM
+MWSTP.moveto()
+endif
+endMethod
+depart
+NettoDM
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+; Pr
+fen ob ein Netto-Betrag eingegeben wurde.
+; Zus
+tzlich wird bei Vz 1 (Gutschrift) der
+; Betrag mit Minus-Zeichen ausgegeben
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method canDepart(var eventInfo MoveEvent)
+if isblank(NettoDM) then
+msgStop(NettoDM, " Bitte DM Netto eingeben!")
+NettoDM.moveto()
+endif
+endMethod
+canDepart
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+; Feld MWStDM anspringen
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method depart(var eventInfo MoveEvent)
+if vzy = 1 then
+NettoDM = NettoDM * -1
+else
+NettoDM = NettoDM * 1
+endif
+endMethod
+depart
+MWStP
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+; Pr
+fung ob MWSt ProzentSatz vergessen wurde
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method canDepart(var eventInfo MoveEvent)
+if isblank(MWStP) then
+msgStop(MWSTP, " Bitte Mehrwert-Steuer Prozent eingeben!")
+MWSTP.moveto()
+endif
+endMethod
+canDepart
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+; Pr
+fung ob MWSt ProzentSatz vergessen wurde
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method Depart(var eventInfo MoveEvent)
+brumx
+number
+endvar
+brumx = NettoDM + MWSTDM
+if BruttoDM <> brumx then
+msgStop(brumx, " Abweichender Rechnungsbetrag !")
+         NettoDM.moveto()
+endif
+endMethod
+depart
+MWStDM
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+; Pr
+fen ob ein MWSt-Betrag eingegeben wurde.
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method canDepart(var eventInfo MoveEvent)
+if isblank(MWStDM) then
+msgStop(MWStDM, "Bitte MWSt DM eingeben !")
+MWStDM.moveto()
+endif
+endMethod
+canDepart
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+; Feld Brutto anspringen
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method depart(var eventInfo MoveEvent)
+if vzy = 1 then
+MWStDM = MWStDM * -1
+else
+MWStDM = MWSTDM * 1
+endif
+endMethod
+depart
+RechDat
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+; Pr
+fung ob RechDAtum eingegeben wurde
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method canDepart(var eventInfo MoveEvent)
+if isblank(RechDat) then
+msgStop(RechDat, "RechnDatum vergessen !")
+RechDat.moveto()
+endif
+endMethod
+canDepart
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+bergabe der Var. Monat und Jahr
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method depart(var eventInfo MoveEvent)
+mmy = RechDat.month()
+jjjjy = RechDat.year()
+endMethod
+depart
+RechNr
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+; Pr
+fung, ob RechnNr eingegeben wurde
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method canDepart(var eventInfo MoveEvent)
+if isblank(RechNr) then
+msgStop(RechNr, "RechNr vergessen !")
+RechNr.moveto()
+endif
+endMethod
+canDepart
+method depart(var eventInfo MoveEvent)
+RechDat.moveto()
+endMethod
+depart
+Zahlart
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+; Pr
+fung ob Zahlungsziel eingegeben wurde
+; und ob die Nr in der Tabelle existiert
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method canDepart(var eventInfo MoveEvent)
+Tcursor
+Number
+endvar
+if isblank(ZahlArt) then
+msgStop(ZahlArt, " ZahlungsZiel vergessen !")
+ZahlArt.moveto()
+else
+znr = ZahlArt
+tc4.open("f:\\PDOXDATA\\dekokon.db")
+if not tc4.locate("ZalNr", ZahlArt) then
+msgStop(ZahlArt, "Zahlg.-Schl
+ssel nicht existent!")
+ZahlArt.moveto()
+tc4.close()
+endif
+endif
+endMethod
+canDepart
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+; Feld WENummer ansteuern
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method depart(var eventInfo MoveEvent)
+zay = ZahlArt
+Kondit.moveto()
+endMethod
+depart
+Valutadat
+RechnArt
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+; RechnArt aus Vorzeichen 
+bernehmen
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method arrive(var eventInfo MoveEvent)
+Rechnart = vzy
+RechNr.moveto()
+endMethod
+arrive
+WENummer
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+; Pr
+fen ob eine WENr eingegeben wurde
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method canDepart(var eventInfo MoveEvent)
+WEN   string
+endvar
+if isblank(WENummer) then
+msgSTop(WENummer, " WE-Nr. vergessen !!")
+WENummer.moveto()
+else
+WEN = WENummer.Value
+      if WEN.substr(1, 2) <> MarktNr then
+msgStop(WENummer, " Falscher Markt ???")
+WENummer.moveto()
+endif
+endif
+endMethod
+canDepart
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+llen der Var. f
+r die Positionss
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method depart(var eventInfo MoveEvent)
+marnum = MarktNr
+lfrnum = Lieferant
+redatum = RechDat
+weinr = WENummer
+MM = mmy
+JJJJ = jjjjy
+dmput("Erfeinre", "MM", mmy)
+dmput("Erfeinre", "JJJJ", jjjjy)
+dmput("Erfeinre", "ZahlZiel", zay)
+   dmput("Erfeinre", "EingKto", wkonz)
+   dmput("Erfeinre", "KostStelle", wkosz)
+dmput("Erfeinre", "Land", landx)
+action(DataPostRecord)
+endMethod
+depart
+Name1
+Name2
+MarktName
+Kondit
+ArtNr
+ArtikelBezeichnung
+PosMen
+Poswert
+EKPreis
+Position
+method arrive(var eventInfo MoveEvent)
+number
+endvar
+tnr = nRecords() + 1
+      Position = tnr
+endmethod
+arrive
+ArtNr
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+; Pr
+fen ob Artnr vergessen wurde - sonst
+llen der nicht angezeigten TAbellenfelder
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method depart(var eventInfo MoveEvent)
+dmput("Erfeinpo", "MarktNr", marnum)
+dmput("Erfeinpo", "Lieferant", lfrnum)
+dmput("Erfeinpo", "RechDat", redatum)
+dmput("Erfeinpo", "WENummer", weinr)
+dmput("Erfeinpo", "MM", mmy)
+dmput("Erfeinpo", "JJJJ", jjjjy)
+posmen.moveto()
+endMethod
+depart
+method canDepart(var eventInfo MoveEvent)
+TCursor
+number
+endvar
+if isblank(Artnr) then
+msgStop(ArtNr, "LiefNr. vergessen!")
+Artnr.moveto()
+else
+lnr = Artnr
+tc1.open("dekoart.db")
+if not tc1.locate("ArtikelNr",Artnr) then
+msgStop(ArtNr, "Artikel nicht existent!")
+ArtNr.moveto()
+       else
+ekpx = tc1.EKPreis
+            tc1.close()
+endif
+endif
+endMethod
+canDepart
+ArtikelBezeichnung
+PosMen
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+; Pr
+fung ob PosMenge vergessen wurde
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method canDepart(var eventInfo MoveEvent)
+if isblank(PosMen) then
+msgStop(Posmen, " Menge vergessen !")
+PosMen.moveto()
+endif
+endMethod
+canDepart
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+; Menge korrekt ausgeben, d.h. richtiges
+; Vorzeichen bei GS oder RECH setzen
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method depart(var eventInfo MoveEvent)
+if vzy = 1 then
+PosMen = Posmen * -1
+else
+Posmen = Posmen * 1
+endif
+endMethod
+depart
+Poswert
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+; Wert korrekt ausgeben, d.h. richtiges
+; Vorzeichen bei GS oder RECH setzen POSWERT
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method depart(var eventInfo MoveEvent)
+if isblank(PosWErt) then
+msgStop(PosWert, " Wert kann nicht NULL sein !")
+;PosWert.moveto()
+endif
+endMethod
+depart
+method arrive(var eventInfo MoveEvent)
+Poswert = PosMen * EinkPrs
+endMethod
+arrive
+EinkPrs
+method depart(var eventInfo MoveEvent)
+if isblank(EinkPrs) then
+Einkprs = ekpx
+endif
+endMethod
+depart
+method pushButton(var eventInfo Event)
+      action(DataEndEdit)
+   close()
+loeschpos()
+endMethod
+pushButton
+method loeschpos()
+query
+endvar
+executeQBEFile("recnul.qbe")
+;ql.executeQBE()
+endmethod
+loeschpos
+ ENDE 
+Lief.
+RechNr
+RechDat
+Valuta
+Netto
+MWSt
+MWS%
+Brutto
+Fil.
+Zart
+WeNr
+Wareneingangs-Buchungen  FIBU DEKO
+Firma
+method depart(var eventInfo MoveEvent)
+if isblank(Firma) then
+msgStop(Firma, "Firma mu
+ 0008 sein!")
+Firma = 8
+else
+if Firma <> 8 then
+msgStop(Firma, "Falsche Firmen-Nr. = 0008 !")
+Firma = 8
+endif
+endif
+Lieferant.moveto()
+endMethod
+depart
+method pushButton(var eventInfo Event)
+action(DataBeginEdit)
+action(DataInsertRecord)
+Lieferant.moveto()
+endMethod
+pushButton
+  START  
+method pushButton(var eventInfo Event)
+action(DataBeginEdit)
+action(DatainsertRecord)    
+Lieferant.moveto()
+endMethod
+pushButton
+NeueRech
+WarKto
+method depart(var eventInfo MoveEvent)
+wkonz = WarKto
+kostelle.moveto()
+endMethod
+depart
+KoStelle
+method depart(var eventInfo MoveEvent)
+wkosz = KoStelle
+zahlart.moveto()
+endMethod
+depart
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+N(Windows Kurz),DWSMSDSYSOS
+Firma mu
+ 0008 sein!
+Falsche Firmen-Nr. = 0008 !
+recnul.qbe
+ Wert kann nicht NULL sein !
+ Menge vergessen !
+Erfeinpo
+MarktNr
+Lieferant
+RechDat
+WENummer
+JJJJ
+LiefNr. vergessen!
+dekoart.db
+ArtikelNr
+Artikel nicht existent!
+EKPREIS
+ WE-Nr. vergessen !!
+ Falscher Markt ???
+Erfeinre
+ZahlZiel
+EingKto
+KostStelle
+Land
+ ZahlungsZiel vergessen !
+f:\PDOXDATA\dekokon.db
+ZalNr Zahlg.-Schl
+ssel nicht existent!
+RechNr vergessen !
+RechnDatum vergessen !
+Bitte MWSt DM eingeben !
+( Bitte Mehrwert-Steuer Prozent eingeben!
+ Abweichender Rechnungsbetrag !
+ Bitte DM Netto eingeben!
+Bitte Brutto DM eingeben !
+ VZ mu
+ 0 oder 1 enthalten!
+Vz mu
+ 0 oder 1 enthalten!
+MarktNr. vergessen !
+f:\PDOXDATA\dekofil.db
+Filiale
+MarktNr. nicht existent!
+F:\PDOXDATA\dekofil.db
+WARKTO
+KOSTELLE
+f:\PDOXDATA\dekolif.db
+LiefNr
+Lieferant nicht existent!
+LAND

@@ -1,0 +1,358 @@
+This program must be run under Microsoft Windows.
+O!PO!/
+KREDERFA
+LIBENTRY
+LEISTE
+BBWY
+STEUER
+NDERN
+AUFTRAGERFASSUNG
+ACTIVE
+ENDE
+BBWY
+BBWY
+BBWY
+RECHDAT
+TABLEPOS
+AUFTRAGERFASSUNG
+RECHNR
+VORZEICHEN
+BBWY
+AUFTRAGERFASSUNG
+RECHNR
+QUERY
+:LOKAL:KREDPOS.DB | RechNr  |ArtikelNr|
+   LOESCHEN  | leer       |
+   |
+   LOESCHEN  |             |leer        |
+ENDQUERY
+QUERY
+:LOKAL:KREDKOP.DB | RechNr  |
+   LOESCHEN  | leer       |
+ENDQUERY
+QUERY
+:LOKAL:KREDKOP.DB | RechNr        |
+                      | check_Verbindung1! |
+:LOKAL:KREDPOS.DB | RechNr                |
+                      | _Verbindung1,anzahl=0 |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.db | RechNr        |
+                                   | check_Verbindung1 |
+:LOKAL:KREDKOP.DB | RechNr          |
+   LOESCHEN  | _Verbindung1 |
+ENDQUERY
+BEZEICHNUNG
+AUFTRAGERFASSUNG
+RECHDAT
+VORZEICHEN
+KUNDENNR
+VORZEICHEN
+AUFTRAGERFASSUNG
+FILIALE
+MWSTP
+KUNDENNR
+RABATT
+RABATTKZ
+AUFTRAGERFASSUNG
+RABATT
+AUFTRAGERFASSUNG
+MWSTDM
+MWSTPROZ
+POSNETTODM
+NETTODM
+GESVK
+RABATT
+VKPREIS
+MENGE
+BRUTTODM
+RABATT
+RABATTKZ
+VKPREIS
+ARTIKELNR
+AUFTRAGERFASSUNG
+VKPREIS
+MWSTP
+AUFTRAGERFASSUNG
+RABATTKZ
+MENGE
+ARTIKELNR
+AUFTRAGERFASSUNG
+VKPREIS
+MENGE
+AUFTRAGERFASSUNG
+VORZEICHEN
+VORZEICHEN
+MENGE
+ARTIKELNR
+VKPREIS
+AUFTRAGERFASSUNG
+MWSTP
+ARTIKELBEZEICHNUNG
+GEBINDE
+RECHNR
+KUNDENNR
+FILIALE
+RECHDAT
+<HBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+TableFrame
+Header
+Text
+Record
+Field
+EditRegion
+Line
+Group
+Button
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+schPos
+Poswert
+VarF
+GENPROCXX12
+GENPROCXX13
+AuftragErfassung
+open
+keyPhysical
+close
+Uses
+C:\PDOXWIN\DEFAULT.FT
+:LOKAL:KREDKOP.DB
+RechNr
+KundenNr
+LfsNr
+LfsDat
+Filiale
+Vorzeichen
+BruttoDM
+NettoDM
+MWST%
+MWSTDM
+RechDat
+PARADOX
+intl
+:SERVER:DEKOVORZ.DB
+Vorzeichen
+Bezeichnung
+PARADOX
+intl
+:SERVER:DEKOKUN.DB
+KundNr
+Name1
+Name2
+Rabatt
+PARADOX
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+MarktName
+PARADOX
+intl
+:LOKAL:KREDPOS.DB
+RechNr
+ArtikelNr
+ArtikelBezeichnung
+Gebinde
+Menge
+VKPreis
+GesVK
+Rabatt
+PARADOX
+intl
+:SERVER:DEKOART.DB
+ArtikelNr
+VPreis0
+RabattKZ
+PARADOX
+intl
+:SERVER:DEKOSTRG.DB
+MwStP
+PARADOX
+intl
+TablePos
+ArtikelNr
+ArtikelBezeichnung
+Menge
+VKPreis
+GesVK
+Rabatt%
+Gebinde
+ArtikelNr
+depart
+VarF
+arrive
+ArtikelBezeichnung
+Menge
+depart
+removeFocus
+VKPreis
+depart
+changeValue
+GesVK
+Rabatt
+depart
+changeValue
+Poswert
+Gebinde
+ALLEFELDER
+Filiale
+KundenNr
+depart
+Name1
+Name2
+MarktName
+RGDATTXT
+Rechnungs-Datum :
+RechDat
+Kunde :
+Filiale :
+      1 = Gutschrift
+   * 0 = Rechnung
+LfsDat
+depart
+LfsDat : 
+LfsNr
+depart
+LfsNr : 
+Vorzeichen
+depart
+Vorzeichen : 
+MWSTDM
+BruttoDM
+changeValue
+NettoDM
+Netto DM
+Brutto DM
+MwSt DM
+PosNettoDM
+calcField
+MWSTProz
+MwStP
+KDRabatt
+RechNr
+canDepart
+Bezeichnung
+F1 = Artikelstamm
+F3 = Kundenstamm
+VPreis0
+calcField
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Ende
+pushButton
+schPos
+ENDE
+ALLESCHALTER
+pushButton
+ndern
+pushButton
+ndern
+RabattKZ
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+N(Integer),S-
+N(Windows Kurz),DWSMSDSYSOS)
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+xwIxwIp
+<wI<wI<
+buffer
+:PRG:bbwy.ldl
+VK_ADD
+VK_F1
+:PRG:Artstamm.fdl
+VK_F3
+:PRG:Dekokun.fdl
+Fehler!Bitte erst Eingabe abschlie
+en ! 
+:SERVER:Dekostrg.db
+write
+Halt!
+)Ein anderer Benutzer bearbeitet Tabelle  
+ !!!
+RGNR
+:LOKAL:KREDKOP
+RechNr
+:PRIVAT:ANTWORT.DB
+:PRIVAT:ANTWORT.db
+ von 
+RechnArt
+JJJJ
+:LOKAL:KredKop
+Erfassung
+      Eingabe o.k.
+:SERVER:dekoKun.db
+KundNr
+Kunde nicht vorhanden !
+Achtung
+Kunde hat Liefersperre
+:LOKAL:Kredkop
+Filiale
+Mwst%
+:SERVER:DEKOFIL.DB%Hinterlegte Filiale existiert nicht !
+UmsKto
+KoStelle
+FEHLERKein Preis !
+Keine Menge !
+:SERVER:DEKOART.DB
+ArtikelNrArtikel-Nr. 
+ nicht vorhanden !
+Gebinde
+ArtikelBezeichnung
+VPreis0
+UWGP2
+:LOKAL:KredPos
+VKArt2
+KundenNr
+RechDat

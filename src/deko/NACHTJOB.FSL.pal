@@ -1,0 +1,238 @@
+This program must be run under Microsoft Windows.
+NACHTJOB
+LIBENTRY
+LEISTE
+BBWY
+STEUER
+BBWY
+ENDE
+DRUCKEN
+BBWY
+SELF
+BBWY
+!Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Group
+Field
+Button
+Text
+TableFrame
+Header
+Record
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+NACHTJOB
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+Library
+endVar
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+else
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "D" then
+         disableDefault
+         pushButton(Drucken) 
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endif
+endif
+endmethod
+keyPhysical
+C:\PDOXWIN\DORN.FT
+:SERVER:NACHTJOB.DB
+Programm
+Datum
+Beginn
+Ende
+Status
+PARADOX
+intl
+Seite
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Ende
+method pushButton(var eventInfo Event)
+TCursor
+endVar
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+tc.open(":SERVER:NACHTJOB.DB")
+if not tc.isempty() then
+If msgQuestion("Achtung", "Nachtjob-Tabelle ist noch nicht geleert !"+"\n"+
+  "Jetzt leeren ?")="Yes" then
+tc.empty()
+EndIf
+endif
+close()
+exit()
+endMethod 
+pushButton
+ENDE
+NACHTJOB
+Programm
+Beginn
+Ende
+Status
+Datum
+Programm
+Beginn
+Ende
+Status
+method open(var eventInfo Event)
+text
+String
+f1,f2          Logical
+endVar
+text=self.value
+f1 = advMatch(self.value, "keine")
+f2 = advMatch(self.value, "Fehler")
+if f1 = true
+then
+self.font.color=black
+else
+if f2 = true
+then
+self.font.color=red
+else
+self.font.color=darkblue
+endIf
+endIf
+endmethod
+open
+Datum
+Drucken
+method pushButton(var eventInfo Event)
+TCursor
+Report
+endVar
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+tc.open(":SERVER:NACHTJOB.DB")
+if tc.isempty() then
+msgStop("Fehler","Nachtjob ist leer")
+else
+if msgQuestion("Drucken","Nachtjob-Protokoll drucken")="Yes"
+then
+rep.open("Nachtjob.rdl")
+rep.print()
+rep.close()
+endif
+endIf
+endMethod 
+pushButton
+Drucken
+Arial
+Arial
+Arial
+Arial
+Arial
+MS Sans Serif
+MS Sans Serif
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Windows Zeit),THWMWSWNWOW
+N(Windows Kurz),DWSMSDSYSOS
+:PRG:bbwy.ldl
+:SERVER:NACHTJOB.DB
+Fehler
+Nachtjob ist leer
+Drucken
+Nachtjob-Protokoll drucken
+YesNachtjob.rdl
+keine
+Achtung)Nachtjob-Tabelle ist noch nicht geleert !
+Jetzt leeren ?

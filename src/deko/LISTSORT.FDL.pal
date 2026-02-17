@@ -1,0 +1,92 @@
+This program must be run under Microsoft Windows.
+LISTSORT
+LIBENTRY
+BBWY
+STEUER
+BBWY
+BBWY
+BBWY
+BBWY
+BBWY
+BBWY
+BBWY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+LISTSORT
+Uses
+open
+close
+C:\PDOXWIN\DEFAULT.FT
+ArtNr
+pushButton
+ArtNr
+BezGeb
+pushButton
+Bez./Gebinde
+pushButton
+LiefArt
+pushButton
+LiefArt
+Bezeichnung
+pushButton
+Bezeichung
+Listensortierung
+Ende
+pushButton
+Abbruch
+Arial
+Arial
+:PRG:bbwy.ldl
+Abbruch
+Wirklich abbrechen
+ABBRUCH
+Sortierung
+Nach Bezeichnung sortieren
+ABEZ$Nach Lieferant-Artikel-Nr. sortieren
+ALIF
+Nach EK sortieren
+AEKP"Nach Bezeichnung/Gebinde sortieren
+Nach Artikel-Nr. sortieren
+AART

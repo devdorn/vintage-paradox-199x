@@ -1,0 +1,659 @@
+This program must be run under Microsoft Windows.
+LAPINVER
+LIBENTRY
+POSTBL
+ENDE
+LAGERORT
+POSTBL
+EKPREIS
+EKNEU
+INVERFA
+UWGP2
+MENGE
+ARTIKELNR
+ABWKZ
+INVERFA
+INVERFA
+ABWKZ
+INVERFA
+INVERFA
+ABWKZ
+LISTVAR
+SELF
+UWGP2
+INVERFA
+MENGE
+EKGES
+EKPREIS
+EKNEU
+ABWPROZ
+ABWKZ
+EKPREIS
+MENGE
+EKGES
+LISTVAR
+EKNEU
+UWGP2
+ABWPROZ
+ABWKZ
+INVERFA
+INVERFA
+VPREIS0
+UWGP2
+DATUM
+FILIALE
+LAGERORT
+INVERFA
+EKPREIS
+LISTEK
+MENGE
+ARTIKELNR
+POSDATUM
+INVERFA
+POSMARK1
+INVERFA
+POSMARK1
+INVERFA
+LAGERORT
+DATENSATZ
+DATENSATZ
+INVERFA
+ARTIKELNR
+LAGERORT
+INVPOSTBL
+FILIALE
+INVERFA
+DATUM
+FILIALE
+LAGERORT
+nBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Group
+Field
+TableFrame
+Header
+Record
+Line
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+Inverfa
+method keyPhysical(var eventInfo KeyEvent)
+var form Form endvar
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+    if eventInfo.vChar() = "VK_F1" then
+        disableDefault
+        form.open("Artklein.fdl")
+        else   
+    if eventInfo.vChar() = "VK_F2" then
+        disableDefault
+action(DataEndEdit)
+postbl.moveto()
+action(DataBeginEdit)
+else
+;      if eventInfo.isAltKeyDown() and
+      if  eventInfo.vChar() = "N" then
+         disableDefault
+         pushButton(Neu)
+        else      
+     ; if eventInfo.isAltKeyDown() and
+        if  eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+       
+endif
+endif
+endif
+endif
+endif
+endmethod
+keyPhysical
+method action(var eventInfo ActionEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if eventinfo.id()=DataUnlockRecord or
+  eventinfo.id()= DataPostRecord  then 
+  dodefault
+if eventInfo.errorCode()=peKeyViol then
+DisableDefault
+action(DataCancelRecord)
+if msgquestion("Fehler","Lagerort wurde schon erfasst"+"\n"+
+" Wollen Sie 
+nderungen vornehmen ?")="Yes"
+then
+DisableDefault
+action(DataCancelRecord)
+         Pos.tabStop=true
+pos.moveto()
+else
+DisableDefault
+action(DataCancelRecord)
+action(DataEndEdit)
+endif
+endif
+endif
+endif
+endmethod
+action
+Inventur-Erfassung/Laptop
+C:\PDOXWIN\DEFAULT.FT
+:WORK:LAPINVKO.DB
+Filiale
+Lagerort
+Datum
+PARADOX
+intl
+DEKOFIL.DB
+Filiale
+MarktName
+PARADOX
+intl
+:WORK:LAPINVPO.DB
+Filiale
+Lagerort
+ArtikelNr
+Menge
+AbwKz
+AbwProz
+EKNeu
+ListEK
+EKGes
+Datum
+PARADOX
+intl
+DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+VPreis0
+EkPreis
+Gebinde
+ListVar
+UWGP2
+PARADOX
+intl
+method pushButton(var eventInfo Event)
+var tc TCursor endVar
+action(DataBeginEdit)
+action(DataInsertRecord)
+tc.open("invstatu.db")
+Filiale.value = tc."Filiale"
+Datum.value=today()
+Lagerort.moveto()
+endMethod
+pushButton
+Ende
+method pushButton(var eventInfo Event)
+if inverfa.editing=true
+then
+if  pos.focus =true or
+   Filiale.focus =true or
+   InvPosTbl.focus=true or
+ Lagerort.focus=true 
+then
+if msgQuestion("Programmende", "Wollen Sie das Programm beenden")="Yes"
+then
+action(DataEndEdit)
+Close()
+endIf
+else
+MsgStop("Fehler","Bitte erst Eingabe abschlie
+en ! ")
+endIf
+else
+if msgQuestion("Programmende", "Wollen Sie das Programm beenden")="Yes"
+then
+Close()
+endIf
+endIf
+endMethod 
+pushButton
+ENDE
+Datum
+Datum :
+MarktName
+Filiale
+Filiale :
+INVPOStbl
+ArtikelNr
+Menge
+ArtikelBezeichnung
+Gebinde
+ListEK
+EKNeu
+EKGes
+Datum
+Datensatz
+method canArrive(var eventInfo MoveEvent)
+   if eventInfo.reason() = UserMove then
+      if Self.BlankRecord then               
+         eventInfo.setErrorCode(CanNotArrive)
+      endIf
+   endIf
+endmethod
+canArrive
+Postbl
+method depart(var eventInfo MoveEvent)
+datensatz.color=gray
+;posmark.visible=false
+textcolor=black
+endmethod
+depart
+method arrive(var eventInfo MoveEvent)
+datensatz.color=white
+;posmark.visible=true
+endmethod
+arrive
+method keyPhysical(var eventInfo KeyEvent)
+if inverfa.editing=false then
+action(DataBeginEdit)
+endIf
+ if eventInfo.vChar() = "VK_RETURN" then
+        disableDefault
+ArtikelNr.moveto()
+endIf
+endmethod
+keyPhysical
+ArtikelNrtbl
+Mengetbl
+VKtbl
+EKtbl
+AbwKztbl
+AbwProztbl
+ArtikelBezeichnungtbl
+Gebindetbl
+ListEK
+EKNeu
+EKGes
+PosDatum
+Lagerort
+method depart(var eventInfo MoveEvent)
+if inverfa.editing=true then
+  if Lagerort.Value = blank() then
+   msgStop("FEHLER", "Lagerort fehlt !")
+   disabledefault
+   Lagerort.moveTo()
+   else
+    if Lagerort.size() < 5 then
+    msgStop("Fehler", "Lagerort mu
+ 6stellig sein !")
+   disabledefault
+   Lagerort.moveTo()
+   action(DataDeleteRecord)
+    Neu.pushButton()
+  else
+   if msgQuestion("Lagerort","      Eingabe o.k.")="No"then
+      disableDefault
+      Lagerort.moveTo()
+   else
+   Pos.tabStop=true
+   Pos.moveTo()
+   endIf
+   endIf
+endIf
+else
+disableDefault
+ Lagerort.moveTo()
+endIf
+endmethod
+depart
+Lagerort :
+EkPreis
+ArtikelBezeichnung
+Gebinde
+ListVar
+UWGP2
+method arrive(var eventInfo MoveEvent)
+posmark1.visible=true
+endmethod
+arrive
+method depart(var eventInfo MoveEvent)
+posmark1.visible=false
+if inverfa.editing=true
+then
+  Pos.tabStop=false
+action(DataEnd)
+;action(DatainsertRecord)
+InsertAfterRecord()
+endIf
+endmethod
+depart
+Posmark1
+Positionen :
+VPreis0
+ArtikelNr
+method arrive(var eventInfo MoveEvent)
+if inverfa.editing=true then
+action (DataLockRecord)
+endIf
+endmethod
+arrive
+method depart(var eventInfo MoveEvent)
+RGDat  Date
+ArtNr String
+tc TCursor
+endVar
+if inverfa.editing=true then
+if ArtikelNr.value=Blank() 
+then
+if  Menge.value=Blank() and
+   VK.value=Blank() 
+then
+Pos.tabStop=true
+Pos.moveTo()
+else
+DisableDefault
+Action(DataCancelRecord)
+ArtikelNr.moveto()
+MsgStop("Fehler","Feld ArtikelNr darf nicht leer sein !")
+endIf
+else
+   ArtNr = ArtikelNr.value
+   tc.open("DEKOART.DB")
+   if not tc.locate("ArtikelNr",ArtNr) then
+   disableDefault
+   Action(DataCancelRecord)
+   msgStop("Fehler","Artikel-Nr. " +ArtNr+ " nicht vorhanden !")
+   tc.close()
+   DisableDefault
+   ArtikelNr.moveTo()
+   else
+   ListEK.value=EkPreis.value
+   dmput("LapInvPo", "Lagerort", Lagerort.value)
+   dmput("LapInvPo", "Filiale", Filiale.value)
+   dmput("LapInvPo", "InvMon", Datum.month())
+   if VK.Value = 0 and
+      EK.Value = 0 or
+ WG.Value <> 5 and
+  UWGP2.Value <> 11 then
+   VK.value=VPreis0.value
+   PosDatum.value=today()
+   DisableDefault
+   Menge.moveTo()
+endIf
+endIf
+endIf
+else
+Dodefault
+endIf
+endmethod
+depart
+method keyPhysical(var eventInfo KeyEvent)
+if inverfa.editing=true then
+ if eventInfo.vChar() = "VK_ADD" then
+        disableDefault
+        action(dataDitto)
+endIf
+endIf
+endmethod
+keyPhysical
+AbwProz
+method depart(var eventInfo MoveEvent)
+if inverfa.editing=true then
+if AbwKZ="J" and
+   AbwProz = 0 then
+   msgStop("FEHLER", "Prozensatz fehlt")
+   AbwProz.tabStop=false
+   AbwKZ.moveTo()
+else
+ If VK.value <> 0 and AbwKZ.value = "J" then
+    if WG.value =5 and UWGP2 = 11 then    
+      EKNeu.value = ((VK.value*100/115) - (VK.value*100/115 * ListVar.value /100))-(((VK.value*100/115) - (VK.value*100/115 * ListVar.value /100))* AbwProz.value/100)
+      EKGes.value = EKNeu.value*Menge.value
+      EKNeu.value=format("W.W, EDW, ENW", EKNeu.round(2))
+      EKGes.value=format("W.W, EDW, ENW", EKGes.round(2))
+   else
+    EKNeu.value = EkPreis.value-(EkPreis.value* AbwProz.value/100)   
+    EKGes.value = EKNeu.value * Menge.value
+    EKGes.value=format("W.W, EDW, ENW", EKGes.round(2))
+     endIf
+     endIf
+  If EK.value <> 0 and AbwKZ.value = "J" then
+     EKNeu.value = EK.value-( EK.value * AbwProz.value/100) 
+     EKGes.value = EKNeu.value * Menge.value
+     EKGes.value=format("W.W, EDW, ENW", EKGes.round(2))
+Pos.tabStop=true
+pos.moveto()
+endIf
+endIf
+AbwProz.tabStop=false
+Pos.tabStop=true
+pos.moveto()
+else
+DoDefault
+endIf
+endmethod
+depart
+AbwKz
+method depart(var eventInfo MoveEvent)
+if inverfa.editing=true then
+   self.value=format("cu",Self)
+   if AbwKz = "J" then
+   AbwProz.tabStop=true
+   AbwProz.moveto()
+   else
+   AbwProz.value=blank()
+  If VK.value <> 0 and AbwKZ.value <> "J" then
+    AbwKZ.value ="N"
+    EKNeu.value=EkPreis.value
+    EKGes.value = EKNeu.value * Menge.value
+    EKGes.value=format("W.W, EDW, ENW", EKGes.round(2))
+    if WG.Value =5 and UWGP2.value=11 then
+       EKNeu.value = (VK.value*100/115) - (VK.value*100/115 * ListVar.value /100)
+       EKGes.value = EKNeu.value * Menge.value
+       EKNeu.value=format("W.W, EDW, ENW", EKNeu.round(2))
+       EKGes.value=format("W.W, EDW, ENW", EKGes.round(2))
+     endIf
+   Pos.tabStop=true
+Pos.moveto()
+     endIf 
+   If EK.value <> 0 and AbwKZ.value <> "J" then
+   AbwKZ.value ="N"
+   EKNeu.value = EK.value 
+   EKGes.value = EKNeu.value * Menge.value
+   EKNeu.value=format("W.W, EDW, ENW", EKNeu.round(2))
+   EKGes.value=format("W.W, EDW, ENW", EKGes.round(2))
+  endIf
+endIf
+else
+dodefault
+Pos.tabStop=true
+pos.moveto()
+endIf
+endmethod
+depart
+method depart(var eventInfo MoveEvent)
+if inverfa.editing=true then
+if VK.Value = 0 then
+if EK.Value = 0 then
+   msgStop("FEHLER", "Kein Preis !")
+DisableDefault
+   VK.moveTo()
+else 
+abwKZ.moveto()
+endIf
+endIf
+else
+dodefault
+endif
+endmethod
+depart
+method depart(var eventInfo MoveEvent)
+if inverfa.editing=true then
+if vk.value <> 0 then
+   EK.Value = 0
+   AbwKZ.moveto()
+endIf    
+else
+   EK.moveto()
+endIf
+endmethod
+depart
+method keyPhysical(var eventInfo KeyEvent)
+if inverfa.editing=true then
+ if eventInfo.vChar() = "VK_ADD" then
+        disableDefault
+        action(dataDitto)
+endIf
+endIf
+endmethod
+keyPhysical
+Menge
+method depart(var eventInfo MoveEvent)
+Art String
+endVar
+if inverfa.editing=true then
+Art = ArtikelNr.Value
+   if Menge.Value = 0 then
+   msgStop("FEHLER", "Keine Menge !")
+DisableDefault
+   Menge.moveTo()
+   else
+if WG.Value =5 and
+uwgp2.value=11 then
+   VK.moveTo()
+   else
+   EK.Value = 0
+   EKNeu.value=EkPreis.value
+   AbwKz.moveTo()
+endif
+endif
+else
+dodefault
+endIF
+endmethod
+depart
+method keyPhysical(var eventInfo KeyEvent)
+if inverfa.editing=true then
+ if eventInfo.vChar() = "VK_ADD" then
+        disableDefault
+        action(dataDitto)
+endIf
+endIf
+endmethod
+keyPhysical
+Menge
+method pushButton(var eventInfo Event)
+action(DataSearch)
+endMethod
+pushButton
+  Suchen  
+POaend
+method pushButton(var eventInfo Event)
+if lagerort.focus=true
+then
+disableDefault
+lagerort.tabStop=true
+endIf
+action(DataEndEdit)
+disableDefault
+postbl.moveto()
+endMethod
+pushButton
+ndern 
+POzu
+method pushButton(var eventInfo Event)
+;pos.moveto()
+endmethod
+pushButton
+PosZufug
+method pushButton(var eventInfo Event)
+TCursor
+endVar
+;pos.moveto()
+endmethod
+pushButton
+PosL
+Lagerorte :
+F1 = Artikelstamm
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Windows Kurz),DWSMSDSYSOS
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+N(Integer),S-
+VK_F1Artklein.fdl
+VK_F2
+Fehler
+Lagerort wurde schon erfasst
+" Wollen Sie 
+nderungen vornehmen ?
+FEHLER
+Keine Menge !
+VK_ADDKein Preis !
+W.W, EDW, ENW
+Prozensatz fehlt%Feld ArtikelNr darf nicht leer sein !
+DEKOART.DB
+ArtikelNrArtikel-Nr. 
+ nicht vorhanden !
+LapInvPo
+Lagerort
+Filiale
+InvMon
+Lagerort fehlt !
+Lagerort mu
+ 6stellig sein !
+      Eingabe o.k.
+VK_RETURNProgrammende
+Wollen Sie das Programm beenden!Bitte erst Eingabe abschlie
+en ! 
+invstatu.db

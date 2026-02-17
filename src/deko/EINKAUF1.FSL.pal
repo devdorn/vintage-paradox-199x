@@ -1,0 +1,318 @@
+This program must be run under Microsoft Windows.
+EINKAUF1
+LIBENTRY
+BESTMSG
+QUERY 
+          ERFFILPO.DB | ZuFil| ArtNr  | PosMen | MM     |
+                      | Check| Check  | Check  | Check  |
+    ENDQUERY
+QUERY
+ERFFILRE.DB | Firma        | ZuFil        | Vorzeichen   | BruttoDM     |
+            | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+ERFFILRE.DB | NettoDM      | MWStP        | MWStDM       | RechDat      |
+            | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+ERFFILRE.DB | EingKto      | ZahlZiel      | Valutadat     | RechnArt      |
+            | _Verbindung9 | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+ERFFILRE.DB | KostStelle    | WENummerZu    | MM            | JJJJ          |
+            | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 |
+ERFFILRE.DB | Land          |
+            | _Verbindung17 |
+F:\PDOXDATA\SOPOFIL\SEKFRECH.DB | Firma        | Fil          | VZ           |
+Einfuegen                       | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+F:\PDOXDATA\SOPOFIL\SEKFRECH.DB | Brutto       | Netto        | MProz        |
+                            | _Verbindung4 | _Verbindung5 | _Verbindung6 |
+F:\PDOXDATA\SOPOFIL\SEKFRECH.DB | MWSt         | RechDat      | RechNr        |
+                            | _Verbindung7 | _Verbindung8 | _Verbindung14 |
+F:\PDOXDATA\SOPOFIL\SEKFRECH.DB | WarKto       | Zs            | Valuta        |
+                            | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+F:\PDOXDATA\SOPOFIL\SEKFRECH.DB | Ra            | Kostel        | WeNum         |
+                            | _Verbindung12 | _Verbindung13 | _Verbindung14 |
+F:\PDOXDATA\SOPOFIL\SEKFRECH.DB | MM            | JJJJ          | Land          |
+                            | _Verbindung15 | _Verbindung16 | _Verbindung17 |
+    ENDQUERY
+QUERY
+ERFFILPO.DB | WENummerZu   | Position     | ZuFil        | RechDat      |
+            | _Verbindung2 | _Verbindung3 | _Verbindung4 | _Verbindung5 |
+ERFFILPO.DB | ArtNr        | PosMen       | Poswert      | MM           |
+            | _Verbindung6 | _Verbindung7 | _Verbindung8 | _Verbindung9 |
+ERFFILPO.DB | JJJJ          | EKPreis       |
+            | _Verbindung10 | _Verbindung11 |
+F:\PDOXDATA\SOPOFIL\SEKFPOSI.DB | RechnNr      | Position     | MarktNr      |
+Einfuegen                       | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+F:\PDOXDATA\SOPOFIL\SEKFPOSI.DB | RechDat      | ArtNr        | PosMen       |
+                                | _Verbindung5 | _Verbindung6 | _Verbindung7 |
+F:\PDOXDATA\SOPOFIL\SEKFPOSI.DB | Poswert      | WENummer     | MM           |
+                                | _Verbindung8 | _Verbindung2 | _Verbindung9 |
+F:\PDOXDATA\SOPOFIL\SEKFPOSI.DB | JJJJ          | EKPreis       |
+                                | _Verbindung10 | _Verbindung11 |
+    ENDQUERY
+MOMENTMSG
+*Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+updbest0
+updbest1
+C:\PDOXWIN\DEFAULT.FT
+method pushButton(var eventInfo Event)
+form
+endvar
+fm.open("sopoumbu.fdl")
+endMethod
+pushButton
+SOPOUMBU
+method pushButton(var eventInfo Event)
+report
+   tc       TCursor
+endvar
+if tc.open("ERFFILRE.DB") then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Kontrollisten", "Keine Buchungen vorhanden !")
+   else
+tc.close()
+If MsgQuestion("Kontrollisten","Listen ausdrucken")="Yes" then
+rep.print("erfeink1.rdl")
+endIf
+endIf
+endIf
+endMethod
+pushButton
+ERFEINK1
+Buchen Zug
+nge Sopo-Filiale
+Ausdruck Kontroll-Listen   f
+r Sopo-Filiale
+method pushButton(var eventInfo Event)
+q Query
+tbl Table
+TCursor
+endvar
+if tc.open("ERFFILRE.DB") then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Archiv", "Keine Buchungen vorhanden !")
+   else
+tc.close()
+if MsgQuestion("Archiv","Update Archiv") = "Yes" then
+MomentMsg.Visible=true
+q = query
+ERFFILRE.DB | Firma        | ZuFil        | Vorzeichen   | BruttoDM     |
+            | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+ERFFILRE.DB | NettoDM      | MWStP        | MWStDM       | RechDat      |
+            | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+ERFFILRE.DB | EingKto      | ZahlZiel      | Valutadat     | RechnArt      |
+            | _Verbindung9 | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+ERFFILRE.DB | KostStelle    | WENummerZu    | MM            | JJJJ          |
+            | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 |
+ERFFILRE.DB | Land          |
+            | _Verbindung17 |
+F:\PDOXDATA\SOPOFIL\SEKFRECH.DB | Firma        | Fil          | VZ           |
+Einfuegen                       | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+F:\PDOXDATA\SOPOFIL\SEKFRECH.DB | Brutto       | Netto        | MProz        |
+                            | _Verbindung4 | _Verbindung5 | _Verbindung6 |
+F:\PDOXDATA\SOPOFIL\SEKFRECH.DB | MWSt         | RechDat      | RechNr        |
+                            | _Verbindung7 | _Verbindung8 | _Verbindung14 |
+F:\PDOXDATA\SOPOFIL\SEKFRECH.DB | WarKto       | Zs            | Valuta        |
+                            | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+F:\PDOXDATA\SOPOFIL\SEKFRECH.DB | Ra            | Kostel        | WeNum         |
+                            | _Verbindung12 | _Verbindung13 | _Verbindung14 |
+F:\PDOXDATA\SOPOFIL\SEKFRECH.DB | MM            | JJJJ          | Land          |
+                            | _Verbindung15 | _Verbindung16 | _Verbindung17 |
+    endQuery
+ if not executeQBE(q,"F:\\PDOXDATA\\SOPOFIL\\SEKFRECH.db") then
+   errorshow()
+else
+q = query
+ERFFILPO.DB | WENummerZu   | Position     | ZuFil        | RechDat      |
+            | _Verbindung2 | _Verbindung3 | _Verbindung4 | _Verbindung5 |
+ERFFILPO.DB | ArtNr        | PosMen       | Poswert      | MM           |
+            | _Verbindung6 | _Verbindung7 | _Verbindung8 | _Verbindung9 |
+ERFFILPO.DB | JJJJ          | EKPreis       |
+            | _Verbindung10 | _Verbindung11 |
+F:\PDOXDATA\SOPOFIL\SEKFPOSI.DB | RechnNr      | Position     | MarktNr      |
+Einfuegen                       | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+F:\PDOXDATA\SOPOFIL\SEKFPOSI.DB | RechDat      | ArtNr        | PosMen       |
+                                | _Verbindung5 | _Verbindung6 | _Verbindung7 |
+F:\PDOXDATA\SOPOFIL\SEKFPOSI.DB | Poswert      | WENummer     | MM           |
+                                | _Verbindung8 | _Verbindung2 | _Verbindung9 |
+F:\PDOXDATA\SOPOFIL\SEKFPOSI.DB | JJJJ          | EKPreis       |
+                                | _Verbindung10 | _Verbindung11 |
+    endQuery
+ if not executeQBE(q,"F:\\PDOXDATA\\SOPOFIL\\SEKFPOSI.db") then
+   errorshow()
+else
+tbl.attach("ERFFILRE.DB")
+tbl.empty()
+tbl.attach("ERFFILPO.DB")
+tbl.empty()
+MomentMsg.Visible=false
+msgInfo("Archiv","Archivierung beendet")
+endIf
+endIf
+endIf
+endIf
+endIf
+endMethod
+pushButton
+DISKUPD
+Aktualisieren Archiv  EINKAUF
+berschrift
+Einkauf Eingangsrechnungen Sopo-Filiale
+Ende
+method pushButton(var eventInfo Event)
+close()
+endMethod 
+pushButton
+method menuAction(var eventInfo MenuEvent)
+endMethod
+menuAction
+ENDE
+Aktualisieren Best
+;.......................................
+; Ausgabe Update-Tabelle und damit verbunden
+; Aktualisierung Best
+nde mit Warenzug
+ngen
+;.......................................
+method pushButton(var eventInfo Event)
+TCursor
+endVar
+if tc.open("ERFFILRE.DB") then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Update Bestand", "Keine Buchungen vorhanden !")
+   else
+tc.close()
+if MsgQuestion("Bestand","Update Bestand") = "Yes" then
+BestMsg.visible=true
+updbest0()
+updbest1()
+BestMsg.visible=false
+MsgInfo("Bestand","Update Bestand beendet !")
+endIf
+endIf
+endIf
+endmethod
+pushButton
+method updbest0()
+query
+endvar
+q = query 
+          ERFFILPO.DB | ZuFil| ArtNr  | PosMen | MM     |
+                      | Check| Check  | Check  | Check  |
+    endQuery
+ if not executeQBE(q,":PRIVAT:EINUPD.DB") then
+   errorshow()
+else
+endIf
+endmethod
+updbest0
+method updbest1()
+;.......................................
+; Aktualisierung Best
+nde mit Warenzug
+ngen
+;.......................................
+einTc
+TCursor
+ausTc
+TCursor
+ausnr
+number
+einnr
+number
+tab1
+table
+endvar
+einTc.open(":PRIVAT:EINUPD.DB")
+einTc.edit()
+einnr = eintc.ArtNr
+scan einTc:
+ausNr = eintc.ZuFil
+austc.open("F:\\pdoxdata\\SOPOFIL\\SBESTAND.DB")
+austc.edit()
+tab1.attach("F:\\pdoxdata\\SOPOFIL\\SBESTAND.DB")
+austc.locate("ArtikelNr", eintc.ArtNr)
+movetoRecord(austc)
+switch
+   case ausnr = 77: if einTc.MM < 99 then
+ausTc.Best77 = ausTc.Best77 + eintc.Posmen
+einTc.MM = 99
+endif
+endswitch
+endscan
+austc.endedit()
+eintc.close()
+austc.close()
+endmethod
+updbest1
+BESTUPD
+BestMsg
+Bestand wird aktualisiert...
+MomentMsg
+Einen Moment bitte...
+Arial
+Arial
+Arial
+Arial
+ERFFILRE.DB
+Update Bestand
+Keine Buchungen vorhanden !
+Bestand
+Update Bestand beendet !
+:PRIVAT:EINUPD.DB
+ARTNR
+ZUFIL
+F:\pdoxdata\SOPOFIL\SBESTAND.DB
+ArtikelNr
+BEST77
+POSMEN
+Archiv
+Update Archiv
+F:\PDOXDATA\SOPOFIL\SEKFRECH.db
+F:\PDOXDATA\SOPOFIL\SEKFPOSI.db
+ERFFILPO.DB
+Archivierung beendet
+Kontrollisten
+Listen ausdruckenerfeink1.rdlsopoumbu.fdl

@@ -1,0 +1,336 @@
+This program must be run under Microsoft Windows.
+a4Pa4b
+UPDATE
+LIBENTRY
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+BBWY
+QUERY
+:SERVERINFO:VWG.DB| HWG     | UWG  | LGNr    | Umsatz                      | EK                            |JJJJ|
+                                     | Check  | Check | Check   | rechne Summe als VK |rechne summe als EK |check|
+ENDQUERY
+QUERY
+| HWG     | UWG  | LGNr    | VK                             | EK                           |JJJJ|
+         | Check  | Check | Check  | rechne Summe als VK |rechne summe als EK |check|
+ENDQUERY
+MSGEND
+SELF
+ZAHL
+FILNR
+QUERY
+               |ArtikelNr           |Best                                              |WW                                              |
+                       | _Verbindung1   |nicht leer, rechne summe als BestMeng|nicht leer, rechne summe als BestWert |
+:SERVER:DEKOART.DB | ArtikelNr        | WG                    | UWGP2            |VPreis2|
+                                      | _Verbindung1 | Check als HWG  | Check als UWG |check als LGNr|
+ENDQUERY
+QUERY
+               |LGNr                     |
+                           |aendernzu        |
+ENDQUERY
+MSGEND
+BBWY
+MSGEND
+BISHERGRP
+SELF
+ZAHL
+GESAMTGRP
+QUERY
+:PRIVAT:EINUPD.db |ArtikelNr|Menge                 |EK                     |LGNr |MM   |JJJJ |
+                  |check    |rechne summe als Menge|rechne summe als WWert |check|check|check|
+    ENDQUERY
+BISHER
+GESAMTGRP
+BISHERGRP
+GESSATZ
+BBWY
+QUERY
+:SERVER:UMSARCH.DB | ArtikelNr |Menge                               | LGNr   | UBNetto                             | UKNetto                             |  JJJJ    |  MM     |EKB                             |EKK                              |
+                                      | Check     | rechne Summe als Menge |Check  | Rechne Summe als UBUms | Rechne Summe als UKums | Check  | Check  |Rechne Summe als EKB|Rechne Summe als EKK| 
+ENDQUERY
+QUERY
+:SERVERINFO:VART1.DB | ArtikelNr |LGNr   | JJJJ     | MM      | Menge                             | UBUms                                     | UKums |EKB|EKK                                   |
+                   | Check    |Check  | Check  | Check  | rechne summe als Menge| _ub, rechne _ub+_uk als umsatz | _uk      |_EB|_EK, rechne _EB+_EK als EK|
+ENDQUERY
+QUERY
+:SERVER:DEKOART.DB  |WG                   | UWGP2           | ArtikelNr        |
+       | check als HWG |check als UWG | _Verbindung1 |
+:SERVERINFO:VART1.DB | ArtikelNr       | LGNr    | JJJJ       |MM  | Umsatz                           | EK                            |
+                    | _Verbindung1| check | check  |Check |rechne Summe als Umsatz| rechne Summe als EK|
+ENDQUERY
+QUERY
+:SERVER:DEKOART.DB | Lieferant| ArtikelNr        |
+      |check     | _Verbindung1 | 
+:SERVERINFO:VART1.DB | ArtikelNr       | LGNr    | JJJJ      | MM     | Umsatz                      |    
+                    | _Verbindung1    |  check  |Check  |check  |rechne Summe als Umsatz| 
+ENDQUERY
+QUERY
+:SERVER:FIBARCH.DB | KundenNr | Filiale                  | NettoDM                 | JJJJ   | MM     |
+               | Check       | Check als LGNr  | rechne summe als Umsatz | Check  | Check  |
+ENDQUERY
+MSGEND
+ZAHL
+SELF
+BBWY
+QUERY
+:SERVER:EKFPOSI.DB | ArtNr                     |MarktNr             | Poswert                             | JJJJ | MM |
+                                    | Check als ArtikelNr | Check als LGNr | rechne summe als Umsatz | Check  | Check  |
+ENDQUERY
+QUERY
+:SERVER:DEKOART.DB | WG                   | UWGP2          | ArtikelNr        |
+| check als HWG  |check als UWG| _Verbindung1 |
+:SERVER:EKFPOSI.DB | MarktNr              | ArtNr              | Poswert                           | JJJJ | MM  |
+                                    | Check als LGNr   | _Verbindung1 | rechne summe als Umsatz | Check  | Check  |
+                    
+ENDQUERY
+QUERY
+:SERVER:EKFRECH.DB | LifNr| Fil   | Netto      | JJJJ | MM |
+                       | Check als Lieferant| Check als LGNr | rechne summe als Umsatz |Check  | Check  |
+ENDQUERY
+MSGEND
+ZAHL
+SELF
+V*<
+BBWY
+l*<
+MSGEND
+BISHERGRP
+SELF
+ZAHL
+GESAMTGRP
+QUERY
+:PRIVAT:EINUPDE.db |ArtikelNr|Menge                 |EK                     |LGNr |MM   |JJJJ |
+                   |check    |rechne summe als Menge|rechne summe als WWert |check|check|check|
+    ENDQUERY
+BISHER
+GESAMTGRP
+BISHERGRP
+GESSATZ
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+.(Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Field
+Group
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+Umschl
+Bestand
+BestUpd
+UpdZeit
+ZuFueg
+UPDATEAUSWERT
+keyPhysical
+open
+close
+Uses
+C:\PDOXWIN\DEFAULT.FT
+:SERVERINFO:UPDTIME.DB
+VKDatum
+VKZeit
+EKDatum
+EKZeit
+PARADOX
+intl
+Ende
+pushButton
+ENDE
+FilNr
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Auswahl :
+anwahl
+depart
+ALLESCHALTER
+PB2GRP
+pushButton
+BestUpd
+Zahl
+Aktualisieren Best
+nde Einkauf
+PB1GRP
+pushButton
+UpdZeit
+ZuFueg
+Zahl
+Update Einkauf 
+EKDatum
+EKZeit
+PB3GRP
+pushButton
+UpdZeit
+ZuFueg
+Zahl
+Update Verkauf 
+VKZeit
+VKDatum
+PB4GRP
+Aktualisieren Best
+nde Verkauf
+pushButton
+BestUpd
+Zahl
+PB5GRP
+pushButton
+Umschl
+Bestand
+Zahl
+Vorbereitung Lagerumschlag
+GesamtGrp
+GesSatz
+Gesamt:
+BisherGrp
+bisher
+Bisher :
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T)
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Windows Kurz),DWSMSDSYSOS
+N(Windows Zeit),THWMWSWNWOW
+buffer
+:PRG:bbwy.ldl
+deko
+Vorbereitung_Lagerumschlag
+Lagerumschlag
+Update starten
+:SERVERINFO:VUBest.DB
+:SERVER:Bestand.DB
+:SERVERINFO:VUVK.DB
+Bitte Jahr eingeben
+Fehler
+Jahr 
+ nicht vorhanden
+write
+Halt!)Ein anderer Benutzer bearbeitet Tabelle  
+ !!!
+Verdichtung l
+uft...
+Full
+Kann Tabelle 
+ nicht sperren.
+LGNr
+Aktualisierung beendet !
+:SERVERINFO:UFIL.DB
+Filiale
+:LOKAL:
+Best.DB
+Bestand...
+Bestand_Verkauf
+:SERVERINFO:Vorbesta.db
+:SERVER:Bestand.db
+Kann auf Datei 
+  nicht zugreifen !
+Bestand Verkauf!Keine Best
+nde zu aktualisieren !
+FULL aktualisiere Best
+nde Verkauf...
+Abverk
+ufe sind gebucht !
+:PRIVAT:EINUPD.DB
+:SERVERINFO:VORBESTA.DB
+:PRIVAT:EINUPD.db
+ArtikelNr
+ArtLgnr
+LGNR
+:SERVER:BESTAND.DB
+ARTIKELNR
+Best
+MENGE
+WWERT
+Datei(n) nicht gefunden
+Update_Verkauf
+Verkauf Update
+Verdichtung Artikel Verkauf...
+:SERVERINFO:VART1.DB#Verdichtung Warengruppen Verkauf...
+:SERVERINFO:VWG1.DB Verdichtung Lieferant Verkauf...
+:SERVERINFO:VLief1.DB
+Verdichtung Kunde...
+:SERVERINFO:VKund1.DB#Aktualisierung Statistik Verkauf...
+Update Aktualisierung Verkauf beendet !
+:SERVERINFO:UPDTime.db
+VKDatum
+VKZeit
+:SERVERINFO:VART.DB
+:SERVERINFO:VWG.DB
+:SERVERINFO:VLIEF1.DB
+:SERVERINFO:VLIEF.DB
+:SERVERINFO:VKund.DB
+Update_Einkauf
+Einkauf Update
+Verdichtung Artikel Einkauf...
+:SERVERINFO:EART1.DB#Verdichtung Warengruppen Einkauf...
+:SERVERINFO:EWG1.DB Verdichtung Lieferant Einkauf...
+:SERVERINFO:ELief1.DB#Aktualisierung Statistik Einkauf... Aktualisierung Einkauf beendet !
+EKDatum
+EKZeit
+:SERVERINFO:EART.DB
+:SERVERINFO:EWG.DB
+:SERVERINFO:ELIEF1.DB
+:SERVERINFO:ELIEF.DB
+Bestand_Einkauf
+:SERVERINFO:VorbestE.db
+Bestand Einkauf aktualisiere Best
+nde Einkauf...
+nge sind gebucht !
+:PRIVAT:EINUPDE.DB
+:SERVERINFO:VORBESTE.DB
+:PRIVAT:EINUPDE.db
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : 

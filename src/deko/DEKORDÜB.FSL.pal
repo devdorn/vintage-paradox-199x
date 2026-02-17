@@ -1,0 +1,1037 @@
+This program must be run under Microsoft Windows.
+DEKORD
+LIBENTRY
+BESTELL_STORNO
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+BBWY
+QUERY
+ :SERVER:ORDERARK |OrderNr |Liefdat                     |BuchDat            |KZ|
+     
+    |       |aendernzu "gel
+scht"|aendernzu today|aendernzu L|
+ENDQUERY
+MSGEND
+ZAHL
+SELF
+BBWY
+QUERY 
+:SERVER:ORDERARK.DB|WENummer|KZ|
+    |check   |B|
+                                                                                                                                                                                           
+    ENDQUERY
+MSGEND
+SELF
+ZAHL
+QUERY
+:SERVER:ORDERARK.DB | OrderNr      | WENummer | RGNummer | RGDatum |KZ|
+                    | _Verbindung1 | _we      | _rg      | _rgd    |B|
+:SERVER:ORDERARP.DB | OrderNr      | WENummer      | RGNr          | RGDatum        |
+            | _Verbindung1 | aendernzu _we | aendernzu _rg | aendernzu _rgd |
+ENDQUERY
+QUERY
+:SERVER:ORDERARK.DB | Firma        | Filiale      | Lieferant    |
+                    | _Verbindung1 | _Verbindung3 | _Verbindung4 |
+:SERVER:ORDERARK.DB | Vorzeichen   | BruttoDM     | NettoDM      |
+                    | _Verbindung5 | _Verbindung6 | _Verbindung7 |
+:SERVER:ORDERARK.DB | MWStP        | MWStDM       | MM            |
+                    | _Verbindung8 | _Verbindung9 | _Verbindung16 |
+:SERVER:ORDERARK.DB | JJJJ          | Land          | User          |
+                    | _Verbindung17 | _Verbindung18 | _Verbindung20 |
+:SERVER:ORDERARK.DB | BuchDat       | WENummer                 |
+     
+               | _Verbindung19 | nicht leer,_Verbindung21 |
+:SERVER:ORDERARK.DB | RGNummer                 | RGDatum                          |KZ|DskKZ|
+                    | nicht leer,_Verbindung11 | nicht leer,_Verbindung10 |B| _DKZ|
+:LOKAL:ERFEINRE.DB | Firma        | Lieferant    | Marktnr      |
+Einfuegen          | _Verbindung1 | _Verbindung4 | _Verbindung3 |
+:LOKAL:ERFEINRE.DB | Vorzeichen   | BruttoDM     | NettoDM      |
+                   | _Verbindung5 | _Verbindung6 | _Verbindung7 |
+:LOKAL:ERFEINRE.DB | MWStP        | MWStDM       | RechDat       |
+                   | _Verbindung8 | _Verbindung9 | _Verbindung10 |
+:LOKAL:ERFEINRE.DB | RechNr        | WENummer      | MM            |
+                   | _Verbindung11 | _Verbindung21 | _Verbindung16 |
+:LOKAL:ERFEINRE.DB | JJJJ          | Land          | BuchDat       |
+                   | _Verbindung17 | _Verbindung18 | _Verbindung19 |
+:LOKAL:ERFEINRE.DB | MA                 |DskKZ|
+                   | _Verbindung20 |_DKZ|
+ENDQUERY
+QUERY
+:SERVER:ORDERARK.DB | WENummer        | RGNummer      | RGDatum          |KZ|
+       
+| _WE, nicht leer | nicht leer,_RG | nicht leer,_RGDAT|B|
+                
+:SERVER:ORDERARP.DB | OrderNr | Pos    | Filiale | Lieferant | ArtikelNr | 
+               | Check   | Check  | Check   | Check     | Check     | 
+:SERVER:ORDERARP.DB | OrderDat | ArtikelBezeichnung | VE     | VEAnz  | 
+               | Check    | Check              | Check  | Check  | 
+:SERVER:ORDERARP.DB | VEEinheit | VEFakt | BestMenge | LiefMenge | EKPreis | 
+              
+      | Check     | Check  | Check     | Check nicht 0    | Check   | 
+:SERVER:ORDERARP.DB | PosWert | LiefDiff | MM     | JJJJ   | WENummer | 
+                    | Check   | Check    | Check  | Check  | Check _WE| 
+:SERVER:ORDERARP.DB | RGNr      | RGDatum | 
+                    | Check _RG | Check _RGDAT| 
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB  | Filiale      | Lieferant    | ArtikelNr    |
+                    | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+:PRIVAT:ANTWORT.DB  | LiefMenge    | EKPreis      | PosWert      |
+                    | _Verbindung4 | _Verbindung9 | _Verbindung5 |
+:PRIVAT:ANTWORT.DB  | MM           | JJJJ         | WENummer     |
+                    | _Verbindung6 | _Verbindung7 |_Verbindung8 |
+:PRIVAT:ANTWORT.DB  | RGNr         | RGDatum       |
+                   |_Verbindung10 | _Verbindung11 |
+:LOKAL:ERFEINPO.DB | RechnNr       | MarktNr      | Lieferant    |
+Einfuegen          | _Verbindung10 | _Verbindung1 | _Verbindung2 |
+:LOKAL:ERFEINPO.DB | RechDat       | ArtNr        | PosMen       |
+                   | _Verbindung11 | _Verbindung3 | _Verbindung4 |
+:LOKAL:ERFEINPO.DB | Poswert      | WENummer     | MM           |
+                   | _Verbindung5 | _Verbindung8 | _Verbindung6 |
+:LOKAL:ERFEINPO.DB | JJJJ         | EKPreis      |
+                   | _Verbindung7 | _Verbindung9 |
+ENDQUERY
+QUERY
+:SERVER:ORDERARK.DB | OrderNr      | WENummer | RGNummer | RGDatum |KZ|
+                    | _Verbindung1 | _we      | _rg      | _rgd    |B|
+:SERVER:ORDERARP.DB | OrderNr      | WENummer      | RGNr          | RGDatum        |LiefMenge|
+            | _Verbindung1 | aendernzu _we | aendernzu _rg | aendernzu _rgd |nicht 0|
+ENDQUERY
+QUERY
+:SERVER:ORDERARK.DB | KZ            | WENummer   | RGNummer   | RGDatum    |
+                    | B,aendernzu "R" | nicht leer | nicht leer | nicht leer |
+ENDQUERY
+QUERY
+:LOKAL:ERFEINRE.DB | Lieferant    | Marktnr      | Vorzeichen |
+                   | _Verbindung4 | _Verbindung1 | 10         |
+:LOKAL:ERFEINRE.DB | EingKto                | ZahlZiel               |
+                   | aendernzu _Verbindung2 | aendernzu _Verbindung5 |
+:LOKAL:ERFEINRE.DB | KostStelle             |
+                   | aendernzu _Verbindung3 |
+:SERVER:DEKOFIL.DB | Filiale      | KoStelle     | WarKto       |
+                   | _Verbindung1 | _Verbindung3 | _Verbindung2 |
+:SERVER:DEKOLIF.DB | LiefNr       | Zahlart      |
+                   | _Verbindung4 | _Verbindung5 |
+ENDQUERY
+QUERY
+:LOKAL:ERFEINRE.DB | Vorzeichen      | RechnArt    |
+                   | 10, aendernzu 0 | aendernzu 0 |
+ENDQUERY
+QUERY
+:SERVER:ORDERARK.DB | OrderNr            | Firma  | Filiale | Lieferant |
+                    | Check _Verbindung1 | Check  | Check   | Check     |
+:SERVER:ORDERARK.DB | Vorzeichen | BruttoDM | NettoDM | MWStP  | MWStDM |
+                    | Check      | Check    | Check   | Check  | Check  |
+:SERVER:ORDERARK.DB | OrderDat | LiefDat | Bemerkung | MM     | JJJJ   |
+                    | Check    | Check   | Check     | Check  | Check  |
+:SERVER:ORDERARK.DB | Land   | User   | BuchDat | KZ      |
+                    | Check  | Check  | Check   | Check B | 
+:SERVER:ORDERARP.DB | OrderNr      | LiefMenge |
+                    | _Verbindung1 | 0         |
+ENDQUERY
+QUERY
+:SERVER:ORDERARK.DB | OrderNr      | KZ |
+                    | _Verbindung1 | B  |
+:SERVER:ORDERARP.DB | OrderNr            | Pos    | Filiale | Lieferant |
+                    | Check _Verbindung1 | Check  | Check   | Check     |
+:SERVER:ORDERARP.DB | ArtikelNr | OrderDat | ArtikelBezeichnung | VE     |
+                    | Check     | Check    | Check              | Check  |
+:SERVER:ORDERARP.DB | VEAnz  | VEEinheit | VEFakt | BestMenge | LiefMenge |
+                    | Check  | Check     | Check  | Check     | Check 0   |
+:SERVER:ORDERARP.DB | EKPreis | PosWert | LiefDiff | MM     | JJJJ   |
+                    | Check   | Check   | Check    | Check  | Check  |
+ENDQUERY
+QUERY
+:PRIVAT:Antwort1.DB| BestMenge | EKPreis |PosWert                    |LiefMenge         |LiefDiff|
+           |_Best
+    |_ek
+   |aendernzu _Best*_ek|aendernzu _Best|aendernzu leer|
+ENDQUERY
+QUERY
+:PRIVAT:Antwort1.DB|OrderNr           |PosWert |
+           | |rechne summe als NettoDM|
+ENDQUERY
+QUERY
+:PRIVAT:Antwort1.DB|OrderNr|
+           |, aendernzu  |
+ENDQUERY
+QUERY
+ORDERKOP.DB | OrderNr      | Firma        | Filiale      | Lieferant    |
+Einfuegen   | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+ORDERKOP.DB | Vorzeichen   | BruttoDM     | NettoDM      | MWStP        |
+            | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+ORDERKOP.DB | MWStDM       | OrderDat      | LiefDat       | MM            |
+            | _Verbindung9 | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+ORDERKOP.DB | JJJJ          | Land          | User          | BuchDat       | KZ            |
+            | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 | _Verbindung17 |
+:PRIVAT:ANTWORT.DB | OrderNr      | Firma        | Filiale      |
+                   | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+:PRIVAT:ANTWORT.DB | Lieferant    | Vorzeichen   | BruttoDM     |
+                   | _Verbindung4 | _Verbindung5 | _Verbindung6 |
+:PRIVAT:ANTWORT.DB | NettoDM      | MWStP        | MWStDM       |
+                   | _Verbindung7 | _Verbindung8 | _Verbindung9 |
+:PRIVAT:ANTWORT.DB | OrderDat      | LiefDat       | MM            |
+                   | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+:PRIVAT:ANTWORT.DB | JJJJ          | Land          | User          |
+                   | _Verbindung13 | _Verbindung14 | _Verbindung15 |
+:PRIVAT:ANTWORT.DB | BuchDat       | KZ            | 
+                   | _Verbindung16 | _Verbindung17 |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT1.DB | OrderNr      | Filiale      | Lieferant    |
+                    | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+:PRIVAT:ANTWORT1.DB | ArtikelNr    | OrderDat     | ArtikelBezeichnung |
+                    | _Verbindung4 | _Verbindung5 | _Verbindung6       |
+:PRIVAT:ANTWORT1.DB | VE           | VEAnz        | VEEinheit    |
+                    | _Verbindung7 | _Verbindung8 | _Verbindung9 |
+:PRIVAT:ANTWORT1.DB | VEFakt        | BestMenge     | LiefMenge     |
+                    | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+:PRIVAT:ANTWORT1.DB | EKPreis       | PosWert       | LiefDiff      |
+                    | _Verbindung13 | _Verbindung14 | _Verbindung15 |
+:PRIVAT:ANTWORT1.DB | MM            | JJJJ          |
+                    | _Verbindung16 | _Verbindung17 |
+ORDERPOS.DB | OrderNr      | Filiale      | Lieferant    | ArtikelNr    |
+Einfuegen   | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+ORDERPOS.DB | OrderDat     | ArtikelBezeichnung | VE           | VEAnz        |
+            | _Verbindung5 | _Verbindung6       | _Verbindung7 | _Verbindung8 |
+ORDERPOS.DB | VEEinheit    | VEFakt        | BestMenge     | LiefMenge     |
+            | _Verbindung9 | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+ORDERPOS.DB | EKPreis       | PosWert       | LiefDiff      | MM            |
+            | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 |
+ORDERPOS.DB | JJJJ          |
+            | _Verbindung17 |
+ENDQUERY
+BBWY
+QUERY 
+:SERVER:ORDERARK.DB|KZ       |
+     
+                  |check B|
+                                                                                                                                                                                           
+  ENDQUERY
+ZAHL
+SELF
+BBWY
+ZAHL
+SELF
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+BBWY
+iBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+Group
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+berGab
+Nachlieferung
+HolBestNr
+NeuSum
+KopUebern
+PosUebern
+BESTELL
+BERNAHME
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter()
+then
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+        else
+ if eventInfo.vChar() = "VK_F7" then
+        disableDefault
+if Bestell_Storno.visible=true
+then 
+Bestell_Storno.visible=False
+else
+Bestell_Storno.visible=true
+endIf
+        else   
+     
+     ; Anweisungen f
+r jedes Objekt im Formular.
+; Anweisungen nur f
+r das Formular.
+endIf
+endIf
+endIf
+endMethod
+keyPhysical
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+Library
+Form
+Form
+endVar
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+C:\PDOXWIN\DEFAULT.FT
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+close()
+endMethod 
+pushButton
+ENDE
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Auswahl :
+anwahl
+method depart(var eventInfo MoveEvent)
+nummer String
+knopf,knopfGruppe
+UIOBJECT
+form Form
+ALLE,gruppe,formular string
+FileSystem
+endVar
+if Anwahl.value=Blank()
+then
+else
+nummer ="PB"+anwahl.value
+Gruppe="PB"+anwahl.value+"GRP"
+Alle
+="ALLESCHALTER"
+if knopf.attach(nummer)
+then
+knopfGruppe.attach(ALLE)
+if KnopfGruppe.visible=true
+  then
+knopfGruppe.attach(Gruppe)
+if KnopfGruppe.visible=true
+then
+knopf.pushButton()
+else
+lib.msg("Programm gesperrt : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+else
+lib.msg("Alle Programme gesperrt ! ")
+sleep(500)
+lib.msgEnd()
+endIf
+else
+formular=":PRG:"+self.value+".FDL"
+if fs.findfirst(formular)then
+form.open(formular)
+else
+lib.msg("Programm nicht existent : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+endIf
+endIf
+disableDefault
+anwahl.moveto()
+anwahl=blank()
+endmethod
+depart
+ALLESCHALTER
+PB1GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Bestell_Zuordnung"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB1"
+form.open(":PRG:ORDER
+BN.fdl")
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+RG/WE-Nummern zuordnen 
+PB2GRP
+method pushButton(var eventInfo Event)
+   tc       TCursor
+rep 
+Report
+Query
+endvar
+zahl.Font.color=red
+self.name="Liste_offene_Bestellungen"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB2"
+if MsgQuestion("Offene Bestellunge","Liste offener Bestellungen drucken")="Yes" then
+q = query 
+:SERVER:ORDERARK.DB|KZ       |
+     
+                  |check B|
+                                                                                                                                                                                           
+  endQuery                 
+ if not executeQBE(q,":PRIVAT:ANTWORT.DB") then
+   errorshow()
+return
+else
+if tc.open(":PRIVAT:ANTWORT.DB") then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Fehler", "Keine Bestellungen offen !")
+   else
+tc.close()
+rep.open(":PRG:ORDEROFF.RDL")
+rep.print()
+rep.close()
+endIf
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+Liste offene Bestellungen
+PB3GRP
+bergabe in Rechnungsbearbeitung
+method pushButton(var eventInfo Event)
+var 
+q Query 
+tc TCursor
+endVar
+zahl.Font.color=red
+self.name="
+bergabe_in_Rechnungsbearbeitung"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB3"
+If MsgQuestion("
+bergabe","Daten an Rechnungsprogramm 
+bergeben") ="Yes" then
+q = query 
+:SERVER:ORDERARK.DB|WENummer|KZ|
+    |check   |B|
+                                                                                                                                                                                           
+    endQuery                 
+ if not executeQBE(q,":PRIVAT:ANTWORT.DB") then
+   errorshow()
+else
+if tc.open(":PRIVAT:ANTWORT.DB") then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Fehler", "Keine Bestellungen freigegeben !")
+   else
+tc.close()
+lib.msg("einen Moment bitte...")
+berGab()
+lib.msgEnd()
+endIf
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endmethod
+pushButton
+method 
+berGab()
+q Query
+EndVar                                                                                                                                                                                                     
+addpassword("buffer")
+;------------------Bestellpositionen Bestellk
+pfen angleichen
+q=Query
+:SERVER:ORDERARK.DB | OrderNr      | WENummer | RGNummer | RGDatum |KZ|
+                    | _Verbindung1 | _we      | _rg      | _rgd    |B|
+:SERVER:ORDERARP.DB | OrderNr      | WENummer      | RGNr          | RGDatum        |
+            | _Verbindung1 | aendernzu _we | aendernzu _rg | aendernzu _rgd |
+EndQuery
+if not ExecuteQBE(q,":SERVER:ORDERARK.DB")
+then
+errorshow()
+return
+else
+;---------- Bestellk
+pfe in Rechnungskopfdatei (Erfeinre) einf
+q=Query
+:SERVER:ORDERARK.DB | Firma        | Filiale      | Lieferant    |
+                    | _Verbindung1 | _Verbindung3 | _Verbindung4 |
+:SERVER:ORDERARK.DB | Vorzeichen   | BruttoDM     | NettoDM      |
+                    | _Verbindung5 | _Verbindung6 | _Verbindung7 |
+:SERVER:ORDERARK.DB | MWStP        | MWStDM       | MM            |
+                    | _Verbindung8 | _Verbindung9 | _Verbindung16 |
+:SERVER:ORDERARK.DB | JJJJ          | Land          | User          |
+                    | _Verbindung17 | _Verbindung18 | _Verbindung20 |
+:SERVER:ORDERARK.DB | BuchDat       | WENummer                 |
+     
+               | _Verbindung19 | nicht leer,_Verbindung21 |
+:SERVER:ORDERARK.DB | RGNummer                 | RGDatum                          |KZ|DskKZ|
+                    | nicht leer,_Verbindung11 | nicht leer,_Verbindung10 |B| _DKZ|
+:LOKAL:ERFEINRE.DB | Firma        | Lieferant    | Marktnr      |
+Einfuegen          | _Verbindung1 | _Verbindung4 | _Verbindung3 |
+:LOKAL:ERFEINRE.DB | Vorzeichen   | BruttoDM     | NettoDM      |
+                   | _Verbindung5 | _Verbindung6 | _Verbindung7 |
+:LOKAL:ERFEINRE.DB | MWStP        | MWStDM       | RechDat       |
+                   | _Verbindung8 | _Verbindung9 | _Verbindung10 |
+:LOKAL:ERFEINRE.DB | RechNr        | WENummer      | MM            |
+                   | _Verbindung11 | _Verbindung21 | _Verbindung16 |
+:LOKAL:ERFEINRE.DB | JJJJ          | Land          | BuchDat       |
+                   | _Verbindung17 | _Verbindung18 | _Verbindung19 |
+:LOKAL:ERFEINRE.DB | MA                 |DskKZ|
+                   | _Verbindung20 |_DKZ|
+EndQuery
+if not ExecuteQBE(q,":LOKAL:ERFEINRE.DB ")
+then
+errorshow()
+return
+else
+;---------- Bestellpositionen in Rechnungspositionsdatei (Erfeinpo) einf
+q=Query
+:SERVER:ORDERARK.DB | WENummer        | RGNummer      | RGDatum          |KZ|
+       
+| _WE, nicht leer | nicht leer,_RG | nicht leer,_RGDAT|B|
+                
+:SERVER:ORDERARP.DB | OrderNr | Pos    | Filiale | Lieferant | ArtikelNr | 
+               | Check   | Check  | Check   | Check     | Check     | 
+:SERVER:ORDERARP.DB | OrderDat | ArtikelBezeichnung | VE     | VEAnz  | 
+               | Check    | Check              | Check  | Check  | 
+:SERVER:ORDERARP.DB | VEEinheit | VEFakt | BestMenge | LiefMenge | EKPreis | 
+              
+      | Check     | Check  | Check     | Check nicht 0    | Check   | 
+:SERVER:ORDERARP.DB | PosWert | LiefDiff | MM     | JJJJ   | WENummer | 
+                    | Check   | Check    | Check  | Check  | Check _WE| 
+:SERVER:ORDERARP.DB | RGNr      | RGDatum | 
+                    | Check _RG | Check _RGDAT| 
+EndQuery
+if not ExecuteQBE(q,":PRIVAT:ANTWORT.DB ")
+then
+errorshow()
+return
+else
+q=Query
+:PRIVAT:ANTWORT.DB  | Filiale      | Lieferant    | ArtikelNr    |
+                    | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+:PRIVAT:ANTWORT.DB  | LiefMenge    | EKPreis      | PosWert      |
+                    | _Verbindung4 | _Verbindung9 | _Verbindung5 |
+:PRIVAT:ANTWORT.DB  | MM           | JJJJ         | WENummer     |
+                    | _Verbindung6 | _Verbindung7 |_Verbindung8 |
+:PRIVAT:ANTWORT.DB  | RGNr         | RGDatum       |
+                   |_Verbindung10 | _Verbindung11 |
+:LOKAL:ERFEINPO.DB | RechnNr       | MarktNr      | Lieferant    |
+Einfuegen          | _Verbindung10 | _Verbindung1 | _Verbindung2 |
+:LOKAL:ERFEINPO.DB | RechDat       | ArtNr        | PosMen       |
+                   | _Verbindung11 | _Verbindung3 | _Verbindung4 |
+:LOKAL:ERFEINPO.DB | Poswert      | WENummer     | MM           |
+                   | _Verbindung5 | _Verbindung8 | _Verbindung6 |
+:LOKAL:ERFEINPO.DB | JJJJ         | EKPreis      |
+                   | _Verbindung7 | _Verbindung9 |
+EndQuery
+if not ExecuteQBE(q,":LOKAL:ERFEINPO.DB ")
+then
+errorshow()
+return
+else
+;------------------Bestellpositionen Bestellk
+pfen angleichen
+q=Query
+:SERVER:ORDERARK.DB | OrderNr      | WENummer | RGNummer | RGDatum |KZ|
+                    | _Verbindung1 | _we      | _rg      | _rgd    |B|
+:SERVER:ORDERARP.DB | OrderNr      | WENummer      | RGNr          | RGDatum        |LiefMenge|
+            | _Verbindung1 | aendernzu _we | aendernzu _rg | aendernzu _rgd |nicht 0|
+EndQuery
+if not ExecuteQBE(q,":SERVER:ORDERARP.DB")
+then
+errorshow()
+return
+else
+;---------------------------Pr
+fen der Nachlieferungen 
+;Nachlieferung() deaktiviert 03.06.1998 lt. Hr. Kirsch
+;--------Bestellkopfkennzeichen auf "R" (Rechnung) setzten
+q=Query
+:SERVER:ORDERARK.DB | KZ            | WENummer   | RGNummer   | RGDatum    |
+                    | B,aendernzu "R" | nicht leer | nicht leer | nicht leer |
+EndQuery
+if not ExecuteQBE(q,":SERVER:ORDERARK.DB")
+then
+errorshow()
+return
+else
+;-------Fehlende Daten in Erfeinre erg
+nzen
+q=Query
+:LOKAL:ERFEINRE.DB | Lieferant    | Marktnr      | Vorzeichen |
+                   | _Verbindung4 | _Verbindung1 | 10         |
+:LOKAL:ERFEINRE.DB | EingKto                | ZahlZiel               |
+                   | aendernzu _Verbindung2 | aendernzu _Verbindung5 |
+:LOKAL:ERFEINRE.DB | KostStelle             |
+                   | aendernzu _Verbindung3 |
+:SERVER:DEKOFIL.DB | Filiale      | KoStelle     | WarKto       |
+                   | _Verbindung1 | _Verbindung3 | _Verbindung2 |
+:SERVER:DEKOLIF.DB | LiefNr       | Zahlart      |
+                   | _Verbindung4 | _Verbindung5 |
+EndQuery
+if not ExecuteQBE(q,":LOKAL:ERFEINRE.DB ")
+then
+errorshow()
+return
+else
+;------RechnArt und Vorzeichen auf "0" (Rechnung) setzten
+q=Query
+:LOKAL:ERFEINRE.DB | Vorzeichen      | RechnArt    |
+                   | 10, aendernzu 0 | aendernzu 0 |
+EndQuery
+if not ExecuteQBE(q,":LOKAL:ERFEINRE.DB ")
+then
+errorshow()
+return
+else
+MsgInfo("
+bergabe","Daten sind 
+bergeben!")
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+removepassword("buffer")
+endmethod
+berGab
+method Nachlieferung()
+;------------------Nachlieferungen ermitteln Kopdaten
+q=Query
+:SERVER:ORDERARK.DB | OrderNr            | Firma  | Filiale | Lieferant |
+                    | Check _Verbindung1 | Check  | Check   | Check     |
+:SERVER:ORDERARK.DB | Vorzeichen | BruttoDM | NettoDM | MWStP  | MWStDM |
+                    | Check      | Check    | Check   | Check  | Check  |
+:SERVER:ORDERARK.DB | OrderDat | LiefDat | Bemerkung | MM     | JJJJ   |
+                    | Check    | Check   | Check     | Check  | Check  |
+:SERVER:ORDERARK.DB | Land   | User   | BuchDat | KZ      |
+                    | Check  | Check  | Check   | Check B | 
+:SERVER:ORDERARP.DB | OrderNr      | LiefMenge |
+                    | _Verbindung1 | 0         |
+EndQuery
+if not ExecuteQBE(q,":PRIVAT:Antwort.DB")
+then
+errorshow()
+return
+else
+ tbl.attach(":PRIVAT:Antwort.DB")
+ index tbl
+  primary                              
+  on "OrderNr"
+ endIndex
+tc.open(":PRIVAT:ANTWORT.DB")
+if tc.isempty() 
+then 
+tc.close()
+;msgInfo("Info","Keine Nachlieferungen zu generieren")
+ else
+tc.close()
+lib.msg("Nachlieferungen werden ermittelt...")
+;------------------Nachlieferungen ermitteln Positionen
+q=Query
+:SERVER:ORDERARK.DB | OrderNr      | KZ |
+                    | _Verbindung1 | B  |
+:SERVER:ORDERARP.DB | OrderNr            | Pos    | Filiale | Lieferant |
+                    | Check _Verbindung1 | Check  | Check   | Check     |
+:SERVER:ORDERARP.DB | ArtikelNr | OrderDat | ArtikelBezeichnung | VE     |
+                    | Check     | Check    | Check              | Check  |
+:SERVER:ORDERARP.DB | VEAnz  | VEEinheit | VEFakt | BestMenge | LiefMenge |
+                    | Check  | Check     | Check  | Check     | Check 0   |
+:SERVER:ORDERARP.DB | EKPreis | PosWert | LiefDiff | MM     | JJJJ   |
+                    | Check   | Check   | Check    | Check  | Check  |
+EndQuery
+if not ExecuteQBE(q,":PRIVAT:Antwort1.DB")
+then
+errorshow()
+return
+else
+;------------------Neue BestellNr f
+r Nachlieferung ermitteln 
+HolBestNr()
+;---------- Bestellk
+pfe in Bestellkopfdatei (Orderkop) einf
+KopUebern()
+tbl.attach(":PRIVAT:ANTWORT.DB")
+;tbl.add("LOKAL:ORDERKOP.DB",true,false)
+tbl.delete()
+;---------- Bestellpositionen in Bestellpositionsdatei (Orderpos) einf
+PosUebern()
+tbl.attach(":PRIVAT:ANTWORT1.DB")
+;tbl.add("LOKAL:ORDERPOS.DB",true,false)
+tbl.delete()
+tbl.attach(":PRIVAT:ANTWORT2.DB")
+tbl.delete()
+endIf
+endIf
+endIf
+endmethod
+Nachlieferung
+method HolBestNr()
+strgTable=":SERVER:Dekostrg.db"
+tc.open(strgTable)
+   if not tc.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + StrgTable + " !!!")
+ return
+ else
+tc1.open(":PRIVAT:ANTWORT.DB")
+scan tc1:
+tc1.edit()
+tc.edit()
+tc.locate("Filiale", tc1.Filiale)
+BestNr=format("W5",tc1.OrderNr)
+tc.BestNr = tc.BestNr +1
+NeuBestNr=tc.BestNr
+tc.postRecord()
+tc.endedit()
+NeuSum()
+tc2.open(":PRIVAT:ANTWORT2.DB")
+tc1.NettoDM=tc2.NettoDM
+tc2.close()
+tc1.OrderNr=tc.BestNr
+tc1.Bemerkung= "********** Nachlieferung zu Bestellung "+BestNr+" **********"
+MwStDMx=string(tc1.NettoDM*tc1.MWSTP/100)
+tc1.MwstDM=formatStringToNumber(MwStDMx,"W.W")
+tc1.BruttoDM=tc1.NettoDM+tc1.MwstDM
+endscan
+tc1.close()
+   endIf
+tc.unlock("write")
+endmethod
+HolBestNr
+method NeuSum()
+q=Query
+:PRIVAT:Antwort1.DB| BestMenge | EKPreis |PosWert                    |LiefMenge         |LiefDiff|
+           |_Best
+    |_ek
+   |aendernzu _Best*_ek|aendernzu _Best|aendernzu leer|
+EndQuery
+if not ExecuteQBE(q,":PRIVAT:Antwort1.DB")
+then
+errorshow()
+return
+else
+q=Query
+:PRIVAT:Antwort1.DB|OrderNr           |PosWert |
+           | ~BestNr|rechne summe als NettoDM|
+EndQuery
+if not ExecuteQBE(q,":PRIVAT:Antwort2.DB")
+then
+errorshow()
+return
+else
+q=Query
+:PRIVAT:Antwort1.DB|OrderNr|
+           |~BestNr, aendernzu ~NeuBestNr |
+EndQuery
+if not ExecuteQBE(q,":PRIVAT:Antwort1.DB")
+then
+errorshow()
+return
+else
+endIf
+endIf
+endIf
+endmethod
+NeuSum
+tc,tc1,tc2 TCursor
+BestNr,NeuBestNr, strgTable,MwStDMx
+String
+Query
+Table
+endVar
+method KopUebern()
+q=query
+ORDERKOP.DB | OrderNr      | Firma        | Filiale      | Lieferant    |
+Einfuegen   | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+ORDERKOP.DB | Vorzeichen   | BruttoDM     | NettoDM      | MWStP        |
+            | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+ORDERKOP.DB | MWStDM       | OrderDat      | LiefDat       | MM            |
+            | _Verbindung9 | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+ORDERKOP.DB | JJJJ          | Land          | User          | BuchDat       | KZ            |
+            | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 | _Verbindung17 |
+:PRIVAT:ANTWORT.DB | OrderNr      | Firma        | Filiale      |
+                   | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+:PRIVAT:ANTWORT.DB | Lieferant    | Vorzeichen   | BruttoDM     |
+                   | _Verbindung4 | _Verbindung5 | _Verbindung6 |
+:PRIVAT:ANTWORT.DB | NettoDM      | MWStP        | MWStDM       |
+                   | _Verbindung7 | _Verbindung8 | _Verbindung9 |
+:PRIVAT:ANTWORT.DB | OrderDat      | LiefDat       | MM            |
+                   | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+:PRIVAT:ANTWORT.DB | JJJJ          | Land          | User          |
+                   | _Verbindung13 | _Verbindung14 | _Verbindung15 |
+:PRIVAT:ANTWORT.DB | BuchDat       | KZ            | 
+                   | _Verbindung16 | _Verbindung17 |
+EndQuery
+if not executeQbe(q)then
+errorshow()
+return
+else
+tc.open(":PRIVAT:ANTWORT.DB")
+tc1.open(":LOKAL:ORDERKOP.DB")
+tc1.edit()
+scan tc :
+if tc1.locate("OrderNr",tc.OrderNr)
+then
+tc1.Bemerkung= tc.Bemerkung
+tc1.KZ=""
+else
+MsgStop("Fehler","Bestellnummern-Zuordnung ist fehlgeschlagen")
+return
+endIf
+endscan
+endIf
+endmethod
+KopUebern
+method PosUebern()
+q=query
+:PRIVAT:ANTWORT1.DB | OrderNr      | Filiale      | Lieferant    |
+                    | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+:PRIVAT:ANTWORT1.DB | ArtikelNr    | OrderDat     | ArtikelBezeichnung |
+                    | _Verbindung4 | _Verbindung5 | _Verbindung6       |
+:PRIVAT:ANTWORT1.DB | VE           | VEAnz        | VEEinheit    |
+                    | _Verbindung7 | _Verbindung8 | _Verbindung9 |
+:PRIVAT:ANTWORT1.DB | VEFakt        | BestMenge     | LiefMenge     |
+                    | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+:PRIVAT:ANTWORT1.DB | EKPreis       | PosWert       | LiefDiff      |
+                    | _Verbindung13 | _Verbindung14 | _Verbindung15 |
+:PRIVAT:ANTWORT1.DB | MM            | JJJJ          |
+                    | _Verbindung16 | _Verbindung17 |
+ORDERPOS.DB | OrderNr      | Filiale      | Lieferant    | ArtikelNr    |
+Einfuegen   | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+ORDERPOS.DB | OrderDat     | ArtikelBezeichnung | VE           | VEAnz        |
+            | _Verbindung5 | _Verbindung6       | _Verbindung7 | _Verbindung8 |
+ORDERPOS.DB | VEEinheit    | VEFakt        | BestMenge     | LiefMenge     |
+            | _Verbindung9 | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+ORDERPOS.DB | EKPreis       | PosWert       | LiefDiff      | MM            |
+            | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 |
+ORDERPOS.DB | JJJJ          |
+            | _Verbindung17 |
+EndQuery
+if not executeQbe(q,":LOKAL:ORDERPOS.DB")then
+errorshow()
+return
+else
+endIf
+endmethod
+PosUebern
+Zahl
+Bestell_Storno
+method pushButton(var eventInfo Event)
+query
+Bn   AnyType
+tc   TCursor
+endvar
+self.name="Bestell_Storno"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+Bn =0
+      Bn.view("Bitte Bestell-Nr. eingeben")
+      
+if MsgQuestion("L
+schen","Bestellung l
+schen")="Yes" Then
+addPassword("buffer")
+tc.open(":SERVER:ORDERARK.DB")      
+if not tc.locate("OrderNr",bn) then
+msgStop("Fehler","Bestellung nicht vorhanden")
+else
+if MsgQuestion("L
+schen","Bestellung  "+String(Bn)+" wirklich l
+schen ???")="Yes" then
+lib.msg("Bestellung "+String(Bn)+" wird gel
+scht...")
+       q = query
+ :SERVER:ORDERARK |OrderNr |Liefdat                     |BuchDat            |KZ|
+     
+    |~bn       |aendernzu "gel
+scht"|aendernzu today|aendernzu L|
+endquery
+if not executeQBE(q,":SERVER:ORDERARK.DB") then
+   errorshow()
+return
+else
+lib.msgEnd()
+MsgInfo("L
+schen","Bestellung "+String(Bn)+" ist gel
+scht !")
+endIf
+endIf
+endIf
+endIf
+removePassword("buffer")
+zahl.Font.color=black
+endMethod
+pushButton
+Storno
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+?_lr
+>_ld
+A;_lA;_l
+2_lq
+VK_F7
+:PRG:bbwy.ldl
+Bestell_Storno
+Bitte Bestell-Nr. eingeben
+schen
+Bestellung l
+schen
+buffer
+:SERVER:ORDERARK.DB
+OrderNr
+Fehler
+Bestellung nicht vorhandenBestellung  
+ wirklich l
+schen ???
+Bestellung 
+ wird gel
+scht...
+ ist gel
+scht ! 
+bergabe_in_Rechnungsbearbeitung
+bergabe$Daten an Rechnungsprogramm 
+bergeben
+:PRIVAT:ANTWORT.DB Keine Bestellungen freigegeben !
+einen Moment bitte...
+:LOKAL:ERFEINRE.DB 
+:PRIVAT:ANTWORT.DB 
+:LOKAL:ERFEINPO.DB 
+:SERVER:ORDERARP.DB
+Daten sind 
+bergeben!
+:PRIVAT:Antwort.DB
+#Nachlieferungen werden ermittelt...
+:PRIVAT:Antwort1.DB
+:PRIVAT:ANTWORT1.DB
+:PRIVAT:ANTWORT2.DB
+:SERVER:Dekostrg.db
+write
+Halt!)Ein anderer Benutzer bearbeitet Tabelle  
+ !!!
+Filiale
+FILIALE
+ORDERNR
+BESTNR
+NETTODM
+BEMERKUNG
+'********** Nachlieferung zu Bestellung 
+ **********
+MWSTP
+MWSTDM
+BRUTTODM
+:PRIVAT:Antwort2.DB
+:LOKAL:ORDERKOP.DB
++Bestellnummern-Zuordnung ist fehlgeschlagen
+:LOKAL:ORDERPOS.DB
+Liste_offene_Bestellungen
+Offene Bestellunge"Liste offener Bestellungen drucken
+Keine Bestellungen offen !
+:PRG:ORDEROFF.RDL
+Bestell_Zuordnung
+:PRG:ORDER
+BN.fdl
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : 

@@ -1,0 +1,396 @@
+This program must be run under Microsoft Windows.
+SOPOUMBU
+LIBENTRY
+ENDE
+WENUMMER
+RECHDAT
+RECHDAT
+RECHDAT
+WENUMMER
+POSITION
+WENUMMER
+GESNET
+EKPREIS
+POSMEN
+POSWERT
+POSMEN
+POSMEN
+ARTNR
+EKPREIS
+;Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+TableFrame
+Header
+Text
+Record
+Field
+Button
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+loeschpos
+GENPROCXX1
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+bergabevariablen f
+r Tabelle ERFEINPO
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+marnum
+number
+lfrnum
+number
+redatum
+date
+wenuma
+number
+wenumz
+number
+number
+jjjjy
+number
+number
+number
+brum
+number
+wkonz
+number
+wkosz
+number
+ekpx
+number
+landx
+string
+endVar
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "N" then
+         disableDefault
+         pushButton(Neu)
+        else      
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+        else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endif
+endif
+endmethod
+keyPhysical
+C:\PDOXWIN\DEFAULT.FT
+ERFFILRE.DB
+AbFil
+ZuFil
+BruttoDM
+NettoDM
+MWStDM
+RechDat
+ZahlZiel
+WENummerZu
+PARADOX
+intl
+F:\PDOXDATA\SOPOFIL\SOPOLIF.DB
+LiefNr
+PARADOX
+intl
+F:\PDOXDATA\SOPOFIL\SOPOFIL.DB
+Filiale
+MarktName
+PARADOX
+intl
+F:\PDOXDATA\SOPOFIL\SOPOKON.DB
+ZalNr
+PARADOX
+intl
+ERFFILPO.DB
+WENummerZu
+Position
+ArtNr
+PosMen
+Poswert
+EKPreis
+PARADOX
+intl
+F:\PDOXDATA\SOPOFIL\SOPOART.DB
+ArtikelNr
+ArtikelBezeichnung
+PARADOX
+intl
+ArtNr
+ArtikelBezeichnung
+PosMen
+Poswert
+EKPreis
+Position
+ArtNr
+method arrive(var eventInfo MoveEvent)
+action (DataLockRecord)
+endmethod
+arrive
+method depart(var eventInfo MoveEvent)
+dmput("Erffilpo", "ZuFil", marnum)
+dmput("Erffilpo", "RechDat", redatum)
+dmput("Erffilpo", "WENummerzu", wenumz)
+dmput("Erffilpo", "MM", mmy)
+dmput("Erffilpo", "JJJJ", jjjjy)
+posmen.moveto()
+endMethod
+depart
+method canDepart(var eventInfo MoveEvent)
+TCursor
+number
+endvar
+if isblank(Artnr) then
+msgStop("Fehler", "Artikel-Nr. vergessen!")
+Artnr.moveto()
+else
+lnr = Artnr.value
+tc1.open("f:\\pdoxdata\\SOPOFIL\\SOPOart.db")
+if not tc1.locate("ArtikelNr",Artnr) then
+msgStop("Fehler", "Artikel-Nr. "+Artnr+" nicht vorhanden!")
+ArtNr.moveto()
+       else
+EKPreis.value = tc1.EKPreis
+            tc1.close()
+endif
+endif
+endMethod
+canDepart
+ArtikelBezeichnung
+PosMen
+method canDepart(var eventInfo MoveEvent)
+if isblank(PosMen) then
+msgStop("Fehler", " Menge vergessen !")
+PosMen.moveto()
+endif
+endmethod
+canDepart
+Poswert
+EKPreis
+method depart(var eventInfo MoveEvent)
+nett1,brut1,mwst1 String
+nett,brut,mwst Number
+endVar
+Poswert = PosMen * EKPreis
+nett = GesNet.Value
+nett1 =format("W.W, EDW, ENW", nett)
+nett = formatStringToNumber(nett1,"W.W, EDW, ENW")
+brut = Nett+(Nett*15/100)
+brut1 =format("W.W, EDW, ENW", brut.round(2))
+mwst = nett*15/100
+mwst1 =format("W.W, EDW, ENW", mwst.round(2))
+dmput ("ERFFILRE", "NettoDM", nett1)
+dmput ("ERFFILRE", "BruttoDM", brut1)
+dmput ("ERFFILRE", "MwSTDM", mwst1)
+action(DataPostRecord)
+endmethod
+depart
+Ende
+method pushButton(var eventInfo Event)
+      action(DataEndEdit)
+   close()
+loeschpos()
+endMethod
+pushButton
+method loeschpos()
+executeQBEFile("recnul.qbe")
+endmethod
+loeschpos
+ ENDE 
+Filialumbuchung Sopo-Filiale 
+method pushButton(var eventInfo Event)
+action(DataBeginEdit)
+action(DataInsertRecord)
+Fil.moveTo()
+Fil.value = 77
+WENummer.moveTo()
+endMethod
+pushButton
+  Neu  
+GesNet
+Summe([ERFFILPO.Poswert])
+calcField
+RechDat
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+; Pr
+fung ob RechDAtum eingegeben wurde
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method canDepart(var eventInfo MoveEvent)
+if isblank(RechDat) then
+msgStop("Fehler", "RechnDatum vergessen !")
+RechDat.moveto()
+endif
+endMethod
+canDepart
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+bergabe der Var. Monat und Jahr
+; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+method depart(var eventInfo MoveEvent)
+if msgQuestion("Erfassung","      Eingabe o.k.")="Yes"then
+landx ="D"
+   mmy = RechDat.month()
+   jjjjy = RechDat.year()
+marnum = Fil.value
+redatum = RechDat.value
+wenumz = WENummer.value
+dmput("Erffilre", "MM", mmy)
+dmput("Erffilre", "JJJJ", jjjjy)
+   dmput("Erffilre", "EingKto", wkonz)
+   dmput("Erffilre", "KostStelle", wkosz)
+dmput("Erffilre", "Land", landx)
+action(DataPostRecord)
+doDefault
+Position.moveTo()
+else
+WENummer.moveto()
+endIf
+endMethod
+depart
+RechDat
+MarktName
+method depart(var eventInfo MoveEvent)
+TCursor
+kon1
+Number
+konx
+Number
+kony
+Number
+endvar
+kon1 = Fil.value
+tc3.open("f:\\pdoxdata\\SOPOFIL\\SOPOfil.db")
+wkonz = tc3.Warkto
+wkosz = tc3.Kostelle
+dmput("ErfFilre", "KostStelle", wkosz)
+dmput("ErfFilre", "EingKto", wkonz)
+      tc3.close()
+      
+endMethod
+depart
+method canDepart(var eventInfo MoveEvent)
+TCursor
+kon1
+Number
+endvar
+kon1 = 0
+kon1 = Fil
+tc2.open("f:\\pdoxdata\\SOPOFIL\\SOPOfil.db")
+if not tc2.locate("Filiale", Fil) then
+msgStop("Fehler", "ZuFilNr. "+Fil+ " nicht vorhanden!")
+Fil.moveto()
+tc2.close()
+endif
+endmethod
+canDepart
+Brutto
+MWSt
+Netto
+MWStDM
+NettoDM
+BruttoDM
+WeNr
+WENummer
+method canDepart(var eventInfo MoveEvent)
+WEN   string
+endvar
+if isblank(WENummer) then
+msgSTop("Fehler", " WE-Nr. vergessen !!")
+WENummer.moveto()
+else
+WEN = WENummer.Value
+      if WEN.substr(1, 2) <> Fil then
+msgStop("Fehler", " Falsche Filiale ???")
+WENummer.moveto()
+endif
+endif
+endMethod
+canDepart
+method depart(var eventInfo MoveEvent)
+RechDat.moveto()
+endmethod
+depart
+Arial
+Arial
+Arial
+Arial
+ 6 x"D
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+N(Windows Kurz),DWSMSDSYSOS
+Fehler
+ WE-Nr. vergessen !!
+ Falsche Filiale ???
+f:\pdoxdata\SOPOFIL\SOPOfil.db
+WARKTO
+KOSTELLE
+ErfFilre
+KostStelle
+EingKto
+Filiale
+ZuFilNr. 
+ nicht vorhanden!
+RechnDatum vergessen !
+Erfassung
+      Eingabe o.k.
+Erffilre
+JJJJ
+Land
+recnul.qbe
+W.W, EDW, ENW
+ERFFILRE
+NettoDM
+BruttoDM
+MwSTDM
+ Menge vergessen !
+Erffilpo
+ZuFil
+RechDat
+WENummerzu
+Artikel-Nr. vergessen!
+f:\pdoxdata\SOPOFIL\SOPOart.db
+ArtikelNrArtikel-Nr. 
+EKPREIS

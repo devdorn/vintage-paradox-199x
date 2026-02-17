@@ -1,0 +1,105 @@
+This program must be run under Microsoft Windows.
+ARTLIEFK
+LIBENTRY
+BEZEICHNUNG
+ARTNUM
+ARTSTAMMLIEF
+ARTNUM
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+Field
+EditRegion
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+ArtStammLief
+action
+open
+Artikelstamm 
+ndern
+C:\PDOXWIN\DEFAULT.FT
+F:\PDOXDATA\DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+Gebinde
+Lieferant
+PARADOX
+intl
+Seite
+Ende
+pushButton
+menuAction
+ENDE
+WeiterSuchen
+pushButton
+SUCHEN
+pushButton
+Suchen
+ndern  Artikel-Stamm (Lieferant)
+Lieferant
+action
+Lieferant : 
+Bezeichnung
+action
+Bezeichnung : 
+Gebinde
+action
+Gebinde : 
+artNum
+removeFocus
+ArtikelNr
+action
+removeFocus
+ArtikelNr : 
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+Problem
+Artikel-Nr. existiert bereits
+ArtikelNr
+Lieferant
+INFO
+Artikel-Nr. nicht vorhanden !
+artNum

@@ -1,0 +1,136 @@
+This program must be run under Microsoft Windows.
+SUCHEN
+LIBENTRY
+DATUM
+BEREICH
+RESTZEIT
+DARSTELLER
+TITEL
+ENDE
+QUERY
+          VFilm.DB|Datum     |CNr   |FNr  |Titel     |Darsteller|Anfang|Ende |Laenge|Art  |Bereich|GesL |
+         
+   |check|check |check|check     |check     |check |check|check |check|check  |check|  
+ENDQUERY
+QUERY
+          VFilm.DB|Bereich          |CNr   |FNr  |Titel     |Darsteller|Anfang|Ende |Laenge|Art  |Datum|GesL |
+         
+   |check ....  |check |check|check     |check     |check |check|check |check|check|check|  
+ENDQUERY
+QUERY
+          VFilm.DB|CNr   |FNr  |Titel|Darsteller|Anfang|Ende |Laenge|Art               |Bereich|Datum|GesL |
+         
+   |check |check|check|check     |check |check|check |check LPL oder SPL|check  |check|check|  
+ENDQUERY
+QUERY
+          VCas.DB|Restzeit    |Nr   |Laenge|
+         
+  |check >|check|check |
+ENDQUERY
+QUERY
+          VFilm.DB|Darsteller     |CNr   |FNr  |Titel     |Anfang|Ende |Laenge|Art  |Bereich|Datum|GesL |
+         
+   |check....|check |check|check     |check |check|check |check|check  |check|check|  
+ENDQUERY
+QUERY
+          VFilm.DB| Titel         |CNr   |FNr  |Darsteller|Anfang|Ende |Laenge|Art  |Bereich|Datum|GesL |
+         
+   |check.... |check |check|check     |check |check|check |check|check  |check|check|  
+ENDQUERY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Text
+Button
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+keyPhysical
+Suchen
+C:\PDOXWIN\video\PXTOOLS.FT
+Titel
+pushButton
+Titel
+Darsteller
+pushButton
+Darsteller
+Restzeit
+pushButton
+Restzeit
+Bereich
+pushButton
+Bereich
+Datum
+pushButton
+Datum
+Ende
+pushButton
+menuAction
+ENDE
+Arial
+Arial
+Arial
+Bitte Datum eingeben
+Datetemp.db
+datetemp.db
+Datum
+Datum.fdl
+Tschuldige
+Den find' isch net !!!
+Bitte Bereich eingeben
+Brchtemp.db
+brchtemp.db
+Bereich
+Bereich.fdl
+Bitte Restzeit eingeben
+Rest1.db
+Rest2.db
+Restzeit
+Rest.db
+Rest.fdl
+Die find' isch net !!!
+Bitte Darsteller eingeben
+Darstemp.db
+darstemp.db
+Dastemp.db
+DarstellerDarstell.fdl
+Bitte Titel eingeben
+Tittemp.db
+tittemp.db
+Titel
+Titel.fdl

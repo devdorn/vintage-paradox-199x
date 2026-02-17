@@ -1,0 +1,81 @@
+This program must be run under Microsoft Windows.
+TEST
+LIBENTRY
+Borland Standard File
+Report
+Form
+UIManager
+UIContainer
+UIObject
+Band
+FormObj
+Text
+Field
+EditRegion
+TableFrame
+Record
+Line
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+C:\PDOXWIN\DEFAULT.FP
+DEKOPROT.DB
+User
+Objekt
+Datum
+Zeit
+PARADOX
+intl
+#Report_Kopfbereich
+#Seite_Kopfbereich
+Seite *
+Seitennummer
+Heutiges_Datum
+Tabellenname
+Datum : 
+User : 
+#Datensatz_Abschnitt
+DEKOPROT
+Objekt
+Objekt : 
+Zeit
+Zeit : 
+#Seite_Fu
+bereich
+#Report_Fu
+bereich
+Arial
+N(Integer),S-
+N(Windows Lang),DWLMLDLYLOL
+N(Windows Zeit),THWMWSWNWOW

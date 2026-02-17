@@ -1,0 +1,1127 @@
+This program must be run under Microsoft Windows.
+LISTEN
+LIBENTRY
+UMSCHLAG
+ARTDRCK
+MONDRCK
+RGABLG
+KDDRCK
+RENNLIEFUMS
+RENNLIEF
+RENNWG
+ARTLIST
+TAPDRCK
+PREISERH
+ENDE
+BBWY
+STEUER
+BBWY
+QUERY
+:SERVER:UMSATZNI.DB | LGNr   | Rabatt                  |
+                       | Check 56 oder 70 | rechne summe als GesRab |
+:SERVER:UMSATZNI.DB | UBNetto                    | EKB                     |
+                       | rechne summe als GesBNetto | rechne Summe als GesEKB |
+:SERVER:UMSATZNI.DB | UBNutzen                    | UKNetto                    |
+                       | rechne Summe als GesBNutzen | rechne summe als GesKNetto |
+:SERVER:UMSATZNI.DB | EKK                     | UKNutzen                    |
+                       | Rechne Summe als GesEKK | rechne summe als GesKNutzen |
+:SERVER:UMSATZNI.DB | MM        | JJJJ   |
+                       | Check 12| Check 1997 |
+ENDQUERY
+BBWY
+BBWY
+MOMENTMSG
+QUERY
+:SERVER:UMSARCH.DB | LGNr   | Rabatt                  |
+                       | Check  | rechne summe als GesRab |
+:SERVER:UMSARCH.DB | UBNetto                    | EKB                     |
+                       | rechne summe als GesBNetto | rechne Summe als GesEKB |
+:SERVER:UMSARCH.DB | UBNutzen                    | UKNetto                    |
+                       | rechne Summe als GesBNutzen | rechne summe als GesKNetto |
+:SERVER:UMSARCH.DB | EKK                     | UKNutzen                    |
+                       | Rechne Summe als GesEKK | rechne summe als GesKNutzen |
+:SERVER:UMSARCH.DB | MM        | JJJJ   |
+                       | Check | Check   |
+ENDQUERY
+BBWY
+QUERY
+:SERVER:EKFRECH.DB | Fil    | WeNum  | RechDat | LifNr        | RechNr |
+                       | Check  | Check  | Check   | Check  | Check  |
+:SERVER:EKFRECH.DB | Brutto | Netto  | MProz  | MWSt   | MM     | JJJJ   |
+                       | Check  | Check  | Check  | Check  | Check  | Check  |
+:SERVER:EKFRECH.DB | Land   |
+                       | Check  |
+ENDQUERY
+MOMENTMSG
+BBWY
+QUERY
+:SERVERINFO:ELIEF.DB | Lieferant            | Umsatz                  |JJJJ|
+                                      | Check nicht 200.. | rechne Summe als Umsatz |check|
+ENDQUERY
+MOMENTMSG
+BBWY
+QUERY
+:SERVERINFO:VART.DB | ArtikelNr| Menge                  |
+                           | Check    | rechne summe als Menge |
+:SERVERINFO:VART.DB | Umsatz                  |JJJJ      |
+                           | rechne summe als Umsatz |check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | ArtikelNr          | Menge                  |
+                   | Check _Verbindung1 | rechne summe als Menge |
+:PRIVAT:ANTWORT.DB| Umsatz                  |JJJJ |
+                  | rechne summe als Umsatz |check |
+:SERVER:DEKOART.DB | ArtikelNr    | Lieferant|
+                       | _Verbindung1 | check|
+                      
+ENDQUERY
+MOMENTMSG
+BBWY
+QUERY
+:SERVERINFO:VART.DB | ArtikelNr| Menge                  |
+                         | Check    | rechne summe als Menge |
+:SERVERINFO:VART.DB | Umsatz                             |JJJJ      |
+                          | rechne summe als Umsatz |check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | ArtikelNr          | Menge                  |
+                    | Check _Verbindung1 | rechne summe als Menge |
+:PRIVAT:ANTWORT.DB | Umsatz                             |JJJJ|
+               | rechne summe als Umsatz |check|
+:SERVER:DEKOART.DB | ArtikelNr  
+  | WG   |UWGP2|
+                       | _Verbindung1|check  |check    |
+                      
+ENDQUERY
+MOMENTMSG
+BBWY
+QUERY
+:SERVER:DEKOART.DB | ArtikelNr | ArtikelBezeichnung | VPreis0 |
+                       | Check     | Check              | Check   |
+                       | Check     | Check              | Check   |
+:SERVER:DEKOART.DB | EkPreis | MWSt   | WG     |
+  | Check   | Check  | Check  |
+  | Check   | Check  | Check  |
+:SERVER:DEKOART.DB | Gebinde | Lieferant| EAN1   |
+                       | Check   | Check    | Check  |
+                       | Check   | Check    | Check  |
+:SERVER:DEKOART.DB | EAN2   | LiefArtNr |
+                       | Check  | Check     |
+                       | Check  | Check     |
+:SERVER:DEKOART.DB | ListFix         | ListVar | UWGP2  |EinlDatum     |AendDatum      |DskDatum|KZ   |
+                       | Check nicht "*" | Check   | Check  |check > -1|check          |check   |check|
+                       | Check nicht "*" | Check   | Check  |check         |check > -1 |check   |check|
+ENDQUERY
+MOMENTMSG
+BBWY
+QUERY
+:SERVER:DEKOART.DB | ArtikelNr | ArtikelBezeichnung | VPreis0 |
+                       | Check     | Check              | Check   |
+:SERVER:DEKOART.DB | VPreis1 | Preh   | FMin   | FMax   | DatumAb |
+                       | Check   | Check  | Check  | Check  | Check   |
+:SERVER:DEKOART.DB | EkPreis | MWSt   | WG                               | X      | VPreis2 |
+                       | Check   | Check  | Check 19 oder 20 oder 21 oder 70 | Check  | Check   |
+:SERVER:DEKOART.DB | VPreis3 | Gebinde | Lieferant| EAN1   |
+                       | Check   | Check   | Check    | Check  |
+:SERVER:DEKOART.DB | EAN2   | GGVS   | Gewicht | LiefArtNr |
+                       | Check  | Check  | Check   | Check     |
+:SERVER:DEKOART.DB | ListFix         | ListVar | UWGP2  |
+                       | Check nicht "*" | Check   | Check  |
+ENDQUERY
+MOMENTMSG
+BBWY
+QUERY
+:SERVER:DEKOART.DB | ArtikelNr | ArtikelBezeichnung | VPreis0 |
+                       | Check     | Check              | Check   |
+:SERVER:DEKOART.DB | VPreis1 | Preh   | FMin   | FMax   | DatumAb |
+                       | Check   | Check  | Check  | Check  | Check   |
+:SERVER:DEKOART.DB | EkPreis | MWSt   | WG     | X      | VPreis2 |
+                       | Check   | Check  | Check  | Check  | Check   |
+:SERVER:DEKOART.DB | VPreis3 | Gebinde | Lieferant   | EAN1   |
+                       | Check   | Check   | Check   | Check  |
+:SERVER:DEKOART.DB | EAN2   | GGVS   | Gewicht | LiefArtNr |
+                       | Check  | Check  | Check   | Check     |
+:SERVER:DEKOART.DB | ListFix         | ListVar | UWGP2  |
+                       | Check nicht "*" | Check   | Check  |
+ENDQUERY
+MOMENTMSG
+BBWY
+QUERY
+:SERVER:DEKOART.DB | ArtikelNr | ArtikelBezeichnung | VPreis0 |
+                       | Check     | Check              | Check   |
+:SERVER:DEKOART.DB | VPreis1 | Preh   | FMin   | FMax   | DatumAb |
+                       | Check   | Check  | Check  | Check  | Check   |
+:SERVER:DEKOART.DB | EkPreis | MWSt   | WG     | X      | VPreis2 |
+                       | Check   | Check  | Check  | Check  | Check   |
+:SERVER:DEKOART.DB | VPreis3 | Gebinde | Lieferant   | EAN1   |
+                       | Check   | Check   | Check   | Check  |
+:SERVER:DEKOART.DB | EAN2   | GGVS   | Gewicht | LiefArtNr |
+                       | Check  | Check  | Check   | Check     |
+:SERVER:DEKOART.DB | ListFix         | ListVar | UWGP2  |
+                       | Check nicht "*" | Check   | Check  |
+ENDQUERY
+MOMENTMSG
+BBWY
+QUERY
+          :SERVER:DEKOKUN.DB|KundNr|Fil      |
+        
+           
+|check|check|
+ENDQUERY
+MOMENTMSG
+BBWY
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+PRINTBACKWARDS
+MAKECOPIES
+PANELOPTIONS
+NCOPIES
+STARTPAGE
+ENDPAGE
+STARTPAGENUM
+PAGEINCREMENT
+XOFFSET
+YOFFSET
+ORIENT
+yBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Text
+Button
+Group
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+Mondrk
+drkwdh
+LISTEN
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter()
+then
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "K" then
+         disableDefault
+         pushButton(KdDrck)
+        else      
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "A" then
+         disableDefault
+         pushButton(ArtDrck) 
+        else
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "P" then
+         disableDefault
+         pushButton(PreisErh) 
+        else
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "T" then
+         disableDefault
+         pushButton(TapDrck) 
+        else
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "L" then
+         disableDefault
+         pushButton(ArtList) 
+        else
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "W" then
+         disableDefault
+         pushButton(RennWG) 
+        else
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "L" then
+         disableDefault
+         pushButton(RennLief) 
+        else
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "U" then
+         disableDefault
+         pushButton(RennLiefUms) 
+        else
+   if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "G" then
+         disableDefault
+         pushButton(RGAblg) 
+        else   
+if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "M" then
+         disableDefault
+         pushButton(MonDrck) 
+        else
+     if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "S" then
+         disableDefault
+         pushButton(Umschlag) 
+        else
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+      else  
+   ; Anweisungen f
+r jedes Objekt im Formular.
+; Anweisungen nur f
+r das Formular.
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endMethod
+keyPhysical
+Uses objectPal
+BBWY()
+STEUER()
+endUses
+Uses
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+Library
+SortForm   
+Form
+Report
+Fil,Dat,PJahr,wg1,wg2,Lief,
+heute,mm,Jahr,mon  
+anytype
+query
+tc   
+TCursor
+Table
+dlgWait,x,Tabelle,ArchMon 
+String
+repInfo   
+ReportPrintInfo
+FileSystem
+endvar
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+C:\PDOXWIN\DEFAULT.FT
+Listen-Druck
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+close()
+endMethod 
+pushButton
+ENDE
+MomentMsg
+Einen Moment bitte...
+KdDrckGRP
+KdDrck
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+if MsgQuestion("Kunden-Liste","Liste drucken")="Yes" Then
+Fil=0
+      Fil.view("Bitte Filial-Nr. eingeben")
+x  = String(Fil)
+      if X <> "0" then
+      
+    
+      
+tc.open(":SERVER:DEKOFIL.DB")      
+if not tc.locate("Filiale",Fil) then
+msgStop("Fehler","Filiale nicht vorhanden")
+else
+MomentMsg.Visible=true
+       q = query
+          :SERVER:DEKOKUN.DB|KundNr|Fil      |
+        
+           
+|check|check~Fil|
+endquery
+if not executeQBE(q,":LOKAL:Kundsel.db") then
+   errorshow()
+else
+MomentMsg.Visible=false
+rep.open(":PRG:Kunden.rdl")
+rep.Print()
+rep.close()
+endIf
+endIf
+endIf
+endIf
+endMethod
+pushButton
+KdDrck
+Kunden 
+ArtDrckGRP
+Artikel 
+ArtDrck
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+if MsgQuestion("Artikel-Liste","Liste drucken")="Yes" Then
+Lief=0
+      Lief.view("Bitte Lieferanten-Nr. eingeben")
+      
+x  = String(Lief)
+      if X <> "0" then
+tc.open(":SERVER:DEKOLIF.DB")      
+if not tc.locate("LiefNr",Lief) then
+msgStop("Fehler","Lieferant nicht vorhanden")
+else
+MomentMsg.visible=true
+q = query
+:SERVER:DEKOART.DB | ArtikelNr | ArtikelBezeichnung | VPreis0 |
+                       | Check     | Check              | Check   |
+:SERVER:DEKOART.DB | VPreis1 | Preh   | FMin   | FMax   | DatumAb |
+                       | Check   | Check  | Check  | Check  | Check   |
+:SERVER:DEKOART.DB | EkPreis | MWSt   | WG     | X      | VPreis2 |
+                       | Check   | Check  | Check  | Check  | Check   |
+:SERVER:DEKOART.DB | VPreis3 | Gebinde | Lieferant   | EAN1   |
+                       | Check   | Check   | Check ~Lief  | Check  |
+:SERVER:DEKOART.DB | EAN2   | GGVS   | Gewicht | LiefArtNr |
+                       | Check  | Check  | Check   | Check     |
+:SERVER:DEKOART.DB | ListFix         | ListVar | UWGP2  |
+                       | Check nicht "*" | Check   | Check  |
+EndQuery
+if not executeQBE(q,":LOKAL:Artlist.db") then
+   errorshow()
+else
+MomentMsg.visible=false
+if SortForm.open(":PRG:Listsort.fdl")then
+dlgWait = SortForm.wait()
+if dlgWait ="AART" then
+rep.open(":PRG:Aartlist.rdl")
+rep.Print()
+rep.close()
+else
+if dlgWait ="ABEZ" then
+rep.open(":PRG:Abezlist.rdl")
+rep.Print()
+rep.close()
+else
+if dlgWait ="ABG" then
+rep.open(":PRG:Abglist.rdl")
+rep.Print()
+rep.close()
+else
+if dlgWait ="AEKP" then
+rep.open(":PRG:Aekplist.rdl")
+rep.Print()
+rep.close()
+else
+if dlgWait ="ALIF" then
+rep.open(":PRG:Aliflist.rdl")
+rep.Print()
+rep.close()
+else
+if dlgWait ="ABBRUCH" then
+MsgStop("Abbruch","Ausdruck wurde abgebrochen !")
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endMethod
+pushButton
+ArtDrck
+PreiserhGRP
+Preiserh
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+if MsgQuestion("Artikel-Liste","Liste drucken")="Yes" Then
+Lief=0
+      Lief.view("Bitte Lieferanten-Nr. eingeben")
+      
+x  = String(Lief)
+      if X <> "0" then
+tc.open(":SERVER:DEKOLif.DB")      
+if not tc.locate("LiefNr",Lief) then
+msgStop("Fehler","Lieferant nicht vorhanden")
+else
+MomentMsg.visible=true
+q = query
+:SERVER:DEKOART.DB | ArtikelNr | ArtikelBezeichnung | VPreis0 |
+                       | Check     | Check              | Check   |
+:SERVER:DEKOART.DB | VPreis1 | Preh   | FMin   | FMax   | DatumAb |
+                       | Check   | Check  | Check  | Check  | Check   |
+:SERVER:DEKOART.DB | EkPreis | MWSt   | WG     | X      | VPreis2 |
+                       | Check   | Check  | Check  | Check  | Check   |
+:SERVER:DEKOART.DB | VPreis3 | Gebinde | Lieferant   | EAN1   |
+                       | Check   | Check   | Check ~Lief  | Check  |
+:SERVER:DEKOART.DB | EAN2   | GGVS   | Gewicht | LiefArtNr |
+                       | Check  | Check  | Check   | Check     |
+:SERVER:DEKOART.DB | ListFix         | ListVar | UWGP2  |
+                       | Check nicht "*" | Check   | Check  |
+EndQuery
+if not executeQBE(q,":LOKAL:Artlist.db") then
+   errorshow()
+else
+MomentMsg.visible=false
+if SortForm.open(":PRG:Listsort.fdl")then
+SortForm.EK.Visible=false
+dlgWait = SortForm.wait()
+if dlgWait ="AART" then
+rep.open(":PRG:Partlist.rdl")
+rep.Print()
+rep.close()
+else
+if dlgWait ="ABEZ" then
+rep.open(":PRG:Pbezlist.rdl")
+rep.Print()
+rep.close()
+else
+if dlgWait ="ABG" then
+rep.open(":PRG:Pbglist.rdl")
+rep.Print()
+rep.close()
+else
+if dlgWait ="ALIF" then
+rep.open(":PRG:Pliflist.rdl")
+rep.Print()
+rep.close()
+else
+if dlgWait ="ABBRUCH" then
+SortForm.EK.Visible=true
+MsgStop("Abbruch","Ausdruck wurde abgebrochen !")
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIF
+endMethod
+pushButton
+Preiserh
+Artikel-Liste f
+r Preiserh
+hung (EKNeu/VKNeu)
+TapDrckGRP
+TapDrck
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+if MsgQuestion("Tapeten-Liste","Liste drucken")="Yes" Then
+MomentMsg.visible=true
+q = query
+:SERVER:DEKOART.DB | ArtikelNr | ArtikelBezeichnung | VPreis0 |
+                       | Check     | Check              | Check   |
+:SERVER:DEKOART.DB | VPreis1 | Preh   | FMin   | FMax   | DatumAb |
+                       | Check   | Check  | Check  | Check  | Check   |
+:SERVER:DEKOART.DB | EkPreis | MWSt   | WG                               | X      | VPreis2 |
+                       | Check   | Check  | Check 19 oder 20 oder 21 oder 70 | Check  | Check   |
+:SERVER:DEKOART.DB | VPreis3 | Gebinde | Lieferant| EAN1   |
+                       | Check   | Check   | Check    | Check  |
+:SERVER:DEKOART.DB | EAN2   | GGVS   | Gewicht | LiefArtNr |
+                       | Check  | Check  | Check   | Check     |
+:SERVER:DEKOART.DB | ListFix         | ListVar | UWGP2  |
+                       | Check nicht "*" | Check   | Check  |
+EndQuery
+if not executeQBE(q,":PRIVAT:ANTWORT.DB") then
+   errorshow()
+else
+MomentMsg.visible=false
+rep.open(":PRG:ATAPETEN.rdl")
+rep.Print()
+rep.close()
+endIf
+endIf
+endMethod
+pushButton
+TapDrck
+Tapeten 
+ArtListGRP
+ArtList
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+if MsgQuestion("Listungs-Protokoll","Liste drucken")="Yes" Then
+Dat=0
+      Dat.view("Bitte Datum eingeben")
+      
+x  = String(Dat)
+      if X <> "0" then
+MomentMsg.visible=true
+q = query
+:SERVER:DEKOART.DB | ArtikelNr | ArtikelBezeichnung | VPreis0 |
+                       | Check     | Check              | Check   |
+                       | Check     | Check              | Check   |
+:SERVER:DEKOART.DB | EkPreis | MWSt   | WG     |
+  | Check   | Check  | Check  |
+  | Check   | Check  | Check  |
+:SERVER:DEKOART.DB | Gebinde | Lieferant| EAN1   |
+                       | Check   | Check    | Check  |
+                       | Check   | Check    | Check  |
+:SERVER:DEKOART.DB | EAN2   | LiefArtNr |
+                       | Check  | Check     |
+                       | Check  | Check     |
+:SERVER:DEKOART.DB | ListFix         | ListVar | UWGP2  |EinlDatum     |AendDatum      |DskDatum|KZ   |
+                       | Check nicht "*" | Check   | Check  |check > ~Dat-1|check          |check   |check|
+                       | Check nicht "*" | Check   | Check  |check         |check > ~Dat-1 |check   |check|
+EndQuery
+if not executeQBE(q,":LOKAL:AendArt.db") then
+   errorshow()
+else
+MomentMsg.visible=false
+rep.open(":PRG:AendArt2.rdl")
+rep.print()
+rep.close()
+endIf
+endIf
+endIf
+endMethod
+pushButton
+ArtList
+Einlistungs-/
+nderungsprotokoll Artikel 
+RennWGGRP
+RennWG
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+if MsgQuestion("Renner-Liste","Liste drucken")="Yes" Then
+wg1 =0
+wg2 =0
+PJahr=Today()
+PJahr=PJahr.Year()
+Jahr=PJahr
+  Jahr.view("Bitte Jahr eingeben")
+      
+x  = String(Jahr)
+      if X <> "0" then
+      if Jahr > Pjahr or
+         Jahr < Pjahr-3 
+then
+msgStop("Fehler","Jahr "+string(Jahr)+ " nicht vorhanden")return
+Return
+else
+      wg1.view("Bitte Haupt-Warengruppe eingeben")
+x  = String(wg1)
+      if X <> "0" then
+tc.open(":SERVER:dekohwg.db")      
+if not tc.locate("HWG",wg1)
+then
+msgStop("Fehler","HWG "+wg1+ " nicht vorhanden")
+return
+else
+      wg2.view("Bitte Unter-Warengruppe eingeben")
+      
+x  = String(wg2)
+      if X <> "0" then
+tc.open(":SERVER:dekouwg.db")      
+if not tc.locate("UWG",wg2)
+then
+msgStop("Fehler","HWG "+wg1+ " nicht vorhanden")
+return
+else
+momentMsg.visible=true
+q = query
+:SERVERINFO:VART.DB | ArtikelNr| Menge                  |
+                         | Check    | rechne summe als Menge |
+:SERVERINFO:VART.DB | Umsatz                             |JJJJ      |
+                          | rechne summe als Umsatz |check ~Jahr|
+endquery
+if not executeQBE(q,":PRIVAT:ANTWORT.DB") then
+   errorshow()
+else
+Tabelle=":PRIVAT:ANTWORT.DB"
+tbl.attach(Tabelle)
+  if not tbl.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + Tabelle + 
+                     " nicht sperren.")
+    return
+ else
+ index tbl
+  primary                              
+  on "ArtikelNr"  
+ endIndex
+q = query
+:PRIVAT:ANTWORT.DB | ArtikelNr          | Menge                  |
+                    | Check _Verbindung1 | rechne summe als Menge |
+:PRIVAT:ANTWORT.DB | Umsatz                             |JJJJ|
+               | rechne summe als Umsatz |check|
+:SERVER:DEKOART.DB | ArtikelNr  
+  | WG   |UWGP2|
+                       | _Verbindung1|check ~wg1 |check~wg2    |
+                      
+endquery
+if not executeQBE(q,":LOKAL:Renner.db") then
+   errorshow()
+else
+momentMsg.visible=false
+rep.open(":PRG:RENNER1.rdl")
+rep.Print()
+rep.close()
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endMethod 
+pushButton
+RennWG
+Renner/WG
+RennLiefGRP
+Renner/Lieferant
+RennLief
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+if MsgQuestion("Renner-Liste","Liste drucken")="Yes" Then
+Lief =0
+PJahr=Today()
+PJahr=PJahr.Year()
+Jahr=PJahr  
+  Jahr.view("Bitte Jahr eingeben")
+      
+x  = String(Jahr)
+      if X <> "0" then
+      if Jahr > Pjahr or
+         Jahr < Pjahr-2 
+then
+msgStop("Fehler","Jahr "+string(Jahr)+ " nicht vorhanden")return
+Return
+else
+      Lief.view("Bitte Lieferant eingeben")
+      
+x  = String(Lief)
+      if X <> "0" then
+tc.open(":SERVER:DEKOLIF.DB")
+if not tc.locate("LiefNr",Lief)
+then
+msgStop("Fehler","Lieferant "+Lief+ " nicht vorhanden")
+return
+else
+momentMsg.visible=true
+q = query
+:SERVERINFO:VART.DB | ArtikelNr| Menge                  |
+                           | Check    | rechne summe als Menge |
+:SERVERINFO:VART.DB | Umsatz                  |JJJJ      |
+                           | rechne summe als Umsatz |check ~Jahr|
+endquery
+if not executeQBE(q,":PRIVAT:ANTWORT.DB") then
+   errorshow()
+else
+Tabelle=":PRIVAT:ANTWORT.DB"
+tbl.attach(Tabelle)
+  if not tbl.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + Tabelle + 
+                     " nicht sperren.")
+    return
+ else
+ index tbl
+  primary                              
+  on "ArtikelNr"  
+ endIndex
+q = query
+:PRIVAT:ANTWORT.DB | ArtikelNr          | Menge                  |
+                   | Check _Verbindung1 | rechne summe als Menge |
+:PRIVAT:ANTWORT.DB| Umsatz                  |JJJJ |
+                  | rechne summe als Umsatz |check ~Jahr|
+:SERVER:DEKOART.DB | ArtikelNr    | Lieferant|
+                       | _Verbindung1 | check~Lief|
+                      
+endquery
+if not executeQBE(q,":LOKAL:Renner.db") then
+   errorshow()
+else
+momentMsg.visible=false
+rep.open(":PRG:RENNER2.rdl")
+rep.Print()
+rep.close()
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endMethod 
+pushButton
+RennLief
+RennLiefUmsGRP
+RennLiefUms
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+if MsgQuestion("Renner-Liste","Liste drucken")="Yes" Then
+PJahr=Today()
+PJahr=PJahr.Year()
+Jahr=PJahr
+  Jahr.view("Bitte Jahr eingeben")
+      
+x  = String(Jahr)
+      if X <> "0" then
+      if Jahr > Pjahr or
+         Jahr < Pjahr-2 
+then
+msgStop("Fehler","Jahr "+string(Jahr)+ " nicht vorhanden")return
+Return
+else
+momentMsg.visible=true
+q = query
+:SERVERINFO:ELIEF.DB | Lieferant            | Umsatz                  |JJJJ|
+                                      | Check nicht 200.. | rechne Summe als Umsatz |check~Jahr|
+endquery
+if not executeQBE(q,":LOKAL:Renner.db") then
+   errorshow()
+else
+momentMsg.visible=false
+rep.open(":PRG:RENNER3.rdl")
+rep.Print()
+rep.close()
+endIf
+endIf
+endIf
+endIf
+endMethod 
+pushButton
+RennLUms
+Renner/Lieferantenums
+RGAblgGRP
+RGAblg
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+if MsgQuestion("Rechnungs-Ablage Lieferant","Liste drucken")="Yes" Then
+Lief =0
+      Lief.view("Bitte Lieferanten-Nr. eingeben")
+      
+x  = String(Lief)
+      if X <> "0" then
+momentMsg.visible=true
+q = query
+:SERVER:EKFRECH.DB | Fil    | WeNum  | RechDat | LifNr        | RechNr |
+                       | Check  | Check  | Check   | Check ~Lief | Check  |
+:SERVER:EKFRECH.DB | Brutto | Netto  | MProz  | MWSt   | MM     | JJJJ   |
+                       | Check  | Check  | Check  | Check  | Check  | Check  |
+:SERVER:EKFRECH.DB | Land   |
+                       | Check  |
+EndQuery
+                      
+if not executeQBE(q,":LOKAL:RGAbl.db") then
+   errorshow()
+else
+momentMsg.visible=false
+rep.open(":PRG:RGAbl.rdl")
+rep.Print()
+rep.close()
+endIf
+endIf
+endIf
+endMethod 
+pushButton
+RGAblg.
+Rechnungsablage/Lieferant
+MonDrckGRP
+Monatsliste 
+MonDrck
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+Jahr=Today()
+mon=Jahr.Month()-1
+Jahr=Jahr.Year()
+     mon.view("Bitte Monat eingeben")
+      
+x  = String(mon)
+      if X <> "0" then
+    Jahr.view("Bitte Jahr eingeben")
+      
+x  = String(Jahr)
+      if X <> "0" then
+Mon=format("w2, el2", number(Mon))
+ArchMon=":SERVER:"+String(Mon)+"_"+string(Jahr)+".DB"
+if fs.findfirst(ArchMon)then
+if MsgQuestion("Monats-Liste","Druck wiederholen")="Yes" Then
+MomentMsg.visible=true
+DrkWdh()
+MomentMsg.visible=false
+else
+if MsgQuestion("Monats-Liste","Umsatzberechnung neu starten")="Yes" Then
+MomentMsg.visible=true
+Mondrk()
+MomentMsg.visible=false
+endIf
+endIf
+else
+if MsgQuestion("Monats-Liste","Umsatzberechnung starten")="Yes" Then
+MomentMsg.visible=true
+Mondrk()
+MomentMsg.visible=false
+endIf
+endIf
+endIf
+endIf
+endMethod
+pushButton
+method Mondrk()
+q = query
+:SERVER:UMSARCH.DB | LGNr   | Rabatt                  |
+                       | Check  | rechne summe als GesRab |
+:SERVER:UMSARCH.DB | UBNetto                    | EKB                     |
+                       | rechne summe als GesBNetto | rechne Summe als GesEKB |
+:SERVER:UMSARCH.DB | UBNutzen                    | UKNetto                    |
+                       | rechne Summe als GesBNutzen | rechne summe als GesKNetto |
+:SERVER:UMSARCH.DB | EKK                     | UKNutzen                    |
+                       | Rechne Summe als GesEKK | rechne summe als GesKNutzen |
+:SERVER:UMSARCH.DB | MM        | JJJJ   |
+                       | Check ~mon| Check ~Jahr  |
+EndQuery
+if not executeQBE(q,":LOKAL:Monat.db") then
+   errorshow()
+else
+if MsgQuestion("Monats-Liste","Liste drucken")="Yes" Then
+rep.open(":PRG:Monat.rdl")
+rep.Print()
+rep.close()
+Tbl.attach(":LOKAL:Monat.db")
+Tbl.copy(ArchMon) 
+endIf
+endIf
+endmethod
+Mondrk
+method drkwdh()
+RepInfo.masterTable = Archmon
+RepInfo.name=":PRG:Monat.rdl"
+rep.open(repInfo)
+Rep.print()
+rep.close()
+endmethod
+drkwdh
+MonDrck
+UmschlagGRP
+Umschlag
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+if MsgQuestion("Ausdruck","Umschlagsliste ausdrucken")="Yes" then 
+heute=today()
+mm=heute.month()
+Jahr=heute.year()
+rep.open(":PRG:Umschlag.rdl")
+rep.Datum=String(mm)+" / "+String(Jahr)
+rep.print()
+rep.close()
+endIf
+;Form.open(":PRG:Umschlag.fdl") Alte Version !!
+endmethod
+pushButton
+Umschlag
+Liste Umschlagsh
+ufigkeit/WG
+method pushButton(var eventInfo Event)
+Query
+endVar
+q = query
+:SERVER:UMSATZNI.DB | LGNr   | Rabatt                  |
+                       | Check 56 oder 70 | rechne summe als GesRab |
+:SERVER:UMSATZNI.DB | UBNetto                    | EKB                     |
+                       | rechne summe als GesBNetto | rechne Summe als GesEKB |
+:SERVER:UMSATZNI.DB | UBNutzen                    | UKNetto                    |
+                       | rechne Summe als GesBNutzen | rechne summe als GesKNetto |
+:SERVER:UMSATZNI.DB | EKK                     | UKNutzen                    |
+                       | Rechne Summe als GesEKK | rechne summe als GesKNutzen |
+:SERVER:UMSATZNI.DB | MM        | JJJJ   |
+                       | Check 12| Check 1997 |
+EndQuery
+if not executeQBE(q,":LOKAL:Monat1.db") then
+   errorshow()
+else
+if MsgQuestion("Monats-Liste","Liste drucken")="Yes" Then
+rep.open(":PRG:Monat.rdl")
+rep.Print()
+rep.close()
+endIf
+endmethod
+pushButton
+Man.  UmsatzNI
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+:PRG:bbwy.ldl
+:LOKAL:Monat1.db
+Ausdruck
+Umschlagsliste ausdrucken
+:PRG:Umschlag.rdl
+DATUM
+Bitte Monat eingeben
+Bitte Jahr eingeben
+w2, el2
+:SERVER:
+.DBMonats-Liste
+Druck wiederholen
+Umsatzberechnung neu starten
+Umsatzberechnung starten
+:LOKAL:Monat.db
+Liste drucken
+:PRG:Monat.rdl
+Rechnungs-Ablage Lieferant
+Bitte Lieferanten-Nr. eingeben
+:LOKAL:RGAbl.db
+:PRG:RGAbl.rdlRenner-Liste
+Fehler
+Jahr 
+ nicht vorhanden
+:LOKAL:Renner.db
+:PRG:RENNER3.rdl
+Bitte Lieferant eingeben
+:SERVER:DEKOLIF.DB
+LiefNr
+Lieferant 
+:PRIVAT:ANTWORT.DB
+Full
+Halt!
+Kann Tabelle 
+ nicht sperren.
+ArtikelNr
+:PRG:RENNER2.rdl Bitte Haupt-Warengruppe eingeben
+:SERVER:dekohwg.db
+HWG  Bitte Unter-Warengruppe eingeben
+:SERVER:dekouwg.db
+:PRG:RENNER1.rdl
+Listungs-Protokoll
+Bitte Datum eingeben
+:LOKAL:AendArt.db
+:PRG:AendArt2.rdl
+Tapeten-Liste
+:PRG:ATAPETEN.rdl
+Artikel-Liste
+:SERVER:DEKOLif.DB
+Lieferant nicht vorhanden
+:LOKAL:Artlist.db
+:PRG:Listsort.fdl
+AART
+:PRG:Partlist.rdl
+ABEZ
+:PRG:Pbezlist.rdl
+:PRG:Pbglist.rdl
+ALIF
+:PRG:Pliflist.rdl
+ABBRUCH
+Abbruch
+Ausdruck wurde abgebrochen !
+:PRG:Aartlist.rdl
+:PRG:Abezlist.rdl
+:PRG:Abglist.rdl
+AEKP
+:PRG:Aekplist.rdl
+:PRG:Aliflist.rdlKunden-Liste
+Bitte Filial-Nr. eingeben
+:SERVER:DEKOFIL.DB
+Filiale
+Filiale nicht vorhanden
+:LOKAL:Kundsel.db
+:PRG:Kunden.rdl

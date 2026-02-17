@@ -1,0 +1,250 @@
+This program must be run under Microsoft Windows.
+DEKOMANK
+LIBENTRY
+ENDE
+BARCH
+REPR
+UMSPROT
+UMSDSK
+MANKAS
+MOMENTMSG
+QUERY 
+MANKAPO.DB | BelegNr | Pos    | VerkNr | VKDatum | ArtikelNr | Menge  |
+           | Check   | Check  | Check  | Check   | Check     | Check  |
+MANKAPO.DB | VKPreis | Umsatz   | Kennz  | KassNr | VKArt1 | VKArt2 | LGNr   |
+           | Check   | Check _u | Check  | Check  | Check  | Check  | Check  |
+MANKAPO.DB | Kasse  | Uhrzeit | Rabatt                                 |
+           | Check  | Check   | Check _r,rechne _u*_r/100 als RabattDM |
+MANKAPO.DB | Debitor | MM     | JJJJ   |
+           | Check   | Check  | Check  |
+                                                                                                                                                                                                       
+    ENDQUERY
+QUERY 
+                                                                                                                                                                                                       
+:PRIVAT:ANTWORT.DB     |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|Kasse|Uhrzeit|RabattDM|Debitor|MM |JJJJ |
+                         |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_kass|_uhr   |_rab  |_debi  |_MM|_JJJJ|
+                 umsvor.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|Kasse|Uhrzeit|Rabatt|Debitor|MM |JJJJ |
+                 EINFUEGEN |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_kass|_uhr   |_rab  |_debi  |_MM|_JJJJ|
+    ENDQUERY
+MOMENTMSG
+QUERY 
+                      umsvor.db |BelegNr|VerkNr|VKDatum|ArtikelNr |Menge |VKPreis|Umsatz|Kennz|KassNr|VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse |Uhrzeit|Rabatt     |RabB                |RabK  |Konst |Kurzel|Debitor|UNetto|EKGes|UNutzen|UNutzenProz|ListDiff|MM   |JJJJ |
+                                |check  |check |check  |checkPlus |check |check  |check |check|check |check |check |check|check |check   |check |check |check  |check _rab |Rechne _rab als RabB|check |check |check |check  |check |check|check  |check      |check   |check|check|
+    ENDQUERY
+QUERY 
+          :PRIVAT:ANTWORT.db    |BelegNr|VerkNr|VKDatum|ArtikelNr                    |Menge       |VKPreis  |Umsatz    |Kennz |KassNr|VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse |Uhrzeit|Rabatt|RabB      |RabK |Konst|Kurzel|Debitor|UNetto                                      |EKGes                      |UNutzen                                              |UNutzenProz                                                                      | ListDiff                     |MM   |JJJJ |
+                                |check  |check |check  |checkPlus _BSP01, nicht 150 |check _menge|check _vk|check _ums |check |check |check |check |check|check |check   |check |check |check   |check |check _rab|check|check|check |check  |RECHNE _ums /1,15 als UNetto|RECHNE _ek*_menge als EKGes|RECHNE _ums /1,15-(_ek*_menge) als UNutzen|RECHNE 100*((_ums /1,15-(_ek*_menge))/_ums /1,15) als UnutzenProz |  RECHNE _vk -_vkl als ListDiff|check|check| 
+          F:\PDOXDATA\dekoart.db|ArtikelNr|VPreis0|EkPreis|
+                                |_BSP01   |_vkl   |_ek   |
+    ENDQUERY
+QUERY 
+                    umsbar.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|RabB|Konst |Kurzel|Debitor|UNetto |EKGES |UNutzen |UNutzenProz|ListDiff |MM |JJJJ |
+                              |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab|_konst|_kurz |_debi  |_UNetto|_EKB  |_UNutzen|_UNPROZ    |_ListDiff|_MM|_JJJJ|
+                                                                                                                                                                                                       
+                    umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |KassNr |VkArt1|VkArt2|LGNr|VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|RabB|Konst |Kurzel|Debitor|UBNetto |EKB |UBNutzen|UBNutzenProz|ListDiff |MM |JJJJ |
+                    EINFUEGEN |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_kassnr|_va1  |_va2  |_lg |_vetr  |_kund   |_fakt |_kass|_uhr   |_rab|_konst|_kurz |_debi  |_UNetto |_EKB|_UNutzen|_UNPROZ     |_ListDiff|_MM|_JJJJ|
+    ENDQUERY
+QUERY 
+                                                                                                                                                                                                       
+                    Umsatz.db |ArtikelNr|UBNetto |EKB                                         |UBNutzen                                 |UBNutzenProz                |
+                              |_BSP01   |_UBNetto|_EKB,aendernzu _UBNetto-(_UBNetto * 20 /100)| _UBNutzen, aendernzu _UBNetto * 20 /100 |_UBNutzenProz, aendernzu 20 |
+          F:\PDOXDATA\dekoart.DB|ArtikelNr|WG|UWGP2|
+                                                |_BSP01 |5   |11
+    ENDQUERY
+QUERY 
+                    umsatz.db |ArtikelNr|LGNr    |UBNetto |EKB                                         |UBNutzen                                 |UBNutzenProz                |
+                              |_BSP01   |nicht 73|_UBNetto|_EKB,aendernzu _UBNetto-(_UBNetto *_RE /100)| _UBNutzen, aendernzu _UBNetto *_RE /100 |_UBNutzenProz, aendernzu _RE|
+        F:\PDOXDATA\dekoart.DB|ArtikelNr|WG|UWGP2|ListVar|
+                                              |_BSP01 |5    |11       |_RE    |
+    ENDQUERY
+QUERY 
+                                                                                                                                                                                                       
+                    umsatz.db |ArtikelNr|UBNetto |EKB                                         |UBNutzen                                 |UBNutzenProz                |
+                              |_BSP01   |_UBNetto|_EKB,aendernzu _UBNetto-(_UBNetto *_RE /100)| _UBNutzen, aendernzu _UBNetto *_RE /100 |_UBNutzenProz, aendernzu _RE|
+        F:\PDOXDATA\dekoart.DB|ArtikelNr|WG|UWGP2|ListVar|
+                                              |_BSP01 |5    |11
+      |_RE    |
+    ENDQUERY
+QUERY 
+                 umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz        | LGNr |KundenNr|Kasse|Rabatt|RabB |RabK |UBNetto|UBNutzen|UBNutzenProz|UKNetto|UKNutzen|UKNutzenProz|ListDiff|  
+                           |check  |check |check  |checkPLUS|check |check  |check |check nicht K|check |check   |check|check |check|check|check  |check   |check < 25  |check  |check   |check       |check nicht 0,00 | 
+                           |check  |check |check  |checkPLUS|check |check  |check |check K      |check |check   |check|check |check|check|check  |check   |check       |check  |check   |check < 25  |check nicht 0,00 | 
+    ENDQUERY
+QUERY 
+                 umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr       |Menge |VKPreis|Umsatz|Kennz        | LGNr |KundenNr|Kasse|Rabatt|RabB |RabK |UBNetto|UBNutzen|UBNutzenProz|UKNetto|UKNutzen|UKNutzenProz|ListDiff         |  
+                            |check  |check |check  |checkPLUS _BSP01 |check |check  |check |check nicht K|check |check   |check|check |check|check|check  |check   |check < 25  |check  |check   |check       |check nicht 0,00 | 
+                           |check  |check |check  |checkPLUS _BSP02 |check |check  |check |check K      |check |check   |check|check |check|check|check  |check   |check       |check  |check   |check < 25  |check nicht 0,00 | 
+ F:\PDOXDATA\dekoart.DB|ArtikelNr|WG    |UWGP2|
+                                       |_BSP01 |nicht 5|nicht 11|
+                                       |_BSP02 |nicht 5|nicht 11|
+    ENDQUERY
+ARCHIVMSG
+VORBESTMSG
+QUERY 
+                 umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz |LGNr |KundenNr|Kasse|Uhrzeit|Rabatt                       |RabB         |RabK        |UBNetto |EKB  |UBNutzen |UBNutzenProz|UKNetto |EKK  |UKNutzen  |UKNutzenProz |ListDiff  |MM   |JJJJ |
+                           |check  |check |check  |checkPlus|check |check  |check |check |check|check   |check|check  |RECHNE _rabB+_rabK als Rabatt|check _rabB  |check _rabK |check   |check|check    |check       |check   |check|check     |check        |check     |check|check|
+    ENDQUERY
+QUERY 
+             :PRIVAT:ANTWORT.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |LGNr|KundenNr|Kasse|Uhrzeit|Rabatt|UBNetto |EKB |UBNutzen |UBNutzenProz|UKNetto |EKK |UKNutzen  |UKNutzenProz |ListDiff  |MM |JJJJ |
+                                |_bel   |_verk |_dat   |_BSP01   |_menge|_vk    | _ums |_kennz |_lg |_kund   |_kass|_uhr   |_rab  |_UBNetto|_EKB|_UBNutzen|_UBNPROZ    |_UKNetto|_EKK|_UKNutzen |_UKNPROZ     | _ListDiff|_MM|_JJJJ|
+    F:\PDOXDATA\dekoart.db |ArtikelNr|WG  |Lieferant|UWGP2|            
+                           |_BSP01   |_HWG|_lief    |_UWG |
+                
+    F:\PDOXDATA\umsarch.db |LGNr|VKDatum|KundenNr|BelegNr|ArtikelNr|Lieferant|VerkNr|Menge |VKPreis|Umsatz|Kennz  |Kasse|Uhrzeit|Rabatt|UBNetto |EKB |UBNutzen |UBNutzenProz|UKNetto |EKK |UKNutzen |UKNutzenProz|ListDiff   |HWG |UWG |MM |JJJJ |
+                 EINFUEGEN |_lg |_dat   |_kund   |_bel   |_BSP01   |_lief    |_verk |_menge|_vk    | _ums |_kennz |_kass|_uhr   |_rab  |_UBNetto|_EKB|_UBNutzen|_UBNPROZ    |_UKNetto|_EKK|_UKNutzen|_UKNPROZ    |  _ListDiff|_HWG|_UWG|_MM|_JJJJ|
+    ENDQUERY
+QUERY 
+UMSATZ.DB | ArtikelNr    | Menge        | Kennz   | LGNr          |
+          | _Verbindung1 | _Verbindung2 | nicht K | _Verbindung4  |
+          | _Verbindung7 | _Verbindung8 | K       | _Verbindung10 |
+UMSATZ.DB | EKB          | EKK          | MM            | JJJJ          |
+          | _Verbindung3 |              | _Verbindung5  | _Verbindung6  |
+          |              | _Verbindung9 | _Verbindung11 | _Verbindung12 |
+F:\PDOXDATA\INFODB\VORBESTA.DB | ArtikelNr    | Menge        | EK           |
+Einfuegen                      | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+Einfuegen                      | _Verbindung7 | _Verbindung8 | _Verbindung9 |
+F:\PDOXDATA\INFODB\VORBESTA.DB | LGNr          | MM            | JJJJ          |
+                               | _Verbindung4  | _Verbindung5  | _Verbindung6  |
+                               | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+ENDQUERY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+VerArb
+REPr
+REPr
+fFFO
+ArchUms
+VorBest
+ManKas
+keyPhysical
+Manuelle Kassendaten-Abwicklung
+C:\pdoxwin\deko\
+UmsProt
+pushButton
+UmsProt
+Umsatz Verarbeiten
+Umsatz-Protokoll drucken
+bArch
+pushButton
+ArchUms
+VorBest
+bArch
+bergabe in Archivdatei
+Ende
+pushButton
+menuAction
+ENDE
+berschrift
+Manuelle Kassendaten-Verarbeitung
+ArchivMsg
+Archivierung l
+uft.....
+RE-Pr
+fung (< 25%)
+VorBestMsg
+Vorbereitung Best
+nde...
+MomentMsg
+Einen Moment bitte...
+REPr
+pushButton
+REPr
+REPr
+fFFO
+REPr
+UmsDsk
+pushButton
+VerArb
+UmsDsk
+DiffZ
+hler
+ManKas
+pushButton
+ManKas
+Manuelle Erfassung Kassendaten
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+VK_F1Artklein.fdl
+Mankas.fdlVerarbeitung
+Verarbeitung starten
+:PRIVAT:ANTWORT.DB
+Umsvor.db
+:PRIVAT:ANTWORT.db
+Umsbar.db
+Umsatz.db
+UMSATZ.DB
+LGNr
+umsbar.db
+umsvor.db
+UMSATZ.db
+RE-Pr
+fung
+Keine Ums
+tze eingespielt !
+Listdiff.db
+Info
+Kein Rohertrag unter 25%
+ACHTUNG!Rohertrag unter 25 % gefunden !!!
+Differenzliste
+Differenzliste ausdruckenlistdiff.rdl
+Archiv-
+bergabe
+tze archivieren
+F:\PDOXDATA\UMSARCH.DB
+write
+Halt!)Ein anderer Benutzer bearbeitet Tabelle  
+ !!!
+F:\PDOXDATA\INFODB\VORBESTA.DB
+bergabe in Archiv
+Umsatzdatei ist archiviert !
+F:\PDOXDATA\Umsarch.db
+umsatz.db
+Umsatzprotokoll
+Umsatz-Protokolle ausdrucken
+umsatz.rdl

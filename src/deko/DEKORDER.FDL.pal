@@ -1,0 +1,358 @@
+This program must be run under Microsoft Windows.
+g(Pg(
+DEKORDER
+LIBENTRY
+BESTELL_STORNO
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+BBWY
+QUERY
+ :SERVER:ORDERARK |OrderNr|Liefdat |BuchDat|
+      EINFUEGEN|   |"gel
+scht"|today|
+ENDQUERY
+QUERY
+ :LOKAL:ORDERKOP|OrderNr|
+            loeschen|   |  
+ENDQUERY
+QUERY
+ :LOKAL:ORDERPOS|OrderNr|
+            loeschen|   |  
+ENDQUERY
+MSGEND
+ZAHL
+SELF
+TEXT
+BBWY
+ZAHL
+SELF
+BBWY
+SELF
+ZAHL
+TEXT
+QUERY
+:LOKAL:ORDERKOP.DB | OrderNr | Firma  | Filiale | Lieferant | Vorzeichen | BruttoDM |
+         | Check   | Check  | Check   | Check     | Check      | Check    |
+:LOKAL:ORDERKOP.DB | NettoDM | MWStP  | MWStDM | OrderDat | LiefDat | Bemerkung |
+         | Check   | Check  | Check  | Check    | Check   | Check     |
+:LOKAL:ORDERKOP.DB | MM     | JJJJ   | Land   | User   | BuchDat | KZ     | WENummer |
+         | Check  | Check  | Check  | Check  | Check   | Check nicht "B" | Check    |
+:LOKAL:ORDERKOP.DB | RGNummer | AKZ     |
+         | Check    | Check nicht 1 |
+ENDQUERY
+QUERY
+:LOKAL:ORDERKOP.DB | KZ |
+            
+| aendernzu B  |
+ENDQUERY
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+PRINTBACKWARDS
+MAKECOPIES
+PANELOPTIONS
+NCOPIES
+STARTPAGE
+ENDPAGE
+STARTPAGENUM
+PAGEINCREMENT
+XOFFSET
+YOFFSET
+ORIENT
+QUERY
+ORDERKOP.DB | OrderNr |
+            | Check   |
+ENDQUERY
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+PRINTBACKWARDS
+MAKECOPIES
+PANELOPTIONS
+NCOPIES
+STARTPAGE
+ENDPAGE
+STARTPAGENUM
+PAGEINCREMENT
+XOFFSET
+YOFFSET
+ORIENT
+QUERY
+:LOKAL:ORDERKOP.DB | OrderNr | Firma  | Filiale | Lieferant | Vorzeichen | BruttoDM |
+            | Check   | Check  | Check   | Check     | Check      | Check    |
+:LOKAL:ORDERKOP.DB | NettoDM | MWStP  | MWStDM | OrderDat | LiefDat | Bemerkung |
+            | Check   | Check  | Check  | Check    | Check   | Check     |
+:LOKAL:ORDERKOP.DB | MM     | JJJJ   | Land   | User   | BuchDat | KZ     | WENummer |
+            | Check  | Check  | Check  | Check  | Check   | Check  | Check    |
+:LOKAL:ORDERKOP.DB | RGNummer | AKZ     |
+            | Check    | Check 1 |
+ENDQUERY
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+PRINTBACKWARDS
+MAKECOPIES
+PANELOPTIONS
+NCOPIES
+STARTPAGE
+ENDPAGE
+STARTPAGENUM
+PAGEINCREMENT
+XOFFSET
+YOFFSET
+ORIENT
+BBWY
+ZAHL
+SELF
+BBWY
+MSGEND
+SELF
+ZAHL
+QUERY
+| OrderNr      | AKZ |
+                  | _Verbindung1 | 1   |
+| OrderNr            | Pos    | Filiale | Lieferant | ArtikelNr |
+                  | Check _Verbindung1 | Check  | Check   | Check     | Check     |
+ | OrderDat | ArtikelBezeichnung | VE     | VEAnz  |
+                   | Check    | Check              | Check  | Check  |
+| VEEinheit | VEFakt | BestMenge | LiefMenge | EKPreis | PosWert |
+                   | Check     | Check  | Check     | Check     | Check   | Check   |
+| LiefDiff | MM     | JJJJ   | WENummer |
+                  | Check    | Check  | Check  | Check    |
+ENDQUERY
+QUERY
+ | OrderNr| Firma  | Filiale | Lieferant | Vorzeichen |
+                    | Check | Check  | Check   | Check     | Check      |
+| BruttoDM | NettoDM | MWStP  | MWStDM | OrderDat | LiefDat |
+            | Check    | Check   | Check  | Check  | Check    | Check   |
+ | Bemerkung | MM     | JJJJ   | Land   | User   | BuchDat |
+            | Check     | Check  | Check  | Check  | Check  | Check   |
+ | KZ     | WENummer | RGNummer | AKZ     |
+                   | Check  | Check    | Check    |  1 |
+ENDQUERY
+QUERY
+| OrderNr      | AKZ |
+                  | _Verbindung1 | 1   |
+| OrderNr            |
+ LOESCHEN| _Verbindung1 | 
+ENDQUERY
+QUERY
+ | AKZ |
+ LOESCHEN | 1   |
+ENDQUERY
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+BBWY
+(Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Group
+Field
+TableFrame
+Header
+Record
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+Print
+PrintSeite
+Print2
+Print3
+Seitennum
+bergab
+BESTELLUNGEN
+keyPhysical
+Uses
+open
+close
+C:\PDOXWIN\DEFAULT.FT
+ORDERKOP.DB
+OrderNr
+PARADOX
+intl
+Page1
+Ende
+pushButton
+ENDE
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Auswahl :
+anwahl
+depart
+ALLESCHALTER
+PB4GRP
+bergabe in Bestelldatei
+pushButton
+bergab
+Zahl
+PB3GRP
+Korrektur Bestellungen
+pushButton
+Zahl
+PB2GRP
+pushButton
+Print
+PrintSeite
+Print2
+Print3
+Seitennum
+Zahl
+Druck Bestellungen
+PB1GRP
+pushButton
+Zahl
+Erfassen Bestellungen
+(Nicht 
+bergebene Bestellungen :*)
+Datensatzanzahl
+Auswahl
+pushButton
+Text
+Neue
+Bestell_Storno
+pushButton
+Storno
+bergabe
+action
+OrderNr1
+keyPhysical
+bergabe
+Nein
+Keine 
+bergabe
+ noch getestet werden
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+MS Sans Serif
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Integer),S-
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+VK_F12
+:PRG:Orderval.fdl
+VK_F7
+:PRG:bbwy.ldl
+VK_RETURN
+VK_ADD
+Bestell_Storno
+Bitte Bestell-Nr. eingeben
+schen
+Bestellung l
+schen
+:LOKAL:ORDERKOP.DB
+OrderNr
+Fehler
+Bestellung nicht vorhandenBestellung  
+ wirklich l
+schen ???
+Bestellung 
+ wird gel
+scht...
+:SERVER:ORDERARK.DB
+:LOKAL:ORDERKOP.db
+:LOKAL:ORDERPOS.db
+ ist gel
+scht !
+Neue
+Alle
+Aktivierte
+Bestellungen erfassen
+:PRG:OrderERF.fdl
+Bestellungen drucken
+:LOKAL:ORDERKop.DBBestellungen
+Keine Daten vorhanden !
+Achtung$Keine neuen Bestellungen vorhanden !
+:PRIVAT:ANTWORT.DB
+:PRG:Orderdrk.rdl
+Druckkennzeichen+Neue Bestellungen als gedruckt kennzeichnen
+:PRG:Orderdrk.rsl
+Query
+V:LOKAL:ORDERKOP.DB | OrderNr | Firma  | Filiale | Lieferant | Vorzeichen | BruttoDM |
+|Check 
+<  | Check  | Check   | Check     | Check      | Check    |
+Q:LOKAL:ORDERKOP.DB | NettoDM | MWStP  | MWStDM | OrderDat | Bemerkung | MM     |
+?| Check   | Check  | Check  | Check    | Check     | Check  |
+::LOKAL:ORDERKOP.DB | JJJJ   | Land   | User   | BuchDat |
+(| Check  | Check  | Check  | Check   |
+EndQuery
+AKZ0Keine Bestellungen zur 
+bergabe gekennzeichnet !
+:LOKAL:ORDERPOS.DB
+ORDERNR
+SEITE
+Bestellungen korrigieren
+Korrektur
+:PRG:ORDERKOR.FDL
+bergabe_Bestelldatei
+bergabe+Keine Bestellung zur 
+bergabe freigegeben !
+Archiv
+Bestellungen 
+bergeben Bestelldaten werden 
+bergeben...
+:SERVER:ORDERARP.DB
+write
+Halt!)Ein anderer Benutzer bearbeitet Tabelle  
+ !!!
+Bestelldaten sind 
+bergeben
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : 

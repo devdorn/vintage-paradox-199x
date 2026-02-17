@@ -1,0 +1,286 @@
+This program must be run under Microsoft Windows.
+EINKFIL
+LIBENTRY
+EINKAUF
+ACTIVE
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+BBWY
+ABFIL
+BBWY
+QUERY
+ERFFILRE.DB | AbFil | ZuFil | WENummerZu | WENummerAb |BruttoDM|
+Loeschen        | leer  |          |                       |                        |
+Loeschen        |        | leer    |                       |                        |
+Loeschen        |        |          | leer                 |                        |
+Loeschen        |        |          |                       | leer                  |
+Loeschen        |        |          |                       |                        |leer
+ENDQUERY
+QUERY
+ERFFILPO.DB | WENummerZu | ZuFil | AbFil | WENummerAb |ArtNr|
+Loeschen        | leer                 |         |          |                        |
+Loeschen        |                       | leer   |          |                        |
+Loeschen        |                       |         | leer    |                        |
+Loeschen        |                       |         |          | leer                  |
+Loeschen        |                       |         |          |                        |leer 
+ENDQUERY
+QUERY
+ERFFILRE.DB | WENummerAb    |
+Loeschen        | _Verbindung1!     |
+ERFFILPO.DB | WENummerAb              |
+          
+ | _Verbindung1,anzahl=0 |
+ENDQUERY
+ABFIL
+ZUFIL
+CANCEL2
+CANCEL1
+WENUMMERZU
+RECHDAT
+EINKAUF
+ZUFIL
+ABFIL
+EINKAUF
+CANCEL2
+CANCEL1
+WENUMMERZU
+ABFIL
+WENUMMERAB
+EINKAUF
+RECHDAT
+ABFIL
+EINKAUF
+ABFIL
+EINKAUF
+POSWERT
+EKPREIS
+EINKAUF
+POSMEN
+POSMEN
+EINKAUF
+WENUMMERAB
+POSITION
+WENUMMERZU
+ARTNR
+RECHDAT
+ABFIL
+ZUFIL
+EINKAUF
+EKPREIS
+POSMEN
+/Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Group
+Field
+TableFrame
+Header
+Text
+Record
+Line
+Button
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+loeschpos
+GENPROCXX5
+UMBUCHUNG_FILIALEN
+keyPhysical
+action
+open
+Uses
+close
+C:\PDOXWIN\DEFAULT.FT
+:LOKAL:ERFFILRE.DB
+AbFil
+ZuFil
+RechDat
+WENummerZu
+WENummerAb
+PARADOX
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+MarktName
+PARADOX
+intl
+:SERVER:DEKOLIF.DB
+LiefNr
+Name2
+Zahlart
+PARADOX
+intl
+:SERVER:DEKOKON.DB
+ZalNr
+PARADOX
+intl
+:LOKAL:ERFFILPO.DB
+WENummerZu
+Position
+ArtNr
+PosMen
+Poswert
+EKPreis
+PARADOX
+intl
+:SERVER:DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+PARADOX
+intl
+:SERVER:DEKOSTRG.DB
+PARADOX
+intl
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Einkauf
+ArtNr
+ArtikelBezeichnung
+PosMen
+Poswert
+EKPreis
+Position
+ArtNr
+arrive
+depart
+ArtikelBezeichnung
+PosMen
+depart
+Poswert
+EKPreis
+depart
+ALLEFELDER
+AbFil
+depart
+RechDat
+depart
+WENummerAb
+depart
+Name2
+RechDat
+WeNr
+Nach
+MarktName1
+ZuFil
+depart
+WeNr
+WENummerZu
+depart
+action
+cancel2
+cancel1
+F1 = Artikelstamm
+calcField
+Ende
+pushButton
+loeschpos
+ ENDE 
+pushButton
+  Neu  
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+N(Windows Kurz),DWSMSDSYSOS
+VK_ADD
+VK_F1
+:PRG:Artstamm.fdl
+:PRG:bbwy.ldl
+:PRIVAT:ANTWORT.DB
+ von 
+Fehler
+ WE-Nr. vergessen !!
+ Falsche Filiale ???
+WENummer mu
+ 6stellig sein !
+:SERVER:invWE.db
+Filiale
+WENUMMER
+ACHTUNG"Wareneingang ist nach Inventur !!!
+ Bitte andere Umbuchung !!!$Diese WEnummer wurde schon verwendet
+ZuFilNr. vergessen !
+:SERVER:dekofil.db
+ZuFilNr. 
+ nicht vorhanden!
+ Filiale schon als Lieferant !
+:LOKAL:ErfFilre
+KostStelle
+KOSTELLE
+EingKto
+WARKTO"Warenausgang ist nach Inventur !!!
+RechDatum vergessen !
+Erfassung
+      Eingabe o.k.
+:SERVER:DEKOLIF.DB
+:SERVER:DEKOSTRG.DB
+Liefnr
+:LOKAL:Erffilre
+MwstP
+BuchDat
+Land
+LAND
+ZahlZiel
+ZAHLART
+JJJJ
+Vorzeichen
+RechnArt
+:SERVER:dekolif.db
+LiefNr
+Filial-LiefNr. nicht Vorhanden!
+ Preis vergessen !
+ Menge vergessen !
+:SERVER:dekoart.db
+ArtikelNrArtikel-Nr. 
+EKPREIS
+:LOKAL:Erffilpo
+ZuFil
+AbFil
+RechDat
+WENummerZu
+WENummerAb

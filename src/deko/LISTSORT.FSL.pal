@@ -1,0 +1,191 @@
+This program must be run under Microsoft Windows.
+LISTSORT
+LIBENTRY
+BBWY
+STEUER
+BBWY
+BBWY
+BBWY
+BBWY
+BBWY
+BBWY
+BBWY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+LISTSORT
+Uses objectPal
+BBWY()
+STEUER()
+endUses
+Uses
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+Library
+Form
+Form
+endVar
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+C:\PDOXWIN\DEFAULT.FT
+ArtNr
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+If msgQuestion("Sortierung","Nach Artikel-Nr. sortieren")="Yes" then
+formReturn("AART")
+close()
+endIF
+endmethod
+pushButton
+ArtNr
+BezGeb
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+If msgQuestion("Sortierung","Nach Bezeichnung/Gebinde sortieren")="Yes" then
+formReturn("ABG")
+close()
+endIF
+endmethod
+pushButton
+Bez./Gebinde
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+If msgQuestion("Sortierung","Nach EK sortieren")="Yes" then
+formReturn("AEKP")
+close()
+endIF
+endmethod
+pushButton
+LiefArt
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+If msgQuestion("Sortierung","Nach Lieferant-Artikel-Nr. sortieren")="Yes" then
+formReturn("ALIF")
+close()
+endIf
+endmethod
+pushButton
+LiefArt
+Bezeichnung
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+If msgQuestion("Sortierung","Nach Bezeichnung sortieren")="Yes" then
+formReturn("ABEZ")
+close()
+endIf
+endmethod
+pushButton
+Bezeichung
+Listensortierung
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+if MsgQuestion("Abbruch","Wirklich abbrechen")="Yes"then
+formReturn("ABBRUCH")
+close()
+endIf
+endMethod 
+pushButton
+Abbruch
+Arial
+Arial
+:PRG:bbwy.ldl
+Abbruch
+Wirklich abbrechen
+ABBRUCH
+Sortierung
+Nach Bezeichnung sortieren
+ABEZ$Nach Lieferant-Artikel-Nr. sortieren
+ALIF
+Nach EK sortieren
+AEKP"Nach Bezeichnung/Gebinde sortieren
+Nach Artikel-Nr. sortieren
+AART

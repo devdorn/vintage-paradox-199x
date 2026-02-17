@@ -1,0 +1,7056 @@
+This program must be run under Microsoft Windows.
+RAGMON
+LIBENTRY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Group
+Text
+Line
+Field
+Button
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+init
+Uses
+Type
+Const
+Proc
+Datum
+ArchKopie
+KostLeer
+UpdRechsum
+UpdVerpLagVuV
+UpdFracht
+UpdArchiv
+UpdSkonto
+UpdEntwKost
+AusgabeTab
+UpdDB1_4
+UpdKoJar
+Update
+KmosKo
+AnwdMoKopie
+Sperren
+EndSperre
+UpdBudkua
+SavKost
+Stamm
+Auswert1
+Monwert
+drkwdh
+Verteil
+Report
+Auswert
+fenMonat
+Hauptprg
+ExcelAusgabe
+Import
+Summen
+OhneNr
+Archiv
+Aukabtalt
+AuswertungAuk
+AbtUmsetzungAUK
+AufteilungAUK
+Excel
+Aufraeumen
+NullUmsatz
+AuswertungKuk
+AbtUmsetzungKUK
+AufteilungKUK
+AuswertungKuk7
+Diskette
+Abteilung
+PURO
+Monatsabschlu
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSUses
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDeopen
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFrVar
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%Datum
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+close
+C:\PDOXWIN\DEFAULT.FT
+:HANDEL:MONJAHR.DB
+Monat
+Jahr
+PARADOX
+intl
+Auswahl :
+anwahl
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+Rdepart
+PBEGRP
+Ende Men
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+pushButton
+Zahl
+Update Einkauf ALT 
+PB3Alt
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!pushButton
+Zahl
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Monat
+Jahr
+PB14
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDesign
+True
+OpenReportInDesign
+Software\Borland\Paradox\7.0\Experts\??\Document\Form
+Software\Borland\Paradox\7.0\Experts\??\Document\Report
+ExpertDefault
+Software\Borland\Paradox\7.0\Experts\??\Document\Label
+WindowPos
+PXDVIEW TV32
+DSGNbuildMenu NOT ACTIVE!!!
+Software\Borland\Paradox\7.0
+Toolbars
+Objects
+%s %s %d
+msctls_progress32
+listbox
+combobox
+spinbox
+msctls_trackbar32
+CLSID
+pOBP
+New Bar
+File Name
+Document
+Software\Borland\Paradox\7.0\Experts\??\Document
+Object
+Software\Borland\Paradox\7.0\Experts\??\Object
+CoreUI
+Software\Borland\Paradox\7.0\Experts\??\CoreUI
+Software\Borland\Paradox\7.0
+INIT
+LANGUAGE
+%02X
+"^,D"^
+"^X:#^X:#^
+&^PARADOX
+"^ ~"^L
+"^X:#^X:#^X:#^X:#^X:#^X:#^X:#^(
+&^X:#^X:#^
+"^X:#^
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+}"^
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+Z"^\
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+"^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+pushButton
+Zahl
+Jahresauswertung Umsatz VJ/LJ
+PB15
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+?'^pushButton
+Zahl
+Jahresauswertung Umsatz Kunde
+Kredit-Versicherung Hr. Conrad
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+W&pushButton
+Zahl
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDesign
+True
+OpenReportInDesign
+Software\Borland\Paradox\7.0\Experts\??\Document\Form
+Software\Borland\Paradox\7.0\Experts\??\Document\Report
+ExpertDefault
+Software\Borland\Paradox\7.0\Experts\??\Document\Label
+WindowPos
+PXDVIEW TV32
+DSGNbuildMenu NOT ACTIVE!!!
+Software\Borland\Paradox\7.0
+Toolbars
+Objects
+%s %s %d
+msctls_progress32
+listbox
+combobox
+spinbox
+msctls_trackbar32
+CLSID
+pOBP
+New Bar
+File Name
+Document
+Software\Borland\Paradox\7.0\Experts\??\Document
+Object
+Software\Borland\Paradox\7.0\Experts\??\Object
+pushButton
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDesign
+True
+OpenReportInDesign
+Software\Borland\Paradox\7.0\Experts\??\Document\Form
+Software\Borland\Paradox\7.0\Experts\??\Document\Report
+ExpertDefault
+Software\Borland\Paradox\7.0\Experts\??\Document\Label
+WindowPos
+PXDVIEW TV32
+DSGNbuildMenu NOT ACTIVE!!!
+Software\Borland\Paradox\7.0
+Toolbars
+Objects
+%s %s %d
+msctls_progress32
+listbox
+combobox
+spinbox
+msctls_trackbar32
+CLSID
+pOBP
+New Bar
+File Name
+Document
+Software\Borland\Paradox\7.0\Experts\??\Document
+Object
+Software\Borland\Paradox\7.0\Experts\??\OFLM
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+?Stamm
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDesign
+True
+OpenReportInDesign
+Software\Borland\Paradox\7.0\Experts\??\Document\Form
+Software\Borland\Paradox\7.0\Experts\??\Document\Report
+ExpertDefault
+Software\Borland\Paradox\7.0\Experts\??\Document\Label
+WindowPos
+PXDVIEW TV32
+DSGNbuildMenu NOT ACTIVE!!!
+Software\Borland\Paradox\7.0
+Toolbars
+Objects
+%s %s %d
+msctls_progress32
+listbox
+combobox
+spinbox
+msctls_trackbar32
+CLSID
+pOBP
+New Bar
+File Name
+Document
+Software\Borland\Paradox\7.0\Experts\??\Document
+Object
+Software\Borland\Paradox\7.0\Experts\??\Object
+CoreUI
+Software\Borland\Paradox\7.0\Experts\??\CoreUI
+Software\Borland\Paradox\7.0
+INIT
+LANGUAGE
+%02X
+"^,D"^
+"^XPURO
+Zahl
+Update Handel
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSipushButton
+Zahl
+Update Archiv-Ablage 
+Planzahlen f
+r A. R.
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDesign
+True
+OpenReportInDesign
+Software\Borland\Paradox\7.0\Experts\??\Document\Form
+Software\Borland\Paradox\7.0\Experts\??\Document\Report
+ExpertDefault
+Software\Borland\Paradox\7.0\Experts\??\Document\Label
+WindowPos
+PXDVIEW TV32
+DSGNbuildMenu NOT ACTIVE!!!
+Software\Borland\Paradox\7.0
+Toolbars
+Objects
+%s %s %d
+msctls_progress32
+listbox
+combobox
+spinbox
+msctls_trackbar32
+CLSID
+pOBP
+New Bar
+File Name
+Document
+Software\Borland\Paradox\7.0\Experts\??\Document
+Object
+Software\Borland\Paradox\7.0\Experts\??\Object
+CoreUI
+Software\Borland\Paradox\7.0\Experts\??\CoreUI
+Software\Borland\Paradox\7.0
+INIT
+LANGUAGE
+%02X
+"^,D"^
+"^X:#^X:#^
+&^PARADOX
+"^ ~"^L
+"^X:#^X:#^X:#^X:#^X:#^X:#^X:#^(
+&^X:#^X:#^
+"^X:#^
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+}"^
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+Z"^\
+pushButton
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GDiskette
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDesign
+True
+OpenReportInDesign
+Software\Borland\Paradox\7.0\Experts\??\Document\Form
+Software\Borland\Paradox\7.0\Experts\??\Document\Report
+ExpertDefault
+Software\Borland\Paradox\7.0\Experts\??\Document\Label
+WindowPos
+PXDVIEW TV32
+DSGNbuildMenu NOT ACTIVE!!!
+Software\Borland\Paradox\7.0
+Toolbars
+Objects
+%s %s %d
+msctls_progress32
+listbox
+combobox
+spinbox
+msctls_trackbar32
+CLSID
+pOBP
+New Bar
+File Name
+Document
+Software\Borland\Paradox\7.0\Experts\??\Document
+Object
+Software\Borland\Paradox\7.0\Experts\??\Object
+CoreUI
+Software\Borland\Paradox\7.0\Experts\??\CoreUI
+Software\Borland\Paradox\7.0
+INIT
+LANGUAGE
+%02X
+"^,D"^
+"^X:#^X:#^
+&^PARADOX
+"^ ~"^L
+"^X:#^X:#^X:#^X:#^X:#^X:#^X:#^(
+&^X:#^X:#^
+"^X:#^
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+Abteilung
+Zahl
+Diskette Div Auswertung f
+r A. R.   
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDesign
+True
+OpenReportInDesign
+Software\Borland\Paradox\7.0\Experts\??\Document\Form
+Software\Borland\Paradox\7.0\Experts\??\Document\Report
+ExpertDefault
+Software\Borland\Paradox\7.0\Experts\??\Document\Label
+WindowPos
+PXDVIEW TV32
+DSGNbuildMenu NOT ACTIVE!!!
+Software\Borland\Paradox\7.0
+Toolbars
+Objects
+%s %s %d
+msctls_progress32
+listbox
+combobox
+spinbox
+msctls_trackbar32
+CLSID
+pOBP
+New Bar
+File Name
+Document
+Software\Borland\Paradox\7.0\Experts\??\Document
+Object
+Software\Borland\Paradox\7.0\Experts\??\Object
+CoreUI
+Software\Borland\Paradox\7.0\Experts\??\CoreUI
+Software\Borland\Paradox\7.0
+INIT
+LANGUAGE
+%02X
+"^,D"^
+"^X:#^X:#^
+&^PARADOX
+"^ ~"^L
+"^X:#^X:#^X:#^X:#^X:#^X:#^X:#^(
+&^X:#^X:#^
+"^X:#^
+pushButton
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+REPORT
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDesign
+True
+OpenReportInDesign
+Software\Borland\Paradox\7.0\Experts\??\Document\Form
+Software\BAuswertungAuk
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!AbtUmsetzungAUK
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^AufteilungAUK
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+Excel
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDesign
+True
+OpenReportInDesign
+Software\Borland\Paradox\7.0\Experts\??\Document\Form
+Software\Borland\Paradox\7.0\Experts\??\Document\Report
+ExpertDefault
+Software\Borland\Paradox\7.0\Experts\??\Document\Label
+WindowPos
+PXDVIEW TV32
+DSGNbuildMenu NOT ACTIVE!!!
+Software\Borland\Paradox\7.0
+Toolbars
+Objects
+%s %s %d
+msctls_progress32
+listbox
+combobox
+spinbox
+msctls_trackbar32
+CLSID
+pOBP
+New Bar
+File Name
+Document
+Software\Borland\Paradox\7.0\Experts\??\Document
+Object
+Software\Borland\Paradox\7.0\Experts\??\Object
+CoreUI
+Software\Borland\Paradox\7.0\Experts\??\CoreUI
+Software\Borland\Paradox\7.0
+INIT
+LANGUAGE
+%02X
+"^,D"^
+"^X:#^X:#^
+&^PARADOX
+"^ ~"^L
+"^X:#^X:#^X:#^X:#^X:#^X:#^X:#^(
+&^X:#^X:#^
+"^X:#^
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+&Aufraeumen
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+NullUmsatz
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDesign
+True
+OpenReportInDesign
+Software\Borland\Paradox\7.0\Experts\??\Document\Form
+Software\Borland\Paradox\7.0\Experts\??\Document\Report
+ExpertDefault
+Software\Borland\Paradox\7.0\Experts\??\DAuswertungKuk
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!AbtUmsetzungKUK
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+AufteilungKUK
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDesign
+True
+OpenReportInDesign
+Software\Borland\Paradox\7.0\Experts\??\Document\Form
+Software\Borland\Paradox\7.0\Experts\??\Document\Report
+ExpertDefault
+Software\BAuswertungKuk7
+Zahl
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDesign
+True
+OpenReportInDesign
+Software\Borland\Paradox\7.0\Experts\??\Document\Form
+Software\Borland\Paradox\7.0\Experts\??\Document\Report
+ExpertDefault
+Software\Borland\Paradox\7.0\Experts\??\Document\Label
+WindowPos
+PXDVIEW TV32
+DSGNbuildMenu NOT ACTIVE!!!
+Software\Borland\Paradox\7.0
+Toolbars
+Objects
+%s %s %d
+msctls_progress32
+listbox
+combobox
+spinbox
+msctls_trackbar32
+CLSID
+pOBP
+New Bar
+File Name
+Document
+Software\Borland\Paradox\7.0\Experts\??\Document
+Object
+Software\Borland\Paradox\7.0\Experts\??\Object
+CoreUI
+Software\Borland\Paradox\7.0\Experts\??\CoreUI
+Software\Borland\Paradox\7.0
+INIT
+LANGUAGE
+%02X
+"^,D"^
+"^X:#^X:#^
+&^PARADOX
+"^ ~"^L
+"^X:#^X:#^X:#^X:#^X:#^X:#^X:#^(
+&^X:#^X:#^
+"^X:#^
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+}"^
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+Z"^\
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+"^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+'^Pq"^
+"^X:#^
+"^X:#^X:#^
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+&^__R
+b"^X:#^X:#^X:#^X:#^X:#^
+^"^L
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+"^X:#^
+"^X:#^ 
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+&^tZ"^
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^z
+"^DBASE
+PARADOX
+:%s:%s
+"^X:#^
+"^X:#^
+.'^t/'^
+"^T-'^
+"^,-'^:
+F"^t
+'^4F"^p
+"^0,'^
+F"^t
+'^4F"^p
+"^l*'^
+F"^t
+'^4F"^p
+"^''^
+F"^t
+'^4F"^w
+"^l%'^|%'^
+$'^L%'^
+F"^t
+'^4F"^
+"^,#'^@#'^
+F"^t
+'^4F"^x
+"^l '^
+'^D '^
+F"^t
+'^4F"^p
+"^,D"^
+F"^t
+'^4F"^p
+"^X:#^X:#^X:#^X:#^X:#^
+"^X:#^:
+'^pJ#^
+<notype>
+**BCCxh1
+__GetExceptDLLinfo
+Stack Overflow!
+Error 0
+Invalid function number
+No such file or directory
+Path not found
+Too many open files
+Permission denied
+Bad file number
+Memory arena trashed
+Not enough memory
+Invalid memory block address
+Invalid environment
+Invalid format
+Invalid access code
+Invalid data
+Bad address
+No such device
+Attempted to remove current directory
+Not same device
+No more files
+Invalid argument
+Arg list too big
+Exec format error
+Cross-device link
+Too many open files
+No child processes
+Inappropriate I/O control operation
+Executable file in use
+File too large
+No space left on device
+Illegal seek
+Read-only file system
+Too many links
+Broken pipe
+Math argument
+Result too large
+File already exists
+Possible deadlock
+Operation not permitted
+No such process
+Interrupted function call
+Input/output error
+No such device or address
+Resource temporarily unavailable
+Block device required
+Resource busy
+Not a directory
+Is a directory
+Filename too long
+Unknown error
+(null)
+),(((((),(((
+*(((
+         !!!!!                  
+@@@@@@@@@@@@@@@
+@@@@@@@
+@@@@@@
+@@@@ 
+sqrt
+sqrtl
+##^L&#^|&#^
+*#^printf : floating point formats not linked
+scanf : floating point formats not linked
+##^H##^<
+'^DOMAIN
+SING
+OVERFLOW
+UNDERFLOW
+TLOSS
+PLOSS
+-INF
++INF
+-NAN
++NAN
+%s: %s error
+%s: %s error
+pushButton
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDesign
+True
+OpenReportInDesign
+Software\Borland\Paradox\7.0\Experts\??\Document\Form
+Software\Borland\Paradox\7.0\Experts\??\Document\Report
+ExpertDefault
+Software\Borland\Paradox\7.0\Experts\??\Document\Label
+WindowPos
+PXDVIEW TV32
+DSGNbuildMenu NOT ACTIVE!!!
+Software\Borland\Paradox\7.0
+Toolbars
+Objects
+%s %s %d
+msctls_progress32
+listbox
+combobox
+spinbox
+msctls_trackbar32
+CLSID
+pOBP
+New Bar
+File Name
+Document
+Software\Borland\Paradox\7.0\Experts\??\Document
+Object
+Software\Borland\Paradox\Sperren
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+Update
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+EndSperre
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDesign
+True
+OpenReportInDesign
+Software\Borland\Paradox\7.0\Experts\??\Document\Form
+Software\Borland\Paradox\7.0\Experts\??\Document\Report
+ExpertDefault
+Software\Borland\Paradox\7.0\Experts\??\Document\Label
+WindowPos
+PXDVIEW TV32
+DSGNbuildMenu NOT ACTIVE!!!
+Software\Borland\Paradox\7.0
+Toolbars
+Objects
+%s %s %d
+msctls_progress32
+listbox
+combobox
+spinbox
+msctls_trackbar32
+CLSID
+pOBP
+New Bar
+File Name
+Document
+Software\Borland\Paradox\7.0\Experts\??\Document
+Object
+Software\Borland\Paradox\7.0\Experts\??\Object
+CoreUI
+Software\Borland\Paradox\7.0\Experts\??\CoreUI
+Software\Borland\Paradox\7.0
+INIT
+LANGUAGE
+%02X
+"^,D"^
+"^X:#^X:#^
+&^PARADOX
+"^ ~"^L
+"^X:#^X:#^X:#^X:#^X:#^X:#^X:#^(
+&^X:#^X:#^
+"^X:#^
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+Auswert
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Aukabtalt
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+?stamm
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+Rularchiv
+Zahl
+Update Analysen-Programm GL
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInFormpushButton
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDesign
+True
+OpenReportInDesign
+Software\Borland\Paradox\7.0\Experts\??\Document\Form
+Software\Borland\Paradox\7.0\Experts\??\Document\Report
+ExpertDefault
+Software\Borland\Paradox\7.0\Experts\??\Document\Label
+WindowPos
+PXDVIEW TV32
+DSGNbuildMenu NOT ACTIVE!!!
+Software\Borland\Paradox\7.0
+Toolbars
+Objects
+%s %s %d
+msctls_progress32
+listbox
+combobox
+spinImport
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+Report
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDesign
+True
+OpenReportInDesign
+Software\Borland\Paradox\7.0\Experts\??\Document\Form
+Software\Borland\Paradox\7.0\Experts\??\Document\Report
+ExpertDefault
+Software\Borland\Paradox\7.0\Experts\??\Document\Label
+WindowPos
+PXDVIEW TV32
+DSGNbuildMenu NOT ACTIVE!!!
+Software\Borland\Paradox\7.0
+Toolbars
+Objects
+%s %s %d
+msctls_progress32
+listbox
+combobox
+spinbox
+msctls_trackbar32
+CLSummen
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+?'^OhneNr
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+Archiv
+Zahl
+Fax Auswertung
+Frachtkosten PU f
+r A. R.  
+PB13
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDesign
+True
+OpenReportInDesign
+Software\Borland\Paradox\7.0\Experts\??\Document\Form
+Software\Borland\Paradox\7.0\Experts\??\Document\Report
+ExpertDefault
+Software\Borland\Paradox\7.0\Experts\??\Document\Label
+WindowPos
+PXDVIEW TV32
+DSGNbuildMenu NOT ACTIVE!!!
+Software\Borland\Paradox\7.0
+Toolbars
+Objects
+%s %s %d
+msctls_progress32
+listbox
+combobox
+spinbox
+msctls_trackbar32
+CLSID
+pOBP
+New Bar
+File Name
+Document
+Software\Borland\Paradox\7.0\Experts\??\Document
+Object
+Software\Borland\Paradox\7.0\Experts\??\Object
+CoreUI
+Software\Borland\Paradox\7.0\Experts\??\CoreUI
+Software\Borland\Paradox\7.0
+INIT
+LANGUAGE
+%02X
+"^,D"^
+"^X:#^X:#^
+&^PARADOX
+"^ ~"^L
+"^X:#^X:#^X:#^X:#^X:#^X:#^X:#^(
+&^X:#^X:#^
+"^X:#^
+q"^HpushButton
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettExcelAusgabe
+Zahl
+Anzahl Positionen Hr. Heyken
+PB10
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+SpushButton
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInExcelAusgabe
+Zahl
+PB12
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDesign
+True
+OpenReportInDesign
+Software\Borland\Paradox\7.0\Experts\??\Document\Form
+Software\Borland\Paradox\7.0\Experts\??\Document\Report
+ExpertDefault
+Software\Borland\Paradox\7.0\Experts\??\Document\Label
+WindowPos
+PXDVIEW TV32
+DSGNbuildMenu NOT ACTIVE!!!
+Software\Borland\Paradox\7.0
+Toolbars
+Objects
+%s %s %d
+msctls_progress32
+listbox
+combobox
+spinbox
+msctls_trackbar32
+CLSID
+pOBP
+New Bar
+File Name
+Document
+Software\Borland\Paradox\7.0\Experts\??\Document
+Object
+Software\Borland\Paradox\7.0\Experts\??\Object
+CoreUI
+Software\Borland\Paradox\7.0\Experts\??\CoreUI
+Software\Borland\Paradox\7.0
+INIT
+LANGUAGE
+%02X
+"^,D"^
+"^X:#^X:#^
+&^PARADOX
+"^ ~"^L
+"^X:pushButton
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDesign
+True
+OpenReportInDesign
+Software\Borland\Paradox\7.0\Experts\??\Document\Form
+Software\Borland\Paradox\7.0\Experts\??\Document\Report
+ExpertDefault
+Software\Borland\Paradox\7.0\Experts\??\Document\Label
+WindowPos
+PXDVIEW TV32
+DSGNbuildMenu NOT ACTIVE!!!
+Software\Borland\Paradox\7.0
+Toolbars
+Objects
+%s %s %d
+msctls_progress32
+listbox
+combobox
+spinbox
+msctls_trackbar32
+CLSID
+pOBP
+New Bar
+File Name
+Document
+Software\Borland\Paradox\7.0\Experts\??\Document
+Object
+Software\Borland\Paradox\7.0\Experts\??\Object
+CoreUI
+Software\BorSperren
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Update
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+EndSperre
+Zahl
+Update Analysen-Programm GL Skonto
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDesign
+True
+OpenReportInDesign
+Software\Borland\Paradox\7.0\Experts\??\Document\Form
+Software\Borland\Paradox\7.0\Experts\??\Document\Report
+ExpertDefault
+Software\Borland\Paradox\7.0\Experts\??\Document\Label
+WindowPos
+PXDVIEW TV32
+DSGNbuildMenu NOT ACTIVE!!!
+Software\Borland\Paradox\7.0
+Toolbars
+Objects
+%s %s %d
+nwpushButton
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^Auswert
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+'Report
+Zahl
+Update Verpackung
+Internet Auswertung
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^;pushButton
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!Auswert1
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+KMonwert
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+drkwdh
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDesign
+True
+OpenReportInDesign
+Software\Borland\Paradox\7.0\Experts\??\Document\Form
+Software\Borland\Paradox\7.0\Experts\??\Document\Report
+ExpertDefault
+Software\Borland\Paradox\7.0\Experts\??\Document\Label
+WindowPos
+PXDVIEW TV32
+DSGNbuildMenu NOT ACTIVE!!!
+Software\Borland\Paradox\7.0
+Toolbars
+Objects
+%s %s %d
+msctls_progress32
+listbox
+combobox
+spinbox
+msctls_trackbar32
+CLSID
+pOBP
+New Bar
+File Name
+Document
+Software\Borland\Paradox\7.0\Experts\??\Document
+Object
+Software\Borland\Paradox\7.0\Experts\??\Object
+CoreUI
+Software\Borland\Paradox\7.0\Experts\??\CoreUI
+Software\Borland\Paradox\7.0
+INIT
+LANGUAGE
+%02X
+"^,D"^
+"^X:#^X:#^
+&^PARADOX
+"^ ~"^L
+"^X:#^X:#^X:#^X:#^X:#^X:#^X:#^(
+&^X:#^X:#^
+"^X:#^
+Verteil
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+Report
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:Auswert
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPagPr
+fenMonat
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+?Hauptprg
+Zahl
+Update Kosten-Programm
+PB11
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+J&^pushButton
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+ArchKopie
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+?'^KostLeer
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^UpdRechsum
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+UpdVerpLagVuV
+|/-\
+UIOBJUpdFracht
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+'UpdArchiv
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDesign
+True
+OpenReportInDesign
+Software\Borland\Paradox\7.0\Experts\??\Document\Form
+Software\Borland\Paradox\7.0\Experts\??\Document\Report
+ExpertDefault
+Software\Borland\Paradox\7.0\Experts\??\Document\Label
+WindowPos
+PXDVIEW TV32
+DSGNbuildMenu NOT ACTIVE!!!
+Software\Borland\Paradox\7.0
+Toolbars
+Objects
+%s %s %d
+msctls_progress32
+listbox
+combobox
+spinbox
+msctls_trackbar32
+CLSID
+pOBP
+New Bar
+File Name
+Document
+Software\Borland\Paradox\7.0\Experts\??\Document
+Object
+Software\Borland\Paradox\7.0\Experts\??\Object
+CoreUI
+Software\Borland\Paradox\7.0\Experts\??\CoreUI
+Software\Borland\Paradox\7.0
+INIT
+LANGUAGE
+%02X
+"^,D"^
+"^X:#^X:#^
+&^PARADOX
+"^ ~"^L
+"^X:#^X:#^X:#^X:#^X:#^X:#^X:#^(
+&^X:#^X:#^
+"^X:#^
+"^UpdSkonto
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDesign
+True
+OpenReportInDesign
+Software\Borland\Paradox\7.0\Experts\??\Document\Form
+Software\Borland\Paradox\7.0\Experts\??\Document\Report
+ExpertDefault
+Software\Borland\Paradox\7.0\Experts\??\Document\Label
+WindowPos
+PXDVIEW TV32
+DSGNbuildMenu NOT ACTIVE!!!
+Software\Borland\Paradox\7.0
+Toolbars
+Objects
+%s %s %d
+msctls_progress32
+listbox
+combobox
+spinbox
+msctls_trackbar32
+CLSID
+pOBP
+New Bar
+File Name
+Document
+Software\Borland\Paradox\7.0\Experts\??\Document
+Object
+Software\Borland\Paradox\7.0\Experts\??\Object
+CoreUI
+Software\Borland\Paradox\7.0\Experts\??\CoreUI
+Software\Borland\Paradox\7.0
+INIT
+LANGUAGE
+%02X
+"^,D"^
+"^X:#^X:#^
+&^PARADOX
+"^ ~"^L
+"^X:#^X:#^X:#^X:#^X:#^X:#^X:#^(
+&^X:#^X:#^
+"^X:#^
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+}"^
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+Z"^\
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+"^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+'^Pq"^
+"^X:#^
+"^X:#^X:#^
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+&^__R
+b"^X:#^X:#^X:#^X:#^X:#^
+^"^L
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+"^X:#^
+"^X:#^ 
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+&^tZ"^
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^z
+"^DBASE
+PARADOX
+:%s:%s
+"^X:#^
+"^X:#^
+.'^t/'^
+"^T-'^
+"^,-'^:
+F"^t
+'^4F"^p
+"^0,'^
+F"^t
+'^4F"^p
+"^l*'^
+F"^t
+'^4F"^p
+"^''^
+F"^t
+'^4F"^w
+"^l%'^|%'^
+$'^L%'^
+F"^t
+'^4F"^
+"^,#'^@#'^
+F"^t
+'^4F"^x
+"^l '^
+'^D '^
+F"^t
+'^4F"^p
+"^,D"^
+F"^t
+'^4F"^p
+"^X:#^X:#^X:#^X:#^X:#^
+"^X:#^:
+'^pJ#^
+<notype>
+**BCCxh1
+__GetExceptDLLinfo
+Stack Overflow!
+UpdEntwKost
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDesign
+True
+OpenReportInDesign
+Software\Borland\Paradox\7.0\Experts\??\Document\Form
+Software\Borland\Paradox\7.0\Experts\??\Document\Report
+ExpertDefault
+Software\Borland\Paradox\7.0\Experts\??\Document\Label
+WindowPos
+PXDVIEW TV32
+DSGNbuildMenu NOT ACTIVE!!!
+Software\Borland\Paradox\7.0
+Toolbars
+Objects
+%s %s %d
+msctls_progress32
+listbox
+combobox
+spinbox
+msctls_trackbar32
+CLSID
+pOBP
+New Bar
+File Name
+Document
+Software\Borland\Paradox\7.0\Experts\??\Document
+Object
+Software\Borland\Paradox\7.0\Experts\??\Object
+CoreUI
+Software\Borland\Paradox\7.0\Experts\??\CoreUI
+Software\Borland\Paradox\7.0
+INIT
+LANGUAGE
+%02X
+"^,D"^
+"^X:#^X:#^
+&^PARADOX
+"^ ~"^L
+"^X:#^X:#^X:#^X:#^X:#^X:#^X:#^(
+&^X:#^X:#^
+"^X:#^
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+}"^
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+Z"^\
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+"^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+'^Pq"^
+"^X:#^
+"^X:#^X:#^
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+&^__R
+b"^X:#^X:#^X:#^X:#^X:#^
+^"^L
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+"^X:#^
+"^X:#^ 
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+&^tZ"^
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^z
+"^DBASE
+PARADOX
+:%s:%s
+"^X:#^
+"^X:#^
+.'^t/'^
+"^T-'^
+"^,-'^:
+F"^t
+'^4F"^p
+"^0,'^
+F"^t
+'^4F"^p
+"^l*'^
+F"^t
+'^4F"^p
+"^''^
+F"^t
+'^4F"^w
+"^l%'^|%'^
+$'^L%'^
+F"^t
+'^4F"^
+"^,#'^@#'^
+F"^t
+'^4F"^x
+"^l '^
+'^D '^
+F"^t
+'^4F"^p
+"^,D"^
+F"^t
+'^4F"^p
+"^X:#^X:#^X:#^X:#^X:#^
+"^X:#^:
+'^pJ#^
+<notype>
+**BCCxh1
+__GetExceptDLLinfo
+Stack Overflow!
+AusgabeTab
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+AUpdDB1_4
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDesign
+True
+OpenReportInDesign
+Software\Borland\Paradox\7.0\Experts\??\Document\Form
+Software\Borland\Paradox\7.0\Experts\??\Document\Report
+ExpertDefault
+Software\Borland\Paradox\7.0\Experts\??\Document\Label
+WindowPos
+PXDVIEW TV32
+DSGNbuildMenu NOT ACTIVE!!!
+Software\Borland\Paradox\7.0
+Toolbars
+Objects
+%s %s %d
+msctls_progress32
+listbox
+combobox
+spinbox
+msctls_trackbar32
+CLSID
+pOBP
+New Bar
+File Name
+Document
+Software\Borland\Paradox\7.0\Experts\??\Document
+Object
+Software\Borland\Paradox\7.0\Experts\??\Object
+CoreUI
+Software\Borland\Paradox\7.0\Experts\??\CoreUI
+Software\Borland\Paradox\7.0
+INIT
+LANGUAGE
+%02X
+"^,D"^
+"^X:#^X:#^
+&^PARADOX
+"^ ~"^L
+"^X:#^X:#^X:#^X:#^X:#^X:#^X:#^(
+&^X:#^X:#^
+"^X:#^
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+}"^
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+Z"^\
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+"^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+'^Pq"^
+"^X:#^
+"^X:#^X:#^
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+&^__R
+b"^X:#^X:#^X:#^X:#^X:#^
+^"^L
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+"^X:#^
+"^X:#^ 
+q"^H
+"^@d"^T
+"^`}"^
+|"^S
+&^tZ"^
+"^@d"^T
+"^`}"^
+|"^S
+q"^H
+"^@d"^T
+"^`}"^
+|"^z
+"^DBASE
+PARADOX
+:%s:%s
+"^X:#^
+"^X:#^
+.'^t/'^
+"^T-'^
+"^,-'^:
+F"^t
+'^4F"^p
+"^0,'^
+F"^t
+'^4F"^p
+"^l*'^
+F"^t
+'^4F"^p
+"^''^
+F"^t
+'^4F"^w
+"^l%'^|%'^
+$'^L%'^
+F"^t
+'^4F"^
+"^,#'^@#'^
+F"^t
+'^4F"^x
+"^l '^
+'^D '^
+F"^t
+'^4F"^p
+"^,D"^
+F"^t
+'^4F"^p
+"^X:#^X:#^X:#^X:#^X:#^
+"^X:#^:
+'^pJ#^
+<notype>
+**BCCxh1
+__GetExceptDLLinfo
+Stack Overflow!
+Error 0
+Invalid function number
+No such file or directory
+Path not found
+Too many open files
+Permission denied
+Bad file number
+Memory arena trashed
+Not enough memory
+Invalid memory block address
+Invalid environment
+Invalid format
+Invalid access code
+Invalid data
+Bad address
+No such device
+Attempted to remove current directory
+Not same device
+No more files
+Invalid argument
+Arg list too big
+Exec format error
+Cross-device link
+Too many open files
+No child processes
+Inappropriate I/O control operation
+Executable file in use
+File too large
+No space left on device
+Illegal seek
+Read-only file system
+Too many links
+Broken pipe
+Math argument
+Result too large
+File already exists
+Possible deadlock
+Operation not permitted
+No such process
+Interrupted function call
+Input/output error
+No such device or address
+Resource temporarily unavailable
+Block device required
+Resource busy
+Not a directory
+Is a directory
+Filename too long
+Unknown error
+(null)
+),(((((),(((
+*(((
+         !!!!!                  
+@@@@@@@@@@@@@@@
+@@@@@@@
+@@@@@@
+@@@@ 
+sqrt
+sqrtl
+##^L&#^|&#^
+*#^printf : floating point formats not linked
+scanf : floating point formats not linked
+##^H##^<
+'^DOMAIN
+SING
+OVERFLOW
+UNDERFLOW
+TLOSS
+PLOSS
+-INF
++INF
+-NAN
++NAN
+%s: %s error
+%s: %s error
+'^Out of memory
+Illegal mode in _vector_new_
+Pure virtual function called
+kernel32.dll
+Borland32
+Abnormal program termination
+rC#^
+pJ#^
+pJ#^
+UpdKoJar
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDesign
+True
+OpenReportInDesign
+Software\Borland\Paradox\7.0\Experts\??\Document\Form
+Software\Borland\Paradox\7.0\Experts\??\Document\Report
+ExpertDefault
+Software\Borland\Paradox\7.0\Experts\??\Document\Label
+WindowPos
+PXDVIEW TV32
+DSGNbuildMenu NOT ACTIVE!!!
+Software\Borland\Paradox\7.0
+Toolbars
+Objects
+%s %s %d
+msctls_progress32
+listbox
+combobox
+spinbox
+msctls_trackbar32
+CLSID
+pOBP
+New Bar
+File Name
+Document
+Software\Borland\Paradox\7.0\Experts\??\Document
+ObjeUpdate
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RuleKmosKo
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidthAnwdMoKopie
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDesign
+True
+OpenReportInDesign
+Software\Borland\Paradox\7.0\Experts\??\Document\Form
+Software\Borland\Paradox\7.0\Experts\??\Document\Report
+ExpertDefault
+Software\Borland\Paradox\7.0\Experts\??\Document\Label
+WindowPos
+PXDVIEW TV32
+DSGNbuildMenu NOT ACTIVE!!!
+Software\Borland\Paradox\7.0
+Toolbars
+Objects
+%s %s %d
+msctls_progress32
+listbox
+combobox
+spinbox
+msctls_trackbar32
+CLSID
+pOBP
+New Bar
+File Name
+Document
+Software\Borland\Paradox\7.0\Experts\??\Document
+Object
+Software\Borland\Paradox\7.0\Experts\??\Object
+CoreUI
+Software\Borland\Paradox\7.0\Experts\??\CoreUI
+Software\Borland\Paradox\7.0
+INIT
+LANGUAGE
+%02X
+"^,D"^
+"^X:#^X:#^
+&^PARADOX
+"^ ~"^L
+"^X:#^X:#^X:#^X:#^X:#^X:#^X:#^(
+&^X:#^X:#^
+"^X:#^
+q"^H
+"^Sperren
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+EndSperre
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+@'^0X&^
+W&^0W&^
+@'^HW&^
+?'^k@'^
+@'^w@'^
+A'^ V&^8V&^
+?'^LV&^dV&^
+@'^|V&^
+Properties
+OpenFormInDesign
+True
+OpenReportInDesign
+Software\Borland\Paradox\7.0\Experts\??\Document\Form
+Software\Borland\Paradox\7.0\Experts\??\Document\Report
+ExpertDefault
+Software\Borland\Paradox\7.0\Experts\??\Document\Label
+WindowPos
+PXDVIEW TV32
+DSGNbuildMenu NOT ACTIVE!!!
+Software\Borland\Paradox\7.0
+Toolbars
+Objects
+%s %s %d
+msctls_progress32
+listbox
+combobox
+spinbox
+msctls_trackbar32
+CLSID
+pOBP
+New Bar
+File Name
+Document
+Software\Borland\Paradox\7.0\Experts\??\Document
+Object
+Software\Borland\Paradox\7.0\Experts\??\Object
+CoreUI
+Software\Borland\Paradox\7.0\Experts\??\CoreUI
+Software\Borland\Paradox\7.0
+INIT
+LANGUAGE
+%02X
+"^,D"^
+"^X:#^X:#^
+&^PARADOX
+"^ ~"^L
+"^X:#^X:#^X:#^X:#^X:#^X:#^X:#^(
+&^X:#^X:#^
+"^X:#^
+"UpdBudkua
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+SavKost
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulerHorz
+RulerExtd
+Grid
+GridSnap
+BandLabels
+StatusLineInfo
+Zoom
+GridSettings
+100%
+200%
+400%
+Fit Width
+Fit Height
+Best Fit
+SelectFromInside
+FrameObjects
+FlickerFreeDraw
+OutlinedMove
+Designer
+Properties
+ScreenPageDesktopSize
+True
+ScrollBarsInForms
+ScreenPageWidth
+ScreenPageHeight
+ProtoFile
+ProtoFilePrt
+PXTOOLS.FT
+intl
+iMeasure
+Arial
+I&^pB&^
+"^XR&^
+G&^ I&^DB&^
+!^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^X:#^`W&^xW&^
+Stamm
+Zahl
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Allgemein),W.2,ED,T
+LEISTE
+JA,$
+ZAHL
+MSGEND
+QUERY
+:KOSTEN:ARCHIVMM.DB | SkontoDM          | Lagerkost         | VuV               |
+            | leer, aendernzu 0 | leer, aendernzu 0 | leer, aendernzu 0 |
+:KOSTEN:ARCHIVMM.DB | Fracht            |
+            | leer, aendernzu 0 |
+ENDQUERY
+MSGEND
+MSGEND
+QUERY
+:KOSTEN:ARCHIVMM.DB | Kunde  | Firm   | JJJJ   | MM     | Renum  |
+            | Check  | Check  | Check  | Check  | Check  |
+:KOSTEN:ARCHIVMM.DB | Umsatz                  |
+            | rechne summe als umsatz |
+ENDQUERY
+MSGEND
+QUERY
+:PRIVAT:ANTWORT.DB | Kunde     | Firm      | JJJJ      | MM        |
+                   | Check _fb | Check _fa | Check _fe | Check _ff |
+:PRIVAT:ANTWORT.DB | Renum     | Umsatz    |
+                   | Check _fc | Check _fd |
+:KOSTEN:RECHSUM.DB | Firm | Kunde | Renum | Umsatz | JJJJ | MM  |
+Einfuegen  | _fa  | _fb   | _fc   | _fd    | _fe  | _ff |
+ENDQUERY
+MSGEND
+MSGEND
+QUERY
+:KOSTEN:ARCHIVMM.DB | Firm                       | GebNr        | Umsatz |
+            | _Verbindung2, _Verbindung1 | _Verbindung3 | _ums   |
+:KOSTEN:ARCHIVMM.DB | Abt          | AnzGeb | MatKost | VerpKost            |
+            | _Verbindung4 | _ag    | _matko  | aendernzu _ag * _fg |
+:KOSTEN:ARCHIVMM.DB | Lagerkost                       | VuV                          |
+            | aendernzu (_matko *  _fb) / 100 | aendernzu (_ums * _fa) / 100 |
+:KOSTEN:FAKTORX.DB | FA           | VKABT        | GuV% | LagKost |
+           | _Verbindung1 | _Verbindung4 | _fa  | _fb     |
+:VERPACK:EMBSTAM.DB | Fa           | Nr           | L-EK |
+                                | _Verbindung2 | _Verbindung3 | _fg  |
+ENDQUERY
+MSGEND
+MSGEND
+MSGEND
+QUERY
+:KOSTEN:KMOSKO.DB | FA          | KUNDE      |
+         | _Verbindung1 |_Verbindung2 |
+:KOSTEN:KMOSKO.DB | RECHNR      | SKTODM | MM  | JJJJ |
+         
+| _Verbindung3 | _fa    | _fb | _fc  |
+:KOSTEN:SKONTOMO.DB | FIRMA        | KUNDE        | RENR         | SKONTODM | ZMM |
+Einfuegen  
+  | _Verbindung1 | _Verbindung2 | _Verbindung3 | _fa      | _fb |
+:KOSTEN:SKONTOMO.DB | ZJJJJ |
+           | _fc   |
+ENDQUERY
+MSGEND
+QUERY
+:KOSTEN:KMOSKO.DB | FA            | KUNDE       |
+         | _Verbindung4 | _Verbindung5 |
+:KOSTEN:KMOSKO.DB | RECHNR       | SKTODM | MM  | JJJJ |
+         
+| _Verbindung6| _fa    | _fb | _fc  |
+:KOSTEN:RECHSUM.DB | Firm         | Kunde        | Renum        | Umsatz |
+         
+ | _Verbindung4 | _Verbindung5 | _Verbindung6 | _ums   |
+:KOSTEN:RECHSUM.DB | Skonto        | SktoPrz                      |
+          | aendernzu _fa | aendernzu (_fa / _ums) * 100 |
+ENDQUERY
+MSGEND
+QUERY
+:KOSTEN:SKONTOMO.DB | FIRMA        | KUNDE        | RENR         | SKONTODM |
+            | _Verbindung1 | _Verbindung2 | _Verbindung3 | _fd      |
+:KOSTEN:SKONTOMO.DB | BMM           | BJJJJ         | UmsatzDM      |
+            | aendernzu _fb | aendernzu _fa | aendernzu _fc |
+:KOSTEN:SKONTOMO.DB | Prozent                      |
+            | aendernzu ( _fd / _fc) * 100 |
+:KOSTEN:RECHSUM.DB | Firm         | Kunde        | Renum        | Umsatz | JJJJ | MM  |
+           | _Verbindung1 | _Verbindung2 | _Verbindung3 | _fc    | _fa  | _fb |
+ENDQUERY
+MSGEND
+QUERY
+:KOSTEN:ARCHIVKO.DB | Kunde        | Firm         | JJJJ         | MM           |
+            | _Verbindung2 | _Verbindung1 | _Verbindung4 | _Verbindung3 |
+:KOSTEN:ARCHIVKO.DB | Renum        | Umsatz | SkontoDM                    |
+            | _Verbindung5 | _fa    | aendernzu (_fa * _fb) / 100 |
+:KOSTEN:SKONTOMO.DB | FIRMA        | KUNDE        | RENR         | BMM          |
+            | _Verbindung1 | _Verbindung2 | _Verbindung5 | _Verbindung3 |
+:KOSTEN:SKONTOMO.DB | BJJJJ        | Prozent |
+            | _Verbindung4 | _fb     |
+ENDQUERY
+MSGEND
+MSGEND
+QUERY
+:KOSTEN:anwendmo.DB | FA           | PERSNR       | REISEK | ZEITAUFW |
+           | _Verbindung1 | _Verbindung2 | _r1    | _k2      |
+:KOSTEN:anwendmo.DB | REISEKOSTEN       | ZEITKOSTEN        |
+         
+  | aendernzu _r1*_r2 | aendernzu _k1*_k2 |
+:KOSTEN:Perskost.db | Firma        | PersNr       | Kosten |
+           | _Verbindung1 | _Verbindung2 | _k1    |
+:KOSTEN:Faktorx.db | FA           | REISEK |
+        
+ | _Verbindung1 | _r2    |
+ENDQUERY
+MSGEND
+QUERY
+:KOSTEN:anwendmo.DB | REISEKOSTEN | ZEITKOSTEN | EXTPRUFKO | TOTAL                 |
+        
+  | _r1         | _k1        | _p1       | aendernzu _r1+_k1+_p1 |
+ENDQUERY
+MSGEND
+MSGEND
+QUERY
+:KOSTEN:ANWENDJA.DB | FA     | AE       | MM     | JJJJ   | ARTIKEL |
+            | Check  | E ODER C | Check  | Check  | Check   |
+:KOSTEN:ANWENDJA.DB | TOTAL                  |
+            | rechne summe als total |
+ENDQUERY
+MSGEND
+QUERY
+:PRIVAT:ANTWORT.DB | FA           | MM           | JJJJ         |
+                   | _Verbindung1 | _Verbindung3 | _Verbindung4 |
+:PRIVAT:ANTWORT.DB | ARTIKEL      | Total |
+                   | _Verbindung2 | _ft   |
+:KOSTEN:ARTKORE.DB | Firma        | Artikel      | MM           | JJJJ         |
+           | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+:KOSTEN:ARTKORE.DB | EntwKost                 |
+           | _fe, aendernzu _fe + _ft |
+ENDQUERY
+MSGEND
+QUERY
+:KOSTEN:ANWENDJA.DB | FA     | AE | MM     | JJJJ   | TOTAL                  |
+            | Check  | A  | Check  | Check  | rechne summe als total |
+ENDQUERY
+MSGEND
+QUERY
+:PRIVAT:ANTWORT.DB | FA           | MM           | JJJJ         | Total |
+                   | _Verbindung1 | _Verbindung2 | _Verbindung3 | _fu   |
+:KOSTEN:FIRKORE.DB | Firma        | MM           | JJJJ         |
+           | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+:KOSTEN:FIRKORE.DB | AnwendKost                 |
+           | _faa, aendernzu _faa + _fu |
+ENDQUERY
+MSGEND
+QUERY
+:KOSTEN:ANWENDJA.DB | FA     | AE     | MM     | JJJJ   | TOTAL                  |
+            | Check  | C ODER E | Check  | Check  | rechne summe als total |
+ENDQUERY
+MSGEND
+QUERY
+:PRIVAT:ANTWORT.DB | FA           | MM           | JJJJ         | Total |
+                   | _Verbindung1 | _Verbindung2 | _Verbindung3 | _ft   |
+:KOSTEN:FIRKORE.DB | Firma        | MM           | JJJJ         |
+           | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+:KOSTEN:FIRKORE.DB | EntwKost                 |
+           | _fe, aendernzu _fe + _ft |
+ENDQUERY
+MSGEND
+QUERY
+:KOSTEN:ANWENDJA.DB | FA     |VKB| AE | MM     | JJJJ   | TOTAL                  |
+            | Check  |check| A  | Check  | Check  | rechne summe als total |
+ENDQUERY
+MSGEND
+QUERY
+:PRIVAT:ANTWORT.DB | FA           |VKB| MM           | JJJJ         | Total |
+                   | _Verbindung1 |_vkb| _Verbindung2 | _Verbindung3 | _fu   |
+:KOSTEN:ABTKORE.DB | Firma        | MM           | JJJJ         |
+           | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+:KOSTEN:ABTKORE.DB | AnwendKost                 |
+           | _faa, aendernzu _faa + _fu |
+ENDQUERY
+MSGEND
+QUERY
+:KOSTEN:ANWENDJA.DB | FA     |VKB  | AE       | MM     | JJJJ   | TOTAL                  |
+                    | Check  |Check| C ODER E | Check  | Check  | rechne summe als total |
+ENDQUERY
+MSGEND
+QUERY
+:PRIVAT:ANTWORT.DB | FA           |VKB| MM           | JJJJ         | Total |
+                   | _Verbindung1 |_abt| _Verbindung2 | _Verbindung3 | _ft   |
+:KOSTEN:ABTKORE.DB | Firma        | MM           | JJJJ         |
+           | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+:KOSTEN:ABTKORE.DB | EntwKost                 |
+           | _fe, aendernzu _fe + _ft |
+ENDQUERY
+MSGEND
+QUERY
+:KOSTEN:ANWENDJA.DB | FA     | AE | MM     | JJJJ   | KUNDE  | TOTAL                  |
+            | Check  | A  | Check  | Check  | Check  | rechne summe als total |
+ENDQUERY
+MSGEND
+QUERY
+:PRIVAT:ANTWORT.DB | FA           | MM           | JJJJ         |
+                   | _Verbindung1 | _Verbindung3 | _Verbindung4 |
+:PRIVAT:ANTWORT.DB | KUNDE        | Total |
+                   | _Verbindung2 | _ft   |
+:KOSTEN:KUNKORE.DB | Firma        | Kunde        | MM           | JJJJ         |
+           | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+:KOSTEN:KUNKORE.DB | AnwendKost               |
+           | _fa, aendernzu _fa + _ft |
+ENDQUERY
+MSGEND
+QUERY
+:KOSTEN:ANWENDJA.DB | FA     | AE      | MM     | JJJJ   | KUNDE  |
+            | Check  | C | Check  | Check  | Check  |
+:KOSTEN:ANWENDJA.DB | TOTAL                  |
+            | rechne summe als total |
+ENDQUERY
+MSGEND
+QUERY
+:PRIVAT:ANTWORT.DB | FA           | MM           | JJJJ         |
+                   | _Verbindung1 | _Verbindung3 | _Verbindung4 |
+:PRIVAT:ANTWORT.DB | KUNDE        | Total |
+                   | _Verbindung2 | _ft   |
+:KOSTEN:KUNKORE.DB | Firma        | Kunde        | MM           | JJJJ         |
+           | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+:KOSTEN:KUNKORE.DB | EntwKost                 |
+           | _fe, aendernzu _fe + _ft |
+ENDQUERY
+MSGEND
+QUERY
+:KOSTEN:ANWENDJA.DB | FA     | AE       | MM     | JJJJ   | WAGRUP |
+            | Check  | E ODER C | Check  | Check  | Check  |
+:KOSTEN:ANWENDJA.DB | TOTAL                  |
+            | rechne summe als total |
+ENDQUERY
+MSGEND
+QUERY
+:PRIVAT:ANTWORT.DB | FA           | MM           | JJJJ         |
+                   | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+:PRIVAT:ANTWORT.DB | WAGRUP       | Total |
+                   | _Verbindung4 | _ft   |
+:KOSTEN:WGPKORE.DB | Firma        | Wagrup       | MM           | JJJJ         |
+           | _Verbindung1 | _Verbindung4 | _Verbindung2 | _Verbindung3 |
+:KOSTEN:WGPKORE.DB | EntwKost                 |
+           | _fe, aendernzu _fe + _ft |
+ENDQUERY
+MSGEND
+MSGEND
+QUERY
+:KOSTEN:ARCHIVKO.DB | Firm   | Abt    |JJJJ    | MM     | ArtNr  | Umsatz                |
+              | Check  | Check  |Check   | Check  | Check  | rechne summe als fums |
+:KOSTEN:ARCHIVKO.DB | MatKost               | VerpKost               |
+           | rechne summe als fmat | rechne summe als fverp |
+:KOSTEN:ARCHIVKO.DB | FertKost               | SkontoDM                 |
+            | rechne summe als ffert | rechne summe als fskonto |
+:KOSTEN:ARCHIVKO.DB | Lagerkost             | VuV                   |
+            | rechne summe als flag | rechne summe als fvuv |
+:KOSTEN:ARCHIVKO.DB | Fracht                   |
+            | rechne summe als ffracht |
+ENDQUERY
+MSGEND
+QUERY
+:PRIVAT:ANTWORT.DB | Firm         |Abt  | JJJJ               |
+                   | _Verbindung1 |_abt |_Verbindung3 |
+:PRIVAT:ANTWORT.DB | MM                 | ArtNr        | fums      |
+                   | _Verbindung4 | _Verbindung2 | _fa |
+:PRIVAT:ANTWORT.DB | fmat| fverp | ffert | fskonto | flag |
+                   | _fb | _fc   |_fd    | _fs     | _fl  |
+:PRIVAT:ANTWORT.DB | fvuv  | ffracht |
+                   | _fvuv | _fracht |
+:KOSTEN:ARTKORE.DB | Firma        | Artikel      | MM           | JJJJ         |
+        Einfuegen  | _Verbindung1 | _Verbindung2 | _Verbindung4 | _Verbindung3 |
+:KOSTEN:ARTKORE.DB | Umsatz | Skonti | MatEinst | Verpack | Transp  | FertKost |
+                   | _fa    | _fs    | _fb      | _fc     | _fracht | _fd      |
+:KOSTEN:ARTKORE.DB | LagerKost | VuV   |VKB|
+                   | _fl       | _fvuv |_abt|
+ENDQUERY
+MSGEND
+QUERY
+:KOSTEN:ARCHIVKO.DB | Firm   | Abt    |JJJJ   | MM     | Umsatz                |
+                    | Check  | Check  |Check| Check  | rechne summe als fums |
+:KOSTEN:ARCHIVKO.DB | MatKost               | VerpKost               |
+            | rechne summe als fmat | rechne summe als fverp |
+:KOSTEN:ARCHIVKO.DB | FertKost               | SkontoDM                 |
+            | rechne summe als ffert | rechne summe als fskonto |
+:KOSTEN:ARCHIVKO.DB | Lagerkost             | VuV                   |
+            | rechne summe als flag | rechne summe als fvuv |
+:KOSTEN:ARCHIVKO.DB | Fracht                   |
+            | rechne summe als ffracht |
+ENDQUERY
+MSGEND
+QUERY
+:PRIVAT:ANTWORT.DB | Firm         |Abt| JJJJ               |
+                   | _Verbindung1 |_abt|_Verbindung3 |
+:PRIVAT:ANTWORT.DB | MM           | fums |
+                   | _Verbindung4 | _fa  |
+:PRIVAT:ANTWORT.DB | fmat  | fverp | ffert | fskonto | flag |
+                   |  _fb  |  _fc  | _fd   | _fs     | _fl  |
+:PRIVAT:ANTWORT.DB | fvuv   | ffracht |
+                   | _fvuv  | _fracht |
+:KOSTEN:ABTKORE.DB | Firma        |VKB| MM           | JJJJ         |
+Einfuegen | _Verbindung1 |_abt| _Verbindung4 | _Verbindung3 |
+:KOSTEN:ABTKORE.DB | Umsatz | Skonti | MatEinst | Verpack | Transp  | FertKost |
+           | _fa    | _fs    | _fb      | _fc     | _fracht | _fd      |
+:KOSTEN:ABTKORE.DB | LagerKost | VuV   |
+           | _fl       | _fvuv |
+ENDQUERY
+MSGEND
+QUERY
+:KOSTEN:ARCHIVKO.DB | Firm   |JJJJ   | MM     | Umsatz                |
+                    | Check  |Check| Check  | rechne summe als fums |
+:KOSTEN:ARCHIVKO.DB | MatKost               | VerpKost               |
+            | rechne summe als fmat | rechne summe als fverp |
+:KOSTEN:ARCHIVKO.DB | FertKost               | SkontoDM                 |
+            | rechne summe als ffert | rechne summe als fskonto |
+:KOSTEN:ARCHIVKO.DB | Lagerkost             | VuV                   |
+            | rechne summe als flag | rechne summe als fvuv |
+:KOSTEN:ARCHIVKO.DB | Fracht                   |
+            | rechne summe als ffracht |
+ENDQUERY
+MSGEND
+QUERY
+:PRIVAT:ANTWORT.DB | Firm         | JJJJ               |
+                   | _Verbindung1 |_Verbindung3 |
+:PRIVAT:ANTWORT.DB | MM           | fums |
+                   | _Verbindung4 | _fa  |
+:PRIVAT:ANTWORT.DB | fmat  | fverp | ffert | fskonto | flag |
+                   |  _fb  |  _fc  | _fd   | _fs     | _fl  |
+:PRIVAT:ANTWORT.DB | fvuv   | ffracht |
+                   | _fvuv  | _fracht |
+:KOSTEN:FIRKORE.DB | Firma        | MM           | JJJJ         |
+Einfuegen | _Verbindung1 | _Verbindung4 | _Verbindung3 |
+:KOSTEN:FIRKORE.DB | Umsatz | Skonti | MatEinst | Verpack | Transp  | FertKost |
+           | _fa    | _fs    | _fb      | _fc     | _fracht | _fd      |
+:KOSTEN:FIRKORE.DB | LagerKost | VuV   |
+           | _fl       | _fvuv |
+ENDQUERY
+MSGEND
+QUERY
+:KOSTEN:ARCHIVKO.DB | Firm   |Abt  |JJJJ   | MM     | Kunde  | Umsatz                |
+           | Check  |Check| Check  | Check  | Check  | rechne summe als fums |
+:KOSTEN:ARCHIVKO.DB | MatKost               | VerpKost               |
+            | rechne summe als fmat | rechne summe als fverp |
+:KOSTEN:ARCHIVKO.DB | FertKost               | SkontoDM                 |
+            | rechne summe als ffert | rechne summe als fskonto |
+:KOSTEN:ARCHIVKO.DB | Lagerkost             | VuV                   |
+            | rechne summe als flag | rechne summe als fvuv |
+:KOSTEN:ARCHIVKO.DB | Fracht                   |
+            | rechne summe als ffracht |
+ENDQUERY
+MSGEND
+QUERY
+:PRIVAT:ANTWORT.DB | Firm         |Abt | JJJJ         |
+                   | _Verbindung1 |_abt| _Verbindung3 |
+:PRIVAT:ANTWORT.DB | MM           | Kunde       | fums |
+                   | _Verbindung4 |_Verbindung2 | _fa  |
+:PRIVAT:ANTWORT.DB | fmat | fverp| ffert| fskonto| flag |
+                   | _fb  | _fc  |  _fd | _fs    |  _fl |
+:PRIVAT:ANTWORT.DB | fvuv  | ffracht |
+                   | _fvuv | _fracht |
+:KOSTEN:KUNKORE.DB | Firma        |VKB | Kunde        | MM           | JJJJ         |
+Einfuegen | _Verbindung1 |_abt| _Verbindung2 | _Verbindung4 | _Verbindung3 |
+:KOSTEN:KUNKORE.DB | Umsatz | Skonti | MatEinst | Verpack | Transp  | FertKost |
+          | _fa    | _fs    | _fb      | _fc     | _fracht | _fd      |
+:KOSTEN:KUNKORE.DB | LagerKost | VuV   |
+         
+ | _fl       | _fvuv |
+ENDQUERY
+MSGEND
+QUERY
+:KOSTEN:ARCHIVKO.DB | Firm   | JJJJ   | MM     | Agrp  | Umsatz                |
+            | Check  | Check  | Check  | Check  | rechne summe als fums |
+:KOSTEN:ARCHIVKO.DB | MatKost               | VerpKost               |
+            | rechne summe als fmat | rechne summe als fverp |
+:KOSTEN:ARCHIVKO.DB | FertKost               | SkontoDM                 |
+            | rechne summe als ffert | rechne summe als fskonto |
+:KOSTEN:ARCHIVKO.DB | Lagerkost             | VuV                   |
+            | rechne summe als flag | rechne summe als fvuv |
+:KOSTEN:ARCHIVKO.DB | Fracht                   |
+            | rechne summe als ffracht |
+ENDQUERY
+MSGEND
+QUERY
+:PRIVAT:ANTWORT.DB | Firm               | JJJJ               |
+                   | Check _Verbindung1 | Check _Verbindung3 |
+:PRIVAT:ANTWORT.DB | MM                 | Agrp               | fums      |
+                   | Check _Verbindung4 | Check _Verbindung2 | Check _fa |
+:PRIVAT:ANTWORT.DB | fmat      | fverp     | ffert     | fskonto   | flag      |
+                   | Check _fb | Check _fc | Check _fd | Check _fs | Check _fl |
+:PRIVAT:ANTWORT.DB | fvuv        | ffracht       |
+                   | Check _fvuv | Check _fracht |
+:KOSTEN:WGPKORE.DB | Firma        | Wagrup       | MM           | JJJJ         |
+Einfuegen  | _Verbindung1 | _Verbindung2 | _Verbindung4 | _Verbindung3 |
+:KOSTEN:WGPKORE.DB | Umsatz | Skonti | MatEinst | Verpack | Transp  | FertKost |
+           | _fa    | _fs    | _fb      | _fc     | _fracht | _fd      |
+:KOSTEN:WGPKORE.DB | LagerKost | VuV   |
+           | _fl       | _fvuv |
+ENDQUERY
+MSGEND
+MSGEND
+QUERY
+ | Umsatz | Skonti | MatEinst | Verpack | Transp |
+           | _f1    | _f2    | _f3      | _f4     | _f5    |
+ | DB1                                             | FertKost |
+           | _f6, aendernzu (_f1 - _f2 -  _f3 -  _f4 -  _f5) | _f7      |
+ | LagerKost | QualiKost |
+           | _f8       | _f9       |
+ | DB2                                                                |
+           | _f10, aendernzu (_f1 - _f2 -  _f3 -  _f4 -  _f5 - _f7- _f8 -  _f9) |
+ | EntwKost | AnwendKost |
+           | _f11     | _f12       |
+ | DB3                                                                               |
+           | _f13, aendernzu (_f1 - _f2 -  _f3 -  _f4 -  _f5 - _f7- _f8 -  _f9 - _f11 -  _f12) |
+ | VuV  |
+           | _f14 |
+| DB4                                                                       |
+           | _f15, aendernzu (_f1 - _f2 -  _f3 -  _f4 -  _f5 - _f7- _f8 -  _f9 - _f11 -  _f12 - _f14) |
+ENDQUERY
+MSGEND
+MSGEND
+QUERY
+:KOSTEN:ARTKORE.DB | Firma  | Artikel |VKB     | JJJJ   | Umsatz                  |
+          | Check  | Check   | Check  |Check| rechne summe als umsatz |
+:KOSTEN:ARTKORE.DB | Skonti                  | MatEinst                  |
+           | rechne summe als skonti | rechne summe als mateinst |
+:KOSTEN:ARTKORE.DB | Verpack                  | Transp                  |
+           | rechne summe als verpack | rechne summe als transp |
+:KOSTEN:ARTKORE.DB | DB1                  | FertKost                  |
+           | rechne summe als db1 | rechne summe als fertkost |
+:KOSTEN:ARTKORE.DB | LagerKost                  | QualiKost                  |
+           | rechne summe als lagerkost | rechne summe als qualikost |
+:KOSTEN:ARTKORE.DB | DB2                  | EntwKost                  |
+           | rechne summe als db2 | rechne summe als entwkost |
+:KOSTEN:ARTKORE.DB | AnwendKost                  | DB3                  |
+           | rechne summe als anwendkost | rechne summe als db3 |
+:KOSTEN:ARTKORE.DB | VuV                  | DB4                  |
+           | rechne summe als vuv | rechne summe als db4 |
+ENDQUERY
+MSGEND
+QUERY
+:PRIVAT:ANTWORT.DB | Firma         | VKB|Artikel             |
+                   |  _Verbindung1 |_vkb|  _Verbindung2 |
+:PRIVAT:ANTWORT.DB | JJJJ               | Umsatz    | Skonti    | Mateinst  |
+                   |  _Verbindung3 |  _f1 |  _f2 |  _f3 |
+:PRIVAT:ANTWORT.DB | Verpack   | Transp    | Db1       | Fertkost  |
+                   |  _f4 |  _f5 |  _f6 |  _f7 |
+:PRIVAT:ANTWORT.DB | Lagerkost | Qualikost | Db2        | Entwkost   |
+                   |  _f8 |  _f9 |  _f10 |  _f11 |
+:PRIVAT:ANTWORT.DB | Anwendkost | Db3        | Vuv        | Db4        |
+                   |  _f12 |  _f13 |  _f14 |  _f15 |
+:KOSTEN:ARTKOJAR.DB | Firma        |VKB| Artikel      | JJJJ         | Umsatz | Skonti |
+Einfuegen   | _Verbindung1 |_vkb| _Verbindung2 | _Verbindung3 | _f1    | _f2    |
+:KOSTEN:ARTKOJAR.DB | MatEinst | Verpack | Transp | DB1 | FertKost | LagerKost |
+            | _f3      | _f4     | _f5    | _f6 | _f7      | _f8       |
+:KOSTEN:ARTKOJAR.DB | QualiKost | DB2  | EntwKost | AnwendKost | DB3  | VuV  | DB4  |
+            | _f9       | _f10 | _f11     | _f12       | _f13 | _f14 | _f15 |
+ENDQUERY
+MSGEND
+QUERY
+:KOSTEN:ABTKORE.DB | Firma  | VKB  | JJJJ   | Umsatz                  |
+                   | Check  | Check| Check  | rechne summe als umsatz |
+:KOSTEN:ABTKORE.DB | Skonti                  | MatEinst                  |
+           | rechne summe als skonti | rechne summe als mateinst |
+:KOSTEN:ABTKORE.DB | Verpack                  | Transp                  |
+           | rechne summe als verpack | rechne summe als transp |
+:KOSTEN:ABTKORE.DB | DB1                  | FertKost                  |
+           | rechne summe als db1 | rechne summe als fertkost |
+:KOSTEN:ABTKORE.DB | LagerKost                  | QualiKost                  |
+           | rechne summe als lagerkost | rechne summe als qualikost |
+:KOSTEN:ABTKORE.DB | DB2                  | EntwKost                  |
+           | rechne summe als db2 | rechne summe als entwkost |
+:KOSTEN:ABTKORE.DB | AnwendKost                  | DB3                  |
+           | rechne summe als anwendkost | rechne summe als db3 |
+:KOSTEN:ABTKORE.DB | VuV                  | DB4                  |
+           | rechne summe als vuv | rechne summe als db4 |
+ENDQUERY
+MSGEND
+QUERY
+:PRIVAT:ANTWORT.DB | Firma        | VKB             |
+                   |  _Verbindung1 |  _Verbindung2 |
+:PRIVAT:ANTWORT.DB | JJJJ               | Umsatz    | Skonti    | Mateinst  |
+                   |  _Verbindung3 |  _f1 |  _f2 |  _f3 |
+:PRIVAT:ANTWORT.DB | Verpack   | Transp    | Db1       | Fertkost  |
+                   |  _f4 |  _f5 |  _f6 |  _f7 |
+:PRIVAT:ANTWORT.DB | Lagerkost | Qualikost | Db2        | Entwkost   |
+                   |  _f8 |  _f9 |  _f10 |  _f11 |
+:PRIVAT:ANTWORT.DB | Anwendkost | Db3        | Vuv        | Db4        |
+                   |  _f12 |  _f13 |  _f14 |  _f15 |
+:KOSTEN:ABTKOJAR.DB | Firma        | VKB      | JJJJ         | Umsatz | Skonti |
+Einfuegen  | _Verbindung1 | _Verbindung2 | _Verbindung3 | _f1    | _f2    |
+:KOSTEN:ABTKOJAR.DB | MatEinst | Verpack | Transp | DB1 | FertKost | LagerKost |
+            | _f3      | _f4     | _f5    | _f6 | _f7      | _f8       |
+:KOSTEN:ABTKOJAR.DB | QualiKost | DB2  | EntwKost | AnwendKost | DB3  | VuV  | DB4  |
+            | _f9       | _f10 | _f11     | _f12       | _f13 | _f14 | _f15 |
+ENDQUERY
+MSGEND
+QUERY
+:KOSTEN:FIRKORE.DB | Firma  |  JJJJ   | Umsatz                  |
+           | Check  |  Check  | rechne summe als umsatz |
+:KOSTEN:FIRKORE.DB | Skonti                  | MatEinst                  |
+           | rechne summe als skonti | rechne summe als mateinst |
+:KOSTEN:FIRKORE.DB | Verpack                  | Transp                  |
+           | rechne summe als verpack | rechne summe als transp |
+:KOSTEN:FIRKORE.DB | DB1                  | FertKost                  |
+           | rechne summe als db1 | rechne summe als fertkost |
+:KOSTEN:FIRKORE.DB | LagerKost                  | QualiKost                  |
+           | rechne summe als lagerkost | rechne summe als qualikost |
+:KOSTEN:FIRKORE.DB | DB2                  | EntwKost                  |
+           | rechne summe als db2 | rechne summe als entwkost |
+:KOSTEN:FIRKORE.DB | AnwendKost                  | DB3                  |
+           | rechne summe als anwendkost | rechne summe als db3 |
+:KOSTEN:FIRKORE.DB | VuV                  | DB4                  |
+           | rechne summe als vuv | rechne summe als db4 |
+ENDQUERY
+MSGEND
+QUERY
+:PRIVAT:ANTWORT.DB | Firma              |
+                   | _Verbindung1 |
+:PRIVAT:ANTWORT.DB | JJJJ               | Umsatz    | Skonti    | Mateinst  |
+                   |  _Verbindung3 |  _f1 |  _f2 |  _f3 |
+:PRIVAT:ANTWORT.DB | Verpack   | Transp    | Db1       | Fertkost  |
+                   |  _f4 |  _f5 |  _f6 |  _f7 |
+:PRIVAT:ANTWORT.DB | Lagerkost | Qualikost | Db2        | Entwkost   |
+                   |  _f8 |  _f9 |  _f10 |  _f11 |
+:PRIVAT:ANTWORT.DB | Anwendkost | Db3        | Vuv        | Db4        |
+                   |  _f12 |  _f13 |  _f14 |  _f15 |
+:KOSTEN:FIRKOJAR.DB | Firma        | JJJJ         | Umsatz | Skonti |
+Einfuegen   | _Verbindung1 | _Verbindung3 | _f1    | _f2    |
+:KOSTEN:FIRKOJAR.DB | MatEinst | Verpack | Transp | DB1 | FertKost | LagerKost |
+            | _f3      | _f4     | _f5    | _f6 | _f7      | _f8       |
+:KOSTEN:FIRKOJAR.DB | QualiKost | DB2  | EntwKost | AnwendKost | DB3  | VuV  | DB4  |
+            | _f9       | _f10 | _f11     | _f12       | _f13 | _f14 | _f15 |
+ENDQUERY
+MSGEND
+QUERY
+:KOSTEN:KUNKORE.DB | Firma  |VKB    | Kunde   | JJJJ   | Umsatz                  |
+             | Check  | Check |Check  | Check  | rechne summe als umsatz |
+:KOSTEN:KUNKORE.DB | Skonti                  | MatEinst                  |
+           | rechne summe als skonti | rechne summe als mateinst |
+:KOSTEN:KUNKORE.DB | Verpack                  | Transp                  |
+           | rechne summe als verpack | rechne summe als transp |
+:KOSTEN:KUNKORE.DB | DB1                  | FertKost                  |
+           | rechne summe als db1 | rechne summe als fertkost |
+:KOSTEN:KUNKORE.DB | LagerKost                  | QualiKost                  |
+           | rechne summe als lagerkost | rechne summe als qualikost |
+:KOSTEN:KUNKORE.DB | DB2                  | EntwKost                  |
+           | rechne summe als db2 | rechne summe als entwkost |
+:KOSTEN:KUNKORE.DB | AnwendKost                  | DB3                  |
+           | rechne summe als anwendkost | rechne summe als db3 |
+:KOSTEN:KUNKORE.DB | VuV                  | DB4                  |
+           | rechne summe als vuv | rechne summe als db4 |
+ENDQUERY
+MSGEND
+QUERY
+:PRIVAT:ANTWORT.DB | Firma        |VKB |  Kunde              |
+                   | _Verbindung1 |_vkb|  _Verbindung2 |
+:PRIVAT:ANTWORT.DB | JJJJ          | Umsatz    | Skonti    | Mateinst  |
+                   |  _Verbindung3 |  _f1      |  _f2 |  _f3 |
+:PRIVAT:ANTWORT.DB | Verpack   | Transp    | Db1       | Fertkost  |
+                   |  _f4 |  _f5 |  _f6 |  _f7 |
+:PRIVAT:ANTWORT.DB | Lagerkost | Qualikost | Db2        | Entwkost   |
+                   | _f8 | _f9 |  _f10 |  _f11 |
+:PRIVAT:ANTWORT.DB | Anwendkost | Db3        | Vuv        | Db4        |
+                   |  _f12 | _f13 |  _f14 |  _f15 |
+:KOSTEN:KUNKOJAR.DB | Firma        |VKB | Kunde        | JJJJ         | Umsatz | Skonti |
+Einfuegen     | _Verbindung1 |_vkb| _Verbindung2 | _Verbindung3 | _f1    | _f2    |
+:KOSTEN:KUNKOJAR.DB | MatEinst | Verpack | Transp | DB1 | FertKost | LagerKost |
+            | _f3      | _f4     | _f5    | _f6 | _f7      | _f8       |
+:KOSTEN:KUNKOJAR.DB | QualiKost | DB2  | EntwKost | AnwendKost | DB3  | VuV  | DB4  |
+            | _f9       | _f10 | _f11     | _f12       | _f13 | _f14 | _f15 |
+ENDQUERY
+MSGEND
+QUERY
+:KOSTEN:WGPKORE.DB | Firma  | Wagrup  | JJJJ   | Umsatz                  |
+           | Check  | Check   | Check  | rechne summe als umsatz |
+:KOSTEN:WGPKORE.DB | Skonti                  | MatEinst                  |
+           | rechne summe als skonti | rechne summe als mateinst |
+:KOSTEN:WGPKORE.DB | Verpack                  | Transp                  |
+           | rechne summe als verpack | rechne summe als transp |
+:KOSTEN:WGPKORE.DB | DB1                  | FertKost                  |
+           | rechne summe als db1 | rechne summe als fertkost |
+:KOSTEN:WGPKORE.DB | LagerKost                  | QualiKost                  |
+           | rechne summe als lagerkost | rechne summe als qualikost |
+:KOSTEN:WGPKORE.DB | DB2                  | EntwKost                  |
+           | rechne summe als db2 | rechne summe als entwkost |
+:KOSTEN:WGPKORE.DB | AnwendKost                  | DB3                  |
+           | rechne summe als anwendkost | rechne summe als db3 |
+:KOSTEN:WGPKORE.DB | VuV                  | DB4                  |
+           | rechne summe als vuv | rechne summe als db4 |
+ENDQUERY
+MSGEND
+QUERY
+:PRIVAT:ANTWORT.DB | Firma              | Wagrup             |
+                   | _Verbindung1 |  _Verbindung2 |
+:PRIVAT:ANTWORT.DB | JJJJ               | Umsatz    | Skonti    | Mateinst  |
+                   | _Verbindung3 |  _f1 |_f2 |  _f3 |
+:PRIVAT:ANTWORT.DB | Verpack   | Transp    | Db1       | Fertkost  |
+                   |  _f4 | _f5 |  _f6 |  _f7 |
+:PRIVAT:ANTWORT.DB | Lagerkost | Qualikost | Db2        | Entwkost   |
+                   |  _f8 | _f9 |  _f10 |  _f11 |
+:PRIVAT:ANTWORT.DB | Anwendkost | Db3        | Vuv        | Db4        |
+                   |  _f12 |  _f13 |  _f14 |  _f15 |
+:KOSTEN:WGPKOJAR.DB | Firma        | Wagrup       | JJJJ         | Umsatz | Skonti |
+Einfuegen   | _Verbindung1 | _Verbindung2 | _Verbindung3 | _f1    | _f2    |
+:KOSTEN:WGPKOJAR.DB | MatEinst | Verpack | Transp | DB1 | FertKost | LagerKost |
+            | _f3      | _f4     | _f5    | _f6 | _f7      | _f8       |
+:KOSTEN:WGPKOJAR.DB | QualiKost | DB2  | EntwKost | AnwendKost | DB3  | VuV  | DB4  |
+            | _f9       | _f10 | _f11     | _f12       | _f13 | _f14 | _f15 |
+ENDQUERY
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+QUERY
+:KOSTEN:ANWENDMO.DB | FA     | AE | KUNDE  | ARTIKEL | TOTAL                  |
+            | Check  | C  | Check  | Check   | rechne summe als total |
+ENDQUERY
+MSGEND
+QUERY
+:PRIVAT:ANTWORT.DB | FA           | KUNDE        | ARTIKEL      | Total |
+                   | _Verbindung1 | _Verbindung2 | _Verbindung3 | _tt   |
+:ANWENDMO:BUDKUA.DB | Firma        | Kunde        | Artikel      |
+          | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+:ANWENDMO:BUDKUA.DB | Verbraucht               |
+          | _vb, aendernzu _vb + _tt |
+ENDQUERY
+MSGEND
+QUERY
+:KOSTEN:ARCHIVMM.DB | Kunde  | Firm   | ArtNr  | MatKost              |
+            | Check  | Check  | Check  | rechne summe als mat |
+:KOSTEN:ARCHIVMM.DB | VerpKost              | FertKost              |
+            | rechne summe als verp | rechne summe als fert |
+:KOSTEN:ARCHIVMM.DB | SkontoDM             | Lagerkost            |
+            | rechne summe als sko | rechne summe als lag |
+:KOSTEN:ARCHIVMM.DB | VuV                  | Fracht               |
+            | rechne summe als vuv | rechne summe als fra |
+ENDQUERY
+MSGEND
+QUERY
+:PRIVAT:ANTWORT.DB | Kunde        | Firm         | ArtNr        | Mat | Verp |
+                   | _Verbindung2 | _Verbindung1 | _Verbindung3 | _ma | _vp  |
+:PRIVAT:ANTWORT.DB | Fert | Sko | Lag | Vuv | Fra |
+                   | _fe  | _sk | _la | _vu | _fr |
+:ANWENDMO:BUDKUA.DB | Firma        | Kunde        | Artikel      |
+          | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+:ANWENDMO:BUDKUA.DB | Verbraucht                                                     |
+          | _vbr, aendernzu _vbr + _ma + _vp + _fe + _sk + _la + _vu + _fr |
+ENDQUERY
+MSGEND
+MSGEND
+MSGEND
+JAHR
+MONAT
+MSGEND
+MSGEND
+MSGEND
+ZAHL
+QUERY
+:INTERNET:BINTEC.DB | Art    | Datum  | Uhrzeit | Duration | Protokoll | 
+          | Check  | Check  | Check   | Check    | Check     | 
+:INTERNET:BINTEC.DB | Source_IP               | Dest_IP | Outpakets | Outoctets | 
+          | CheckPlus _Verbindung1! | Check   | Check     | Check     | 
+:INTERNET:BINTEC.DB | Inpakets | Inoctets | MM     | JJJJ   | 
+        
+  | Check    | Check    | Check   | Check  | 
+:SYSTEM:HARDWARE.DB | GNUMMER            | TCPIP        | 
+                    | Check _Verbindung2 | _Verbindung1 | 
+:SYSTEM:USERNAME.DB | GNUMMER      |KST|
+                    | _Verbindung2 |check| 
+ENDQUERY
+MSGEND
+MSGEND
+QUERY
+:INTERNET:AUSWERT1.DB | Duration                  | Outpakets                  | 
+            | rechne summe als Duration | rechne summe als Outpakets | 
+:INTERNET:AUSWERT1.DB | Outoctets                  | Inpakets                  | 
+            | rechne summe als Outoctets | rechne summe als Inpakets | 
+:INTERNET:AUSWERT1.DB | Inoctets                  | MM     | JJJJ   | GNUMMER | 
+            | rechne summe als Inoctets | Check  | Check  | Check   | 
+:INTERNET:AUSWERT1.DB | KST|
+            
+| Check|
+ENDQUERY
+MSGEND
+MSGEND
+MONAT
+JAHR
+QUERY
+:INTERNET:MONWERT.DB | MM     | JJJJ   | GNUMMER    
+| Duration | 
+          
+| Check  | Check  | Check leer oder TR010 | Check    | 
+:INTERNET:MONWERT.DB | Outpakets | Outoctets | Inpakets | Inoctets | 
+           | Check     | Check     | Check    | Check    | 
+ENDQUERY
+MSGEND
+QUERY
+:INTERNET:verteil1.DB | Duration 
+  | Outpakets |
+          | rechne summe als Duration    | rechne summe als Outpakets|
+          
+:INTERNET:verteil1.DB | Outoctets 
+| Inpakets 
+ | rechne summe als Outoctets | rechne summe als Inpakets|
+:INTERNET:verteil1.DB | Inoctets | 
+ | rechne summe als Inoctets|
+ENDQUERY
+MSGEND
+QUERY
+:INTERNET:MONWERT.DB | GNUMMER                   | 
+          
+   | nicht leer, nicht TR010, rechne anzahl als GNNUMMER | 
+ENDQUERY
+MSGEND
+QUERY
+:INTERNET:VERTEIL1.DB | Duration                   | Outpakets                    | 
+            | _dur, rechne _dur/ als Duration| _outp, rechne _outp/ als Outpakets | 
+:INTERNET:VERTEIL1.DB | Outoctets                    | Inpakets                   | 
+            | _outo, rechne _outo/ als Outoctets | _inp, rechne _inp/ als Inpakets | 
+:INTERNET:VERTEIL1.DB | Inoctets                   | 
+            | _ino, rechne _ino/ als Inoctets | 
+ENDQUERY
+MSGEND
+QUERY
+:INTERNET:MONWERT.DB | GNUMMER         |
+| nicht leer, nicht TR010
+:INTERNET:MONWERT.DB | Duration          | Outpakets                    | 
+            | _dur, aendernzu _dur +| _outp, aendernzu _outp +  | 
+:INTERNET:MONWERT.DB | Outoctets              | Inpakets                   | 
+            | _outo, aendernzu _outo +  | _inp, aendernzu _inp +  | 
+:INTERNET:MONWERT.DB | Inoctets      | 
+            | _ino, aendernzu _ino +  | 
+ENDQUERY
+MSGEND
+MSGEND
+MONAT
+JAHR
+QUERY
+:INTERNET:AUSWERT1.DB | Datum  | Uhrzeit | Duration                  | Source_IP | 
+            | Check  | Check   | rechne summe als Duration | Check     | 
+:INTERNET:AUSWERT1.DB | Dest_IP | Outpakets                  | 
+            | Check   | rechne summe als Outpakets | 
+:INTERNET:AUSWERT1.DB | Outoctets                  | Inpakets                  | 
+            | rechne summe als Outoctets | rechne summe als Inpakets | 
+:INTERNET:AUSWERT1.DB | Inoctets                  | MM     | JJJJ   | GNUMMER | 
+            | rechne summe als Inoctets | Check  | Check  | Check   | 
+:INTERNET:AUSWERT1.DB | KST|
+           
+ | Check|
+ENDQUERY
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MONAT
+JAHR
+MSGEND
+MSGEND
+ZAHL
+JAHR
+MONAT
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+ZAHL
+QUERY
+:VERPACK:EMBAUSG1.DB | Fa           | GebNr        | GebAnz | WertGeb           | 
+      
+         | _Verbindung1 | _Verbindung2 | _gz    | aendernzu _gz*_fa | 
+:VERPACK:EMBSTAM.DB | Fa           | Nr           | L-EK | 
+          
+     | _Verbindung1 | _Verbindung2 | _fa  | 
+ENDQUERY
+MSGEND
+QUERY
+:VERPACK:EMBAUSG1.DB | Fa                 | GebNr              | 
+            | Check _Verbindung1 | Check _Verbindung2 | 
+:VERPACK:EMBAUSG1.DB | GebAnz                  | Abt    | WertGeb               | 
+            | rechne summe als GebAnz | Check  | rechne summe als GESU | 
+:VERPACK:EMBSTAM.DB | Fa           | Nr           | EmbText | 
+      
+     | _Verbindung1 | _Verbindung2 | Check   | 
+ENDQUERY
+MSGEND
+MSGEND
+MONAT
+JAHR
+MSGEND
+QUERY
+:skonto:KSKOLIST.DB | KOSTE  | SKOBETR                 | 
+     | Check  | rechne summe als SKOSUM | 
+ENDQUERY
+MSGEND
+QUERY
+:skonto:LSKOLIST.DB | KOSTE  | SKOBETR                 | 
+  | Check  | rechne summe als SKOSUM | 
+ENDQUERY
+MSGEND
+ZAHL
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+ZAHL
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+QUERY
+ | LFSNR              | VMENG        | 
+         | Check _Verbindung1 | rechne summe | 
+:FRACHT:FRACHT.DB | FRACHT | LS-NR        | 
+          | Check  | _Verbindung1 | 
+ENDQUERY
+MSGEND
+QUERY
+ | LFSNR  | VMENG      | 
+         | Check  | CheckPlus  | 
+ENDQUERY
+MSGEND
+QUERY
+:FRACHT:FRACHT2.DB | LFSNR        | VMENG           | 
+           | _Verbindung1 | _Verbindung2,_v | 
+| LFSNR        | VMENG        | FRACHT                | 
+            | _Verbindung1 | _Verbindung2 | aendernzu _F/_mges*_v | 
+:FRACHT:FRACHT1.DB | LFSNR        | FRACHT | Summe von VMENG | 
+           | _Verbindung1 | _F     | _mges           | 
+ENDQUERY
+MSGEND
+ZAHL
+JAHR
+MSGEND
+MSGEND
+ZAHL
+ZAHL
+QUERY
+:HANDEL:ifxtmp.db | FELD001|
+        Loeschen  | I |
+ENDQUERY
+MSGEND
+QUERY
+:HANDEL:ifxtmp.db | FELD005   |
+Loeschen  | 0 or leer |
+ENDQUERY
+MSGEND
+MSGEND
+QUERY
+:HANDEL:ifxtmp.db | FELD001      | FELD002      | FELD003      | FELD004      |
+          | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+:HANDEL:ifxtmp.db | FELD005      | FELD007      | FELD008      | FELD009      |
+          | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+:HANDEL:ifxtmp.db | FELD010      | FELD011       | FELD012       | FELD013       |
+          | _Verbindung9 | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+:HANDEL:ifxtmp.db | FELD014       | FELD015       | FELD016       | FELD017       |
+          | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 |
+:HANDEL:ifxlog.DB | O            | Date         | Time         | Filename     |
+Einfuegen | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+:HANDEL:ifxlog.DB | Charge       | ConnectTimeSpeed | Res.         | Pages        |
+          | _Verbindung5 | _Verbindung6     | _Verbindung7 | _Verbindung8 |
+:HANDEL:ifxlog.DB | DISC_Info    | DB3-Info      | Sender        | Ffs           |
+          | _Verbindung9 | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+:HANDEL:ifxlog.DB | DestAddr      | Stat          | Trye          | Final         |
+          | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 |
+ENDQUERY
+MSGEND
+ZAHL
+MONAT
+JAHR
+QUERY
+:HANDEL:ifxlog.DB | GNUMMER                | ANWENDER               |
+          | aendernzu _Verbindung2 | aendernzu _Verbindung3 |
+:HANDEL:ifxlog.DB | KST                    | Kosten                    | Charge |
+          | aendernzu _Verbindung4 | aendernzu _Verbindung5*_c | _c     |
+:HANDEL:ifxlog.DB | Sender       |
+          | _Verbindung1 |
+:SYSTEM:Username.db | GNUMMER      | ANWENDER     | FAXNR        |
+                          | _Verbindung2 | _Verbindung3 | _Verbindung1 |
+:SYSTEM:Username.db | KOST         | KST          |
+                          | _Verbindung5 | _Verbindung4 |
+ENDQUERY
+MSGEND
+QUERY
+  :HANDEL:ifxlog.DB | ANWENDER           | Sender | Kosten             | Charge |
+        | leer, aendernzu _s | _s     | aendernzu _c * 0,12|_c
+ENDQUERY
+MSGEND
+QUERY
+:HANDEL:ifxlog.db | MM | JJJJ       |
+Loeschen  | nicht  |
+Loeschen  |           |nicht  |
+ENDQUERY
+MSGEND
+QUERY
+:HANDEL:ifxlog.db | GNUMMER | KST    | Kosten                    |
+          | Check   | Check  | rechne summe als Geb
+hren |
+:HANDEL:ifxlog.db | Charge                     |
+          | rechne summe als Einheiten |
+ENDQUERY
+MSGEND
+MONAT
+JAHR
+QUERY
+:HANDEL:ifxlog.db | GNUMMER | O      | Date   | Time   | Filename |
+          | Check   | Check  | Check  | Check  | Check    |
+:HANDEL:ifxlog.db | Charge             | ConnectTimeSpeed | Res.   | Pages  |
+          | Check rechne summe | Check            | Check  | Check  |
+:HANDEL:ifxlog.db | DISC_Info | DB3-Info | Sender           | Ffs    | DestAddr |
+          | Check     | Check    | Check ..+@@@@@@@ | Check  | Check    |
+:HANDEL:ifxlog.db | Stat   | Trye   | Final  | MM     | JJJJ   |
+          | Check  | Check  | Check  | Check  | Check  |
+ENDQUERY
+MSGEND
+QUERY
+:AR:Auksum.db | Abt          | Artnr        | Artbez       | MengeVJ      |
+Einfuegen | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+:AR:Auksum.db | MengeLJ      | UmsatzVJ     | UmsatzLJ     | NutzenVJ     |
+          | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+:AR:Auksum.db | NutzenLj     | Monat         | Wgrp          |
+          | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+:AR:Aukdos.db | ABT          | ARTNR        | ARTBEZ       | MENGEVJ      |
+          | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+:AR:Aukdos.db | MENGELJ      | UMSATZVJ     | UMSATZLJ     | NUTZENVJ     |
+          | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+:AR:Aukdos.db | NUTZENLJ     | MONAT         | WGRP          |
+          | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+ENDQUERY
+MSGEND
+QUERY
+:AR:Auksum.db | Abt          | Artnr        | Artbez       | MengeVJ      |
+Einfuegen | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+:AR:Auksum.db | MengeLJ      | UmsatzVJ     | UmsatzLJ     | NutzenVJ     |
+          | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+:AR:Auksum.db | NutzenLj     | Monat         | Wgrp          |
+          | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+:AR:Aukdos7.db | ABT          | ARTNR        | ARTBEZ       | MENGEVJ      |
+          | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+:AR:Aukdos7.db | MENGELJ      | UMSATZVJ     | UMSATZLJ     | NUTZENVJ     |
+          | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+:AR:Aukdos7.db | NUTZENLJ     | MONAT         | WGRP          |
+          | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+ENDQUERY
+MSGEND
+QUERY
+:AR:Kukdos.db | Kdnr         | Vtr          | Abt          | Name1        |
+          | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+:AR:Kukdos.db | Name2    | Plz          | Ort          |
+          | _Verbindung5 | _Verbindung6 | _Verbindung7 |
+:AR:Kukdos.db | MengeVj      | MengeLj      | UmsatzVj      | UmsatzLj      |
+          | _Verbindung8 | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+:AR:Kukdos.db | NutzenVj      | NutzenLj      | Mon           | Zch           |
+          | _Verbindung12 | _Verbindung13 | _Verbindung14 | _Verbindung15 |
+:AR:Kuksum.db | Kdnr         | Vtr          | Abt          | Name1        |
+Einfuegen | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+:AR:Kuksum.db | Name2        | Plz          | Ort          |
+          | _Verbindung5 | _Verbindung6 | _Verbindung7 |
+:AR:Kuksum.db | MengeVJ      | MengeLJ      | UmsatzVJ      | UmsatzLJ      |
+          | _Verbindung8 | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+:AR:Kuksum.db | NutzenVJ      | NutzenLj      | Monat         | Zch           |
+          | _Verbindung12 | _Verbindung13 | _Verbindung14 | _Verbindung15 |
+ENDQUERY
+MSGEND
+QUERY
+:AR:Kukdos7.db | Kdnr         | Vtr          | Abt          | Name1        |
+          | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+:AR:Kukdos7.db | Name2        | Plz          | Ort          |
+          | _Verbindung5 | _Verbindung6 | _Verbindung7 |
+:AR:Kukdos7.db | MengeVj      | MengeLj      | UmsatzVj      | UmsatzLj      |
+          | _Verbindung8 | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+:AR:Kukdos7.db | NutzenVj      | NutzenLj      | Mon           | Zch           |
+          | _Verbindung12 | _Verbindung13 | _Verbindung14 | _Verbindung15 |
+:AR:Kuksum.db | Kdnr         | Vtr          | Abt          | Name1        |
+Einfuegen | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+:AR:Kuksum.db | Name2        | Plz          | Ort          |
+          | _Verbindung5 | _Verbindung6 | _Verbindung7 |
+:AR:Kuksum.db | MengeVJ      | MengeLJ      | UmsatzVJ      | UmsatzLJ      |
+          | _Verbindung8 | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+:AR:Kuksum.db | NutzenVJ      | NutzenLj      | Monat         | Zch           |
+          | _Verbindung12 | _Verbindung13 | _Verbindung14 | _Verbindung15 |
+ENDQUERY
+MSGEND
+MSGEND
+MSGEND
+QUERY
+:HANDEL:ARCHIV.DB | JJJJ | MM  | Vmeng                    | Umsatz                    |
+          |  - 1 |  <= | rechne summe als MengeVJ | rechne summe als UmsatzVJ |
+:HANDEL:ARCHIV.DB | Nutzen                    | Abt    |
+          | rechne summe als NutzenVJ | Check  |
+ENDQUERY
+MSGEND
+QUERY
+:HANDEL:ARCHIV.DB | JJJJ | MM  | Vmeng                    | Umsatz                    | 
+            |   |  <= | rechne summe als MengeLJ | rechne summe als UmsatzLJ | 
+:HANDEL:ARCHIV.DB | Nutzen                    | Abt    | 
+         | rechne summe als NutzenLJ | Check  | 
+ENDQUERY
+MSGEND
+QUERY
+:aruehl1:ABTBEZ.DB | Abtnr1       | 
+                   | nicht 999, _Verbindung1 | 
+:AR:AUKABT.DB | Abt          | 
+Einfuegen  | _Verbindung1 | 
+ENDQUERY
+MSGEND
+QUERY
+:AR:AUKABT1.DB | Abt          | MengeVJ      | UmsatzVJ     | NutzenVJ     | 
+           | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 | 
+:AR:AUKABT.DB | Abt          | MengeVJ      | UmsatzVJ     | NutzenVJ     | 
+   | _Verbindung1 |aendernzu _Verbindung2 | aendernzu _Verbindung3 |aendernzu _Verbindung4 | 
+ENDQUERY
+MSGEND
+QUERY
+:AR:AUKABT2.DB | Abt          | MengeLJ      | UmsatzLJ     | NutzenLJ     | 
+               | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 | 
+:AR:AUKABT.DB | Abt          | MengeLJ      | UmsatzLJ     | NutzenLJ     | 
+               | _Verbindung1 |aendernzu _Verbindung2 |aendernzu _Verbindung3 |aendernzu _Verbindung4 | 
+ENDQUERY
+MSGEND
+QUERY
+:AR:AUKABT.DB | Monat          |
+|aendernzu |
+ENDQUERY
+MSGEND
+QUERY
+:AR:AUKABT.DB  | Abt                 | MengeVJ                  | MengeLJ                  | 
+          | rechne 999 als Abt  | rechne summe als MengeVJ | rechne summe als MengeLJ | 
+:AR:AUKABT.DB  | UmsatzVJ                  | UmsatzLJ                  | 
+          | rechne summe als UmsatzVJ | rechne summe als UmsatzLJ | 
+:AR:AUKABT.DB  | NutzenVJ                  | NutzenLj                  | Monat  | 
+          | rechne summe als NutzenVJ | rechne summe als NutzenLJ | Check  | 
+ENDQUERY
+MSGEND
+QUERY
+:PRIVAT:ANTWORT.DB | Abt          | Monat        | MengeVJ      | 
+                   | _Verbindung1 | _Verbindung8 | _Verbindung2 | 
+:PRIVAT:ANTWORT.DB | MengeLJ      | UmsatzVJ     | UmsatzLJ     | 
+                   | _Verbindung3 | _Verbindung4 | _Verbindung5 | 
+:PRIVAT:ANTWORT.DB | NutzenVJ     | NutzenLJ     | 
+                   | _Verbindung6 | _Verbindung7 | 
+:AR:AUKABT.DB | Abt          | MengeVJ      | MengeLJ      | UmsatzVJ     | 
+Einfuegen | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 | 
+:AR:AUKABT.DB | UmsatzLJ     | NutzenVJ     | NutzenLj     | Monat        |
+          | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 | 
+ENDQUERY
+MSGEND
+QUERY
+:AR:AUKSUM.DB | Abt    |WGrp| MengeVJ                  | MengeLJ                  | 
+        | Check  |Check  | rechne summe als MengeVJ | rechne summe als MengeLJ | 
+:AR:AUKSUM.DB | UmsatzVJ                  | UmsatzLJ                  | 
+              | rechne summe als UmsatzVJ | rechne summe als UmsatzLJ | 
+:AR:AUKSUM.DB | NutzenVJ                  | NutzenLj                  | Monat  | 
+              | rechne summe als NutzenVJ | rechne summe als NutzenLJ | Check  | 
+ENDQUERY
+MSGEND
+QUERY
+:PRIVAT:ANTWORT.DB | Abt          | Monat        | Wgrp         |
+                   | _Verbindung1 | _Verbindung9 | _Verbindung2 |
+:PRIVAT:ANTWORT.DB | MengeVJ      | MengeLJ      | UmsatzVJ     |
+                   | _Verbindung3 | _Verbindung4 | _Verbindung5 |
+:PRIVAT:ANTWORT.DB | UmsatzLJ     | NutzenVJ     | NutzenLJ     |
+                   | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+:AR:AUKWGR.DB | Abt          | WGrp         | MengeVJ      | MengeLJ      |
+Einfuegen | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+:AR:AUKWGR.DB | UmsatzVJ     | UmsatzLJ     | NutzenVJ     | NutzenLj     |
+          | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+:AR:AUKWGR.DB | Monat        |
+          | _Verbindung9 |
+ENDQUERY
+MSGEND
+QUERY
+:AR:AUKWGR.DB | WGrp         | WGRName                |
+              | _Verbindung1 | aendernzu _Verbindung2 |
+:AR:WARGRP.DB | NR        | TXT       |
+          | _Verbindung1 | _Verbindung2 |
+ENDQUERY
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+JAHR
+MONAT
+ZAHL
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+QUERY
+ | MengeVJ | MengeLJ | UmsatzVJ | UmsatzLJ | NutzenVJ | NutzenLj | 
+          | _mvj    | _mlj    | _uvj     | _ulj     | _nvj     | _nlj     | 
+ | DiffMenge             | DiffMenge%                       | 
+          | aendernzu _mlj - _mvj | aendernzu (_mlj - _mvj)*100/_mvj | 
+ | DiffUms               | DiffUms%                           | 
+          | aendernzu _ulj - _uvj | aendernzu (_ulj - _uvj)* 100/ _uvj | 
+ | DiffNutz              | DiffNutz%                        | 
+          | aendernzu _nlj - _nvj | aendernzu (_nlj - _nvj)*100/_nvj | 
+ | Nutzen%VJ               | Nutzen%LJ               | 
+          | aendernzu _nvj*100/_uvj | aendernzu _nlj*100/_ulj | 
+ | Nutzen%Abw                                  | NutzenKGVJ          | 
+          | aendernzu (_nlj*100/_ulj) - (_nvj*100/_uvj) | aendernzu _nvj/_mvj | 
+ | NutzenKGLJ          | DiffNutzenKG                         | 
+          | aendernzu _nlj/_mlj | aendernzu (_nlj/_mlj) -  (_nvj/_mvj) | 
+ | DiffNutzen%KG                                           | 
+          | aendernzu ((_nlj/_mlj) -  (_nvj/_mvj))*100/ (_nvj/_mvj) | 
+ | VkKGVJ              | VkKGLJ              | 
+          | aendernzu _uvj/_mvj | aendernzu _ulj/_mlj | 
+ | DiffVkKG                            | 
+          | aendernzu (_ulj/_mlj) - (_uvj/_mvj) | 
+ | DiffVK%                                               | 
+          | aendernzu ((_ulj/_mlj) - (_uvj/_mvj))*100/(_uvj/_mvj) | 
+ | EkVJ                                | 
+          | aendernzu (_uvj/_mvj) - (_nvj/_mvj) | 
+ | EKLJ                                | 
+          | aendernzu (_ulj/_mlj) - (_nlj/_mlj) | 
+ | DiffEkKG                                                            | 
+          | aendernzu ((_ulj/_mlj) - (_nlj/_mlj)) - ((_uvj/_mvj) - (_nvj/_mvj)) | 
+ | DiffEk%                                                                                                 | 
+          | aendernzu (((_ulj/_mlj) - (_nlj/_mlj)) - ((_uvj/_mvj) - (_nvj/_mvj))) * 100/((_uvj/_mvj) - (_nvj/_mvj)) | 
+ | NutzAbwDM             | NutzAbw%      | 
+          | aendernzu _nlj - _nvj | aendernzu leer |
+ | EkEffektDM                                                                    | 
+          | aendernzu (((_ulj/_mlj) - (_nlj/_mlj)) - ((_uvj/_mvj) - (_nvj/_mvj)))*_mlj*-1 | 
+ | EkEffekt%                                                                                         | 
+          | aendernzu (((_ulj/_mlj) - (_nlj/_mlj)) - ((_uvj/_mvj) - (_nvj/_mvj)))*_mlj*-1 / (_nlj - _nvj)*100 | 
+ | VkEffektDM                                 | 
+          | aendernzu ((_ulj/_mlj) - (_uvj/_mvj))*_mlj | 
+ | VkEffekt%                                                      | 
+          | aendernzu ((_ulj/_mlj) - (_uvj/_mvj))*_mlj / (_nlj - _nvj)*100 | 
+ | MengEffektDM                          | 
+          | aendernzu (_nvj/_mvj) * (_mlj - _mvj) | 
+ | MengEffekt%                                                 | 
+          | aendernzu ((_nvj/_mvj) * (_mlj - _mvj)) / (_nlj - _nvj)*100 | 
+ENDQUERY
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+JAHR
+ZAHL
+QUERY
+ | ABT    | ARTNR  | ARTBEZ |
+       | Check  | Check  | Check  |
+ | MENGEVJ                                          |
+       | Check _mv, rechne (_ml-_mv)*100/_mv als DIFFME % |
+ | MENGELJ                              |
+       | Check _ml, rechne _ml-_mv als DIFFME |
+ | UMSATZVJ                                          |
+       | Check _uv, rechne (_ul-_uv)*100/_uv als DIFFUMS % |
+ | UMSATZLJ                              |
+              | Check _ul, rechne _ul-_uv als DIFFUMS |
+ | NUTZENVJ                                           |
+              | Check _nv, rechne (_nl-_nv)*100/_nv als DIFFNUTZ % |
+ | NUTZENLJ                               | MONAT  | WGRP   |
+              | Check _nl, rechne _nl-_nv als DIFFNUTZ | Check  | Check  |
+ENDQUERY
+MSGEND
+QUERY
+:PRIVAT:ANTWORT.DB | ABT             | ARTNR            | ARTBEZ           | MENGEVJ | MENGELJ |DiffMe |DiffMe %|
+    | Check nicht leer| Check nicht leer | Check nicht leer | Check   | Check   | Check |Check   |
+:PRIVAT:ANTWORT.DB | UMSATZVJ |  UMSATZLJ | DIFFUMS |DIFFUMS % |
+    | Check    | Check     | Check   | Check    |
+:PRIVAT:ANTWORT.DB | NUTZENVJ | NUTZENLJ | DIFFNUTZ | DIFFNUTZ %  |  MONAT  | WGRP   |
+    | Check    | Check    | Check    | Check       | Check   |  Check |
+ENDQUERY
+MSGEND
+QUERY
+ | ABT    |
+        | Check  |
+ENDQUERY
+MSGEND
+QUERY
+ | ABT     | ARTNR | ARTBEZ | MENGEVJ | MENGELJ |DiffMe |DiffMe %|
+     | Check | Check | Check  | Check   | Check   | Check |Check   |
+ | UMSATZVJ|  UMSATZLJ| DIFFUMS |DIFFUMS % |
+        | Check   | Check    | Check   | Check    |
+ | NUTZENVJ| NUTZENLJ| DIFFNUTZ | DIFFNUTZ %  |  MONAT  | WGRP   |
+  | Check   | Check   | Check    | Check       | Check   |  Check |
+ENDQUERY
+MSGEND
+MSGEND
+QUERY
+  | UMSATZVJ|  UMSATZLJ| NUTZENVJ         | NUTZENLJ        |
+LOESCHEN| 0       |  0       | 0                | 0
+ENDQUERY
+MSGEND
+QUERY
+ |KDNR| VTR  |ABT    | NAME1  | NAME2|STRASSE|PLZ  |ORT  |
+       |Check|Check| Check | Check  | Check|Check  |Check|Check|
+ | MENGEVJ                                          |
+       | Check _mv, rechne (_ml-_mv)*100/_mv als DIFFME % |
+ | MENGELJ                              |
+       | Check _ml, rechne _ml-_mv als DIFFME |
+ | UMSATZVJ                                          |
+       | Check _uv, rechne (_ul-_uv)*100/_uv als DIFFUMS % |
+ | UMSATZLJ                              |
+       | Check _ul, rechne _ul-_uv als DIFFUMS |
+ | NUTZENVJ                                           |
+       | Check _nv, rechne (_nl-_nv)*100/_nv als DIFFNUTZ % |
+ | NUTZENLJ                               | MON   | ZCH   |
+       | Check _nl, rechne _nl-_nv als DIFFNUTZ | Check | Check |
+ENDQUERY
+MSGEND
+QUERY
+:PRIVAT:ANTWORT.DB |KDNR            | VTR  |ABT             | NAME1  | NAME2|STRASSE|PLZ  |ORT  |
+       |Check nicht leer|Check| Check nicht leer| Check  | Check|Check  |Check|Check|
+:PRIVAT:ANTWORT.DB |MENGEVJ | MENGELJ |DIFFME |DIFFME %|
+ |Check   | Check   | Check |Check   |
+:PRIVAT:ANTWORT.DB | UMSATZVJ |  UMSATZLJ | DIFFUMS |DIFFUMS % |
+    | Check    | Check     | Check   | Check    |
+:PRIVAT:ANTWORT.DB | NUTZENVJ | NUTZENLJ | DIFFNUTZ | DIFFNUTZ %  | MON  | ZCH   |
+    | Check    | Check    | Check    | Check       | Check| Check |
+ENDQUERY
+MSGEND
+QUERY
+ | ABT    |
+        | Check  |
+ENDQUERY
+MSGEND
+QUERY
+ |KDNR| VTR  |ABT      | NAME1  | NAME2|PLZ  |ORT  |
+  |check|check| Check | Check  | Check|Check|Check|
+ | MENGEVJ | MENGELJ |DIFFME |DIFFME %|
+        |Check   | Check   | Check |Check   |
+ | UMSATZVJ|  UMSATZLJ| DIFFUMS |DIFFUMS % |
+        | Check   | Check    | Check   | Check    |
+ | NUTZENVJ| NUTZENLJ| DIFFNUTZ | DIFFNUTZ %  |  MON  | ZCH   |
+  | Check   | Check   | Check    | Check       | Check | Check |
+ENDQUERY
+MSGEND
+QUERY
+ |KDNR| VTR  |ABT    | NAME1  | NAME2|PLZ  |ORT  |
+       |Check|Check| Check | Check  | Check|Check|Check|
+ | MENGEVJ                                          |
+       | Check _mv, rechne (_ml-_mv)*100/_mv als DIFFME % |
+ | MENGELJ                              |
+       | Check _ml, rechne _ml-_mv als DIFFME |
+ | UMSATZVJ                                          |
+       | Check _uv, rechne (_ul-_uv)*100/_uv als DIFFUMS % |
+ | UMSATZLJ                              |
+       | Check _ul, rechne _ul-_uv als DIFFUMS |
+ | NUTZENVJ                                           |
+       | Check _nv, rechne (_nl-_nv)*100/_nv als DIFFNUTZ % |
+ | NUTZENLJ                               | MON   | ZCH   |
+       | Check _nl, rechne _nl-_nv als DIFFNUTZ | Check | Check |
+ENDQUERY
+MSGEND
+QUERY
+:PRIVAT:ANTWORT.DB |KDNR            | VTR  |ABT             | NAME1  | NAME2|PLZ  |ORT  |
+       |Check nicht leer|Check| Check nicht leer| Check  | Check|Check|Check|
+:PRIVAT:ANTWORT.DB |MENGEVJ | MENGELJ |DIFFME |DIFFME %|
+ |Check   | Check   | Check |Check   |
+:PRIVAT:ANTWORT.DB | UMSATZVJ |  UMSATZLJ | DIFFUMS |DIFFUMS % |
+    | Check    | Check     | Check   | Check    |
+:PRIVAT:ANTWORT.DB | NUTZENVJ | NUTZENLJ | DIFFNUTZ | DIFFNUTZ %  | MON  | ZCH   |
+    | Check    | Check    | Check    | Check       | Check| Check |
+ENDQUERY
+MSGEND
+QUERY
+:AR:KUKGES.DB | Kdnr         | Abt           | MengeLj | UmsatzLj |
+         |_Verbindung1 |_Verbindung2 | check _m1, als MengeKum    |check _u1, als UmsatzKum     |
+:AR:KUKGES.DB | NutzenLj |
+          | check _n1,  als NutzenKum    |
+:AR:UMSPLAN.DB | Kdnr         
+| Abt         
+ |Vtr
+ | Name1        |Ort|
+        | check  _Verbindung1! |  check _Verbindung2! | check|check          |check|
+:AR:UMSPLAN.DB | Menge|
+        |check _m2,rechne _m1-_m2 als MengeDiff |
+:AR:UMSPLAN.DB | Umsatz                          |
+           |check _u2,rechne _u1-_u2 als UmsatzDiff |
+:AR:UMSPLAN.DB | Nutzen                          |Monat|
+             | check _n2,rechne _n1-_n2 als NutzenDiff |check|
+ENDQUERY
+MSGEND
+QUERY
+:AR:PLANDI1.DB | Monat|
+                | aendernzu  |
+ENDQUERY
+MSGEND
+QUERY
+:AR:PLANDI1.DB | Kdnr   | Abt    | Vtr    | Name1  | Ort            | Menge| MengeKum|MengeDiff |
+                | Check  | Check  | Check  | Check  | check | Check  | check _m1  |check _m2, rechne _m2*100/_m1 als MDiffProz |
+:AR:PLANDI1.DB | Umsatz       |  UmsatzKum |  UmsatzDiff|
+                |check |  Check _u1    | Check _u2, rechne _u2*100/_u1 als UDiffProz     |
+:AR:PLANDI1.DB | Nutzen       |  NutzenKum   |   NutzenDiff 
+   |Monat|
+                |check| Check _n1       |check _n2, rechne _n2*100/_n1 als NDiffProz      |Check|
+ENDQUERY
+MSGEND
+QUERY
+:AR:PLANDI1.DB | Kdnr   | Abt    | Vtr    | Name1  | Ort            | Menge| MengeKum|MengeDiff |MDiffProz|
+                | Check  | Check  | Check  | Check  | check | Check als MengeSoll
+ | check   |check      |check
+   |
+:AR:PLANDI1.DB | Umsatz     
+     |  UmsatzKum |  UmsatzDiff|UDiffProz|
+                |check  als UmsatzSoll   |  Check          | Check        |check     |
+:AR:PLANDI1.DB | Nutzen      
+     |  NutzenKum   |   NutzenDiff |NDiffProz|Monat|
+                |check
+ als NutzenSoll    | Check           | Check         |Check    |Check|
+ENDQUERY
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MONAT
+JAHR
+ZAHL
+MSGEND
+QUERY
+:AR:PLANDIFF.DB | Kdnr   | Abt     | Vtr    | Name1  | Ort    | MengeSoll |
+                | Check  | Check 2 | Check  | Check  | Check  | Check     |
+:AR:PLANDIFF.DB | MengeKum | MengeDiff | MDiffProz | UmsatzSoll | UmsatzKum |
+                | Check    | Check     | Check     | Check      | Check     |
+:AR:PLANDIFF.DB | UmsatzDiff | UDiffProz | NutzenSoll | NutzenKum |
+                | Check      | Check     | Check      | Check     |
+:AR:PLANDIFF.DB | NutzenDiff | NDiffProz | Monat  |
+                | Check      | Check     | Check  |
+ENDQUERY
+MSGEND
+QUERY
+:AR:PLANDIFF.DB | Kdnr   | Abt     | Vtr    | Name1  | Ort    | MengeSoll |
+                | Check  | Check 3 | Check  | Check  | Check  | Check     |
+:AR:PLANDIFF.DB | MengeKum | MengeDiff | MDiffProz | UmsatzSoll | UmsatzKum |
+                | Check    | Check     | Check     | Check      | Check     |
+:AR:PLANDIFF.DB | UmsatzDiff | UDiffProz | NutzenSoll | NutzenKum |
+                | Check      | Check     | Check      | Check     |
+:AR:PLANDIFF.DB | NutzenDiff | NDiffProz | Monat  |
+                | Check      | Check     | Check  |
+ENDQUERY
+MSGEND
+QUERY
+:AR:PLANDIFF.DB | Kdnr   | Abt     | Vtr    | Name1  | Ort    | MengeSoll |
+                | Check  | Check 7 | Check  | Check  | Check  | Check     |
+:AR:PLANDIFF.DB | MengeKum | MengeDiff | MDiffProz | UmsatzSoll | UmsatzKum |
+                | Check    | Check     | Check     | Check      | Check     |
+:AR:PLANDIFF.DB | UmsatzDiff | UDiffProz | NutzenSoll | NutzenKum |
+                | Check      | Check     | Check      | Check     |
+:AR:PLANDIFF.DB | NutzenDiff | NDiffProz | Monat  |
+                | Check      | Check     | Check  |
+ENDQUERY
+MSGEND
+QUERY
+:AR:PLANDIFF.DB | Kdnr   | Abt     | Vtr    | Name1  | Ort    | MengeSoll |
+                | Check  | Check 8 | Check  | Check  | Check  | Check     |
+:AR:PLANDIFF.DB | MengeKum | MengeDiff | MDiffProz | UmsatzSoll | UmsatzKum |
+                | Check    | Check     | Check     | Check      | Check     |
+:AR:PLANDIFF.DB | UmsatzDiff | UDiffProz | NutzenSoll | NutzenKum |
+                | Check      | Check     | Check      | Check     |
+:AR:PLANDIFF.DB | NutzenDiff | NDiffProz | Monat  |
+                | Check      | Check     | Check  |
+ENDQUERY
+MSGEND
+QUERY
+:AR:PLANDIFF.DB | Kdnr   | Abt     | Vtr    | Name1  | Ort    | MengeSoll |
+                | Check  | Check 9 | Check  | Check  | Check  | Check     |
+:AR:PLANDIFF.DB | MengeKum | MengeDiff | MDiffProz | UmsatzSoll | UmsatzKum |
+                | Check    | Check     | Check     | Check      | Check     |
+:AR:PLANDIFF.DB | UmsatzDiff | UDiffProz | NutzenSoll | NutzenKum |
+                | Check      | Check     | Check      | Check     |
+:AR:PLANDIFF.DB | NutzenDiff | NDiffProz | Monat  |
+                | Check      | Check     | Check  |
+ENDQUERY
+MSGEND
+MSGEND
+MSGEND
+JAHR
+ZAHL
+MSGEND
+MSGEND
+MSGEND
+QUERY
+ | ArtNr    | Vmeng                             | Umsatz                  |
+          | Check  | Rechne summe als vmeng | rechne summe als umsatz |
+ | Nutzen                            | Abt    | Firm |MM |
+          | rechne summe als nutzen | Check 01 OR 02| 001  ||
+ENDQUERY
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+ZAHL
+QUERY
+ | Kunde  | JJJJ   | MM     | Renum  | Pos    | Rart   | ArtNr  |
+     | Check  | Check  | Check   | Check  | Check  | Check  | Check  |
+ | GebNr  | Vmeng  | Vpreis | Umsatz | Nutzen | Abt    | Vtr    |
+     | Check  | Check  | Check  | Check  | Check  | Check  | Check  |
+ | Agrp   | Land   | Inaus  | Firm      | RecDat | LfsNr  |
+          | Check  | Check  | Check  | Check 003 | Check  | Check  |
+ENDQUERY
+MSGEND
+MSGEND
+MSGEND
+QUERY
+:FLM:ARCH03.DB | JJJJ    | MM     | ArtNr    | Vmeng                  |
+ |   | | Check  | Rechne summe als vmeng |
+:FLM:ARCH03.DB | Umsatz                  | Nutzen                  | Abt       |
+    
+             
+ | rechne summe als umsatz | rechne summe als nutzen | Check 003 |
+ENDQUERY
+MSGEND
+MSGEND
+MSGEND
+MONAT
+JAHR
+MSGEND
+MSGEND
+MSGEND
+QUERY
+:STAMM:kunden.db |Firma   | Kundennr |Vtrnr  | Abtnr  | Match  | Name1  | Name2  |
+          
+  | Check 7| Check    | Check | Check  | Check  | Check  | Check  |
+:STAMM:kunden.db | Strasse | Land   | Plz    | Ort    | Limit  | Kondit | Inaus  |
+         
+  | Check   | Check  | Check  | Check  | Check  | Check  | Check  |
+ENDQUERY
+MSGEND
+MSGEND
+QUERY
+SORT: Artikel.db->"ArtFa", Artikel.db->"ArtNr", Artikel.db->"ArtBez",
+Artikel.db->"Vkb", Artikel.db->"ArtGrp", Artikel.db->"GGV", Artikel.db->"GGVText",
+Artikel.db->"Kezi"
+:STAMM:Artikel.db |ArtFa  |ArtNr  | ArtBez | Vkb    | ArtGrp | GGV    | GGVText |
+         
+|Check 7| Check | Check  | Check  | Check  | Check  | Check   |
+:STAMM:Artikel.db | Kezi   |
+         | Check  |
+ENDQUERY
+MSGEND
+MSGEND
+QUERY
+:HANDEL:archivMM.db | Kunde  | Firm    | JJJJ   | MM     | Renum  | Pos    | Rart   |
+            | Check  | Check 7 | Check  | Check  | Check  | Check  | Check  |
+:HANDEL:archivMM.db | ArtNr  | GebNr  | Vmeng  | Vpreis | Umsatz | Nutzen | Abt    |
+            | Check  | Check  | Check  | Check  | Check  | Check  | Check  |
+:HANDEL:archivMM.db | Vtr    | Agrp   | Land   | Inaus  | RecDat | Lfsnr  | AnzGeb |
+            | Check  | Check  | Check  | Check  | Check  | Check  | Check  |
+:HANDEL:archivMM.db | MatKost | VerpKost | FertKost |
+            | Check   | Check    | Check    |
+ENDQUERY
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+ZAHL
+QUERY
+:HANDEL:ARCHIV.DB | Kunde  | Firm    | JJJJ | Umsatz                  | 
+         | Check  | Check  |  | rechne summe als Umsatz | 
+:HANDEL:ARCHIV.DB | Nutzen                  | 
+        
+| rechne summe als Nutzen | 
+ENDQUERY
+MSGEND
+MSGEND
+MSGEND
+ZAHL
+JAHR
+QUERY
+:HANDEL:ARCHIV.DB | Kunde  | Firm    | JJJJ       | ArtNr  | Vmeng                    | 
+         | Check  | Check  | -1 | Check  | rechne summe als MengeVJ | 
+:HANDEL:ARCHIV.DB | Umsatz                    | Nutzen                    | 
+        
+  | rechne summe als UmsatzVJ | rechne summe als NutzenVJ | 
+ENDQUERY
+MSGEND
+QUERY
+:HANDEL:JAHRAUSW.DB | Firm         | Kunde        | ArtNr  |      
+Einfuegen   
+  | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+:HANDEL:JAHRAUSW.DB | MengeVJ      | UmsatzVJ     | NutzenVJ     | 
+                    | _Verbindung4 | _Verbindung5 | _Verbindung6 | 
+:PRIVAT:ANTWORT.DB | Kunde        | Firm         |  
+                   | _Verbindung2 | _Verbindung1 | 
+:PRIVAT:ANTWORT.DB | ArtNr        | MengeVJ      | UmsatzVJ     | 
+                   | _Verbindung3 | _Verbindung4 | _Verbindung5 | 
+:PRIVAT:ANTWORT.DB | NutzenVJ     | 
+                   | _Verbindung6 | 
+ENDQUERY
+MSGEND
+QUERY
+:HANDEL:ARCHIV.DB | Kunde  | Firm    | JJJJ       | ArtNr  | Vmeng                    | 
+         | Check  | Check  |  | Check  | rechne summe als MengeLJ | 
+:HANDEL:ARCHIV.DB | Umsatz                    | Nutzen                    | 
+        
+  | rechne summe als UmsatzLJ | rechne summe als NutzenLJ | 
+ENDQUERY
+MSGEND
+QUERY
+:HANDEL:JAHRAUSW.DB | Firm         | Kunde        | ArtNr        |
+Einfuegen           | _Verbindung1 | _Verbindung2 | _Verbindung3 | 
+:HANDEL:JAHRAUSW.DB | MengeLJ      | UmsatzLJ     | NutzenLJ     | 
+                    | _Verbindung4 | _Verbindung5 | _Verbindung6 | 
+:PRIVAT:ANTWORT.DB | Kunde        | Firm         |
+                   | _Verbindung2 | _Verbindung1 |
+:PRIVAT:ANTWORT.DB | ArtNr        | MengeLJ      | UmsatzLJ     | 
+                   | _Verbindung3 | _Verbindung4 | _Verbindung5 | 
+:PRIVAT:ANTWORT.DB | NutzenLJ     | 
+                   | _Verbindung6 | 
+ENDQUERY
+MSGEND
+QUERY
+:HANDEL:JAHRAUSW.DB | Firm   | Kunde  | ArtNr  | MengeVJ                  | 
+                    | Check  | Check  | Check  | rechne summe als MengeVJ | 
+:HANDEL:JAHRAUSW.DB | MengeLJ                  | UmsatzVJ                  | 
+                    | rechne summe als MengeLJ | rechne summe als UmsatzVJ | 
+:HANDEL:JAHRAUSW.DB | UmsatzLJ                  | NutzenVJ                  | 
+                    | rechne summe als UmsatzLJ | rechne summe als NutzenVJ | 
+:HANDEL:JAHRAUSW.DB | NutzenLJ                  | 
+                    | rechne summe als NutzenLJ | 
+ENDQUERY
+MSGEND
+QUERY
+:HANDEL:JAHRAUSW.DB | MengeVJ           | MengeLJ           | UmsatzVJ          | 
+           | leer, aendernzu 0 |                   | leer, aendernzu 0 | 
+         
+  |                   | leer, aendernzu 0 |                   | 
+:HANDEL:JAHRAUSW.DB | UmsatzLJ          | NutzenVJ          | NutzenLJ          | 
+           |                   | leer, aendernzu 0 |                   | 
+         
+  | leer, aendernzu 0 |                   | leer, aendernzu 0 | 
+ENDQUERY
+MSGEND
+MSGEND
+MSGEND
+ZAHL
+MONAT
+JAHR
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+ZAHL
+ZAHL
+MSGEND
+ANWAHL
+NAME
+MASTERTABLE
+QUERYSTRING
+SQLSTRING
+RESTARTOPTIONS
+PRINTBACKWARDS
+MAKECOPIES
+PANELOPTIONS
+NCOPIES
+STARTPAGE
+ENDPAGE
+STARTPAGENUM
+PAGEINCREMENT
+XOFFSET
+YOFFSET
+ORIENT
+:HANDEL:STEUER.ldl
+Fehler
+Steuer-Bibliothek fehlt !
+:ARCHIV:%Verzeichnis oder Alias ARCHIV fehlt !
+:HANDEL:%Verzeichnis oder Alias HANDEL fehlt !
+:EINKAUF:&Verzeichnis oder Alias EINKAUF fehlt !
+:AR:!Verzeichnis oder Alias AR fehlt !
+:FLM:"Verzeichnis oder Alias FLM fehlt !
+:aruehl1:&Verzeichnis oder Alias aruehl1 fehlt !
+:Fracht:%Verzeichnis oder Alias Fracht fehlt !
+:Kredit:%Verzeichnis oder Alias Kredit fehlt !
+:skonto:%Verzeichnis oder Alias Skonto fehlt !
+:transver:'Verzeichnis oder Alias Transver fehlt !
+unitron
+:HANDEL:MonJahr.db
+MONAT
+JAHR
+Bitte Monat eingeben
+Falscher Monat
+Bitte Jahr eingeben
+Falsches Jahr
+Kostenrechnung
+Update Kosten
+:KOSTEN:ARTKORE.DB
+:KOSTEN:FIRKORE.DB
+:KOSTEN:KUNKORE.DB
+:KOSTEN:WGPKORE.DB
+:KOSTEN:ABTKORE.DB
+:KOSTEN:abtkojar.DB
+Misserfolg
+:HANDEL:archivmm.DB
+:KOSTEN:archivmm.DB
+kopiere Archivmm nach Kosten...
+ nicht gefunden
+leere...
+:Kosten:artkore.db
+:Kosten:artkojar.db
+:Kosten:firkore.db
+:Kosten:firkojar.db
+:Kosten:kunkore.db
+:Kosten:kunkojar.db
+:Kosten:skontomo.db
+:Kosten:wgpkore.db
+:Kosten:wgpkojar.db
+:KOSTEN:abtkore.DB
+:KOSTEN:ARCHIVMM.DB
+Update Rechsum
+:PRIVAT:ANTWORT.DB2aktualisiere Verpackungs-/Lager- und VuV-Kosten...
+:KOSTEN:archivmm.db
+:KOSTEN:archivko.db
+ge hinzu...
+Update Skonto l
+uft...
+aktualisiere Anwendja...
+Sichere Anwendmo.db...
+:KOSTEN:ANWENDMO.DB
+:KOSTEN:ANWENDJA.DB"aktualisiere Entw.-/Anw.-Kosten...
+gebe Tabellen aus...
+berechne DB1 - DB4 
+ ...
+Ausgabe f
+r kojar...
+:aruehl1:ARTKORE.DB
+Upate 
+ auf 
+uft...
+:aruehl1:ARTKOJAR.DB
+:KOSTEN:ARTKOJAR.DB
+:aruehl1:ABTKORE.DB
+:aruehl1:ABTKOJAR.DB
+:KOSTEN:ABTKOJAR.DB
+:aruehl1:FIRKORE.DB
+:aruehl1:FIRKOJAR.DB
+:KOSTEN:FIRKOJAR.DB
+:aruehl1:KUNKORE.DB
+:aruehl1:KUNKOJAR.DB
+:KOSTEN:KUNKOJAR.DB
+:aruehl1:WGPKORE.DB
+:aruehl1:WGPKOJAR.DB
+:KOSTEN:WGPKOJAR.DB
+:aruehl1:SKONTOMO.DB
+:KOSTEN:SKONTOMO.DB
+:ANWENDMO:ARTIKEL.DB
+:KOSTEN:ARTIKEL.DB
+:ANWENDMO:KUNDEN.DB
+:KOSTEN:KUNDEN.DB
+:kosten:kmosko.txt
+:kosten:kmosko.db
+Importiere... F:\EDV\MONAT\KOSTENX\KMOSHOL.BAT
+:Kosten:kmoskol.DB
+:KOSTEN:anwendmo.db
+:ANWENDMO:anwendmo.db
+kopiere Anwendmo nach Kosten
+Kopiere...
+Sperren l
+uft...
+:aruehl1:Artkore.DB
+Exclusive
+:PRIVAT:locks.DB
+:Privat:locks.DB
+LOCKTYPE
+Table Open No Lock
+Halt!
+Benutzer 
+USERNAME
+ bearbeitet Tabelle  
+ !!!
+:aruehl1:Artkojar.DB
+:aruehl1:firkore.DB
+:aruehl1:firkojar.DB
+:anwendmo:anwendmo.DB
+:anwendmo:budkua.DB
+Sperren aufheben
+aktualisiere Budkua...
+:ANWENDMO:budkua.db
+:KOSTEN:budkua.db
+kopiere budkua nach Anwendmo
+sichere Kostenverzeichnis... F:\EDV\MONAT\KOSTENX\SAVKOST.BAT
+:transver:allkun.txt
+:stamm:kunden.db
+:stamm:kunadrl.DB
+:transver:artall.txt
+:stamm:artikel.db
+:stamm:artlad.DB
+Leere Artikel...
+:kosten:Artikel.db
+Leere Kunden...
+:kosten:Kunden.db
+:Kosten:artikel.db
+ge Artikel hinzu...
+:Kosten:kunden.db
+ge Kunden hinzu...
+Abfrage l
+uft...
+:INTERNET:Auswert1.DB
+w2, el2
+:INTERNET:Monwert.DB
+:INTERNET:Monwert.rdl
+DATUM
+:INTERNET:verteil1.DB
+:INTERNET:verteil2.DB
+W.0, EDW
+GNNUMMER
+:INTERNET:verteil3.DB
+DURATION
+OUTPAKETS
+OUTOCTETS
+INPAKETS
+INOCTETS
+:INTERNET:MONWERT.DB
+:Internet:MONWERT7.rdl
+:INTERNET:Auswert.DB
+:Internet:
+Internet-Liste
+Druck wiederholen
+einen Moment bitte...
+Internetberechnung neu starten
+:IACCOUNT:Aktuell.log
+:INTERNET:aktuell.log
+:INTERNET:bintec.txt
+:INTERNET:bintec.db F:\EDV\MONAT\INTERNET\bintec.bat
+:INTERNET:BINTECL.DB
+:INTERNET:Verteil1.db
+:INTERNET:Verteil2.db
+:INTERNET:Verteil3.db
+:INTERNET:Auswert.db
+:INTERNET:Auswert1.db
+:INTERNET:Monwert.db
+Bitte Datei 
+berpr
+Bitte Datei 
+berpr
+fen 
+Verpackung
+Verpackung aktualisieren
+:transver:embsta.txt
+:VERPACK:embsta.txt
+:transver:embausg.txt
+:VERPACK:embausg.txt
+:VERPACK:EMBSTAM1
+:VERPACK:EMBSTAL
+:VERPACK:EMBAUSG1
+:VERPACK:EMBAUSL
+Leere...
+:VERPACK:EMBSTAM.db
+:VERPACK:EMBSTAM1.db
+:aruehl1:EMBSTAM.db
+:PURO:EMBSTAM.db
+Abfrage f
+r Auswertung l
+uft...
+:VERPACK:Monliste.db
+:VERPACK:EMBAUSG1.db&MONLIST f
+r Hr. Heyken drucken drucken
+:VERPACK:MONLIST.rsl
+Update
+Update f
+r Analyse
+a:\skolif1.txt
+Auswertung l
+F:\EDV\MONAT\SKONTO\SKOCOPY.BAT
+:skonto:kskolist.DB
+:skonto:lskolist.DB
+:skonto:skosumk.DB
+:skonto:skosuml.DB
+:skonto:skokun.txt
+:skonto:skoimp.db
+:skonto:skoladl.DB
+:skonto:skoimp.DB
+:skonto:skolif.txt
+:privat:antwort.DB
+:skonto:skosumK
+:skonto:skosumL
+Bitte Diskette 
+berpr
+:aruehl1:KSKOLIST.DB
+:aruehl1:LSKOLIST.DB
+:aruehl1:SKOSUMK.DB
+:aruehl1:SKOSUML.DB
+:skonto:KSKOLIST.DB
+:skonto:LSKOLIST.DB
+:skonto:SKOSUMK.DB
+:skonto:SKOSUML.DB
+Update beendet
+:transver:anzfibo.txt
+:FIBU:anzfibo1.db
+:FIBU:anzfibo.db
+Anzahl Positionen
+Ausgabe Positionen
+:FIBU:ANZFIBOL.DB
+Dateien f
+r werden exportiert
+:FIBU:ANZFIBO.xls
+Daten werden kopiert...
+:FIBU:ANZFIBO.XLS,f:\RAG\FIBU\HEYKEN\EXCEL\BUCHH98\ANZFIBO.XLS
+Daten f. Hr. Heyken
+Daten sind 
+bermittelt
+Fracht
+Frachtkosten ausspielen&Bitte Diskette in Laufwerk a: einlegen
+:HANDEL:MONJAHR.DB
+QUART
+Bitte Quartal eingeben eingeben
+Falsches Quartal
+PURQU
+:FRACHT:
+.XLS
+:FRACHT:Fracht.db
+:FRACHT:Fracht1.db
+:FRACHT:Fracht2.db
+:FRACHT:PURQU???.DB
+.DBFA:FRACHT.DBF
+:FRACHT:FRACHT.DB
+Bitte Diskette 
+berpr
+fen > 
+Verarbeitung...
+:FRACHT:FRACHT1.DB
+:FRACHT:FRACHT2.DB"Dateien f
+r A.R. werden exportiert
+Bitte 
+berpr
+fen > 
+Achtung
+uft jetzt 
+ber Telefonanlage
+:IFAX:ifx.log
+:HANDEL:ifxlog.txt
+:HANDEL:ifxlog.db
+:HANDEL:ifxtmp.db
+:HANDEL:IFXMON.rdl
+:HANDEL:IFXMON.DB
+:Handel:ifxerr.db$Faxe wurden ohne Zuordnung gesendet!
+:HANDEL:ifxarch.db
+:AR:KUKSUM.DB
+:AR:AUKSUM.DB
+:AR:AUKABT.DB
+:AR:AUKWGR.DB
+:AR:AUKABT1.DB
+:AR:AUKABT2.DB
+Auswertung KUKSUM l
+uft#Verdichtung AUKABT aus ARCHIV l
+uft$Auswertung AUKSUM nach Artikel l
+uft Auswertung AUKSUM nach Abt l
+Auswertung AUKSUM nach WG l
+:aruehl1:KUKSUM.DB
+:aruehl1:AUKSUM.DB
+:aruehl1:AUKABT.DB
+:aruehl1:AUKWGR.DB
+:aruehl1:KUKDOS.DB
+:AR:KUKDOS.DB
+:aruehl1:KUKDOS7.DB
+:AR:KUKDOS7.DB
+:aruehl1:Artikel.db
+:aruehl1:Kunden.db
+:aruehl1:artikel.db
+:aruehl1:kunden.db
+:HANDEL:archiv
+:aruehl1:arcsql.db!F
+ge hinzu Archiv nach Analyse...
+F:\EDV\MONAT\AR
+Daten f
+r A .R. 
+Daten f
+r A. R. ausspielen
+Umlaute werden umgesetzt
+F:\EDV\MONAT\AR\ARREIN.BAT"Dateien f
+r A.R. werden importiert
+:AR:abtums.txt
+:AR:abtums.db
+:AR:ABTUMSL.DB
+:AR:agpums.txt
+:AR:agpums.db
+:AR:AGPUMSL.DB
+:AR:aukdos.txt
+:AR:aukdos.db
+:AR:AUKDOSL.DB
+:AR:aukdos78.txt
+:AR:aukdos7.db
+:AR:kukdos.txt
+:AR:kukdos.db
+:AR:KUKDOSL.DB
+:AR:kukdos78.txt
+:AR:kukdos7.db
+:AR:abtrecd.txt
+:AR:abtrecd.db
+:AR:ANZRECL.DB
+:AR:abtums.xls
+:AR:agpums.xls
+:AR:abtrecd.xls
+Berechne Aukdos und Aukdos78...
+:AR:AUKDOS.DB
+:AR:AUKDOS7.DB
+:AR:aukdos7.xls
+Teile in Abteilungen...
+Berechne Kukdos und Kukdos78...
+:AR:Kukdos7.db
+:AR:Kukdos7.xls
+F:\ERGEBN~1\STATIS~1\
+F:\EDV\MONAT\AR\ARRAUS.BAT
+Kopiere r
+ume auf...
+Liste
+Anzahl Rechnungen drucken
+:AR:ANZREC.rsl
+:AR:ABTCHK
+:AR:Aukdos7.DB
+:AR:abtchk.db
+Excel UmsetzungBc:\Progra~1\micros~2\office\excel.exe F:\EDV\MONAT\AR\UEBERN~1.xls
+:AR:aukdos0.db
+:AR:aukdos0.xls
+:AR:aukdos1.db
+:AR:aukdos1.xls
+:AR:aukdos2.db
+:AR:aukdos2.xls
+:AR:aukdos3.db
+:AR:aukdos3.xls
+:AR:aukdos4.db
+:AR:aukdos4.xls
+:AR:aukdos8.db
+:AR:aukdos8.xls
+:AR:aukdos9.db
+:AR:aukdos9.xls
+:AR:kukdos0.db
+:AR:kukdos0.xls
+:AR:kukdos1.db
+:AR:kukdos1.xls
+:AR:kukdos2.db
+:AR:kukdos2.xls
+:AR:kukdos3.db
+:AR:kukdos3.xls
+:AR:kukdos4.db
+:AR:kukdos4.xls
+:AR:kukdos7.xls
+:AR:kukdos8.db
+:AR:kukdos8.xls
+:AR:kukdos9.db
+:AR:kukdos9.xls
+:AR:abtchk.xls
+:AR:abtchk1.xls
+:AR:ABTCHK1
+:AR:Kukdos7.DB
+:AR:abtchk1.db
+Planzahlen#Planzahlen f
+r A. R. ausspielen
+Planzahl-Auswertung l
+uft...
+:AR:KUKGES.DB
+:AR:KUKDOS78.DB
+:AR:PlanDi1.DB
+:AR:PlanDiff.DB
+:AR:PlanDi2.DB
+:AR:PlanDi3.DB
+:AR:PlanDi7.DB
+:AR:PlanDi8.DB
+:AR:PlanDi9.DB
+Excel FormatierungBc:\Progra~1\micros~2\office\excel.exe f:\EDV\MONAT\AR\planauto.xls
+F:\EDV\MONAT\AR\ARPLAN.BAT
+:AR:PlanDi2.db
+:AR:PlanDi2.xls
+:AR:PlanDi3.db
+:AR:PlanDi3.xls
+:AR:PlanDi7.db
+:AR:PlanDi7.xls
+:AR:PlanDi8.db
+:AR:PlanDi8.xls
+:AR:PlanDi9.db
+:AR:PlanDi9.xls
+Abteilungs-Ausgabe l
+uft...
+:transver:archiv.txt
+Archiv
+Archiv aktualisieren
+Archiv wird aktualisiert
+F:\EDV\MONAT\ARCHIV\ARCHIV.BAT
+Datei nicht gefunden
+Handel
+Handel aktualisieren
+.txt
+:HANDEL:ABLAGEL.DB
+:HANDEL:ARCHIV.DB
+:HANDEL:Abtart.db
+Abfrage Abtart29 l
+uft...
+:HANDEL:ABTART.DB
+Abtart29 drucken
+:HANDEL:ABTART29.RSL"Abfrage Abtart03 (Handel) l
+uft...
+:FLM:ARCH03.DB
+:FLM:ABTART.DB
+Abfrage Abtart03 (FLM) l
+uft...
+Abtart03 drucken
+:FLM:ABTART03.RSL
+:Stamm:artikel.db
+:HANDEL:Artikel.db
+:HANDEL:Kunden.db
+:handel:artikel.db
+:handel:kunden.db
+Abfrage kun07 l
+uft...
+:PURO:kun07.db
+Abfrage art07 l
+uft...
+:PURO:art07.db
+Abfrage faktur07 l
+uft...
+:PURO:faktur07.db
+Kopiere WARGRP...
+:AR:WARGRP.DB
+:PURO:WARGRP.DB
+:transver:Kunvers.txt
+:KREDIT:Kunvers.txt
+:KREDIT:Kunvers1.db
+Kredvers
+Kreditversicherung drucken
+Kopiere
+:KREDIT:KUNVERSL.DB
+:KREDIT:KUNVERS.DB
+:KREDIT:KUNVERS1.rsl
+Jahresauswertung
+Umsatz Kunde drucken
+Bitte Firma eingeben
+Falsche Firma
+Abfrage l
+:HANDEL:KDUMS.rsl
+Umsatz VJ/LJ drucken
+:HANDEL:Jahrausw.db
+:HANDEL:JAHRAUSW.DB
+:HANDEL:JAHRAUSW.rsl
+a:\pckre4.txt
+:EINKAUF:pckre4.txt
+:EINKAUF:pckre4.db
+Einkauf
+Einkauf aktualisieren
+:EINKAUF:EINKFL.DB
+:EINKAUF:EINKF.DB
+Beenden
+ck zu Windows
+ck zu Paradox
+Programm nicht existent : 

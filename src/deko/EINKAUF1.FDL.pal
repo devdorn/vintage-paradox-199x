@@ -1,0 +1,146 @@
+This program must be run under Microsoft Windows.
+EINKAUF1
+LIBENTRY
+BESTMSG
+QUERY 
+          ERFFILPO.DB | ZuFil| ArtNr  | PosMen | MM     |
+                      | Check| Check  | Check  | Check  |
+    ENDQUERY
+QUERY
+ERFFILRE.DB | Firma        | ZuFil        | Vorzeichen   | BruttoDM     |
+            | _Verbindung1 | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+ERFFILRE.DB | NettoDM      | MWStP        | MWStDM       | RechDat      |
+            | _Verbindung5 | _Verbindung6 | _Verbindung7 | _Verbindung8 |
+ERFFILRE.DB | EingKto      | ZahlZiel      | Valutadat     | RechnArt      |
+            | _Verbindung9 | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+ERFFILRE.DB | KostStelle    | WENummerZu    | MM            | JJJJ          |
+            | _Verbindung13 | _Verbindung14 | _Verbindung15 | _Verbindung16 |
+ERFFILRE.DB | Land          |
+            | _Verbindung17 |
+F:\PDOXDATA\SOPOFIL\SEKFRECH.DB | Firma        | Fil          | VZ           |
+Einfuegen                       | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+F:\PDOXDATA\SOPOFIL\SEKFRECH.DB | Brutto       | Netto        | MProz        |
+                            | _Verbindung4 | _Verbindung5 | _Verbindung6 |
+F:\PDOXDATA\SOPOFIL\SEKFRECH.DB | MWSt         | RechDat      | RechNr        |
+                            | _Verbindung7 | _Verbindung8 | _Verbindung14 |
+F:\PDOXDATA\SOPOFIL\SEKFRECH.DB | WarKto       | Zs            | Valuta        |
+                            | _Verbindung9 | _Verbindung10 | _Verbindung11 |
+F:\PDOXDATA\SOPOFIL\SEKFRECH.DB | Ra            | Kostel        | WeNum         |
+                            | _Verbindung12 | _Verbindung13 | _Verbindung14 |
+F:\PDOXDATA\SOPOFIL\SEKFRECH.DB | MM            | JJJJ          | Land          |
+                            | _Verbindung15 | _Verbindung16 | _Verbindung17 |
+    ENDQUERY
+QUERY
+ERFFILPO.DB | WENummerZu   | Position     | ZuFil        | RechDat      |
+            | _Verbindung2 | _Verbindung3 | _Verbindung4 | _Verbindung5 |
+ERFFILPO.DB | ArtNr        | PosMen       | Poswert      | MM           |
+            | _Verbindung6 | _Verbindung7 | _Verbindung8 | _Verbindung9 |
+ERFFILPO.DB | JJJJ          | EKPreis       |
+            | _Verbindung10 | _Verbindung11 |
+F:\PDOXDATA\SOPOFIL\SEKFPOSI.DB | RechnNr      | Position     | MarktNr      |
+Einfuegen                       | _Verbindung2 | _Verbindung3 | _Verbindung4 |
+F:\PDOXDATA\SOPOFIL\SEKFPOSI.DB | RechDat      | ArtNr        | PosMen       |
+                                | _Verbindung5 | _Verbindung6 | _Verbindung7 |
+F:\PDOXDATA\SOPOFIL\SEKFPOSI.DB | Poswert      | WENummer     | MM           |
+                                | _Verbindung8 | _Verbindung2 | _Verbindung9 |
+F:\PDOXDATA\SOPOFIL\SEKFPOSI.DB | JJJJ          | EKPreis       |
+                                | _Verbindung10 | _Verbindung11 |
+    ENDQUERY
+MOMENTMSG
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+updbest0
+updbest1
+C:\PDOXWIN\DEFAULT.FT
+pushButton
+SOPOUMBU
+pushButton
+ERFEINK1
+Buchen Zug
+nge Sopo-Filiale
+Ausdruck Kontroll-Listen   f
+r Sopo-Filiale
+pushButton
+DISKUPD
+Aktualisieren Archiv  EINKAUF
+berschrift
+Einkauf Eingangsrechnungen Sopo-Filiale
+Ende
+pushButton
+menuAction
+ENDE
+Aktualisieren Best
+pushButton
+updbest0
+updbest1
+BESTUPD
+BestMsg
+Bestand wird aktualisiert...
+MomentMsg
+Einen Moment bitte...
+Arial
+Arial
+Arial
+Arial
+ERFFILRE.DB
+Update Bestand
+Keine Buchungen vorhanden !
+Bestand
+Update Bestand beendet !
+:PRIVAT:EINUPD.DB
+ARTNR
+ZUFIL
+F:\pdoxdata\SOPOFIL\SBESTAND.DB
+ArtikelNr
+BEST77
+POSMEN
+Archiv
+Update Archiv
+F:\PDOXDATA\SOPOFIL\SEKFRECH.db
+F:\PDOXDATA\SOPOFIL\SEKFPOSI.db
+ERFFILPO.DB
+Archivierung beendet
+Kontrollisten
+Listen ausdruckenerfeink1.rdlsopoumbu.fdl

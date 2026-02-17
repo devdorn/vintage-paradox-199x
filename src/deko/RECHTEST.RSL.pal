@@ -1,0 +1,205 @@
+This program must be run under Microsoft Windows.
+RECHNLQ
+LIBENTRY
+IBorland Standard File
+Report
+Form
+UIManager
+UIContainer
+UIObject
+Band
+FormObj
+Field
+Header
+Text
+Line
+Group
+TableFrame
+Record
+PageBreak
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX1
+GENPROCXX2
+GENPROCXX3
+GENPROCXX4
+GENPROCXX5
+GENPROCXX6
+GENPROCXX7
+GENPROCXX8
+GENPROCXX9
+GENPROCXX10
+GENPROCXX11
+C:\PDOXWIN\DEFAULT.FP
+:LOKAL:KREDPOS.DB
+RechNr
+RechDat
+ArtikelNr
+ArtikelBezeichnung
+Gebinde
+Menge
+VKPreis
+GesVK
+Filiale
+KundenNr
+Rabatt
+Seite
+PARADOX
+intl
+:SERVER:DEKOKUN.DB
+KundNr
+Name1
+Name2
+Name3
+Strasse
+PARADOX
+intl
+:SERVER:DEKOKON.DB
+ZalNr
+Kondit
+PARADOX
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+MarktName
+PARADOX
+intl
+:LOKAL:KREDKOP.DB
+RechNr
+LfsNr
+LfsDat
+Filiale
+Vorzeichen
+MWST%
+PARADOX
+intl
+#Report_Kopfbereich
+#Seite_Kopfbereich
+VonSeite
+ceil(number(Anzahl([:LOKAL:KREDPOS.Pos])/30.0))
+calcField
+Artikel-Nr
+Artikel-Bezeichnung
+Gebinde
+Menge
+Preis
+Summe
+Rabatt %
+LfsNr
+LfsDat
+Filiale
+MarktName
+Lieferschein-Nr. :
+Lieferschein vom : 
+Filiale :
+Name1
+Name2
+Strasse
+Name3
+Kunden-Nr. :
+Rechnungs-Nr. :
+Rechnungs-Datum :
+KundenNr
+RechNr
+RechDat
+Bei Zahlung bitte angeben
+Vorzeichen
+Seite
+Seite :
+"von "+ vonseite
+calcField
+bertrag
+iif(vonseite > 1 and Seite > 1,ReadEnvironmentString("Kumulativ"),"")
+calcField
+iif(vonseite > 1 and Seite > 1,"
+bertrag : ","")
+calcField
+#Datensatz_Abschnitt
+KREDPOS
+ArtikelNr
+ArtikelBezeichnung
+Gebinde
+Menge
+VKPreis
+GesVK
+Rabatt
+ZwSum
+iif(seite < vonseite, string(number(Kumread)),"")
+calcField
+KumWrite
+iif(seite < vonseite, WriteEnvironmentString("Kumulativ",Summe([:LOKAL:KREDPOS.GesVK])+number(
+bertrag)),WriteEnvironmentString("Kumulativ",""))
+calcField
+VKSum
+Kumread
+iif(seite < vonseite, ReadEnvironmentString("Kumulativ"),"")
+calcField
+ZwSumText
+iif(seite < vonseite, "Zwischensumme : ","")
+calcField
+ZahlZiel
+iif(Vorzeichen = 0, "Zahlungsbedingungen : "+[:SERVER:DEKOKON.Kondit],"")
+calcField
+Box2
+BruttoDM
+Netto + MWSTDM
+Netto
+MWSTP
+MWSTDM
+Netto*MWSTP/100
+calcField
+Netto DM
+MwSt
+MwSt DM
+Brutto DM
+#Seite_Fu
+bereich
+#Report_Fu
+bereich
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+N(Windows Kurz),DWSMSDSYSOS
+N(Windows Zahl),W.W,ENWDWLW
+Zahlungsbedingungen : 
+Zwischensumme : 
+Kumulativ
+bertrag : 
+von 

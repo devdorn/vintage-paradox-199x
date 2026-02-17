@@ -1,0 +1,1382 @@
+This program must be run under Microsoft Windows.
+FAKTUR
+LIBENTRY
+BARCHSONDERGRP
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+BBWY
+MSGEND
+QUERY 
+                :LOKAL:DEKOKKK.DB|Firma|KundenNR|Filiale|Vorzeichen|BruttoDM|NettoDM|MWST%     |MWSTDM |RechNr|RechDat|Erl
+sKto|ZahlungsZiel|RechnArt|ValutaDat|KostStelle|MM |JJJJ |
+                             |_fa  |_kdnr   |_fil   |_vorz     |_bruttdm|_nettdm|_mwstproz |_mwstdm|_rgnr  |_rgdat |_erlkto |_zahlziel   |_rgart  |_valdat  |_kststel  |_mm|_jjjj|
+     :SERVER:FIBARNJ.DB|Firma|Filiale|RechDat|KundenNR|RechNr|Vorzeichen|BruttoDM|NettoDM|MWST%    |MWSTDM |Erl
+sKto|ZahlungsZiel|RechnArt|ValutaDat|KostStelle|MM |JJJJ |
+                  EINFUEGEN  |_fa  |_fil   |_rgdat |_kdnr   |_rgnr |_vorz     |_bruttdm|_nettdm|_mwstproz|_mwstdm|_erlkto |_zahlziel   |_rgart  |_valdat  |_kststel  |_mm|_jjjj|
+    ENDQUERY
+BBWY
+MSGEND
+QUERY 
+                 :LOKAL:DEKOKKK.DB|Firma|KundenNR|Filiale|Vorzeichen|BruttoDM|NettoDM|MWST%     |MWSTDM |RechNr|RechDat|Erl
+sKto|ZahlungsZiel|RechnArt|ValutaDat|KostStelle|MM |JJJJ |
+                             |_fa  |_kdnr   |_fil   |_vorz     |_bruttdm|_nettdm|_mwstproz |_mwstdm|_rgnr  |_rgdat |_erlkto |_zahlziel   |_rgart  |_valdat  |_kststel  |_mm|_jjjj|
+     :SERVER:FIBARNI.DB  |Firma|Filiale|RechDat|KundenNR|RechNr|Vorzeichen|BruttoDM|NettoDM|MWST%    |MWSTDM |Erl
+sKto|ZahlungsZiel|RechnArt|ValutaDat|KostStelle|MM |JJJJ |
+                  EINFUEGEN  |_fa  |_fil   |_rgdat |_kdnr   |_rgnr |_vorz     |_bruttdm|_nettdm|_mwstproz|_mwstdm|_erlkto |_zahlziel   |_rgart  |_valdat  |_kststel  |_mm|_jjjj|
+    ENDQUERY
+BBWY
+MSGEND
+SELF
+ZAHL
+QUERY 
+              :LOKAL:umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr           |Menge |VKPreis|Umsatz|Kennz|LGNr |VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|Rabatt                       |RabB         |RabK        |UBNetto |EKB  |UBNutzen |UBNutzenProz|UKNetto |EKK  |UKNutzen  |UKNutzenProz |ListDiff  |MM   |JJJJ |
+                           |check  |check |check  |checkPlus nicht 100|check |check  |check |check |check|check  |check   |check |check|check  |RECHNE _rabB+_rabK als Rabatt|check _rabB  |check _rabK |check   |check|check    |check       |check   |check|check     |check        |check     |check|check|
+    ENDQUERY
+QUERY 
+             :PRIVAT:ANTWORT.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |LGNr|KundenNr|Kasse|Uhrzeit|Rabatt|UBNetto |EKB |UBNutzen |UBNutzenProz|UKNetto |EKK |UKNutzen  |UKNutzenProz |ListDiff  |MM |JJJJ |
+                                |_bel   |_verk |_dat   |_BSP01   |_menge|_vk    | _ums |_kennz |_lg |_kund   |_kass|_uhr   |_rab  |_UBNetto|_EKB|_UBNutzen|_UBNPROZ    |_UKNetto|_EKK|_UKNutzen |_UKNPROZ     | _ListDiff|_MM|_JJJJ|
+    :SERVER:dekoart.db |ArtikelNr|Lieferant|            
+                           |_BSP01   |_lief    |
+              
+    :SERVER:umsarch.db |LGNr|VKDatum|KundenNr|BelegNr|ArtikelNr|Lieferant|VerkNr|Menge |VKPreis|Umsatz|Kennz  |Kasse|Uhrzeit|Rabatt|UBNetto |EKB |UBNutzen |UBNutzenProz|UKNetto |EKK |UKNutzen |UKNutzenProz|ListDiff   |MM |JJJJ |
+                 EINFUEGEN |_lg |_dat   |_kund   |_bel   |_BSP01   |_lief    |_verk |_menge|_vk    | _ums |_kennz |_kass|_uhr   |_rab  |_UBNetto|_EKB|_UBNutzen|_UBNPROZ    |_UKNetto|_EKK|_UKNutzen|_UKNPROZ    |  _ListDiff|_MM|_JJJJ|
+    ENDQUERY
+QUERY 
+               :LOKAL:DEKOKKK.DB|Firma|KundenNR|Filiale|Vorzeichen|BruttoDM|NettoDM|MWST%     |MWSTDM |RechNr|RechDat|Erl
+sKto|ZahlungsZiel|RechnArt|ValutaDat|KostStelle|MM |JJJJ |
+                             |_fa  |_kdnr   |_fil   |_vorz     |_bruttdm|_nettdm|_mwstproz |_mwstdm|_rgnr  |_rgdat |_erlkto |_zahlziel   |_rgart  |_valdat  |_kststel  |_mm|_jjjj|
+     :SERVER:FIBARCH.DB  |Firma|Filiale|RechDat|KundenNR|RechNr|Vorzeichen|BruttoDM|NettoDM|MWST%    |MWSTDM |Erl
+sKto|ZahlungsZiel|RechnArt|ValutaDat|KostStelle|MM |JJJJ |
+                  EINFUEGEN  |_fa  |_fil   |_rgdat |_kdnr   |_rgnr |_vorz     |_bruttdm|_nettdm|_mwstproz|_mwstdm|_erlkto |_zahlziel   |_rgart  |_valdat  |_kststel  |_mm|_jjjj|
+    ENDQUERY
+QUERY 
+:LOKAL:UMSATZ.DB | ArtikelNr    | Menge        | Kennz   | LGNr          |
+          | _Verbindung1 | _Verbindung2 | nicht K | _Verbindung4  |
+          | _Verbindung7 | _Verbindung8 | K       | _Verbindung10 |
+:LOKAL:UMSATZ.DB | EKB          | EKK          | MM            | JJJJ          |
+          | _Verbindung3 |              | _Verbindung5  | _Verbindung6  |
+          |              | _Verbindung9 | _Verbindung11 | _Verbindung12 |
+:SERVERINFO:VORBESTA.DB | ArtikelNr    | Menge        | EK           |
+Einfuegen                      | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+Einfuegen                      | _Verbindung7 | _Verbindung8 | _Verbindung9 |
+:SERVERINFO:VORBESTA.DB | LGNr          | MM            | JJJJ          |
+                        | _Verbindung4  | _Verbindung5  | _Verbindung6  |
+                        | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+ENDQUERY
+BBWY
+SELF
+ZAHL
+QUERY 
+:LOKAL:DEKOKKK.DB | KundenNr     | BruttoDM | NettoDM | MWSTDM | RechNr | RechDat | 
+           | _Verbindung1 | Check    | Check   | Check  | Check  | Check   | 
+:SERVER:DEKOKUN.DB | KundNr             | Match  | Name1  | Name2  | Name3  | 
+                   | Check _Verbindung1 | Check  | Check  | Check  | Check  | 
+:SERVER:DEKOKUN.DB | Strasse | Plz    | Ort    | ZA     | Fil    | DIBACKZ   | 
+                   | Check   | Check  | Check  | Check  | Check  | Check "*" | 
+ENDQUERY
+BBWY
+SELF
+ZAHL
+ANWAHL
+ORIENTATION
+PAPERSIZE
+PAPERWIDTH
+PAPERLENGTH
+SCALE
+COPIES
+DEFAULTSOURCE
+PRINTQUALITY
+COLOR
+DUPLEX
+ORIENTATION
+PAPERSIZE
+PAPERWIDTH
+PAPERLENGTH
+SCALE
+COPIES
+DEFAULTSOURCE
+PRINTQUALITY
+COLOR
+DUPLEX
+DRIVERNAME
+DEVICENAME
+PORTNAME
+DEFAULTPRINTER
+BBWY
+SELF
+ZAHL
+BBWY
+SELF
+ZAHL
+QUERY 
+               :LOKAL:umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz        | LGNr |KundenNr|Kasse|Rabatt|RabB |RabK |UBNetto|UBNutzen|UBNutzenProz|UKNetto|UKNutzen|UKNutzenProz|ListDiff|  
+                                 |check  |check |check  |checkPLUS |check |check  |check |check nicht K|check |check   |check|check |check|check|check  |check   |check < 25  |check  |check   |check       |check nicht 0,00| 
+                                 |check  |check |check  |checkPLUS|check |check  |check |check K      |check |check   |check|check |check|check|check  |check   |check       |check  |check   |check < 25  |check nicht 0,00| 
+    ENDQUERY
+QUERY 
+                                                                                                                                                                                                       
+              :LOKAL:KredPos.db |RechNr|RechDat|ArtikelNr|Menge |VKPreis|GesVK |VkArt1|VkArt2|Filiale|KundenNr|Rabatt|MM |JJJJ |
+                             |_bel  |_dat   |_art     |_menge|_vk    | _ums |_va1  |_va2  |_lg    |_kund   |_rab  |_MM|_JJJJ|
+              :LOKAL:umsvor.db |BelegNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz |VkArt1|VkArt2|LGNr|KundenNr|Rabatt|MM |JJJJ |
+                 EINFUEGEN |_bel   |_dat   |_art     |_menge|_vk    | _ums ||_va1  |_va2  |_lg |_kund   |_rab  |_MM|_JJJJ|
+    ENDQUERY
+QUERY 
+ :LOKAL:umsvor.db |BelegNr|VerkNr|VKDatum|ArtikelNr |Menge       |VKPreis    |Umsatz|Kennz |LGNr |KundenNr|Kasse |Uhrzeit|Rabatt     |RabB |RabK                              |UNetto|EKGes|UNutzen|UNutzenProz|ListDiff|MM   |JJJJ |
+               |check  |check |check  |checkPlus |check _meng |check _vk  |check |check |check|check   |check |check  |check _rab |check|Rechne _meng*_vk*_rab/100 als RabK|check |check|check  |check      |check   |check|check|
+   ENDQUERY
+QUERY 
+           :PRIVAT:ANTWORT.db|BelegNr|VerkNr|VKDatum|ArtikelNr               |Menge            |VKPreis  |Umsatz       |Kennz   |LGNr |KundenNr|Kasse|Uhrzeit|Rabatt    |RabB |RabK         |UNetto                             |EKGes                                       |UNutzen                                                  |UNutzenProz                                                                   |ListDiff                                                           |MM   |JJJJ |
+    
+              |check   |check |check     |checkPlus _BSP01|check _menge|check _vk|check _ums|check K |check|check     |check|check  |check    |check|check _rabk|RECHNE _ums als UNetto|RECHNE _ek*_menge als EKGes|RECHNE _ums-(_ek*_menge) als UNutzen|RECHNE 100*(_ums-(_ek*_menge))/_ums als UnutzenProz |RECHNE (_ums*)/_menge -_vkl als ListDiff|check|check| 
+          :SERVER:dekoart.DB|ArtikelNr|VPreis0|EkPreis|
+                            |_BSP01   |_vkl   |_ek    |
+   ENDQUERY
+QUERY 
+                :LOKAL:umskred.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |LGNr|KundenNr|Kasse|Uhrzeit|RabK |UNetto |EKGes  |UNutzen |UNutzenProz|ListDiff |MM |JJJJ |
+                               |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_lg |_kund   |_kass|_uhr   |_rab |_UNetto|_EKK   |_UNutzen|_UNPROZ    |_ListDiff|_MM|_JJJJ|
+           :LOKAL:umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |LGNr|KundenNr|Kasse|Uhrzeit|RabK|UKNetto |EKK   |UKNutzen|UKNutzenProz|ListDiff  |MM |JJJJ|
+                    EINFUEGEN |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_lg |_kund   |_kass|_uhr   |_rab|_UNetto |_EKK  |_UNutzen|_UNPROZ     | _ListDiff|_MM|_JJJJ|
+    ENDQUERY
+QUERY 
+                                                                                                                                                                                                       
+   :LOKAL:umsatz.db |ArtikelNr|UKNetto |EKK                                          |UKNutzen                                |UKNutzenProz                 |
+                    |_BSP01 |_UKNetto|_EKK,aendernzu _UKNetto-(_UKNetto *_RE /100) |_UKNutzen, aendernzu _UKNetto *_RE /100 |_UKNutzenProz, aendernzu _RE |
+      :SERVER:dekoart.DB|ArtikelNr|WG|UWGP2|ListVar|
+                        |_BSP01 |5    |11  |_RE    |
+    ENDQUERY
+r*<
+BBWY
+SELF
+ZAHL
+QUERY
+               :LOKAL:KredKop.DB|RechNr |Firma|KundenNR|Filiale|Vorzeichen|BruttoDM|NettoDM|MWST%    |MWSTDM |RechDat|UmsKto  |ZA          |RechnArt|ValutaDat|KoStelle|MM |JJJJ |
+                            |_rgnr  |_fa  |_kdnr   |_fil   |_vorz     |_bruttdm|_nettdm|_mwstproz|_mwstdm|_rgdat |_erlkto |_zahlziel   |_rgart  |_valdat  |_kststel|_mm|_jjjj|
+          :LOKAL:DEKOKKK.DB|Firma|KundenNR|Filiale|Vorzeichen|BruttoDM|NettoDM|MWST%    |MWSTDM |RechNr|RechDat|Erl
+sKto|ZahlungsZiel|RechnArt|ValutaDat|KostStelle|MM |JJJJ |
+                  EINFUEGEN  |_fa  |_kdnr   |_fil   |_vorz     |_bruttdm|_nettdm|_mwstproz|_mwstdm|_rgnr  |_rgdat |_erlkto |_zahlziel   |_rgart  |_valdat  |_kststel  |_mm|_jjjj|
+                                                                                                                                                                                                        
+    ENDQUERY
+MSGEND
+QUERY 
+                                                                                                                                                                                                       
+                   :LOKAL:umsatz.db |ArtikelNr|LGNr|UBNetto |EKB                                         |UBNutzen                                 |UBNutzenProz                                                          |UKNetto |EKK                                          |UKNutzen                                |UKNutzenProz                                                           |
+                              |_BSP01   |73  |_UBNetto|_EKB,aendernzu _UBNetto-(_UBNetto * 1 /100)| _UBNutzen, aendernzu _UBNetto * 1 /100 |_UBNutzenProz, aendernzu 100 *(_UBNetto-(_UBNetto * 1 /100))/_UBNetto|_UKNetto|_EKK,aendernzu _UKNetto-(_UKNetto * 1 /100) |_UKNutzen, aendernzu _UKNetto * 1 /100 |_UKNutzenProz, aendernzu 100 *(_UKNetto-(_UKNetto * 1 /100))/_UKNetto |
+          :SERVER:dekoart.DB|ArtikelNr|WG|UWGP2|
+                            |_BSP01 |5    |11
+    ENDQUERY
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+BBWY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Group
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+bArch
+FibArch
+VorBest
+VerArb
+DskAus
+Anlage
+Print2
+print
+REPr
+Kredit
+Fibu
+FFOKred
+Seitennum
+FAKTURIERUNG
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+    if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+else
+     if eventInfo.vChar() = "VK_F5" then
+        disableDefault
+       if 
+bArchSondergrp.visible=False then
+          
+bArchSondergrp.visible = true
+       else
+         
+bArchSondergrp.visible =False
+       endIf
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endIf
+endIf
+endmethod
+keyPhysical
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+Library
+Form
+Form
+endVar
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+C:\PDOXWIN\DEFAULT.FT
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+close()
+endMethod 
+pushButton
+ENDE
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Auswahl :
+anwahl
+method depart(var eventInfo MoveEvent)
+nummer String
+knopf,knopfGruppe
+UIOBJECT
+form Form
+ALLE,gruppe,formular string
+FileSystem
+endVar
+if Anwahl.value=Blank()
+then
+else
+nummer ="PB"+anwahl.value
+Gruppe="PB"+anwahl.value+"GRP"
+Alle
+="ALLESCHALTER"
+if knopf.attach(nummer)
+then
+knopfGruppe.attach(ALLE)
+if KnopfGruppe.visible=true
+  then
+knopfGruppe.attach(Gruppe)
+if KnopfGruppe.visible=true
+then
+knopf.pushButton()
+else
+lib.msg("Programm gesperrt : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+else
+lib.msg("Alle Programme gesperrt ! ")
+sleep(500)
+lib.msgEnd()
+endIf
+else
+formular=":PRG:"+self.value+".FDL"
+if fs.findfirst(formular)then
+form.open(formular)
+else
+lib.msg("Programm nicht existent : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+endIf
+endIf
+disableDefault
+anwahl.moveto()
+anwahl=blank()
+endmethod
+depart
+ALLESCHALTER
+PB1GRP
+method VerArb()
+kopTc.open(":LOKAL:KREDKOP.DB")
+scan KopTC :
+koprg=koptc.rechnr
+  Seitennum()
+endScan
+Kennz ="K"
+q = query 
+                                                                                                                                                                                                       
+              :LOKAL:KredPos.db |RechNr|RechDat|ArtikelNr|Menge |VKPreis|GesVK |VkArt1|VkArt2|Filiale|KundenNr|Rabatt|MM |JJJJ |
+                             |_bel  |_dat   |_art     |_menge|_vk    | _ums |_va1  |_va2  |_lg    |_kund   |_rab  |_MM|_JJJJ|
+              :LOKAL:umsvor.db |BelegNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz |VkArt1|VkArt2|LGNr|KundenNr|Rabatt|MM |JJJJ |
+                 EINFUEGEN |_bel   |_dat   |_art     |_menge|_vk    | _ums |~Kennz|_va1  |_va2  |_lg |_kund   |_rab  |_MM|_JJJJ|
+    endQuery
+ if not executeQBE(q,":LOKAL:Umvor.db") then
+   errorshow()
+else
+Kredit()
+endIf
+endmethod
+VerArb
+ method Kredit()
+q Query
+QuellTbl1,QuellTbl2 String
+tbl Table
+endVar
+q = query 
+ :LOKAL:umsvor.db |BelegNr|VerkNr|VKDatum|ArtikelNr |Menge       |VKPreis    |Umsatz|Kennz |LGNr |KundenNr|Kasse |Uhrzeit|Rabatt     |RabB |RabK                              |UNetto|EKGes|UNutzen|UNutzenProz|ListDiff|MM   |JJJJ |
+               |check  |check |check  |checkPlus |check _meng |check _vk  |check |check |check|check   |check |check  |check _rab |check|Rechne _meng*_vk*_rab/100 als RabK|check |check|check  |check      |check   |check|check|
+   endQuery
+ if not executeQBE(q,":PRIVAT:ANTWORT.db") then
+   errorshow()
+ else
+q = query 
+           :PRIVAT:ANTWORT.db|BelegNr|VerkNr|VKDatum|ArtikelNr               |Menge            |VKPreis  |Umsatz       |Kennz   |LGNr |KundenNr|Kasse|Uhrzeit|Rabatt    |RabB |RabK         |UNetto                             |EKGes                                       |UNutzen                                                  |UNutzenProz                                                                   |ListDiff                                                           |MM   |JJJJ |
+    
+              |check   |check |check     |checkPlus _BSP01|check _menge|check _vk|check _ums|check K |check|check     |check|check  |check    |check|check _rabk|RECHNE _ums als UNetto|RECHNE _ek*_menge als EKGes|RECHNE _ums-(_ek*_menge) als UNutzen|RECHNE 100*(_ums-(_ek*_menge))/_ums als UnutzenProz |RECHNE (_ums*~MwStPK)/_menge -_vkl als ListDiff|check|check| 
+          :SERVER:dekoart.DB|ArtikelNr|VPreis0|EkPreis|
+                            |_BSP01   |_vkl   |_ek    |
+   endQuery
+ if not executeQBE(q,":LOKAL:Umskred.db") then
+    errorshow()   
+ else
+q = query 
+                :LOKAL:umskred.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |LGNr|KundenNr|Kasse|Uhrzeit|RabK |UNetto |EKGes  |UNutzen |UNutzenProz|ListDiff |MM |JJJJ |
+                               |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_lg |_kund   |_kass|_uhr   |_rab |_UNetto|_EKK   |_UNutzen|_UNPROZ    |_ListDiff|_MM|_JJJJ|
+           :LOKAL:umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |LGNr|KundenNr|Kasse|Uhrzeit|RabK|UKNetto |EKK   |UKNutzen|UKNutzenProz|ListDiff  |MM |JJJJ|
+                    EINFUEGEN |_bel   |_verk |_dat   |_art     |_menge|_vk    | _ums |_kennz |_lg |_kund   |_kass|_uhr   |_rab|_UNetto |_EKK  |_UNutzen|_UNPROZ     | _ListDiff|_MM|_JJJJ|
+    endQuery
+ if not executeQBE(q,":LOKAL:Umsatz.db") then
+   errorshow()
+else
+;*********** Automatische RE-Berechnung bei WG 5.11 ,aus Feld ListVar im Artikel-Stamm!
+;*********** WG 5.11 sind alle diversen Artikel !
+;*********** 
+nderung am 22.03.1995 nach Anforderung v. Hr.Schnur und Hr. Kirsch erfolgt !
+;*********** Anpassung am 06.05.1996 Haupt-/Unterwarengruppe erfolgt !
+q = query 
+                                                                                                                                                                                                       
+   :LOKAL:umsatz.db |ArtikelNr|UKNetto |EKK                                          |UKNutzen                                |UKNutzenProz                 |
+                    |_BSP01 |_UKNetto|_EKK,aendernzu _UKNetto-(_UKNetto *_RE /100) |_UKNutzen, aendernzu _UKNetto *_RE /100 |_UKNutzenProz, aendernzu _RE |
+      :SERVER:dekoart.DB|ArtikelNr|WG|UWGP2|ListVar|
+                        |_BSP01 |5    |11  |_RE    |
+    endQuery
+ if not executeQBE(q,":LOKAL:Umsatz.db") then
+   errorshow()
+else
+QuellTbl1=":LOKAL:umskred.db"
+QuellTbl2=":LOKAL:umsvor.db"
+tbl.attach(QuellTbl1)
+tbl.delete()
+tbl.attach(QuellTbl2)
+tbl.empty()
+Fibu()
+endIf
+endIf
+endIf
+endIf
+endmethod
+Kredit
+method pushButton(var eventInfo Event)
+fs FileSystem
+KredTbl,KredPos,UmsTbl String
+tc     TCursor
+endvar
+zahl.Font.color=red
+self.name="Fakturierung_starten"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB1"
+KredTbl=":LOKAL:Umskred.db"
+KredPos=":LOKAL:KredPos.db"
+UmsTbl=":LOKAL:UMSATZ.DB"
+if fs.findFirst(KredTbl) then
+MsgStop("Fakturierung","Bitte erst Fakturierung abschlie
+en !")
+else
+if tc.open(Umstbl) then
+   if not tc.isEmpty() then
+      tc.close()
+   MsgStop("Fakturierung","Bitte erst Fakturierung abschlie
+en !")
+   else
+tc.close()
+if tc.open(KredPos) then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Fakturierung", "Keine Rechnungen erfasst !")
+   else
+tc.close()
+if MsgQuestion("Fakturierung","Fakturierung beginnen") = "Yes" then
+lib.msg("einen Moment bitte...")
+tc1.open(":SERVER:DEKOSTRG.DB")
+MwstpN = tc1."Mwstp"
+MwstpK ="1,16"
+tc1.close()
+VerArb()
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endmethod
+pushButton
+method Fibu()
+q Query
+endVar
+q=Query
+               :LOKAL:KredKop.DB|RechNr |Firma|KundenNR|Filiale|Vorzeichen|BruttoDM|NettoDM|MWST%    |MWSTDM |RechDat|UmsKto  |ZA          |RechnArt|ValutaDat|KoStelle|MM |JJJJ |
+                            |_rgnr  |_fa  |_kdnr   |_fil   |_vorz     |_bruttdm|_nettdm|_mwstproz|_mwstdm|_rgdat |_erlkto |_zahlziel   |_rgart  |_valdat  |_kststel|_mm|_jjjj|
+          :LOKAL:DEKOKKK.DB|Firma|KundenNR|Filiale|Vorzeichen|BruttoDM|NettoDM|MWST%    |MWSTDM |RechNr|RechDat|Erl
+sKto|ZahlungsZiel|RechnArt|ValutaDat|KostStelle|MM |JJJJ |
+                  EINFUEGEN  |_fa  |_kdnr   |_fil   |_vorz     |_bruttdm|_nettdm|_mwstproz|_mwstdm|_rgnr  |_rgdat |_erlkto |_zahlziel   |_rgart  |_valdat  |_kststel  |_mm|_jjjj|
+                                                                                                                                                                                                        
+    endQuery                 
+ if not executeQBE(q,":LOKAL:DEKOKKK.DB") then
+   errorshow()
+else
+lib.msgEnd()
+MsgInfo("Fakturierung", "Verarbeitung abgeschlossen !"+"\n"+
+        "Bitte Rechnungen/Protokolle ausdrucken")
+endIf
+endmethod
+Fibu
+method FFOKred()
+QuellTbl1, QuellTbl2,QuellTbl3 String
+tbl Table
+q Query
+TCursor
+endVar
+;*********** Automatische RE-Berechnung bei Frankfurt/Oder WG 5.11 , auf 20 % !
+;*********** WG 5.11 sind alle diversen Artikel !
+;*********** 
+nderung am 19.03.1996 nach Anforderung v. Hr.Meier erfolgt !
+;*********** Anpassung an neue Warengruppe am 06.05.1996 erfolgt !
+;*********** Automatische RE-Berechnung bei Frankfurt/Oder WG 5.11 , auf 1 % !
+;*********** 
+nderung am 28.05.1997 nach Anforderung v. Hr.Beck/Hr.Heyken erfolgt !
+q = query 
+                                                                                                                                                                                                       
+                   :LOKAL:umsatz.db |ArtikelNr|LGNr|UBNetto |EKB                                         |UBNutzen                                 |UBNutzenProz                                                          |UKNetto |EKK                                          |UKNutzen                                |UKNutzenProz                                                           |
+                              |_BSP01   |73  |_UBNetto|_EKB,aendernzu _UBNetto-(_UBNetto * 1 /100)| _UBNutzen, aendernzu _UBNetto * 1 /100 |_UBNutzenProz, aendernzu 100 *(_UBNetto-(_UBNetto * 1 /100))/_UBNetto|_UKNetto|_EKK,aendernzu _UKNetto-(_UKNetto * 1 /100) |_UKNutzen, aendernzu _UKNetto * 1 /100 |_UKNutzenProz, aendernzu 100 *(_UKNetto-(_UKNetto * 1 /100))/_UKNetto |
+          :SERVER:dekoart.DB|ArtikelNr|WG|UWGP2|
+                            |_BSP01 |5    |11
+    endQuery
+ if not executeQBE(q,":LOKAL:Umsatz.db") then
+   errorshow()
+else
+return
+endIf
+endmethod
+FFOKred
+Seite, num ,MwStPN  Number
+MwStPK
+String
+kopTc,PosTc, tc1
+TCursor
+q Query
+Kennz String
+endVar
+method Seitennum()
+Postc.open(":LOKAL:KREDPOS.DB")
+PosTC.edit()
+num=1
+scan Postc for postc.rechnr=koptc.Rechnr :
+seite = num /30
+seite=seite.ceil()
+PosTC.seite = seite
+num=num+1
+endscan
+endmethod
+Seitennum
+Zahl
+Fakturierung 
+PB2GRP
+method pushButton(var eventInfo Event)
+UmsTbl String
+tc     TCursor
+endvar
+zahl.Font.color=red
+self.name="RE_Pr
+fung"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB2"
+UmsTbl=":LOKAL:UMSATZ.db"
+if tc.open(UmsTbl) then
+   if tc.isEmpty() then
+      tc.close()
+MsgStop("Fakturierung","Bitte erstmal Fakturierung beginnen !")
+   else
+tc.close()
+REPr
+endIf
+endIf
+zahl.Font.color=black
+endMethod
+pushButton
+method REPr
+q Query
+DiffTbl String
+fs     Filesystem 
+rep    Report
+tc     TCursor
+endVar
+DiffTbl  =":LOKAL:Listdiff.db"
+fs.delete(DiffTbl)
+q = query 
+               :LOKAL:umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz        | LGNr |KundenNr|Kasse|Rabatt|RabB |RabK |UBNetto|UBNutzen|UBNutzenProz|UKNetto|UKNutzen|UKNutzenProz|ListDiff|  
+                                 |check  |check |check  |checkPLUS |check |check  |check |check nicht K|check |check   |check|check |check|check|check  |check   |check < 25  |check  |check   |check       |check nicht 0,00| 
+                                 |check  |check |check  |checkPLUS|check |check  |check |check K      |check |check   |check|check |check|check|check  |check   |check       |check  |check   |check < 25  |check nicht 0,00| 
+    endQuery
+ if not executeQBE(q,":LOKAL:Listdiff.db") then
+   errorshow()
+else
+if tc.open(DiffTbl) then
+   if tc.isEmpty() then
+      tc.close()
+     msgInfo("Info","Kein Rohertrag unter 25%")
+   else
+tc.close()
+msgStop("ACHTUNG","Rohertrag unter 25 % gefunden !!!")
+if MsgQuestion("Differenzliste","Differenzliste ausdrucken") = "Yes" then
+rep.open(":PRG:listdiff.rdl")
+rep.print()
+rep.close()
+endIf
+endIf
+endIF
+endIf
+endmethod
+REPr
+Zahl
+RE-Pr
+fung 
+PB3GRP
+Druck Protokolle  
+method pushButton(var eventInfo Event)
+Kredpos,KredTbl String
+tc     TCursor
+Fs FileSystem
+endvar
+zahl.Font.color=red
+self.name="Druck_Protokolle"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB3"
+KredPos=":LOKAL:Kredpos.db"
+KredTbl=":LOKAL:UMSATZ.DB"
+if tc.open(KredTbl) then
+   if tc.isEmpty() then
+      tc.close()
+   MsgStop("Fakturierung","Bitte erstmal Fakturierung beginnen !")
+   else
+tc.close()
+if tc.open(KredPos) then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Protokolle", "Keine Rechnungen erfasst !")
+   else
+tc.close()
+if MsgQuestion("Protokolle","Protokolle ausdrucken") = "Yes" then
+Print()
+endIf
+endIf
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endMethod
+pushButton
+method Print()
+rep Report
+endVar
+rep.open(":PRG:umsatz.rdl")
+rep.print()
+rep.close()
+rep.open(":PRG:RGLIST.rdl")
+rep.print()
+rep.close()
+endmethod
+Print
+Zahl
+PB4GRP
+Druck Rechnungen  
+method pushButton(var eventInfo Event)
+Kredpos,KredTbl String
+tc     TCursor
+Fs FileSystem
+endvar
+zahl.Font.color=red
+self.name="Druck_Rechnungen"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB4"
+KredPos=":LOKAL:Kredpos.db"
+KredTbl=":LOKAL:UMSATZ.DB"
+if tc.open(KredTbl) then
+   if tc.isEmpty() then
+      tc.close()
+   MsgStop("Fakturierung","Bitte erstmal Fakturierung beginnen !")
+   else
+tc.close()
+if tc.open(KredPos) then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Rechnungslauf", "Keine Rechnungen erfasst !")
+   else
+tc.close()
+if MsgQuestion("Rechnungslauf","Rechnungen ausdrucken") = "Yes" then
+;Print()
+Print2()
+anwahl.moveto()
+endIf
+endIf
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endMethod
+pushButton
+method Print2()
+printers                           Array[] String
+Treiber,Typ,Port,PrintInfo,PrintInfo1  String
+rep                                Report
+Paper,Qualy,Track                  LongInt
+drucker                            PrinterInfo
+prnOptions,prnOptions1        PrinterOptionInfo
+endVar
+;PrintInfo=("HP LaserJet 5P/5MP,hppcl5g,LPT1:,true")
+printerGetInfo(drucker)
+printerGetOptions(prnOptions1)
+Treiber = drucker.DriverName
+Typ =drucker.DeviceName
+Port =drucker.PortName
+PrintInfo=(""+Typ+","+Treiber+","+Port+"")
+;PrintInfo1=("Epson LQ-870 ESC/P 2,ESCP2,LPT2:,true")
+PrintInfo1=("Epson LQ-870 ESC/P 2,ESCP2MS,LPT2:,true")
+PrinterSetCurrent(PrintInfo1)
+SendKeys("~",false)
+MenuAction(MenuFilePrinterSetup)
+Paper=prnFanfoldStandardGerman
+Qualy=prnLow
+track=prnTractor
+prnOptions.DefaultSource=Track
+prnOptions.PrintQuality=Qualy
+prnOptions.PaperSize=Paper
+if printerSetOptions(prnOptions) then
+rep.open(":PRG:RECHNLQ.rdl")
+rep.print()
+rep.close()
+PrinterSetCurrent(PrintInfo)
+printerSetOptions(prnOptions1)
+SendKeys("~",false)
+MenuAction(MenuFilePrinterSetup)
+ else
+errorShow("Konnte Druckereinstellungen nicht vornehmen.")
+endIf
+endMethod
+Print2
+method print()
+rep Report
+endVar
+rep.open(":PRG:RECHNUNG.RDL")
+rep.print()
+rep.close()
+endmethod
+print
+Zahl
+PB5GRP
+Ausgabe Fibu-Diskette  
+method pushButton(var eventInfo Event)
+Kredpos,KredTbl String
+tc     TCursor
+Fs FileSystem
+endvar
+zahl.Font.color=red
+self.name="Ausgabe_Fibu_Diskette"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB5"
+KredPos=":LOKAL:Kredpos.db"
+KredTbl=":LOKAL:UMSATZ.DB"
+if tc.open(KredTbl) then
+   if tc.isEmpty() then
+      tc.close()
+   MsgStop("Fakturierung","Bitte erstmal Fakturierung beginnen !")
+   else
+tc.close()
+if tc.open(KredPos) then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Fakturierung", "Keine Rechnungen erfasst !")
+   else
+;****** Erweiterung f
+r DIBAC !!! 24.03.1998
+MM=format("w2, el2", number(tc.mm))
+JJJJ=tc.JJJJ.substr(4,2)
+DIBACDAT="FUEB"+MM+JJJJ+".L08"
+;****** Erweiterung f
+r DIBAC ENDE
+tc.close()
+if MsgQuestion("Fakturierung","Disketten f
+r Fibu ausgeben") = "Yes" then
+Anlage()
+VerArb()
+endIf
+endIf
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endMethod
+pushButton
+method VerArb()
+fs  FileSystem
+ENDVAR
+exportASCIIFix(":LOKAL:DEKOKKK.DB",":LOKAL:DEKOKKK.TXT",":PRG:DEKOFIBC.DB",False)
+execute("C:\\PDOXWIN\\DEKO\\FIBKA50.PIF",Yes,WinStyleDefault)
+fs.delete("DEKOKKK.TXT")
+DskAus()
+endmethod
+VerArb
+method DskAus()
+var 
+Quelle,Ziel,Ziel2 String
+fs Filesystem
+endVar
+MsgInfo("Fibudiskette","Bitte Fibudiskette in Laufwerk A: einlegen")
+Quelle    =":LOKAL:DEKA400"
+Ziel      ="a:\\DEKA400"
+;****** Erweiterung f
+r DIBAC !!! 24.03.1998
+Ziel2      ="a:\\"+DIBACDAT
+if fs.findFirst(Quelle) then
+fs.copy(Quelle, Ziel) 
+if fs.findFirst(Quelle) then
+fs.copy(Quelle, Ziel2) 
+MsgInfo("Fibudiskette","Bitte Fibudiskette SAVE in Laufwerk A: einlegen")
+if fs.findFirst(Quelle) then
+fs.copy(Quelle, Ziel) 
+if fs.findFirst(Quelle) then
+fs.copy(Quelle, Ziel2) 
+MsgInfo("Fibudikette","Ausspielung Fibu-Daten erledigt")
+endIf
+endIf
+endIf
+else
+MsgStop("Datei(n) nicht gefunden", Quelle)
+endIf
+endmethod
+DskAus
+MM, JJJJ, DIBACDAT String
+endVar
+method Anlage()
+Query
+TCursor
+rep Report
+endVar
+q = query 
+:LOKAL:DEKOKKK.DB | KundenNr     | BruttoDM | NettoDM | MWSTDM | RechNr | RechDat | 
+           | _Verbindung1 | Check    | Check   | Check  | Check  | Check   | 
+:SERVER:DEKOKUN.DB | KundNr             | Match  | Name1  | Name2  | Name3  | 
+                   | Check _Verbindung1 | Check  | Check  | Check  | Check  | 
+:SERVER:DEKOKUN.DB | Strasse | Plz    | Ort    | ZA     | Fil    | DIBACKZ   | 
+                   | Check   | Check  | Check  | Check  | Check  | Check "*" | 
+EndQuery
+if not executeQBE(q,":LOKAL:Diback.db") then
+   errorshow()
+else
+if tc.open(":LOKAL:Diback.db") then
+   if not tc.isEmpty() then
+      tc.close()
+   MsgStop("Kundenanlage","ACHTUNG Kunden m
+ssen in DIBAC angelegt werden !")
+rep.open(":LOKAL:DIBACK.RDL")
+rep.print()
+rep.close()
+   else
+tc.close()
+endIf
+endIf
+endIf
+endmethod
+Anlage
+Zahl
+PB6GRP
+method pushButton(var eventInfo Event)
+VorBesttab ,Kredpos,KredTbl,Archtbl,FibArchtab String
+tc     TCursor
+Fs FileSystem
+q    Query
+tbl,Tbl1,Tbl2 Table
+endvar
+zahl.Font.color=red
+self.name="
+bergabe_Archiv"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB6"
+KredPos=":LOKAL:Kredpos.db"
+KredTbl=":LOKAL:UMSATZ.DB"
+if tc.open(KredTbl) then
+   if tc.isEmpty() then
+      tc.close()
+   MsgStop("Fakturierung","Bitte erstmal Fakturierung beginnen !")
+   else
+tc.close()
+if tc.open(KredPos) then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Archiv-
+bergabe", "Keine Rechnungen erfasst !")
+   else
+tc.close()
+Vorbesttab =":SERVERINFO:vorbesta.DB"
+Tbl.Attach(VorBesttab)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + VorBesttab + " !!!")
+    return
+ else
+ArchTbl =":SERVER:UMSARCH.DB"
+Tbl1.Attach(ArchTbl)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + ArchTbl + " !!!")
+    return
+ else
+FibArchtab =":SERVER:FIBARCH.DB"
+Tbl2.Attach(FibArchtab)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + FibArchtab + " !!!")
+    return
+ else
+if MsgQuestion("Fakturierung","
+bergabe in Archiv") = "Yes" then
+Lib.msg("vorbereiten Best
+nde...") 
+VorBest()
+Lib.msg("Archivierung l
+uft...") 
+bArch()
+FibArch()
+lib.msgEnd()
+tbl.unlock("write")
+tbl1.unlock("write")
+tbl2.unlock("write")
+msgInfo("
+bergabe in Archiv", "Dateien (Umsatz/Fibu) sind archiviert !")
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endmethod
+pushButton
+method 
+bArch()
+Query 
+UmsTbl,UmsPos String
+Table
+endVar
+q = query 
+              :LOKAL:umsatz.db |BelegNr|VerkNr|VKDatum|ArtikelNr           |Menge |VKPreis|Umsatz|Kennz|LGNr |VertrNr|KundenNr|Faktor|Kasse|Uhrzeit|Rabatt                       |RabB         |RabK        |UBNetto |EKB  |UBNutzen |UBNutzenProz|UKNetto |EKK  |UKNutzen  |UKNutzenProz |ListDiff  |MM   |JJJJ |
+                           |check  |check |check  |checkPlus nicht 100|check |check  |check |check |check|check  |check   |check |check|check  |RECHNE _rabB+_rabK als Rabatt|check _rabB  |check _rabK |check   |check|check    |check       |check   |check|check     |check        |check     |check|check|
+    endQuery
+ if not executeQBE(q,":PRIVAT:ANTWORT.db") then
+   errorshow()
+else
+q = query 
+             :PRIVAT:ANTWORT.db |BelegNr|VerkNr|VKDatum|ArtikelNr|Menge |VKPreis|Umsatz|Kennz  |LGNr|KundenNr|Kasse|Uhrzeit|Rabatt|UBNetto |EKB |UBNutzen |UBNutzenProz|UKNetto |EKK |UKNutzen  |UKNutzenProz |ListDiff  |MM |JJJJ |
+                                |_bel   |_verk |_dat   |_BSP01   |_menge|_vk    | _ums |_kennz |_lg |_kund   |_kass|_uhr   |_rab  |_UBNetto|_EKB|_UBNutzen|_UBNPROZ    |_UKNetto|_EKK|_UKNutzen |_UKNPROZ     | _ListDiff|_MM|_JJJJ|
+    :SERVER:dekoart.db |ArtikelNr|Lieferant|            
+                           |_BSP01   |_lief    |
+              
+    :SERVER:umsarch.db |LGNr|VKDatum|KundenNr|BelegNr|ArtikelNr|Lieferant|VerkNr|Menge |VKPreis|Umsatz|Kennz  |Kasse|Uhrzeit|Rabatt|UBNetto |EKB |UBNutzen |UBNutzenProz|UKNetto |EKK |UKNutzen |UKNutzenProz|ListDiff   |MM |JJJJ |
+                 EINFUEGEN |_lg |_dat   |_kund   |_bel   |_BSP01   |_lief    |_verk |_menge|_vk    | _ums |_kennz |_kass|_uhr   |_rab  |_UBNetto|_EKB|_UBNutzen|_UBNPROZ    |_UKNetto|_EKK|_UKNutzen|_UKNPROZ    |  _ListDiff|_MM|_JJJJ|
+    endQuery
+ if not executeQBE(q,":SERVER:Umsarch.db") then
+   errorshow()
+return
+else
+UmsTbl=":LOKAL:umsatz.db"
+UmsPos=":LOKAL:KREDPOS.DB"
+tbl.attach(UmsTbl)
+tbl.empty()
+tbl.attach(UmsPos)
+tbl.empty()
+endIf
+endIf
+endmethod
+bArch
+method FibArch()
+Query
+Table
+FibTbl,UmsKop String
+endVar
+q = query 
+               :LOKAL:DEKOKKK.DB|Firma|KundenNR|Filiale|Vorzeichen|BruttoDM|NettoDM|MWST%     |MWSTDM |RechNr|RechDat|Erl
+sKto|ZahlungsZiel|RechnArt|ValutaDat|KostStelle|MM |JJJJ |
+                             |_fa  |_kdnr   |_fil   |_vorz     |_bruttdm|_nettdm|_mwstproz |_mwstdm|_rgnr  |_rgdat |_erlkto |_zahlziel   |_rgart  |_valdat  |_kststel  |_mm|_jjjj|
+     :SERVER:FIBARCH.DB  |Firma|Filiale|RechDat|KundenNR|RechNr|Vorzeichen|BruttoDM|NettoDM|MWST%    |MWSTDM |Erl
+sKto|ZahlungsZiel|RechnArt|ValutaDat|KostStelle|MM |JJJJ |
+                  EINFUEGEN  |_fa  |_fil   |_rgdat |_kdnr   |_rgnr |_vorz     |_bruttdm|_nettdm|_mwstproz|_mwstdm|_erlkto |_zahlziel   |_rgart  |_valdat  |_kststel  |_mm|_jjjj|
+    endQuery
+ if not executeQBE(q,":SERVER:Fibarch.db") then
+   errorshow()
+return
+else
+FibTbl=":LOKAL:DEKOKKK.db"
+UmsKop=":LOKAL:KREDKOP.DB"
+tbl.attach(FibTbl)
+tbl.empty()
+tbl.attach(UmsKop)
+tbl.empty()
+endIf
+endmethod
+FibArch
+method VorBest()
+Query
+endVar
+q = query 
+:LOKAL:UMSATZ.DB | ArtikelNr    | Menge        | Kennz   | LGNr          |
+          | _Verbindung1 | _Verbindung2 | nicht K | _Verbindung4  |
+          | _Verbindung7 | _Verbindung8 | K       | _Verbindung10 |
+:LOKAL:UMSATZ.DB | EKB          | EKK          | MM            | JJJJ          |
+          | _Verbindung3 |              | _Verbindung5  | _Verbindung6  |
+          |              | _Verbindung9 | _Verbindung11 | _Verbindung12 |
+:SERVERINFO:VORBESTA.DB | ArtikelNr    | Menge        | EK           |
+Einfuegen                      | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+Einfuegen                      | _Verbindung7 | _Verbindung8 | _Verbindung9 |
+:SERVERINFO:VORBESTA.DB | LGNr          | MM            | JJJJ          |
+                        | _Verbindung4  | _Verbindung5  | _Verbindung6  |
+                        | _Verbindung10 | _Verbindung11 | _Verbindung12 |
+EndQuery
+ if not executeQBE(q,":SERVERINFO:VORBESTA.DB") then
+   errorshow()
+return
+else
+endIf
+endmethod
+VorBest
+Zahl
+bergabe Archiv 
+bArchSonderGRP
+bArchNIGRP
+bergabe in vorl
+ufiges Archiv n. Inventur
+bArchNI
+method pushButton(var eventInfo Event)
+VorBesttab ,Kredpos,KredTbl,Archtbl,FibArchtab String
+tc     TCursor
+Fs FileSystem
+q    Query
+tbl Table
+endvar
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+KredPos=":LOKAL:Kredpos.db"
+KredTbl=":LOKAL:UMSATZ.DB"
+if tc.open(KredTbl) then
+   if tc.isEmpty() then
+      tc.close()
+   MsgStop("Fakturierung","Bitte erstmal Fakturierung beginnen !")
+   else
+tc.close()
+if tc.open(KredPos) then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("vorl. Archiv-
+bergabe", "Keine Rechnungen erfasst !")
+   else
+tc.close()
+ArchTbl =":SERVER:UMSATZNI.DB"
+Tbl.Attach(ArchTbl)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + ArchTbl + " !!!")
+    return
+ else
+FibArchtab =":SERVER:FIBARNI.DB"
+Tbl.Attach(FibArchtab)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + FibArchtab + " !!!")
+    return
+ else
+if MsgQuestion("Fakturierung","
+bergabe in vorl
+ufiges Archiv") = "Yes" then
+Lib.msg("Archivierung l
+uft...")
+bArch()
+FibArch()
+lib.msgEnd()
+msgInfo("
+bergabe in vorl
+ufiges Archiv", "Dateien (Umsatz/Fibu) sind archiviert !")
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endmethod
+pushButton
+method 
+bArch()
+UmsPos,Quelle, Ziel String
+tc     TCursor
+ Table
+ENDVAR
+Quelle=":LOKAL:Umsatz.DB"
+Ziel=":SERVER:Umsatzni.DB"
+UmsPos=":LOKAL:KREDPOS.DB"
+Tbl.Attach(Quelle)
+Quelle.add(Ziel, true, false)
+Quelle.empty()
+tbl.attach(UmsPos)
+tbl.empty()
+endmethod
+bArch
+method FibArch()
+Query
+Table
+FibTbl,UmsKop String
+endVar
+q = query 
+                 :LOKAL:DEKOKKK.DB|Firma|KundenNR|Filiale|Vorzeichen|BruttoDM|NettoDM|MWST%     |MWSTDM |RechNr|RechDat|Erl
+sKto|ZahlungsZiel|RechnArt|ValutaDat|KostStelle|MM |JJJJ |
+                             |_fa  |_kdnr   |_fil   |_vorz     |_bruttdm|_nettdm|_mwstproz |_mwstdm|_rgnr  |_rgdat |_erlkto |_zahlziel   |_rgart  |_valdat  |_kststel  |_mm|_jjjj|
+     :SERVER:FIBARNI.DB  |Firma|Filiale|RechDat|KundenNR|RechNr|Vorzeichen|BruttoDM|NettoDM|MWST%    |MWSTDM |Erl
+sKto|ZahlungsZiel|RechnArt|ValutaDat|KostStelle|MM |JJJJ |
+                  EINFUEGEN  |_fa  |_fil   |_rgdat |_kdnr   |_rgnr |_vorz     |_bruttdm|_nettdm|_mwstproz|_mwstdm|_erlkto |_zahlziel   |_rgart  |_valdat  |_kststel  |_mm|_jjjj|
+    endQuery
+ if not executeQBE(q,":SERVER:FibarNI.db") then
+   errorshow()
+else
+FibTbl=":LOKAL:DEKOKKK.db"
+UmsKop=":LOKAL:KREDKOP.DB"
+tbl.attach(FibTbl)
+tbl.empty()
+tbl.attach(UmsKop)
+tbl.empty()
+endIf
+endmethod
+FibArch
+bArch
+bArchNJgrp
+bergabe in vorl
+ufiges Archiv neuse Jahr 
+bArchVorl
+method pushButton(var eventInfo Event)
+VorBesttab ,Kredpos,KredTbl,Archtbl,FibArchtab String
+tc     TCursor
+Fs FileSystem
+q    Query
+tbl Table
+endvar
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+KredPos=":LOKAL:Kredpos.db"
+KredTbl=":LOKAL:UMSATZ.DB"
+ArchTbl =":SERVER:UMSATZNJ.DB"
+FibArchtab =":SERVER:FIBARNJ.DB"
+if tc.open(KredTbl) then
+   if tc.isEmpty() then
+      tc.close()
+   MsgStop("Fakturierung","Bitte erstmal Fakturierung beginnen !")
+   else
+tc.close()
+if tc.open(KredPos) then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("vorl. Archiv-
+bergabe", "Keine Rechnungen erfasst !")
+   else
+tc.close()
+Tbl.Attach(ArchTbl)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + ArchTbl + " !!!")
+    return
+ else
+Tbl.Attach(FibArchtab)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + FibArchtab + " !!!")
+    return
+ else
+if MsgQuestion("Fakturierung","
+bergabe in vorl
+ufiges Archiv") = "Yes" then
+lib.msg("Archivierung l
+uft...")
+bArch()
+FibArch()
+lib.msgEnd()
+msgInfo("
+bergabe in vorl
+ufiges Archiv", "Dateien (Umsatz/Fibu) sind archiviert !")
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endmethod
+pushButton
+method 
+bArch()
+UmsPos,Quelle, Ziel String
+tc     TCursor
+ Table
+ENDVAR
+Quelle=":LOKAL:Umsatz.DB"
+Ziel=":SERVER:Umsatznj.DB"
+UmsPos=":LOKAL:KREDPOS.DB"
+Tbl.Attach(Quelle)
+Quelle.add(Ziel, true, false)
+Quelle.empty()
+tbl.attach(UmsPos)
+tbl.empty()
+endmethod
+bArch
+method FibArch()
+Query
+Table
+FibTbl,UmsKop String
+endVar
+q = query 
+                :LOKAL:DEKOKKK.DB|Firma|KundenNR|Filiale|Vorzeichen|BruttoDM|NettoDM|MWST%     |MWSTDM |RechNr|RechDat|Erl
+sKto|ZahlungsZiel|RechnArt|ValutaDat|KostStelle|MM |JJJJ |
+                             |_fa  |_kdnr   |_fil   |_vorz     |_bruttdm|_nettdm|_mwstproz |_mwstdm|_rgnr  |_rgdat |_erlkto |_zahlziel   |_rgart  |_valdat  |_kststel  |_mm|_jjjj|
+     :SERVER:FIBARNJ.DB|Firma|Filiale|RechDat|KundenNR|RechNr|Vorzeichen|BruttoDM|NettoDM|MWST%    |MWSTDM |Erl
+sKto|ZahlungsZiel|RechnArt|ValutaDat|KostStelle|MM |JJJJ |
+                  EINFUEGEN  |_fa  |_fil   |_rgdat |_kdnr   |_rgnr |_vorz     |_bruttdm|_nettdm|_mwstproz|_mwstdm|_erlkto |_zahlziel   |_rgart  |_valdat  |_kststel  |_mm|_jjjj|
+    endQuery
+ if not executeQBE(q,":SERVER:FibarNJ.db") then
+   errorshow()
+else
+FibTbl=":LOKAL:DEKOKKK.db"
+UmsKop=":LOKAL:KREDKOP.DB"
+tbl.attach(FibTbl)
+tbl.empty()
+tbl.attach(UmsKop)
+tbl.empty()
+endIf
+endmethod
+FibArch
+bArch
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+VK_F5
+:PRG:bbwy.ldl
+:LOKAL:Kredpos.db
+:LOKAL:UMSATZ.DB
+:SERVER:UMSATZNJ.DB
+:SERVER:FIBARNJ.DBFakturierung%Bitte erstmal Fakturierung beginnen !
+vorl. Archiv-
+bergabe
+Keine Rechnungen erfasst !
+write
+Halt!)Ein anderer Benutzer bearbeitet Tabelle  
+ !!!
+bergabe in vorl
+ufiges Archiv
+Archivierung l
+uft...'Dateien (Umsatz/Fibu) sind archiviert !
+:LOKAL:Umsatz.DB
+:SERVER:Umsatznj.DB
+:LOKAL:KREDPOS.DB
+:SERVER:FibarNJ.db
+:LOKAL:DEKOKKK.db
+:LOKAL:KREDKOP.DB
+:SERVER:UMSATZNI.DB
+:SERVER:FIBARNI.DB
+:SERVER:Umsatzni.DB
+:SERVER:FibarNI.db
+bergabe_Archiv
+Archiv-
+bergabe
+:SERVERINFO:vorbesta.DB
+:SERVER:UMSARCH.DB
+:SERVER:FIBARCH.DB
+bergabe in Archiv
+vorbereiten Best
+nde...
+:PRIVAT:ANTWORT.db
+:SERVER:Umsarch.db
+:LOKAL:umsatz.db
+:SERVER:Fibarch.db
+:SERVERINFO:VORBESTA.DB
+Ausgabe_Fibu_Diskette
+w2, el2
+JJJJ
+FUEB
+.L08
+Disketten f
+r Fibu ausgeben
+:LOKAL:DEKOKKK.DB
+:LOKAL:DEKOKKK.TXT
+:PRG:DEKOFIBC.DB
+C:\PDOXWIN\DEKO\FIBKA50.PIF
+DEKOKKK.TXTFibudiskette*Bitte Fibudiskette in Laufwerk A: einlegen
+:LOKAL:DEKA400
+a:\DEKA400
+a:\/Bitte Fibudiskette SAVE in Laufwerk A: einlegen
+Fibudikette
+Ausspielung Fibu-Daten erledigt
+Datei(n) nicht gefunden
+:LOKAL:Diback.dbKundenanlage0ACHTUNG Kunden m
+ssen in DIBAC angelegt werden !
+:LOKAL:DIBACK.RDL
+Druck_Rechnungen
+Rechnungslauf
+Rechnungen ausdrucken
+,'Epson LQ-870 ESC/P 2,ESCP2MS,LPT2:,true
+:PRG:RECHNLQ.rdl,Konnte Druckereinstellungen nicht vornehmen.
+:PRG:RECHNUNG.RDL
+Druck_Protokolle
+Protokolle
+Protokolle ausdrucken
+:PRG:umsatz.rdl
+:PRG:RGLIST.rdl
+RE_Pr
+fung
+:LOKAL:UMSATZ.db
+:LOKAL:Listdiff.db
+Info
+Kein Rohertrag unter 25%
+ACHTUNG!Rohertrag unter 25 % gefunden !!!
+Differenzliste
+Differenzliste ausdrucken
+:PRG:listdiff.rdl
+RECHNR
+:LOKAL:Umvor.db
+:LOKAL:Umskred.db
+:LOKAL:Umsatz.db
+:LOKAL:umskred.db
+:LOKAL:umsvor.db
+Fakturierung_starten
+:LOKAL:KredPos.db%Bitte erst Fakturierung abschlie
+en !
+Fakturierung beginnen
+einen Moment bitte...
+:SERVER:DEKOSTRG.DB
+Mwstp
+1,16
+Verarbeitung abgeschlossen !
+&Bitte Rechnungen/Protokolle ausdrucken
+SEITE
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : 

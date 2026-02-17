@@ -1,0 +1,163 @@
+This program must be run under Microsoft Windows.
+BONUSBEL
+LIBENTRY
+8Borland Standard File
+Report
+Form
+UIManager
+UIContainer
+UIObject
+Band
+FormObj
+Field
+Text
+Group
+Line
+PageBreak
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX36
+GENPROCXX37
+GENPROCXX38
+GENPROCXX39
+GENPROCXX40
+GENPROCXX41
+C:\PDOXWIN\DEFAULT.FP
+:LOKAL:BAKOP.DB
+Lieferant
+Filiale
+BANr
+Vorzeichen
+BruttoDM
+NettoDM
+MWStP
+MWStDM
+Begr
+ndung
+BuchDat
+PARADOX
+"8" oder "9" 
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+PARADOX
+intl
+:SERVER:DEKOLIF.DB
+LiefNr
+Name1
+Name2
+Stra
+Land
+PlzStrasse
+PARADOX
+intl
+:SERVER:DEKOMA.DB
+Name
+Zeichen
+PARADOX
+intl
+:SERVER:DEKOVORZ.DB
+Vorzeichen
+Bezeichnung
+PARADOX
+intl
+#Report_Kopfbereich
+#Seite_Kopfbereich
+#Datensatz_Abschnitt
+PlzStrasse
+Bitte nehmen Sie zur Kenntnis, da
+ wir bei der n
+chsten Zahlung
+Begr
+ndung :
+Begr
+ndung
+iif(Vorzeichen=8,"in Abzug bringen werden.","gutschreiben werden.") 
+calcField
+Bezeichnung
+BANr
+Name
+Es korrespondiert mit Ihnen :
+Telefon :
+Zeichen
+Unser Zeichen :
+BuchDat
+Datum :
+Vorzeichen
+MwSt
+MWStP
+BruttoDM
+iif(Vorzeichen=8,[BAKOP.BruttoDM]*-1,[BAKOP.BruttoDM]) 
+calcField
+NettoDM
+iif(Vorzeichen=8,[BAKOP.NettoDM]*-1,[BAKOP.NettoDM]) 
+calcField
+MWStDM
+iif(Vorzeichen=8,[BAKOP.MWStDM]*-1,[BAKOP.MWStDM]) 
+calcField
+Land
+Name1
+Name2
+Stra
+LandX
+iif(Land="D",PlzStrasse,Land+"-"+PlzStrasse) 
+calcField
+Bitte erstellen Sie nur eine interne *, da der Betrag von R
+hl verrechnet wird.
+iif(Vorzeichen=8,"Gutschrift","Belastung") 
+calcField
+Mit freundlichen Gr
+hl Deko Fachmarkt GmbH
+i.A.
+Name3
+#Seite_Fu
+bereich
+#Report_Fu
+bereich
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Windows Zahl),W.W,ENWDWLW
+N(banr),W.2,ED,L5T
+N(Windows Kurz),DWSMSDSYSOS
+N(Allgemein),W.2,ED,T#
+N(Windows DM),W.$,E$WNWDWLWPW,S+W-W
+Gutschrift
+Belastung
+in Abzug bringen werden.
+gutschreiben werden.

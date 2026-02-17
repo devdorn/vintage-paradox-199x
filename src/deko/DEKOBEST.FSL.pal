@@ -1,0 +1,308 @@
+This program must be run under Microsoft Windows.
+DEKOBEST
+LIBENTRY
+BBWY
+LEISTE
+BBWY
+STEUER
+SUCHEN
+ENDE
+WEITERSUCHEN
+BBWY
+ACTIVE
+ACTIVE
+ACTIVE
+ACTIVE
+BBWY
+EINGABE
+^LBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Field
+TableFrame
+Header
+Text
+Record
+Line
+Button
+Group
+EditRegion
+Bitmap
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX0
+BESTANDS
+BERSICHT
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+endUses
+Uses
+Library
+endVar
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+        else
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "S" then
+         disableDefault
+         pushButton(Suchen) 
+        else
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "W" then
+         disableDefault
+         pushButton(WeiterSuchen) 
+        else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endif
+endif
+endif
+endmethod
+keyPhysical
+C:\PDOXWIN\DEFAULT.FT
+:SERVER:DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+PARADOX
+intl
+:SERVER:BESTAND.DB
+ArtikelNr
+Best10
+Mon10
+Best50
+Mon50
+Best56
+Mon56
+Best61
+Mon61
+Best63
+Mon63
+Best70
+Mon70
+Best73
+Mon73
+Best85
+Mon85
+Best86
+Mon86
+PARADOX
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+MarktName
+PARADOX
+intl
+Eingabe
+method depart(var eventInfo MoveEvent)
+tc TCursor
+endVar
+if not eingabe.isblank() 
+then
+tc.open(":SERVER:DekoART.DB")
+if tc.locate("ArtikelNr",Eingabe) then
+movetorecord(tc)
+else
+msgStop("Fehler","ArtikelNr "+Eingabe.value+" ist nicht vorhanden")
+disabledefault
+eingabe.moveto()
+endIf
+endIf
+endmethod
+depart
+ArtikelBezeichnung
+Filialen
+Filiale
+MarktName
+Filiale
+MarktName
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+close()
+endMethod 
+pushButton
+ENDE
+Satzz
+hler
+ArtikelNr.recno+" von "+ArtikelNr.nrecords
+calcField
+Best50GRP
+Best50
+Best50 : 
+Mon50
+Best56GRP
+Best56
+Best56 : 
+Mon56
+Best61GRP
+Best61
+Best61 : 
+Mon61
+Best63GRP
+Best63
+Best63 : 
+Mon63
+Best70GRP
+Best70
+Best70 : 
+Mon70
+Best73GRP
+Best73
+Best73 : 
+Mon73
+Best85GRP
+Best85
+Best85 : 
+Mon85
+Best86GRP
+Best86
+Best86 : 
+Mon86
+Mover
+method pushButton(var eventInfo Event)
+active.Action(DataEnd)
+endmethod
+pushButton
+Next
+method pushButton(var eventInfo Event)
+active.Action(DataNextRecord)
+endmethod
+pushButton
+Prior
+method pushButton(var eventInfo Event)
+active.Action(DataPriorRecord)
+endmethod
+pushButton
+Home
+method pushButton(var eventInfo Event)
+active.Action(DataBegin)
+endmethod
+pushButton
+SuchenGRP
+WeiterSuchen
+method pushButton(var eventInfo Event)
+action(DataSearchNext)
+endMethod
+pushButton
+Suchen
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+action(DataSearch)
+endMethod
+pushButton
+Suchen
+Formular
+Datum_Zeit
+Nutzer
+Datei
+ArtikelNr
+Best10GRP
+Mon10
+Best10
+Best10 : 
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW)
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+:PRG:bbwy.ldl
+ von 
+:SERVER:DekoART.DB
+ArtikelNr
+Fehler
+ArtikelNr 
+ ist nicht vorhanden

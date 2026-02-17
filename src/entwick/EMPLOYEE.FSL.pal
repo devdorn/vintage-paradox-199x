@@ -1,0 +1,579 @@
+This program must be run under Microsoft Windows.
+EMPLOYEE
+LIBENTRY
+ACTIVE
+ACTIVE
+ACTIVE
+ACTIVE
+ACTIVE
+ACTIVE
+ACTIVE
+ACTIVE
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+PRINTBACKWARDS
+MAKECOPIES
+PANELOPTIONS
+NCOPIES
+STARTPAGE
+ENDPAGE
+STARTPAGENUM
+PAGEINCREMENT
+XOFFSET
+YOFFSET
+ORIENT
+ACTIVE
+ACTIVE
+SELF
+ACTIVE
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Field
+EditRegion
+Text
+TableFrame
+Header
+Record
+Button
+Bitmap
+Group
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+setLabel
+C:\PDOXWIN\DEFAULT.FT
+EMPLOYEE.DB
+Social security
+Lastname
+Firstname
+Department
+Extension
+PARADOX
+ascii
+HOURS.DB
+Social security
+Week ending
+Regular
+Overtime
+PARADOX
+ascii
+Social_security
+Social security : 
+Lastname
+Lastname : 
+Firstname
+Firstname : 
+Department
+Department : 
+Extension
+Extension : 
+HOURS
+Week ending
+Regular
+Overtime
+Week_ending
+Regular
+Overtime
+method pushButton(var eventInfo Event)
+var 
+changesNotCommitted Logical
+endvar
+; This action requires the user to be in Edit mode.
+; If the user isn't in Edit mode, prompt the user to enter Edit mode then proceed.
+if not active.isEdit() then
+if msgQuestion("Insert record","You must be in Edit mode to insert a record. Enter edit mode?") = "Yes" then
+if not active.edit() then
+msgStop("Can't enter edit mode","You are not able to enter edit mode to insert a record.")
+return
+endif
+else
+msgStop("Can't insert record","You are not in Edit mode. Please enter Edit mode first.")
+return
+endif
+else
+; first, see if any changes were made to the record.
+; if yes, prompt the user to save.
+; set a flag indicating whether the user has made changes to the field
+; but not yet left it.
+changesNotCommitted = active.touched
+onfail
+; pePropertyGet will be triggered if touched is not a property of
+; the active object, e.g. buttons or unbound lists, so we 
+; accomodate this by checking here.
+if errorCode() = pePropertyGet then
+errorClear()
+changesNotCommitted = False
+else
+; ok, its a real error.
+errorShow()
+endif
+endtry
+if active.recordStatus("New") or active.recordStatus("Modified") or changesNotCommitted = True then
+retVal=msgYesNoCancel("This is a new or modified record","Do you wish to save these changes before moving to another record?")
+switch
+case retVal = "Yes":
+if not active.action(DataUnlockRecord) then
+msgStop("Attempt to post your changes failed","Please check to make sure your entries are valid and try again.")
+return
+endif
+case retVal = "No":
+active.action(DataCancelRecord)
+case retVal = "Cancel":
+return
+endswitch
+endif
+endif
+; Perform the action
+if active.action(DataInsertRecord) = False then
+msgStop("Can't insert record","Please check the current record for errors.")
+endif
+endmethod
+pushButton
+Insert
+wwwwwwwwww
+wwwwwwwwww
+wwwwwwwwww
+method open(var eventInfo Event)
+doDefault
+if active.isEdit() then
+setLabel("EndEdit")
+else
+setLabel("Edit")
+endif
+endmethod
+open
+; The pushButton method toggles the state of the edit mode.
+; Also, it updates the label of the button, if any, to indicate whether 
+; you are Edit mode or not.  
+; Note:  If you have some other code on the form which changes the Edit 
+; mode, you should write some code to update the label on this button.
+; This is because this button does not know that the Edit mode has changed
+; unless it is done here.  To update the label from another object, call 
+; the setLabel custom method of this button and pass it the new label.
+method pushButton(var eventInfo Event)
+if not active.isEdit() then ; isEdit returns False all the time if the form has no table
+active.action(DataBeginEdit)
+setLabel("Endedit")
+else
+active.action(DataEndEdit)
+setLabel("Edit")
+endif
+endmethod
+pushButton
+; This custom method sets the label of the button.
+method setLabel(const newText String) Logical
+; The try-endTry block is necessary because the button
+   ; might not have a label.
+self.labelText = newText
+onfail
+if errorCode() = pePropertySet then
+errorClear()
+else
+errorShow()
+endif
+return False
+endtry
+return True
+endmethod
+setLabel
+Edit
+wwwwwwp
+wwwwwww
+method pushButton(var eventInfo Event)
+f Form
+endvar
+if not f.open("hours") then
+msgStop("Error opening form","Please make sure the form exists and try again.")
+endif
+endmethod
+pushButton
+Open Hours
+wwwwwwwwww
+wwwwwwwwww
+pwwwwwwww
+ptDDDDDDG
+ptDDDDDDG
+pwwwwwwww
+pwwwDDDDG
+ptDGO
+pwwwDDDDG
+pwwwwwwww
+pwwwDDDDG
+ptDGO
+pwwwDDDDG
+pwwwwwwww
+wwwwwwwwww
+method pushButton(var eventInfo Event)
+r Report
+ri ReportPrintInfo
+endvar
+ri.name = "%%"
+if r.print("employee")=False then
+msgStop("Can't run report","Please make sure the report exists and try again.")
+endif
+endmethod
+pushButton
+Report
+method pushButton(var eventInfo Event)
+retVal String
+changesNotCommitted Logical
+endvar
+if active.atFirst() then
+msgStop("You are already at the first record","You can not move before the first record.")
+else
+; set a flag indicating whether the user has made changes to the field
+; but not yet left it.
+changesNotCommitted = active.touched
+onfail
+; pePropertyGet will be triggered if touched is not a property of
+; the active object, e.g. buttons or unbound lists, so we 
+; accomodate this by checking here.
+if errorCode() = pePropertyGet then
+errorClear()
+changesNotCommitted = False
+else
+; ok, its a real error.
+errorShow()
+endif
+endtry
+if active.recordStatus("New") or active.recordStatus("Modified") or changesNotCommitted = True then
+retVal=msgYesNoCancel("This is a new or modified record","Do you wish to save these changes before moving to another record?")
+switch
+case retVal = "No":
+active.action(DataCancelRecord)
+case retVal = "Cancel":
+return
+endswitch
+endif
+if not active.action(DataBegin) then
+msgStop("Attempt to move to first record failed","Please check to make sure your entries are valid and try again.")
+endif
+endif
+endmethod
+pushButton
+First
+method pushButton(var eventInfo Event)
+retVal String
+changesNotCommitted Logical
+endvar
+if active.atFirst() then
+msgStop("You are already at the first record","You can not move before the first record.")
+else
+; set a flag indicating whether the user has made changes to the field
+; but not yet left it.
+changesNotCommitted = active.touched
+onfail
+; pePropertyGet will be triggered if touched is not a property of
+; the active object, e.g. buttons or unbound lists, so we 
+; accomodate this by checking here.
+if errorCode() = pePropertyGet then
+errorClear()
+changesNotCommitted = False
+else
+; ok, its a real error.
+errorShow()
+endif
+endtry
+if active.recordStatus("New") or active.recordStatus("Modified") or changesNotCommitted = True then
+retVal=msgYesNoCancel("This is a new or modified record","Do you wish to save these changes before moving to another record?")
+switch
+case retVal = "No":
+active.action(DataCancelRecord)
+case retVal = "Cancel":
+return
+endswitch
+endif
+if not active.action(DataPriorRecord) then
+msgStop("Attempt to post your changes failed","Please check to make sure your entries are valid and try again.")
+endif
+endif
+endmethod
+pushButton
+Previous
+method pushButton(var eventInfo Event)
+retVal String
+changesNotCommitted Logical
+endvar
+if active.atLast() then
+msgStop("Attempting to move off last record","You can not move past the last record.")
+else
+; set a flag indicating whether the user has made changes to the field
+; but not yet left it.
+changesNotCommitted = active.touched
+onfail
+; pePropertyGet will be triggered if touched is not a property of
+; the active object, e.g. buttons or unbound lists, so we 
+; accomodate this by checking here.
+if errorCode() = pePropertyGet then
+errorClear()
+changesNotCommitted = False
+else
+; ok, its a real error.
+errorShow()
+endif
+endtry
+if active.recordStatus("New") or active.recordStatus("Modified") or changesNotCommitted = True then
+retVal=msgYesNoCancel("This is a new or modified record","Do you wish to save these changes before moving to another record?")
+switch
+case retVal = "No":
+active.action(DataCancelRecord)
+case retVal = "Cancel":
+return
+endswitch
+endif
+if not active.action(DataNextRecord) then
+msgStop("Attempt to post your changes failed","Please check to make sure your entries are valid and try again.")
+endif
+endif
+endmethod
+pushButton
+Next
+method pushButton(var eventInfo Event)
+retVal String
+changesNotCommitted Logical
+endvar
+if active.atLast() then
+msgStop("Attempting to move off last record","You can not move past the last record.")
+else
+; set a flag indicating whether the user has made changes to the field
+; but not yet left it.
+changesNotCommitted = active.touched
+onfail
+; pePropertyGet will be triggered if touched is not a property of
+; the active object, e.g. buttons or unbound lists, so we 
+; accomodate this by checking here.
+if errorCode() = pePropertyGet then
+errorClear()
+changesNotCommitted = False
+else
+; ok, its a real error.
+errorShow()
+endif
+endtry
+if active.recordStatus("New") or active.recordStatus("Modified") or changesNotCommitted = True then
+retVal=msgYesNoCancel("This is a new or modified record","Do you wish to save these changes before moving to another record?")
+switch
+case retVal = "No":
+active.action(DataCancelRecord)
+case retVal = "Cancel":
+return
+endswitch
+endif
+if not active.action(DataEnd) then
+msgStop("Attempt to move to end failed","Please check to make sure your entries are valid and try again.")
+endif
+endif
+endmethod
+pushButton
+Last
+method pushButton(var eventInfo Event)
+if msgQuestion("Exiting","Are you sure?") = "Yes" then
+exit()
+endif
+endmethod
+pushButton
+Quit
+method pushButton(var eventInfo Event)
+; This action requires the user to be in Edit mode.
+; If the user isn't in Edit mode, prompt the user to enter Edit mode then proceed.
+if not active.isEdit() then
+if msgQuestion("Delete record","You must be in Edit mode to delete a record. Enter edit mode?") = "Yes" then
+if not active.edit() then
+msgStop("Can't enter edit mode","You are not able to enter edit mode to delete a record.")
+return
+endif
+else
+msgStop("Can't delete record","You are not in Edit mode. Please enter Edit mode first.")
+return
+endif
+endif
+if msgQuestion("Are you sure?","You are about to permanently delete the current record.") = "Yes" then
+; Perform the action
+if active.action(DataDeleteRecord) = False then
+msgStop("Can't delete record","Please check the current record.")
+endif
+endif
+endmethod
+pushButton
+Delete
+wwwwwwwwww
+wwwwwwwwww
+wwwwwwwwww
+method pushButton(var eventInfo Event)
+changesNotCommitted Logical
+endvar
+; Perform the action only if the record is modified, or if the user has changed the current field
+; set a flag indicating whether the user has made changes to the field
+; but not yet left it.
+changesNotCommitted = active.touched
+onfail
+; pePropertyGet will be triggered if touched is not a property of
+; the active object, e.g. buttons or unbound lists, so we 
+; accomodate this by checking here.
+if errorCode() = pePropertyGet then
+errorClear()
+changesNotCommitted = False
+else
+; ok, its a real error.
+errorShow()
+endif
+endtry
+if active.recordStatus("New") or active.recordStatus("Modified") or changesNotCommitted = True then
+if msgQuestion("Posting record","You are about to post the record and leave the form.  Are you sure?") = "Yes" then
+if active.action(DataPostRecord) then
+formReturn("Ok")
+else
+msgStop("Attempt to post your changes failed","Please check to make sure your entries are valid and try again.")
+endif
+endif
+else
+formReturn("Ok")
+endif
+endmethod
+pushButton
+"""H
+method pushButton(var eventInfo Event)
+changesNotCommitted Logical
+endvar
+; Perform the action only if the record is modified, or if the user has changed the current field
+; set a flag indicating whether the user has made changes to the field
+; but not yet left it.
+changesNotCommitted = active.touched
+onfail
+; pePropertyGet will be triggered if touched is not a property of
+; the active object, e.g. buttons or unbound lists, so we 
+; accomodate this by checking here.
+if errorCode() = pePropertyGet then
+errorClear()
+changesNotCommitted = False
+else
+; ok, its a real error.
+errorShow()
+endif
+endtry
+if active.recordStatus("New") or active.recordStatus("Modified") or changesNotCommitted = True then
+if msgQuestion("Canceling changes","You are about to cancel your changes and leave the form. Are you sure?") = "Yes" then
+if active.action(DataCancelRecord) then
+formReturn("Cancel")
+endif
+endif
+else
+formReturn("Cancel")
+endif
+endmethod
+pushButton
+Cancel
+method pushButton(var eventInfo Event)
+changesNotCommitted Logical
+endvar
+; first, see if any changes were made to the record.
+; if yes, prompt the user to save.
+; set a flag indicating whether the user has made changes to the field
+; but not yet left it.
+changesNotCommitted = active.touched
+onfail
+; pePropertyGet will be triggered if touched is not a property of
+; the active object, e.g. buttons or unbound lists, so we 
+; accomodate this by checking here.
+if errorCode() = pePropertyGet then
+errorClear()
+changesNotCommitted = False
+else
+; ok, its a real error.
+errorShow()
+endif
+endtry
+if active.recordStatus("New") or active.recordStatus("Modified") or changesNotCommitted = True then
+retVal=msgYesNoCancel("This is a new or modified record","Do you wish to save these changes before moving to another record?")
+switch
+case retVal = "Yes":
+if not active.action(DataUnlockRecord) then
+msgStop("Attempt to post your changes failed","Please check to make sure your entries are valid and try again.")
+return
+endif
+case retVal = "No":
+active.action(DataCancelRecord)
+case retVal = "Cancel":
+return
+endswitch
+endif
+active.action(DataSearch)
+endmethod
+pushButton
+Locate
+BM64
+when better systems are done, they'll be done by us
+Explosive Systems
+Explosive Systems
+method pushButton(var eventInfo Event)
+action(DataPrint)
+endmethod
+pushButton
+This Page
+wwwwww
+Arial
+Tw2,
+MS Sans Serif
+Arial
+MS Sans Serif
+N(Windows Short),DWSMSDSYSOS
+N(Windows #),W.W,ENWDWLW
+Modified This is a new or modified recordBDo you wish to save these changes before moving to another record?
+Yes#Attempt to post your changes failed?Please check to make sure your entries are valid and try again.
+Cancel
+Canceling changesFYou are about to cancel your changes and leave the form. Are you sure?
+Posting recordCYou are about to post the record and leave the form.  Are you sure?
+Delete record
+=You must be in Edit mode to delete a record. Enter edit mode?
+Can't enter edit mode7You are not able to enter edit mode to delete a record.
+Can't delete record7You are not in Edit mode. Please enter Edit mode first.
+Are you sure?7You are about to permanently delete the current record. Please check the current record.
+Exiting"Attempting to move off last record&You can not move past the last record.
+Attempt to move to end failed#You are already at the first record)You can not move before the first record.&Attempt to move to first record failed
+employee
+Can't run report1Please make sure the report exists and try again.
+hours
+Error opening form/Please make sure the form exists and try again.
+EndEdit
+Edit
+Endedit
+Insert record=You must be in Edit mode to insert a record. Enter edit mode?7You are not able to enter edit mode to insert a record.
+Can't insert record+Please check the current record for errors.

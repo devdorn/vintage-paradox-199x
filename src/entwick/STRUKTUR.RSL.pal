@@ -1,0 +1,100 @@
+This program must be run under Microsoft Windows.
+PX036994
+LIBENTRY
+"Borland Standard File
+Report
+Form
+UIManager
+UIContainer
+UIObject
+Band
+FormObj
+Text
+Field
+Line
+Header
+TableFrame
+Record
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+:WORK:STRUKTUR.DB
+DB- / Feldname
+Index
+Erforderlich
+Vorgabe
+Maske
+Nachschlag
+Typ Nachschlag
+Feld Nr
+PARADOX
+#Report_Kopfbereich
+#Seite_Kopfbereich
+Text1
+Seite :  
+Heutiges_Datum
+Seitennummer
+head_line
+Text
+Feldname
+Index
+F-Nr.
+Erford.
+Vorgabe
+Eingabe-Maske
+Nachschl. Tabl.
+Typ Nachschlagetab.
+Tabellen-Struktur :
+#Datensatz_Abschnitt
+STRUKTUR
+Feldname
+Schl
+ssel
+Feld_Nr
+Erforderlich
+Vorgabe
+Maske
+Nachschlag
+Typ_Nachschlag
+#Seite_Fu
+bereich
+#Report_Fu
+bereich
+Arial
+MS Sans Serif
+Arial
+Serif
+MS Sans Serif
+N(Windows Kurz),DWSMSDSYSOS
+N(Integer),S-

@@ -1,0 +1,412 @@
+This program must be run under Microsoft Windows.
+TEPPICH
+LIBENTRY
+WEITERSUCHEN
+SUCHEN
+NDERN
+DRUCKEN
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+BBWY
+BBWY
+BBWY
+QUERY
+          :SERVER:TEPPICH.DB|LieferantNr|Pos   |ArtikelNr|ArtikelBezeichnung|Ma
+e |Eigenschaft|EkPreis|VPreis0|
+         
+                 |check |check |check    |check             |check|check      |check  |check  |  
+ENDQUERY
+BBWY
+LIEFNUM
+BBWY
+TEPPICHFORM
+ARTIKELBEZEICHNUNG
+ARTIKELNR
+TEPPICHFORM
+TEPPICHFORM
+LIEFNUM
+:NBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Field
+EditRegion
+Text
+TableFrame
+Header
+Record
+Button
+Group
+Line
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX61
+TeppichForm
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "D" then
+         disableDefault
+         pushButton(Drucken)
+        else      
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "N" then
+         disableDefault
+         pushButton(Neu
+ndern) 
+        else
+    if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "S" then
+         disableDefault
+         pushButton(Suchen) 
+        else 
+    if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "W" then
+         disableDefault
+         pushButton(WeiterSuchen) 
+        else 
+ if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endIf
+endIf
+endIf
+endIf
+endIf
+endmethod
+keyPhysical
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+Library
+Form
+Form
+endVar
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+C:\PDOXWIN\DEFAULT.FT
+:SERVER:DEKOLIF.DB
+LiefNr
+Name1
+Name2
+Stra
+PlzStrasse
+LiKdNr
+TelefaxNr
+PARADOX
+intl
+:SERVER:TEPPVERT.DB
+LieferantNr
+VertrName
+VertrStr
+VertrPLZ
+VertrOrt
+VertTel
+VertFax
+VertAutTel
+PARADOX
+intl
+:SERVER:TEPPICH.DB
+LieferantNr
+ArtikelNr
+ArtikelBezeichnung
+Eigenschaft
+EkPreis
+VPreis0
+PARADOX
+intl
+:SERVER:DEKOART.DB
+ArtikelNr
+PARADOX
+intl
+liefNum
+method depart(var eventInfo MoveEvent)
+Liefer String
+tc TCursor
+endVar
+Liefer = liefNum.value
+tc.attach(TeppichForm)
+if not LiefNum.isblank() 
+then
+if tc.locate("LiefNr",Liefer) then
+TeppichForm.moveToRecord(tc)
+TeppichForm."VertrName".moveTo()
+  tc.close()
+else  
+tc.close()
+disableDefault
+msgStop("Fehler","Lieferant-Nr. nicht vorhanden !")
+TeppichForm."LiefNum".moveTo()
+endIf
+endIf
+endmethod
+depart
+Lieferanten-Nr :
+TEPPICH
+ArtikelNr
+ArtikelBezeichnung
+Eigenschaft
+ArtikelNr
+method depart(var eventInfo MoveEvent)
+tc TCursor
+Art String
+endVar
+if TeppichForm.editing=true
+then
+if ArtikelNr.value=Blank() then
+Pos.moveto()
+else
+Art=ArtikelNr.Value
+tc.open(":SERVER:DEKOART.DB")
+if tc.locate("ArtikelNr",Art) then
+ArtikelBezeichnung=tc."ArtikelBezeichnung"
+EK=tc."EkPreis"
+VK=tc."VPreis0"
+tc.close()
+else
+disableDefault
+msgStop("Fehler","Artikel-Nr. " +Art+ " nicht vorhanden !")
+tc.close()
+ArtikelNr.moveTo()
+endIf
+endIf
+endIf
+endmethod
+depart
+method arrive(var eventInfo MoveEvent)
+if TeppichForm.editing=true
+then
+action (DataLockRecord)
+endIf
+endmethod
+arrive
+ArtikelBezeichnung
+Eigenschaft
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+close()
+endMethod 
+pushButton
+ENDE
+Telefax :
+Kunden-Nr :
+TelefaxNr
+LiKdNr
+PlzStrasse
+Stra
+Name2
+Name1
+LiefNr
+VertrName
+VertAutTel
+VertFax
+VertTel
+VertrPLZ
+VertrStr
+Name :
+Stra
+Ort :
+Tel.:
+Fax :
+Auto :
+VertrOrt
+PLZ :
+ALLESCHALTER
+ndern
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+action(DataBeginEdit)
+liefnum.moveTo()
+endMethod
+pushButton
+Neu/
+ndern
+Drucken
+method pushButton(var eventInfo Event)
+rep Report
+query
+Lief AnyType
+tc   TCursor
+endvar
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+if MsgQuestion("Teppich-Liste","Liste drucken")="Yes" Then
+Lief =0
+      Lief.view("Bitte Lieferant-Nr. eingeben")
+      
+tc.open(":SERVER:DEKOLIF.DB")      
+if not tc.locate("LiefNr",Lief) then
+msgStop("Fehler","Lieferanten-Nr. nicht vorhanden")
+else
+       q = query
+          :SERVER:TEPPICH.DB|LieferantNr|Pos   |ArtikelNr|ArtikelBezeichnung|Ma
+e |Eigenschaft|EkPreis|VPreis0|
+         
+                 |check~Lief |check |check    |check             |check|check      |check  |check  |  
+endquery
+if not executeQBE(q,":LOKAL:TEPPSEL.db") then
+   errorshow()
+else
+rep.open(":PRG:Teppich.rdl")
+rep.Print()
+rep.close()
+endIf
+endIf
+endIf
+endMethod 
+pushButton
+Drucken
+SearchGRP
+WeiterSuchen
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+action(DataSearchNext)
+endMethod
+pushButton
+SUCHEN
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+action(DataSearch)
+endMethod
+pushButton
+Suchen
+VertrName.recno+" von "+VertrName.nrecords
+calcField
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW)
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+:PRG:bbwy.ldl
+ von 
+Teppich-Liste
+Liste drucken
+Bitte Lieferant-Nr. eingeben
+:SERVER:DEKOLIF.DB
+LiefNr
+Fehler
+Lieferanten-Nr. nicht vorhanden
+:LOKAL:TEPPSEL.db
+:PRG:Teppich.rdl
+:SERVER:DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+EkPreis
+VPreis0Artikel-Nr. 
+ nicht vorhanden !
+VertrName
+Lieferant-Nr. nicht vorhanden !
+LiefNum

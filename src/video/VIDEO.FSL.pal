@@ -1,0 +1,464 @@
+This program must be run under Microsoft Windows.
+VIDEO
+LIBENTRY
+SUCHEN
+AENDERN
+ENDE
+ACTIVE
+CASNR
+ACTIVE
+CASNR
+ACTIVE
+CASNR
+ACTIVE
+CASNR
+CASNR
+VIDEOERF
+CASNR
+RESTZEIT
+GESL
+SELF
+GESL
+RESTZEIT
+SELF
+GESL
+GESL
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Text
+Field
+TableFrame
+Header
+Record
+List
+Line
+Button
+Group
+Bitmap
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX0
+VideoErf
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "N" then
+         disableDefault
+         pushButton(Neu)
+        else      
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "D" then
+         disableDefault
+         pushButton(Aendern) 
+        else
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "S" then
+         disableDefault
+         pushButton(Suchen) 
+        else
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endIf
+endIf
+endIf
+endIf
+endmethod
+keyPhysical
+Video-Erfassung
+C:\PDOXWIN\DEFAULT.FT
+VCAS.DB
+Laenge
+Restzeit
+PARADOX
+thai
+VFILM.DB
+Titel
+Darsteller
+Anfang
+Ende
+Laenge
+Bereich
+Datum
+GesL
+PARADOX
+thai
+Idea & support by Frank Dorn 
+Videomanager
+(c) Bernhard Dorn 1995        
+CasNr
+VFILM
+Titel
+Darsteller
+Anfang
+Ende
+Bereich
+Datum
+GesL
+method arrive(var eventInfo MoveEvent)
+;action (DataLockRecord)
+endmethod
+arrive
+Titel
+method depart(var eventInfo MoveEvent)
+{if FNr.value=1 then
+Anfang.value=000000
+endIf}
+endmethod
+depart
+Darsteller
+Anfang
+Ende
+method depart(var eventInfo MoveEvent)
+GesL.Value=Self.Value
+Restzeit.Value =CL
+nge.Value-GesL
+nge.Value
+action(DataPostRecord)
+endmethod
+depart
+method depart(var eventInfo MoveEvent)
+self.value=format("cu",Self)
+if self.value="LP" or
+self.value="LPL"
+then
+Gesl.Value=FL
+nge.value/2
+Restzeit.Value =CL
+nge.Value-GesL
+nge.Value
+action(DataPostRecord)
+endIf
+endmethod
+depart
+Bereich
+method changeValue(var eventInfo ValueEvent)
+action(DataPostRecord)
+endmethod
+changeValue
+Action
+Erotic
+Horror
+Krieg
+Spannung
+Unterhaltung
+Datum
+method depart(var eventInfo MoveEvent)
+action(DataPostRecord)
+endmethod
+depart
+GesL
+nge/Min :
+Restzeit/Min :
+Nr. :
+Suchen
+method pushButton(var eventInfo Event)
+Form Form
+endVar
+form.open("SUCHEN.FDL")
+endMethod
+pushButton
+suchen
+Suchen
+Ende
+method pushButton(var eventInfo Event)
+if msgQuestion("Beenden","Zur
+ck zu Windows")="Yes"then
+close()
+exit()
+else
+if msgQuestion("Beenden","Zur
+ck zu Paradox")="Yes"then
+close()
+endIf
+endIf
+endMethod 
+pushButton
+ENDE
+Aendern
+method pushButton(var eventInfo Event)
+CNr Anytype
+tc  TCursor
+endVar
+CasNr.moveTo()
+CNr=0
+CNr.view("Tu die Cassetten-Nr. eingebe : ")
+if CNr <> 0 then
+CNr.moveTo()
+tc.attach(VideoErf)
+if tc.locate("Nr",CNr)then
+VideoErf.moveToRecord(tc)
+{doDefault}
+tc.close()
+action(DataBeginEdit)
+nge.moveTo()
+else
+tc.close()
+beep()
+MsgStop("Momendema","Die Nummer gibts net !!!")
+endIf
+endIf
+endMethod
+pushButton
+ndern
+method pushButton(var eventInfo Event)
+CasNrTbl Table
+tc TCursor
+endVar
+CasNr.moveTo()
+action(DataBeginEdit)
+action(DataInsertRecord)
+CasNrTbl.attach("CNr.db")
+CasNr.Value = CasNrTbl.cMax("CNr")+1
+tc.open("CNr.db")
+tc.edit()
+tc."CNr"=CasNr.Value
+tc.endEdit()
+tc.close()
+action(DataPostRecord)
+nge.moveto()
+endMethod
+pushButton
+GesL
+Summe([VFILM.GesL])
+calcField
+method pushButton(var eventInfo Event)
+CasNr.moveTo()
+active.Action(DataEnd)
+endmethod
+pushButton
+Next
+method pushButton(var eventInfo Event)
+CasNr.moveTo()
+active.Action(DataNextRecord)
+endmethod
+pushButton
+Prior
+method pushButton(var eventInfo Event)
+CasNr.moveTo()
+active.Action(DataPriorRecord)
+endmethod
+pushButton
+Home
+method pushButton(var eventInfo Event)
+CasNr.moveTo()
+active.Action(DataBegin)
+endmethod
+pushButton
+RRRR
+RRRRRR
+RRRR
+RRRRRR
+RRRR
+RRRRRR
+RRRR
+RRRRRR
+RRRR
+RRRRRR
+RRRRRRRRRRRRRRRRRRRRRRRRRRRR
+RRRR
+RRRRRR
+RRRRRRRRRRRRRRRRRRRRRRRRRRRR
+RRRR
+RRRRRR
+RRRRRRRRRRRRRRRRRRRRRRRRRRR
+RRRR
+RRRRRR
+RRRRRRRRRRRRRRRRRRRRRRRRRRRR
+RRRR
+RRRRRR
+RRRRRRRRRRRRRRRRRRRRRRRRRRRR
+RRRR
+RRRRRR
+RRRR
+RRRRRR
+RRRR
+RRRRRR
+RRRR
+RRRRRR
+RRRR
+RRRRRR
+RRRR
+RRRRRR
+RRRRRRRRRRRR
+RRRR
+RRRRRR
+RRRR
+RRRRRR
+RRRR
+RRRRRR
+RRRR
+RRRRRR
+RRRR
+RRRRRR
+RRRR
+RRRRRR
+RRRR
+RRRRRR
+RRRR
+RRRRRR
+RRRR
+RRRRRR
+RRRR
+RRRRRR
+RRRRRRRRRRRRRRRRRRRRRRRRRRR
+RRRR
+RRRRRR
+RRRRRRRRRRRRRRRRRRRRRRRRRRR
+RRRR
+RRRRRR
+RRRRRRRRRRRRRRRRRRRRRRRRRRR
+RRRR
+RRRRRR
+RRRRRRRRRRRRRRRRRRRRRRRRRRR
+RRRR
+RRRRRR
+RRRRRRRRRRRRRRRRRRRRRRRRRRR
+RRRR
+RRRRRR
+RRRRRRRRRRRRRRRRRRRRRRRRRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+RRRR
+Restzeit
+Arial
+Algerian
+T Bold
+Arial
+Wide Latin
+graphic
+Arial
+Arial
+Arial
+Arial
+Arial Rounded MT Bold
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+N(Windows Zeit),THWMWSWNWOW
+N(DBDate),DY3O(%D.%M.%Y)
+N(Windows Zahl),W.W,ENWDWLW
+CNr.db
+Tu die Cassetten-Nr. eingebe : 
+Momendema
+Die Nummer gibts net !!!
+Beenden
+ck zu Windows
+ck zu Paradox
+SUCHEN.FDL

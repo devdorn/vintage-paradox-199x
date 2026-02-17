@@ -1,0 +1,109 @@
+This program must be run under Microsoft Windows.
+KEYPHYS
+LIBENTRY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Text
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if eventinfo.vchar() = "VK_F1" or
+eventinfo.vchar() = "VK_F2" or
+eventinfo.vchar() = "VK_F3" or
+eventinfo.vchar() = "VK_F4" or
+eventinfo.vchar() = "VK_F5" or
+eventinfo.vchar() = "VK_F6" or
+eventinfo.vchar() = "VK_F7" or
+eventinfo.vchar() = "VK_F8" or
+eventinfo.vchar() = "VK_F9" or
+eventinfo.vchar() = "VK_F10" or
+eventinfo.vchar() = "VK_F11" or
+eventinfo.vchar() = "VK_F12" or
+eventinfo.vchar() = "VK_DELETE" or
+eventinfo.vchar() = "VK_END" or
+eventinfo.vchar() = "VK_ESCAPE" or
+eventinfo.vchar() = "VK_EXECUTE" or
+eventinfo.vchar() = "VK_HELP" or
+eventinfo.vchar() = "VK_HOME" or
+eventinfo.vchar() = "VK_INSERT" or
+eventinfo.vchar() = "VK_MENU" or
+eventinfo.vchar() = "VK_SELECT" or
+eventinfo.vchar() = "VK_PAUSE" then
+disableDefault
+msgStop("Taste", "z.Zt. nicht aktiv")
+endif
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endmethod
+keyPhysical
+C:\PDOXWIN\EIGEN1.FT
+1.  Formularseite = KeyPhys
+Arial
+VK_F1
+VK_F2
+VK_F3
+VK_F4
+VK_F5
+VK_F6
+VK_F7
+VK_F8
+VK_F9
+VK_F10
+VK_F11
+VK_F12
+VK_DELETE
+VK_END
+VK_ESCAPE
+VK_EXECUTE
+VK_HELP
+VK_HOME
+VK_INSERT
+VK_MENU
+VK_SELECT
+VK_PAUSE
+Taste
+z.Zt. nicht aktiv

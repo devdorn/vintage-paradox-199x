@@ -1,0 +1,647 @@
+This program must be run under Microsoft Windows.
+PARAFAXW
+LIBENTRY
+MARKBUTTON
+SELF
+ACTIVE
+SELF
+ACTIVE
+SELF
+ACTIVE
+ACTIVE
+SELF
+ACTIVE
+SELF
+ACTIVE
+QUERY
+ANSWER: :PRIV:ANSWER.DB
+CUSTOMER.DB | Customer Number | Customer Name | Customer Address | 
+            | Check           | Check         | Check            | 
+CUSTOMER.DB | Customer Address2 | Customer City | Customer St | Customer Zip | 
+            | Check             | Check         | Check       | Check        | 
+CUSTOMER.DB | Customer Phone | Customer Fax | Customer Contact | Fax Check | 
+            | Check          | Check        | Check            | Check     | 
+CUSTOMER.DB | Fax Flag  | Outstanding Balance | 
+            | Check y.. | Check               | 
+ENDQUERY
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+PRINTBACKWARDS
+MAKECOPIES
+PANELOPTIONS
+NCOPIES
+STARTPAGE
+ENDPAGE
+STARTPAGENUM
+PAGEINCREMENT
+XOFFSET
+YOFFSET
+ORIENT
+SELF
+FAX_FLAG
+FAXCHECK
+FAX_CHECK
+QUERY
+ANSWER: :PRIV:ANSWER.DB
+CUSTOMER.DB | Customer Number | Customer Name | Customer Address | 
+            | Check           | Check         | Check            | 
+CUSTOMER.DB | Customer Address2 | Customer City | Customer St | Customer Zip | 
+            | Check             | Check         | Check       | Check        | 
+CUSTOMER.DB | Customer Phone | Customer Fax | Customer Contact | Fax Check | 
+            | Check          | Check        | Check            | Check     | 
+CUSTOMER.DB | Fax Flag  | Outstanding Balance | 
+            | Check y.. | Check               | 
+ENDQUERY
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+PRINTBACKWARDS
+MAKECOPIES
+PANELOPTIONS
+NCOPIES
+STARTPAGE
+ENDPAGE
+STARTPAGENUM
+PAGEINCREMENT
+XOFFSET
+YOFFSET
+ORIENT
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Bitmap
+TableFrame
+Header
+Record
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+  coversheet,
+  documentsheet String
+endVar
+method arrive(var eventInfo MoveEvent)
+  if eventInfo.isPreFilter() then
+  else
+    action(DataBeginEdit)
+  endif
+endmethod
+arrive
+method keyPhysical(var eventInfo KeyEvent)
+  kphysical string
+endvar
+  kphysical=eventinfo.vchar()
+  if eventInfo.isPreFilter() then
+    if eventinfo.isaltkeydown() then
+      if kphysical="M" then
+        markbutton.pushbutton()
+      endif 
+    endif  
+  endif
+endmethod
+keyPhysical
+ParaFax for Windows
+C:\PDOXWIN\EXPERTS\BORLAND.FT
+CUSTOMER.DB
+Customer Number
+Customer Name
+Customer Fax
+Customer Contact
+Fax Check
+Fax Flag
+PARADOX
+ascii
+method menuAction(var eventInfo MenuEvent)
+choice  string
+endvar
+choice=eventinfo.menuchoice()
+if choice="&Exit" then
+   action(dataendedit)
+   self.close()
+endif
+if choice="&About" then
+   msginfo("About","This program, ParaFax,  was written \n"+
+                   "by Michael A. Amigoni \n"+
+                   "(816) 931-7002 or CompuServe \n"+
+                   "74437,3521")
+endif
+endmethod
+menuAction
+method open(var eventInfo Event)
+mainmenu  Menu
+filepop,helpPop   PopupMenu
+endvar
+filepop.addText("&Exit")
+helpPop.addText("&About")
+mainmenu.addpopup("&File",filepop)
+mainmenu.addpopup("&Help",helpPop)
+mainmenu.show()
+endmethod
+open
+method pushButton(var eventInfo Event)
+Tc1    Tcursor
+xx     Number
+tt     string
+Endvar
+tt=msgQuestion("Confirm","Are you sure you want to clear markings?")
+Switch
+  Case tt="Yes":
+       message("Clearing Markings..")
+  Case tt="No":
+       return
+EndSwitch
+if isedit() then
+Action(DataEndEdit)
+endif
+message("Clearing Fax Markings..")
+if not Tc1.open("customer.db") then
+   Errorshow("Cannot Open Customer Table")
+endif
+Tc1.edit()
+Scan tc1:
+ tc1."fax check"=blank()
+ tc1."fax flag"=blank()
+endScan
+tc1.endEdit()
+tc1.close()
+Action(Databeginedit)
+message("")
+endmethod
+pushButton
+method mouseEnter(var eventInfo MouseEvent)
+message("Clear All Fax Markings")
+endmethod
+mouseEnter
+method mouseExit(var eventInfo MouseEvent)
+message("")
+endmethod
+mouseExit
+Clear All
+Fax Marking
+wwwwx
+wwwwq
+wwwp
+method mouseEnter(var eventInfo MouseEvent)
+Message("Fax Records Marked")
+endmethod
+mouseEnter
+method mouseExit(var eventInfo MouseEvent)
+Message("")
+endmethod
+mouseExit
+method pushButton(var eventInfo Event)
+   dt          datetime
+   rptinfo     ReportPrintInfo
+   tc1         tcursor
+printers Array[] String
+   winNames Array[] String
+i,faxrecs  smallint
+located       Logical
+wfax         DDE
+recipt,phone,sendtime,senddate,sendcompany,
+   sendsubject,sendkey,sendbill,sendname,
+   startwinfax                                 String
+r                   report
+reportname,thour,tmin String
+   Q          Query
+endVar
+action(dataendEdit)
+enumPrinters(printers)
+ignoreCaseInStringCompares(Yes)
+located=false
+for i from 1 to printers.size()
+if printers[i].search("WINFAX")<>0 then
+located=True
+printerSetCurrent(printers[i])
+endif
+endFor
+if located=false then
+;if WINFAX was not found in the search
+msgStop("Cannot go further!","WINFAX is not installed on this system.")
+;display a message
+return
+;and return from this method
+else
+message("Found correct fax printer")
+endif
+;-----Query records for sending to send cover page and report--------
+message("Querying")
+q=Query
+ANSWER: :PRIV:ANSWER.DB
+CUSTOMER.DB | Customer Number | Customer Name | Customer Address | 
+            | Check           | Check         | Check            | 
+CUSTOMER.DB | Customer Address2 | Customer City | Customer St | Customer Zip | 
+            | Check             | Check         | Check       | Check        | 
+CUSTOMER.DB | Customer Phone | Customer Fax | Customer Contact | Fax Check | 
+            | Check          | Check        | Check            | Check     | 
+CUSTOMER.DB | Fax Flag  | Outstanding Balance | 
+            | Check y.. | Check               | 
+EndQuery
+if not q.executeqbe() then
+  msginfo("Sorry","Cannot execute query")
+  return
+endif
+if not tc1.open(":priv:answer.db") then
+   msginfo("sorry","Cannot open answer table")
+   return
+endif
+message("Done querying..")
+if tc1.nrecords() < 1 then 
+   msginfo("Sorry","You have not marked any records to fax")
+   return
+endif
+;-------------Send the report to WINFAX ------------------------------------
+rptinfo.name="Invoicef"
+rptinfo.mastertable=":priv:answer.db"
+enumWindowNames(winNames)
+located=false
+for i from 1 to winNames.size()
+if winNames[i].search("WINFAX")<>0 then
+located=True
+      quitloop
+endif
+endFor
+startwinfax="C:\\winfax\\faxmng.exe"
+if located=false then
+   execute(startwinfax,No,exeShowminimized)
+endif
+for faxrecs from 1 to tc1.nrecords()
+message("Record No "+string(faxrecs))
+tc1.movetorecord(faxrecs)
+rptinfo.startpage=faxrecs
+rptinfo.endpage=faxrecs
+;change to your own report name!!!
+dt=datetime()
+thour=string(dt.hour())
+tmin=string(dt.minute())
+if (number(tmin)+5) > 60 then
+   tmin="05"
+   thour=string(dt.hour()+1)
+else
+   tmin=string(number(tmin)+5)
+endif
+if tmin.size() < 2 then
+   tmin="0"+tmin
+endif
+sendtime=thour+":"+tmin+":00"
+senddate=string(today())
+sendsubject="Invoice"
+sendkey="Invoice"
+sendbill="N/A"
+;note that all fields are in string form
+sendname=tc1."customer contact"
+sendcompany="Parafax for Windows"
+phone=tc1."customer fax"
+recipt="recipient"
+;case sensitive, be careful
+recipt=recipt+"(\""+phone+"\",\""+sendtime+"\",\""+senddate+"\",\""+sendname+"\",\""+sendcompany+"\",\""
+recipt=recipt+sendsubject+"\",\""+sendkey+"\",\""+sendbill+"\""
+if wfax.open("FAXMNG","TRANSMIT") then
+;open a DDE link to WINFAX 4.0
+wfax.setItem("Sendfax")
+;case sensitive, be careful
+wfax=recipt
+   wfax="setcoverpage"+"(\"C:\\winfax\\cover\\remind1.CVP\")"
+wfax.close()
+;done with DDE for now
+if errorCode()<>0 then
+errorShow()
+else
+;if no unanticipated error
+r.print(rptinfo)
+;print the report which will go to WINFAX 
+endif
+else
+beep()
+msginfo("Failure","Winfax DDE inactive.")
+;unanticipated error
+endif
+endfor
+action(dataBeginEdit)
+endmethod
+pushButton
+Fax It!
+wwwwwwwwwwx
+wwwwwwwwwww
+markbutton
+method pushButton(var eventInfo Event)
+Tbl   Table
+ui    UiObject
+endvar
+if not ui.attach("fax_check") then
+   msginfo("Sorry","Cannot attach to fax_check")
+   return
+endif
+tbl.attach("Customer.db")
+if not isedit() then
+   action(DataBeginEdit)
+endif
+if ui.isblank() then
+   fax_check=faxcheck
+   fax_flag="Y"
+else
+   fax_check=blank()
+   fax_flag=""
+endif
+endmethod
+pushButton
+method mouseEnter(var eventInfo MouseEvent)
+Message("Mark or UnMark Fax Record")
+endmethod
+mouseEnter
+method mouseExit(var eventInfo MouseEvent)
+Message("")
+endmethod
+mouseExit
+Mark/
+Fax Record
+faxcheck
+method pushButton(var eventInfo Event)
+xx     String
+EndVar
+xx=msgQuestion("Confirm","Are you sure you want to leave?")
+Switch
+  Case xx="Yes":
+       action(dataEndEdit)
+       self.close()
+  Case xx="No":
+       message("Cancelling Exit")
+EndSwitch
+endmethod
+pushButton
+method mouseEnter(var eventInfo MouseEvent)
+Message("Exit?")
+endmethod
+mouseEnter
+method mouseExit(var eventInfo MouseEvent)
+message("")
+endmethod
+mouseExit
+Exit
+method mouseEnter(var eventInfo MouseEvent)
+Message("Print Records Marked")
+endmethod
+mouseEnter
+method mouseExit(var eventInfo MouseEvent)
+Message("")
+endmethod
+mouseExit
+method pushButton(var eventInfo Event)
+   dt          datetime
+   rptinfo     ReportPrintInfo
+   tc1         tcursor
+printers Array[] String
+   i,faxrecs  smallint
+located       Logical
+wfax         DDE
+recipt,phone,sendtime,senddate,sendcompany,
+   sendsubject,sendkey,sendbill,sendname,
+   startwinfax                                 String
+r                   report
+reportname,thour,tmin String
+   Q          Query
+endVar
+action(dataendEdit)
+enumPrinters(printers)
+ignoreCaseInStringCompares(Yes)
+located=false
+for i from 1 to printers.size()
+if printers[i].search("HP LaserJet III")<>0 then
+located=True
+printerSetCurrent(printers[i])
+endif
+endFor
+if located=false then
+;if WINFAX was not found in the search
+msgStop("Sorry","LaserJet is not installed on this system.")
+;display a message
+return
+;and return from this method
+else
+message("Found laser printer")
+endif
+;-----Query records for sending to send cover page and report--------
+message("Querying")
+q=Query
+ANSWER: :PRIV:ANSWER.DB
+CUSTOMER.DB | Customer Number | Customer Name | Customer Address | 
+            | Check           | Check         | Check            | 
+CUSTOMER.DB | Customer Address2 | Customer City | Customer St | Customer Zip | 
+            | Check             | Check         | Check       | Check        | 
+CUSTOMER.DB | Customer Phone | Customer Fax | Customer Contact | Fax Check | 
+            | Check          | Check        | Check            | Check     | 
+CUSTOMER.DB | Fax Flag  | Outstanding Balance | 
+            | Check y.. | Check               | 
+EndQuery
+if not q.executeqbe() then
+  msginfo("Sorry","Cannot execute query")
+  return
+endif
+if not tc1.open(":priv:answer.db") then
+   msginfo("sorry","Cannot open answer table")
+   return
+endif
+message("Done querying..")
+if tc1.nrecords() < 1 then 
+   msginfo("Sorry","You have not marked any records to print")
+   return
+endif
+tc1.close()   
+;-------------Send the report to WINFAX ------------------------------------
+rptinfo.name="Invoicep"
+rptinfo.mastertable=":priv:answer.db"
+if not r.print(rptinfo) then
+   msginfo("Sorry","Cannot print invoices")
+   return
+endif
+action(dataBeginEdit)
+message("")
+endmethod
+pushButton
+Print It!
+ParaFax for Windows
+CUSTOMER
+Customer No.
+Customer Name
+Customer Fax
+Customer Contact
+Fax ?
+Customer_Number
+Customer_Name
+Customer_Fax
+Customer_Contact
+Fax_Check
+ax_Flag
+toolBarBox
+method pushButton(var eventInfo Event)
+; Display the last record in CONTLIST.DB
+active.Action(DataEnd)
+endmethod
+pushButton
+method mouseEnter(var eventInfo MouseEvent)
+message("Move to Last Record")
+endmethod
+mouseEnter
+method mouseExit(var eventInfo MouseEvent)
+message("")
+endmethod
+mouseExit
+Next
+method timer(var eventInfo TimerEvent)
+if self=TRUE then
+active.Action(DataNextRecord)
+endIf
+endmethod
+timer
+method mouseDown(var eventInfo MouseEvent)
+; Display the next record in CONTLIST.DB
+active.Action(DataNextRecord)
+; Generate the timer event every 75 milliseconds
+Self.SetTimer(75)
+endmethod
+mouseDown
+method mouseEnter(var eventInfo MouseEvent)
+message("Move to Next Record")
+endmethod
+mouseEnter
+method mouseExit(var eventInfo MouseEvent)
+message("")
+endmethod
+mouseExit
+Prior
+method mouseDown(var eventInfo MouseEvent)
+active.Action(DataPriorRecord)
+; Make the timer event occur every 75 milliseconds
+Self.SetTimer(75)
+endmethod
+mouseDown
+method timer(var eventInfo TimerEvent)
+if self=TRUE then
+active.Action(DataPriorRecord)
+endIf
+endmethod
+timer
+method mouseEnter(var eventInfo MouseEvent)
+message("Move to Prior Record")
+endmethod
+mouseEnter
+method mouseExit(var eventInfo MouseEvent)
+message("")
+endmethod
+mouseExit
+Home
+method pushButton(var eventInfo Event)
+; Display the first record in CONTLIST.DB
+active.Action(DataBegin)
+endmethod
+pushButton
+method mouseEnter(var eventInfo MouseEvent)
+message("Move to First Record")
+endmethod
+mouseEnter
+method mouseExit(var eventInfo MouseEvent)
+message("")
+endmethod
+mouseExit
+Browse Records
+UnMark
+MS Sans Serif
+Arial
+N(Integer),S-
+N(Windows #),W.W,ENWDWLW
+&Exit
+&About
+About%This program, ParaFax,  was written 
+by Michael A. Amigoni 
+(816) 931-7002 or CompuServe 
+74437,3521
+&File
+&Help
+Move to First Record
+Move to Prior Record
+Move to Next Record
+Move to Last Record
+Print Records Marked
+HP LaserJet III
+Sorry)LaserJet is not installed on this system.
+Found laser printer
+Querying
+Cannot execute query
+:priv:answer.db
+sorry
+Cannot open answer table
+Done querying..(You have not marked any records to print
+Invoicep
+Cannot print invoices
+Confirm
+Are you sure you want to leave?
+Cancelling Exit
+Exit?
+fax_check
+Cannot attach to fax_check
+Customer.db
+Mark or UnMark Fax Record
+Fax Records Marked
+WINFAX
+Cannot go further!'WINFAX is not installed on this system.
+Found correct fax printer&You have not marked any records to fax
+Invoicef
+C:\winfax\faxmng.exe
+Record No 
+Invoice
+customer contact
+Parafax for Windowscustomer fax
+recipient
+FAXMNG
+TRANSMIT
+Sendfaxsetcoverpage
+("C:\winfax\cover\remind1.CVP")
+Failure
+Winfax DDE inactive.(Are you sure you want to clear markings?
+Clearing Markings..
+Clearing Fax Markings..
+customer.db
+Cannot Open Customer Table
+fax check
+fax flag
+Clear All Fax Markings

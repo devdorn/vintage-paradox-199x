@@ -1,0 +1,115 @@
+This program must be run under Microsoft Windows.
+LOTTAUSW
+LIBENTRY
+ENDE
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+TableFrame
+Header
+Text
+Record
+Field
+Button
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende)
+        else      
+endif
+endif
+endmethod
+keyPhysical
+C:\PDOXWIN\DEFAULT.FT
+LOTTAUSW.DB
+LZahl1
+LZahl2
+LZahl3
+LZahl4
+LZahl5
+LZahl6
+ZusZahl
+Datei
+Richtige
+ZuZahl
+Datum
+PARADOX
+intl
+LOTTAUSW
+LZahl1
+LZahl2
+LZahl3
+LZahl4
+LZahl5
+LZahl6
+Datum
+Richtige
+ZuZahl
+Datei
+ZuZahl
+LZahl1
+LZahl2
+LZahl3
+LZahl4
+LZahl5
+LZahl6
+Datum
+Richtige
+ZusZahl
+Datei
+ZuZahl
+ende
+method pushButton(var eventInfo Event)
+close()
+endmethod
+pushButton
+Ende
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+N(Windows Kurz),DWSMSDSYSOS

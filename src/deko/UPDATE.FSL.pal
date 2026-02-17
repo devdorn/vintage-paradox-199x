@@ -1,0 +1,1066 @@
+This program must be run under Microsoft Windows.
+a4Pa4
+UPDATE
+LIBENTRY
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+BBWY
+QUERY
+:SERVERINFO:VWG.DB| HWG     | UWG  | LGNr    | Umsatz                      | EK                            |JJJJ|
+                                     | Check  | Check | Check   | rechne Summe als VK |rechne summe als EK |check|
+ENDQUERY
+QUERY
+| HWG     | UWG  | LGNr    | VK                             | EK                           |JJJJ|
+         | Check  | Check | Check  | rechne Summe als VK |rechne summe als EK |check|
+ENDQUERY
+MSGEND
+SELF
+ZAHL
+FILNR
+QUERY
+               |ArtikelNr           |Best                                              |WW                                              |
+                       | _Verbindung1   |nicht leer, rechne summe als BestMeng|nicht leer, rechne summe als BestWert |
+:SERVER:DEKOART.DB | ArtikelNr        | WG                    | UWGP2            |VPreis2|
+                                      | _Verbindung1 | Check als HWG  | Check als UWG |check als LGNr|
+ENDQUERY
+QUERY
+               |LGNr                     |
+                           |aendernzu        |
+ENDQUERY
+MSGEND
+BBWY
+MSGEND
+BISHERGRP
+SELF
+ZAHL
+GESAMTGRP
+QUERY
+:PRIVAT:EINUPD.db |ArtikelNr|Menge                 |EK                     |LGNr |MM   |JJJJ |
+                  |check    |rechne summe als Menge|rechne summe als WWert |check|check|check|
+    ENDQUERY
+BISHER
+GESAMTGRP
+BISHERGRP
+GESSATZ
+BBWY
+QUERY
+:SERVER:UMSARCH.DB | ArtikelNr |Menge                               | LGNr   | UBNetto                             | UKNetto                             |  JJJJ    |  MM     |EKB                             |EKK                              |
+                                      | Check     | rechne Summe als Menge |Check  | Rechne Summe als UBUms | Rechne Summe als UKums | Check  | Check  |Rechne Summe als EKB|Rechne Summe als EKK| 
+ENDQUERY
+QUERY
+:SERVERINFO:VART1.DB | ArtikelNr |LGNr   | JJJJ     | MM      | Menge                             | UBUms                                     | UKums |EKB|EKK                                   |
+                   | Check    |Check  | Check  | Check  | rechne summe als Menge| _ub, rechne _ub+_uk als umsatz | _uk      |_EB|_EK, rechne _EB+_EK als EK|
+ENDQUERY
+QUERY
+:SERVER:DEKOART.DB  |WG                   | UWGP2           | ArtikelNr        |
+       | check als HWG |check als UWG | _Verbindung1 |
+:SERVERINFO:VART1.DB | ArtikelNr       | LGNr    | JJJJ       |MM  | Umsatz                           | EK                            |
+                    | _Verbindung1| check | check  |Check |rechne Summe als Umsatz| rechne Summe als EK|
+ENDQUERY
+QUERY
+:SERVER:DEKOART.DB | Lieferant| ArtikelNr        |
+      |check     | _Verbindung1 | 
+:SERVERINFO:VART1.DB | ArtikelNr       | LGNr    | JJJJ      | MM     | Umsatz                      |    
+                    | _Verbindung1    |  check  |Check  |check  |rechne Summe als Umsatz| 
+ENDQUERY
+QUERY
+:SERVER:FIBARCH.DB | KundenNr | Filiale                  | NettoDM                 | JJJJ   | MM     |
+               | Check       | Check als LGNr  | rechne summe als Umsatz | Check  | Check  |
+ENDQUERY
+MSGEND
+ZAHL
+SELF
+BBWY
+QUERY
+:SERVER:EKFPOSI.DB | ArtNr                     |MarktNr             | Poswert                             | JJJJ | MM |
+                                    | Check als ArtikelNr | Check als LGNr | rechne summe als Umsatz | Check  | Check  |
+ENDQUERY
+QUERY
+:SERVER:DEKOART.DB | WG                   | UWGP2          | ArtikelNr        |
+| check als HWG  |check als UWG| _Verbindung1 |
+:SERVER:EKFPOSI.DB | MarktNr              | ArtNr              | Poswert                           | JJJJ | MM  |
+                                    | Check als LGNr   | _Verbindung1 | rechne summe als Umsatz | Check  | Check  |
+                    
+ENDQUERY
+QUERY
+:SERVER:EKFRECH.DB | LifNr| Fil   | Netto      | JJJJ | MM |
+                       | Check als Lieferant| Check als LGNr | rechne summe als Umsatz |Check  | Check  |
+ENDQUERY
+MSGEND
+ZAHL
+SELF
+V*<
+BBWY
+l*<
+MSGEND
+BISHERGRP
+SELF
+ZAHL
+GESAMTGRP
+QUERY
+:PRIVAT:EINUPDE.db |ArtikelNr|Menge                 |EK                     |LGNr |MM   |JJJJ |
+                   |check    |rechne summe als Menge|rechne summe als WWert |check|check|check|
+    ENDQUERY
+BISHER
+GESAMTGRP
+BISHERGRP
+GESSATZ
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+sBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Field
+Group
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+Umschl
+Bestand
+BestUpd
+UpdZeit
+ZuFueg
+UPDATEAUSWERT
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter()
+then
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+      else  
+   ; Anweisungen f
+r jedes Objekt im Formular.
+; Anweisungen nur f
+r das Formular.
+endIf
+endIf
+endMethod
+keyPhysical
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+removePassword("buffer")
+addPassword("buffer")
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+removePassword("buffer")
+addPassword("deko")
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+Library
+Form
+Form
+endVar
+C:\PDOXWIN\DEFAULT.FT
+:SERVERINFO:UPDTIME.DB
+VKDatum
+VKZeit
+EKDatum
+EKZeit
+PARADOX
+intl
+Ende
+method pushButton(var eventInfo Event)
+close()
+endMethod 
+pushButton
+ENDE
+FilNr
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Auswahl :
+anwahl
+method depart(var eventInfo MoveEvent)
+nummer String
+knopf,knopfGruppe
+UIOBJECT
+form Form
+ALLE,gruppe,formular string
+FileSystem
+endVar
+if Anwahl.value=Blank()
+then
+else
+nummer ="PB"+anwahl.value
+Gruppe="PB"+anwahl.value+"GRP"
+Alle
+="ALLESCHALTER"
+if knopf.attach(nummer)
+then
+knopfGruppe.attach(ALLE)
+if KnopfGruppe.visible=true
+  then
+knopfGruppe.attach(Gruppe)
+if KnopfGruppe.visible=true
+then
+knopf.pushButton()
+else
+lib.msg("Programm gesperrt : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+else
+lib.msg("Alle Programme gesperrt ! ")
+sleep(500)
+lib.msgEnd()
+endIf
+else
+formular=":PRG:"+self.value+".FDL"
+if fs.findfirst(formular)then
+form.open(formular)
+else
+lib.msg("Programm nicht existent : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+endIf
+endIf
+disableDefault
+anwahl.moveto()
+anwahl=blank()
+endmethod
+depart
+ALLESCHALTER
+PB2GRP
+method pushButton(var eventInfo Event)
+VorBestTBl,BestTBl String
+tc     TCursor
+fs     FileSystem
+tbl,tbl1
+ Table
+endvar
+zahl.Font.color=red
+self.name="Bestand_Einkauf"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB2"
+VorBestTBl=":SERVERINFO:VorbestE.db"
+BestTBl=":SERVER:Bestand.db"
+if not tc.open(VorBestTBl) then
+MsgStop("Fehler","Kann auf Datei "+VorbestTbl+"  nicht zugreifen !")
+else
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Bestand Einkauf", "Keine Best
+nde zu aktualisieren !")
+   else
+tc.close()
+if msgQuestion("Bestand Einkauf","Update starten")="Yes" then
+ tbl.attach(BestTbl)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + BestTbl + " !!!")
+    return
+ else
+ tbl1.attach(VorBestTBl)
+ if not tbl1.lock("Full") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + VorBestTBl + " !!!")
+    return
+ else
+lib.msg("aktualisiere Best
+nde Einkauf...")
+BestUpd()
+ tbl.attach(BestTbl)
+ tbl.unlock("write") 
+ tbl1.attach(VorBestTBl)
+ tbl1.empty()
+msgInfo("Bestand Einkauf", "Zug
+nge sind gebucht !")
+lib.msgEnd()
+BisherGrp.visible=false
+GesamtGrp.visible=false
+endIf
+endIf
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endmethod
+pushButton
+method BestUpd()
+einTc,ausTc
+TCursor
+ausLGnr
+number
+Quelle,tempTbl,Feld1,Feld2,BestFeld,WWFeld  String
+tab1,tbl
+table
+fs FileSystem
+Query
+hler AnyType
+endvar
+temptbl = ":PRIVAT:EINUPDE.DB"
+Quelle  =":SERVERINFO:VORBESTE.DB"
+if fs.findFirst(Quelle) then
+fs.copy(Quelle, temptbl) 
+q=Query
+:PRIVAT:EINUPDE.db |ArtikelNr|Menge                 |EK                     |LGNr |MM   |JJJJ |
+                   |check    |rechne summe als Menge|rechne summe als WWert |check|check|check|
+    endQuery
+ if not executeQBE(q,":PRIVAT:EINUPDE.db") then
+   errorshow()
+ else
+  if not temptbl.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + temptbl + 
+                     " nicht sperren.")
+    return
+ else
+ index temptbl
+  on "ArtikelNr","LGNr"  
+  to "ArtLgnr"             
+                               
+ endIndex
+tbl.attach(temptbl)
+hler = tbl.nRecords()
+GesSatz.Value = Z
+hler 
+BisherGrp.visible=true
+GesamtGrp.visible=true
+einTc.open(temptbl)
+einTc.edit()
+bisher.Value =0
+scan einTc:
+ausLGnr = eintc.LGNr
+austc.open(":SERVER:BESTAND.DB")
+austc.edit()
+austc.locate("ArtikelNr", eintc.ArtikelNr)
+movetoRecord(austc)
+Feld1 ="Best"
+Feld2 =eintc.LGNr
+Feld2 = format("W2", Feld2)
+Feld3 ="WW"
+BestFeld  =feld1+feld2
+WWFeld  =feld3+feld2
+ if einTc.MM < 99 then
+ausTc.(BestFeld) = ausTc.(BestFeld) + eintc.Menge
+ausTc.(WWFeld)   = ausTc.(WWFeld)  + eintc.WWert
+einTc.MM = 99
+  endif
+bisher.Value =bisher.Value +1
+endscan
+austc.endedit()
+eintc.close()
+austc.close()
+endIf
+endIf
+else
+MsgStop("Datei(n) nicht gefunden", Quelle)
+endIf
+endmethod
+BestUpd
+Zahl
+Aktualisieren Best
+nde Einkauf
+PB1GRP
+method pushButton(var eventInfo Event)
+var 
+q Query 
+endVar
+zahl.Font.color=red
+self.name="Update_Einkauf"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB1"
+if msgQuestion("Einkauf Update","Update starten")="Yes" then
+Lib.msg("Verdichtung Artikel Einkauf...")
+q = Query
+:SERVER:EKFPOSI.DB | ArtNr                     |MarktNr             | Poswert                             | JJJJ | MM |
+                                    | Check als ArtikelNr | Check als LGNr | rechne summe als Umsatz | Check  | Check  |
+EndQuery
+if not executeQBE(q,":SERVERINFO:EART1.DB") then
+   errorshow()
+return
+else
+lib.msg("Verdichtung Warengruppen Einkauf...")
+q = Query
+:SERVER:DEKOART.DB | WG                   | UWGP2          | ArtikelNr        |
+| check als HWG  |check als UWG| _Verbindung1 |
+:SERVER:EKFPOSI.DB | MarktNr              | ArtNr              | Poswert                           | JJJJ | MM  |
+                                    | Check als LGNr   | _Verbindung1 | rechne summe als Umsatz | Check  | Check  |
+                    
+EndQuery
+if not executeQBE(q,":SERVERINFO:EWG1.DB") then
+   errorshow()
+return
+else
+lib.msg("Verdichtung Lieferant Einkauf...")
+q = Query
+:SERVER:EKFRECH.DB | LifNr| Fil   | Netto      | JJJJ | MM |
+                       | Check als Lieferant| Check als LGNr | rechne summe als Umsatz |Check  | Check  |
+EndQuery
+if not executeQBE(q,":SERVERINFO:ELief1.DB") then
+   errorshow()
+return
+else
+lib.msg("Aktualisierung Statistik Einkauf...")
+ZuFueg()
+lib.msgEnd()
+;VJ()  ALT !!!!
+UpdZeit()
+MsgInfo("Update","Aktualisierung Einkauf beendet !") 
+endIf
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endMethod
+pushButton
+method VJ()
+artVJ1,wgVJ1,liefVJ1,artVJ2,wgVJ2,liefVJ2,lief,art,wg String
+endVar
+artVJ1  = ":VORJAHR1:EART.db"
+artVJ2  = ":VORJAHR2:EART.db"
+art    = ":SERVERINFO:EART.db"
+wgVJ1   = ":VORJAHR1:EWG.db"
+wgVJ2   = ":VORJAHR2:EWG.db"
+wg     = ":SERVERINFO:EWG.db"
+liefVJ1 = ":VORJAHR1:Elief.db"
+liefVJ2 = ":VORJAHR2:Elief.db"
+lief   = ":SERVERINFO:Elief.db"
+lib.msg("Zuf
+gen Artikel Vorjahr...")
+artVJ1.add(art, true, false)
+artVJ2.add(art, true, false)
+lib.msgEnd()
+lib.msg("Zuf
+gen Warengruppen Vorjahr...")
+wgvj1.add(wg, true, false)
+wgvj2.add(wg, true, false)
+lib.msgEnd()
+lib.msg("Zuf
+gen Lieferant Vorjahr...")
+liefvj1.add(lief, true, false)
+liefvj2.add(lief, true, false)
+lib.msgEnd()
+endmethod
+method UpdZeit()
+Datum
+ Date
+Zeit
+Time
+endVar
+Datum=Today()
+Zeit=Time()
+action(DataBeginEdit)
+dmput(":SERVERINFO:UPDTime.db", "EKDatum", Datum)
+dmput(":SERVERINFO:UPDTime.db", "EKZeit", Zeit)
+action(DataEndEdit)
+endmethod
+UpdZeit
+method ZuFueg()
+Table
+endVar
+tbl.attach(":SERVERINFO:EART1.DB")
+tbl.add(":SERVERINFO:EART.DB",true,true)
+tbl.delete()
+tbl.attach(":SERVERINFO:EWG1.DB")
+tbl.add(":SERVERINFO:EWG.DB",true,true)
+tbl.delete()
+tbl.attach(":SERVERINFO:ELIEF1.DB")
+tbl.add(":SERVERINFO:ELIEF.DB",true,true)
+tbl.delete()
+endmethod
+ZuFueg
+Zahl
+Update Einkauf 
+EKDatum
+EKZeit
+PB3GRP
+method pushButton(var eventInfo Event)
+q   Query
+tbl Table
+endVar
+zahl.Font.color=red
+self.name="Update_Verkauf"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB3"
+if msgQuestion("Verkauf Update","Update starten")="Yes" then
+lib.msg("Verdichtung Artikel Verkauf...")
+q = Query
+:SERVER:UMSARCH.DB | ArtikelNr |Menge                               | LGNr   | UBNetto                             | UKNetto                             |  JJJJ    |  MM     |EKB                             |EKK                              |
+                                      | Check     | rechne Summe als Menge |Check  | Rechne Summe als UBUms | Rechne Summe als UKums | Check  | Check  |Rechne Summe als EKB|Rechne Summe als EKK| 
+EndQuery
+if not executeQBE(q,":SERVERINFO:VART1.DB") then
+   errorshow()
+return
+else
+q = Query
+:SERVERINFO:VART1.DB | ArtikelNr |LGNr   | JJJJ     | MM      | Menge                             | UBUms                                     | UKums |EKB|EKK                                   |
+                   | Check    |Check  | Check  | Check  | rechne summe als Menge| _ub, rechne _ub+_uk als umsatz | _uk      |_EB|_EK, rechne _EB+_EK als EK|
+EndQuery
+if not executeQBE(q,":SERVERINFO:VART1.DB") then
+   errorshow()
+return
+else
+lib.msg("Verdichtung Warengruppen Verkauf...")
+q=Query
+:SERVER:DEKOART.DB  |WG                   | UWGP2           | ArtikelNr        |
+       | check als HWG |check als UWG | _Verbindung1 |
+:SERVERINFO:VART1.DB | ArtikelNr       | LGNr    | JJJJ       |MM  | Umsatz                           | EK                            |
+                    | _Verbindung1| check | check  |Check |rechne Summe als Umsatz| rechne Summe als EK|
+EndQuery
+if not executeQBE(q,":SERVERINFO:VWG1.DB") then
+   errorshow()
+return
+else
+Lib.msg("Verdichtung Lieferant Verkauf...")
+q = Query
+:SERVER:DEKOART.DB | Lieferant| ArtikelNr        |
+      |check     | _Verbindung1 | 
+:SERVERINFO:VART1.DB | ArtikelNr       | LGNr    | JJJJ      | MM     | Umsatz                      |    
+                    | _Verbindung1    |  check  |Check  |check  |rechne Summe als Umsatz| 
+EndQuery
+if not executeQBE(q,":SERVERINFO:VLief1.DB") then
+   errorshow()
+return
+else
+Lib.msg("Verdichtung Kunde...")
+q = Query
+:SERVER:FIBARCH.DB | KundenNr | Filiale                  | NettoDM                 | JJJJ   | MM     |
+               | Check       | Check als LGNr  | rechne summe als Umsatz | Check  | Check  |
+EndQuery
+if not executeQBE(q,":SERVERINFO:VKund1.DB") then
+   errorshow()
+else
+lib.msg("Aktualisierung Statistik Verkauf...")
+Zufueg()
+Lib.msgEnd()
+;VJ() ALT!!!
+UpdZeit()
+MsgInfo("Update","Aktualisierung Verkauf beendet !") 
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endMethod
+pushButton
+method VJ()
+artVJ1,wgVJ1,liefVJ1,kundVJ1,artVJ2,wgVJ2,liefVJ2,kundVJ2,kund,art,wg,lief   String
+endVar
+artVJ1  = ":VORJAHR1:VART.db"
+artVJ2  = ":VORJAHR2:VART.db"
+art    = ":SERVERINFO:VART.db"
+wgVJ1   = ":VORJAHR1:VWG.db"
+wgVJ2   = ":VORJAHR2:VWG.db"
+wg     = ":SERVERINFO:VWG.db"
+liefVJ1 = ":VORJAHR1:Vlief.db"
+liefVJ2 = ":VORJAHR2:Vlief.db"
+lief   = ":SERVERINFO:Vlief.db"
+kundVJ1 = ":VORJAHR1:Vkund.db"
+kundVJ2 = ":VORJAHR2:Vkund.db"
+kund   = ":SERVERINFO:Vkund.db"
+lib.msg("Zuf
+gen Vorjahr Artikel...")
+artVJ1.add(art, true, false)
+artVJ2.add(art, true, false)
+lib.msgEnd()
+Lib.msg("Zuf
+gen Vorjahr Warengruppen...")
+wgvj1.add(wg, true, false)
+wgvj2.add(wg, true, false)
+lib.msgEnd()
+Lib.msg("Zuf
+gen Vorjahr Lieferant...")
+liefvj1.add(lief, true, false)
+liefvj2.add(lief, true, false)
+lib.msgEnd()
+Lib.msg("Zuf
+gen Vorjahr Kunde...")
+Kundvj1.add(Kund, true, false)
+Kundvj2.add(Kund, true, false)
+lib.msgEnd()
+endmethod
+method UpdZeit()
+Datum
+ Date
+Zeit
+Time
+endVar
+Datum=Today()
+Zeit=Time()
+action(DataBeginEdit)
+dmput(":SERVERINFO:UPDTime.db", "VKDatum", Datum)
+dmput(":SERVERINFO:UPDTime.db", "VKZeit", Zeit)
+action(DataEndEdit)
+endmethod
+UpdZeit
+method ZuFueg()
+Table
+endVar
+tbl.attach(":SERVERINFO:VART1.DB")
+tbl.add(":SERVERINFO:VART.DB",true,true)
+tbl.delete()
+tbl.attach(":SERVERINFO:VWG1.DB")
+tbl.add(":SERVERINFO:VWG.DB",true,true)
+tbl.delete()
+tbl.attach(":SERVERINFO:VLIEF1.DB")
+tbl.add(":SERVERINFO:VLIEF.DB",true,true)
+tbl.delete()
+tbl.attach(":SERVERINFO:VKund1.DB")
+tbl.add(":SERVERINFO:VKund.DB",true,true)
+tbl.delete()
+endmethod
+ZuFueg
+Zahl
+Update Verkauf 
+VKZeit
+VKDatum
+PB4GRP
+Aktualisieren Best
+nde Verkauf
+method pushButton(var eventInfo Event)
+VorBestTBl,BestTBl String
+tc     TCursor
+fs     FileSystem
+tbl,tbl1
+ Table
+endvar
+zahl.Font.color=red
+self.name="Bestand_Verkauf"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB4"
+VorBestTBl=":SERVERINFO:Vorbesta.db"
+BestTBl=":SERVER:Bestand.db"
+if not tc.open(VorBestTBl) then
+MsgStop("Fehler","Kann auf Datei "+VorbestTbl+"  nicht zugreifen !")
+else
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Bestand Verkauf", "Keine Best
+nde zu aktualisieren !")
+   else
+tc.close()
+if msgQuestion("Bestand Verkauf","Update starten")="Yes" then
+ tbl.attach(BestTbl)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + BestTbl + " !!!")
+    return
+ else
+ tbl1.attach(VorBestTBl)
+  if not tbl1.lock("FULL") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + VorBestTBl + " !!!")
+    return
+ else
+Lib.msg("aktualisiere Best
+nde Verkauf...")
+BestUpd()
+ tbl.attach(BestTbl)
+ tbl.unlock("write") 
+tbl1.attach(VorBestTbl)
+tbl1.empty()
+msgInfo("Bestand Verkauf", "Abverk
+ufe sind gebucht !")
+lib.msgEnd()
+BisherGrp.visible=false
+GesamtGrp.visible=false
+endIf
+endIf
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endmethod
+pushButton
+method BestUpd()
+einTc,ausTc
+TCursor
+ausLGnr
+number
+Quelle,tempTbl,Feld1,Feld2,BestFeld,WWFeld  String
+tab1,tbl
+table
+fs FileSystem
+Query
+hler AnyType
+endvar
+temptbl = ":PRIVAT:EINUPD.DB"
+Quelle  =":SERVERINFO:VORBESTA.DB"
+if fs.findFirst(Quelle) then
+fs.copy(Quelle, temptbl) 
+q=Query
+:PRIVAT:EINUPD.db |ArtikelNr|Menge                 |EK                     |LGNr |MM   |JJJJ |
+                  |check    |rechne summe als Menge|rechne summe als WWert |check|check|check|
+    endQuery
+ if not executeQBE(q,":PRIVAT:EINUPD.db") then
+   errorshow()
+ else
+  if not temptbl.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + temptbl + 
+                     " nicht sperren.")
+    return
+ else
+ index temptbl
+  on "ArtikelNr","LGNr"  
+  to "ArtLgnr"             
+                               
+ endIndex
+tbl.attach(temptbl)
+hler = tbl.nRecords()
+GesSatz.Value = Z
+hler 
+BisherGrp.visible=true
+GesamtGrp.visible=true
+einTc.open(temptbl)
+einTc.edit()
+bisher.Value =0
+scan einTc:
+ausLGnr = eintc.LGNr
+austc.open(":SERVER:BESTAND.DB")
+austc.edit()
+austc.locate("ArtikelNr", eintc.ArtikelNr)
+movetoRecord(austc)
+Feld1 ="Best"
+Feld2 =eintc.LGNr
+Feld2 = format("W2", Feld2)
+Feld3 ="WW"
+BestFeld  =feld1+feld2
+WWFeld  =feld3+feld2
+ if einTc.MM < 99 then
+ausTc.(BestFeld) = ausTc.(BestFeld) - eintc.Menge
+ausTc.(WWFeld)   = ausTc.(WWFeld)  - eintc.WWert
+einTc.MM = 99
+  endif
+bisher.Value =bisher.Value +1
+endscan
+austc.endedit()
+eintc.close()
+austc.close()
+endIf
+endIf
+else
+MsgStop("Datei(n) nicht gefunden", Quelle)
+endIf
+endmethod
+BestUpd
+Zahl
+PB5GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Vorbereitung_Lagerumschlag"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB5"
+if msgQuestion("Lagerumschlag","Update starten")="Yes" then
+   UBest=":SERVERINFO:VUBest.DB"
+   Best=":SERVER:Bestand.DB" 
+   UVK=":SERVERINFO:VUVK.DB"
+PJahr=Today()
+PJahr=PJahr.Year()
+Jahr=PJahr
+  Jahr.view("Bitte Jahr eingeben")
+      
+x  = String(Jahr)
+      if X <> "0" then
+      if Jahr > Pjahr or
+     
+    Jahr < Pjahr-2 
+then
+msgStop("Fehler","Jahr "+string(Jahr)+ " nicht vorhanden")return
+Return
+else
+  tbl.attach(UBest)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + UBest + " !!!")
+    return
+ else
+Lib.msg("Verdichtung l
+uft...")
+q= Query
+:SERVERINFO:VWG.DB| HWG     | UWG  | LGNr    | Umsatz                      | EK                            |JJJJ|
+                                     | Check  | Check | Check   | rechne Summe als VK |rechne summe als EK |check~Jahr|
+endQuery
+if not executeqbe(q,UVK)then
+errorshow()
+else
+q= Query
+~UVK| HWG     | UWG  | LGNr    | VK                             | EK                           |JJJJ|
+         | Check  | Check | Check  | rechne Summe als VK |rechne summe als EK |check~Jahr|
+endQuery
+if not executeqbe(q,UVK)then
+else
+  tbl.attach(UVK)
+  if not tbl.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + UVK + 
+                     " nicht sperren.")
+    return
+ else
+ index tbl
+  primary                              
+  on"HWG","UWG","LGNr"
+ endIndex
+tbl.unlock("Full")
+lib.msgEnd()
+endIf
+endIf
+Umschl()
+MsgInfo("Lagerumschlag","Aktualisierung beendet !") 
+endIf
+endIf
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endMethod
+pushButton
+method Umschl()
+tbl.attach(UBest)
+tbl.empty()
+einTC.open(":SERVERINFO:UFIL.DB")
+scan einTc:
+Fil=einTC.("Filiale")
+  Fil   = format("W2", Fil)
+  FilNr=Fil
+  FilNr.visible=true
+  FilBest=":LOKAL:"+fil+"Best.DB"
+  Bestand()
+  FilNr.visible=false
+endscan
+eintc.close()
+endmethod
+Umschl
+method Bestand()
+lib.Msg("Bestand...")
+q = Query
+              ~Best |ArtikelNr           |Best~Fil                                              |WW~Fil                                              |
+                       | _Verbindung1   |nicht leer, rechne summe als BestMeng|nicht leer, rechne summe als BestWert |
+:SERVER:DEKOART.DB | ArtikelNr        | WG                    | UWGP2            |VPreis2|
+                                      | _Verbindung1 | Check als HWG  | Check als UWG |check als LGNr|
+endQuery
+if not executeqbe(q,Filbest)then
+errorshow()
+else
+q= Query
+              ~Filbest |LGNr                     |
+                           |aendernzu ~Fil       |
+endQuery
+if not executeqbe(q,Ubest)then
+errorshow()
+else
+tbl.attach(FilBest)
+tbl.add(UBest,true,false)
+tbl.attach(FilBest)
+tbl.delete()
+lib.msgEnd()
+endIf
+endIf
+endmethod
+Bestand
+x,UBest, Best, UVK,Fil,FilBest
+String
+Table
+Query
+tc, eintc TCursor
+PJahr,Jahr   AnyType
+endVar
+Zahl
+Vorbereitung Lagerumschlag
+GesamtGrp
+GesSatz
+Gesamt:
+BisherGrp
+bisher
+Bisher :
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T)
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Windows Kurz),DWSMSDSYSOS
+N(Windows Zeit),THWMWSWNWOW
+buffer
+:PRG:bbwy.ldl
+deko
+Vorbereitung_Lagerumschlag
+Lagerumschlag
+Update starten
+:SERVERINFO:VUBest.DB
+:SERVER:Bestand.DB
+:SERVERINFO:VUVK.DB
+Bitte Jahr eingeben
+Fehler
+Jahr 
+ nicht vorhanden
+write
+Halt!)Ein anderer Benutzer bearbeitet Tabelle  
+ !!!
+Verdichtung l
+uft...
+Full
+Kann Tabelle 
+ nicht sperren.
+LGNr
+Aktualisierung beendet !
+:SERVERINFO:UFIL.DB
+Filiale
+:LOKAL:
+Best.DB
+Bestand...
+Bestand_Verkauf
+:SERVERINFO:Vorbesta.db
+:SERVER:Bestand.db
+Kann auf Datei 
+  nicht zugreifen !
+Bestand Verkauf!Keine Best
+nde zu aktualisieren !
+FULL aktualisiere Best
+nde Verkauf...
+Abverk
+ufe sind gebucht !
+:PRIVAT:EINUPD.DB
+:SERVERINFO:VORBESTA.DB
+:PRIVAT:EINUPD.db
+ArtikelNr
+ArtLgnr
+LGNR
+:SERVER:BESTAND.DB
+ARTIKELNR
+Best
+MENGE
+WWERT
+Datei(n) nicht gefunden
+Update_Verkauf
+Verkauf Update
+Verdichtung Artikel Verkauf...
+:SERVERINFO:VART1.DB#Verdichtung Warengruppen Verkauf...
+:SERVERINFO:VWG1.DB Verdichtung Lieferant Verkauf...
+:SERVERINFO:VLief1.DB
+Verdichtung Kunde...
+:SERVERINFO:VKund1.DB#Aktualisierung Statistik Verkauf...
+Update Aktualisierung Verkauf beendet !
+:SERVERINFO:UPDTime.db
+VKDatum
+VKZeit
+:SERVERINFO:VART.DB
+:SERVERINFO:VWG.DB
+:SERVERINFO:VLIEF1.DB
+:SERVERINFO:VLIEF.DB
+:SERVERINFO:VKund.DB
+Update_Einkauf
+Einkauf Update
+Verdichtung Artikel Einkauf...
+:SERVERINFO:EART1.DB#Verdichtung Warengruppen Einkauf...
+:SERVERINFO:EWG1.DB Verdichtung Lieferant Einkauf...
+:SERVERINFO:ELief1.DB#Aktualisierung Statistik Einkauf... Aktualisierung Einkauf beendet !
+EKDatum
+EKZeit
+:SERVERINFO:EART.DB
+:SERVERINFO:EWG.DB
+:SERVERINFO:ELIEF1.DB
+:SERVERINFO:ELIEF.DB
+Bestand_Einkauf
+:SERVERINFO:VorbestE.db
+Bestand Einkauf aktualisiere Best
+nde Einkauf...
+nge sind gebucht !
+:PRIVAT:EINUPDE.DB
+:SERVERINFO:VORBESTE.DB
+:PRIVAT:EINUPDE.db
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : 

@@ -1,0 +1,110 @@
+This program must be run under Microsoft Windows.
+DATUM
+LIBENTRY
+ENDE
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Text
+TableFrame
+Header
+Record
+Field
+Button
+Bitmap
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+   ;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endIf
+endmethod
+keyPhysical
+C:\PDOXWIN\DEFAULT.FT
+DATETEMP.DB
+Datum
+Titel
+Darsteller
+Bereich
+PARADOX
+thai
+Datum
+VFILM
+Titel
+Bereich
+Datum
+Darsteller
+Titel
+Bereich
+Datum
+Darsteller
+CNr1
+Ende
+method pushButton(var eventInfo Event)
+;var
+;Form Form
+;endVar
+close()
+;Form.open("Suchen.fdl")
+endMethod 
+pushButton
+method menuAction(var eventInfo MenuEvent)
+endMethod
+menuAction
+ENDE
+Algerian
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Windows Kurz),DWSMSDSYSOS
+N(Allgemein),W.2,ED,T

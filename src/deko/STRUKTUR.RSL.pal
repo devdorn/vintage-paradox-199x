@@ -1,0 +1,84 @@
+This program must be run under Microsoft Windows.
+STRUKTUR
+LIBENTRY
+Borland Standard File
+Report
+Form
+UIManager
+UIContainer
+UIObject
+Band
+FormObj
+Text
+Field
+Line
+TableFrame
+Header
+Record
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+C:\PDOXWIN\DEFAULT.FP
+:PRIV:STRUCTUR.DB
+Field Name
+Type
+Size
+_Table Lookup
+PARADOX
+intl
+#Report_Kopfbereich
+#Seite_Kopfbereich
+Seite *
+Seitennummer
+Heutiges_Datum
+_Table_Lookup
+Struktur der Tabelle : 
+#Datensatz_Abschnitt
+STRUCTUR
+Field Name
+Type
+Size
+Field_Name
+Type
+Size
+#Seite_Fu
+bereich
+#Report_Fu
+bereich
+Arial
+Arial
+Arial
+Arial
+N(Integer),S-
+N(Windows Lang),DWLMLDLYLOL

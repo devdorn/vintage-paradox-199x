@@ -1,0 +1,104 @@
+This program must be run under Microsoft Windows.
+CNRNUMER
+LIBENTRY
+!Borland Standard File
+Report
+Form
+UIManager
+UIContainer
+UIObject
+Band
+FormObj
+Text
+Field
+TableFrame
+Header
+Record
+PageBreak
+Line
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+C:\PDOXWIN\DEFAULT.FP
+VFILM.DB
+Titel
+Darsteller
+Anfang
+Ende
+Laenge
+Bereich
+Datum
+PARADOX
+thai
+BRCHTEMP.DB
+PARADOX
+thai
+#Report_Kopfbereich
+#Seite_Kopfbereich
+nummerisch 
+Videomanager
+Heutiges_Datum
+Seite
+Seitennummer
+Bereich
+#Datensatz_Abschnitt
+VFILM
+Titel  
+Darsteller
+Zeit
+Datum
+Anfang
+Ende
+Titel
+Darsteller
+Laenge
+Datum
+Anfang
+Ende
+#Seite_Fu
+bereich
+#Report_Fu
+bereich
+Arial Rounded MT Bold
+Arial Rounded MT Bold
+Arial Rounded MT Bold
+Arial Rounded MT Bold
+Arial Rounded MT Bold
+Arial
+Arial
+N(Windows Lang),DWLMLDLYLOL
+N(Integer),S-
+N(Allgemein),W.2,ED,T
+N(Windows Kurz),DWSMSDSYSOS
+N(Windows Zeit),THWMWSWNWOW

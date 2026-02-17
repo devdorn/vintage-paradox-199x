@@ -1,0 +1,1004 @@
+This program must be run under Microsoft Windows.
+^-P^-
+ORDERERF
+LIBENTRY
+LEISTE
+BBWY
+STEUER
+ACTIVE
+ENDE
+BBWY
+SCHALTER
+MSGEND
+SELF
+ORDERNR
+FILIALE
+BBWY
+FILIALE
+BBWY
+QUERY
+:LOKAL:ORDERKOP.DB | OrderNr |
+Loeschen    | leer    |
+ENDQUERY
+FILIALE
+ORDERNR
+MARKTNAME
+BESTELLERFASSUNG
+LIEFERANT
+LIEFERANT
+LAND
+BESTELLERFASSUNG
+SELF
+BEMERKUNG
+ARTIKELNR
+VEANZ
+BESTELLERFASSUNG
+BESTMENGE
+VEFAKT
+VEANZ
+BESTMENGE
+BESTELLERFASSUNG
+VEFAKT
+ARTIKELNR
+BESTELLERFASSUNG
+BESTMENGE
+VEANZ
+ARTIKELNR
+BESTMENGE
+VEANZ
+VEFAKT
+BESTELLERFASSUNG
+MWSTP
+SUMME
+NETTODM
+ORDERNR
+BESTMENGE
+POSWERT
+EKPREIS
+ARTIKELNR
+EKPREIS
+VEANZ
+VEFAKT
+BESTMENGE
+ARTIKELNR
+BESTELLERFASSUNG
+MSGEND
+VEANZ
+LIEFERANT
+BESTELLERFASSUNG
+VEFAKTTEXT
+VETEXT
+ARTIKELBEZEICHNUNG
+FILIALE
+EKPREIS
+BESTMENGE
+ARTIKELNR
+VEFAKT
+BESTELLERFASSUNG
+MWSTP
+ORDERNR
+NETTODM
+BESTELLERFASSUNG
+BEMERKUNG
+VORZMELD
+ORDERNR
+FILIALE
+BESTELLERFASSUNG
+.yBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Group
+Field
+Line
+Text
+TableFrame
+Header
+Record
+Button
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX6
+BESTELLERFASSUNG
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+addPassword("buffer")
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endMethod
+open
+method keyPhysical(var eventInfo KeyEvent)
+form Form
+endVar
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+ if eventInfo.vChar() = "VK_ADD" then
+        disableDefault
+ active.action(dataDitto)
+endIf
+ if eventInfo.vChar() = "VK_NEXT" or
+  eventInfo.vChar() = "VK_PRIOR" then
+dodefault
+endIf
+     if eventInfo.vChar() = "VK_F1" then
+        disableDefault
+        form.open(":PRG:Artstamm.fdl")
+        else   
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "N" then
+         disableDefault
+         pushButton(Neu)
+        else      
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+        else
+endif
+endif
+endif
+else
+endif
+endmethod
+keyPhysical
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+removePassword("buffer")
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+Library
+Form
+Form
+endVar
+method action(var eventInfo ActionEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if AKZ=1
+  then
+  Schalter.LabelText="aktiviert"
+KZ.Font.color=red
+else
+Schalter.LabelText="deaktiviert"
+KZ.Font.color=blue
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endmethod
+action
+C:\PDOXWIN\DORN.FT
+:LOKAL:ORDERKOP.DB
+OrderNr
+Filiale
+Lieferant
+Vorzeichen
+NettoDM
+MWStP
+LiefDat
+Bemerkung
+PARADOX
+intl
+:SERVER:DEKOLIF.DB
+LiefNr
+Name1
+Name2
+Land
+PARADOX
+intl
+:SERVER:DEKOVORZ.DB
+Vorzeichen
+Bezeichnung
+PARADOX
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+MarktName
+PARADOX
+intl
+:LOKAL:ORDERPOS.DB
+OrderNr
+ArtikelNr
+ArtikelBezeichnung
+VEAnz
+VEFakt
+BestMenge
+EKPreis
+PosWert
+PARADOX
+intl
+:SERVER:DEKOART.DB
+ArtikelNr
+PARADOX
+intl
+Seite1
+Formular
+Datum_Zeit
+Nutzer
+Datei
+MarktName
+F1 = Artikelstamm
+OrderNr.recno+" von "+OrderNr.nrecords
+calcField
+Name1
+Name2
+Land
+MWStP
+Summe
+OrderNr
+method action(var eventInfo ActionEvent)
+ if  eventInfo.id()=  DataDeleteRecord
+then
+   disableDefault
+endIf
+endmethod
+action
+Bemerkung
+method depart(var eventInfo MoveEvent)
+TCursor
+strgTable String
+endVar
+if BESTELLERFASSUNG.editing=true
+then
+DisableDefault
+strgTable=":SERVER:Dekostrg.db"
+if msgQuestion("Eingabe","Eingabe o.k.")="Yes" then
+tc.open(strgTable)
+   if not tc.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + StrgTable + " !!!")
+ return
+ else
+if tc.locate("FILIALE",Filiale)
+then
+tc.edit()
+if OrderNR=blank()
+then
+tc.BestNr = tc.BestNr +1
+dmput(":LOKAL:OrderKop","OrderNr", tc.BestNr)
+dmput(":LOKAL:OrderKop","Vorzeichen", 10)
+dmput(":LOKAL:OrderKop","OrderDat",Today())
+dmput(":LOKAL:OrderKop", "MM",month(today()))
+dmput(":LOKAL:OrderKop", "JJJJ",year(today()))
+dmput(":LOKAL:OrderKop", "KZ","B")
+action(DataPostRecord)
+tc.close()
+endIf
+VorzMeld.visible=true
+Pos.moveto()
+else
+MsgStop("Fehler","Filiale "+Filiale+" hat keinen Nummernkreis")
+DisAbleDefault
+Filiale.moveto()
+Filiale=blank()
+endIf
+endIf
+else
+Filiale.moveto()
+endIf
+endIf
+endmethod
+depart
+method action(var eventInfo ActionEvent)
+ if  eventInfo.id()=  DataDeleteRecord
+then
+   disableDefault
+endIf
+endmethod
+action
+Bemerkung
+VorzMeld
+NettoDM
+method depart(var eventInfo MoveEvent)
+MWStDMx
+String
+TCursor
+endVar
+if BESTELLERFASSUNG.editing=true
+then
+if NettoDM=0 then
+msgStop("Fehler", " Bitte DM Netto eingeben!")
+DisAbleDefault
+NettoDM.moveto()
+else
+tc.open(":LOKAL:ORDERKOP.DB")
+tc.locate("OrderNr",OrderNr)
+tc.edit()
+MWStDMx=string(NettoDM.value*MWSTP/100)
+tc.MWSTDM=formatStringToNumber(MWStDMx,"W.W")
+tc.BruttoDM=NettoDM.value+tc.MWStDM
+Bemerkung.moveto()
+endIf
+endIf
+endmethod
+depart
+Warenwert :
+( aktivieren / deaktivieren: [SHIFT][F2] / [F2] ) 
+TABELLE
+ArtikelNr
+Menge
+ArtikelBezeichnung
+VEText
+VEFaktText
+VEFakt
+PosWert
+VEAnz
+ArtikelNr
+method depart(var eventInfo MoveEvent)
+tc,Lief
+TCursor
+endvar
+1=stck
+2=qm Tebo
+3=lfm
+4=qm au
+er Tebo
+if BESTELLERFASSUNG.editing=true then
+if ArtikelNr.value=0 then
+if BestMenge.value=0 then
+Pos.moveto()
+else
+action(DataCancelRecord)
+msgStop("Fehler","Keine Menge ohne Artikel-Nr. !!!")
+DisableDefault
+ArtikelNr.moveto()
+endIf
+else
+tc.open(":SERVER:dekoart.db")
+if not tc.locate("ArtikelNr",ArtikelNr) 
+then
+if not tc.locate("LiefArtNr",ArtikelNr) then
+msgStop("Fehler", "Artikel-Nr. "+ArtikelNr+" nicht vorhanden!")
+DisableDefault
+ArtikelNr.moveto()
+       else
+if tc.Lieferant <>Lieferant
+and tc.Lieferant <>20010
+then
+lib.msg("erste Suche gescheitert, Suche nach weiterem Vorkommen l
+uft...")
+if not tc.locate("LiefArtNr",ArtikelNr,"Lieferant",Lieferant)
+then
+lief.open(":SERVER:DEKOLIF.DB")
+lief.locate("LiefNr", tc.Lieferant)
+MsgStop("Fehler","Artikel : "+"\n"+
+  tc.ArtikelBezeichnung+"\n"+
+  "wird von Lieferant : "+"\n"+
+        Lief.name1+"\n"+"geliefert!")
+DisableDefault
+Action(DataCancelRecord)
+Pos.moveto()
+else
+if ArtikelNr <>tc.ArtikelNr
+then
+ArtikelNr=tc.ArtikelNr
+endIf
+lib.msgEnd()
+EKPreis.value = tc.EKPreis
+dmput(":LOKAL:ORDERPOS", "FILIALE", FILIALE)
+dmput(":LOKAL:ORDERPOS", "Lieferant", Lieferant)
+dmput(":LOKAL:ORDERPOS", "OrderDat",Today())
+dmput(":LOKAL:ORDERPOS", "MM", month(Today()))
+dmput(":LOKAL:ORDERPOS", "JJJJ", year(Today()))
+ArtikelBezeichnung.Value =tc.ArtikelBezeichnung
+if tc.WG=1
+and tc.UWGP2 < 3
+then
+dmput(":LOKAL:ORDERPOS", "VEEinheit","RLL")
+endIf
+if tc.MengeKz =2 then
+VEText="Breite"
+VEFaktText="L
+nge"
+ArtikelBezeichnung.moveto()
+else
+;dmput(":LOKAL:ORDERPOS", "VEEinheit","Pck")
+;dmput(":LOKAL:ORDERPOS", "VEEinheit","")
+VEText="VE"
+VEFaktText="VEFakt"
+VEAnz=Blank()
+VE=Blank()
+VEFakt=Blank()
+         ArtikelBezeichnung.moveTo()
+     
+endIf
+endIf
+else
+if ArtikelNr <>tc.ArtikelNr
+then
+ArtikelNr=tc.ArtikelNr
+endIf
+EKPreis.value = tc.EKPreis
+dmput(":LOKAL:ORDERPOS", "FILIALE", FILIALE)
+dmput(":LOKAL:ORDERPOS", "Lieferant", Lieferant)
+dmput(":LOKAL:ORDERPOS", "OrderDat",Today())
+dmput(":LOKAL:ORDERPOS", "MM", month(Today()))
+dmput(":LOKAL:ORDERPOS", "JJJJ", year(Today()))
+ArtikelBezeichnung.Value =tc.ArtikelBezeichnung
+if tc.WG=1
+and tc.UWGP2 < 3
+then
+dmput(":LOKAL:ORDERPOS", "VEEinheit","RLL")
+endIf
+if tc.MengeKz =2 then
+VEText="Breite"
+VEFaktText="L
+nge"
+ArtikelBezeichnung.moveto()
+else
+;dmput(":LOKAL:ORDERPOS", "VEEinheit","Pck")
+dmput(":LOKAL:ORDERPOS", "VEEinheit","")
+VEText="VE"
+VEFaktText="VEFakt"
+VEAnz=Blank()
+VE=Blank()
+VEFakt=Blank()
+            ArtikelBezeichnung.moveTo()
+     
+endIf
+endIf
+endIf
+else
+if tc.Lieferant <>Lieferant
+and tc.Lieferant <>20010
+then
+lief.open(":SERVER:DEKOLIF.DB")
+lief.locate("LiefNr", tc.Lieferant)
+MsgStop("Fehler","Artikel : "+"\n"+
+  tc.ArtikelBezeichnung+"\n"+
+  "wird von Lieferant : "+"\n"+
+        Lief.name1+"\n"+"geliefert!")
+DisableDefault
+Action(DataCancelRecord)
+Pos.moveto()
+else
+EKPreis.value = tc.EKPreis
+dmput(":LOKAL:ORDERPOS", "FILIALE", FILIALE)
+dmput(":LOKAL:ORDERPOS", "Lieferant", Lieferant)
+dmput(":LOKAL:ORDERPOS", "OrderDat",Today())
+dmput(":LOKAL:ORDERPOS", "MM", month(Today()))
+dmput(":LOKAL:ORDERPOS", "JJJJ", year(Today()))
+ArtikelBezeichnung.Value =tc.ArtikelBezeichnung
+if tc.WG=1
+and tc.UWGP2 < 3
+then
+dmput(":LOKAL:ORDERPOS", "VEEinheit","RLL")
+ endIf
+if tc.MengeKz =2 then
+VEText="Breite"
+VEFaktText="L
+nge"
+ArtikelBezeichnung.moveto()
+else
+;dmput(":LOKAL:ORDERPOS", "VEEinheit","Pck")
+dmput(":LOKAL:ORDERPOS", "VEEinheit","")
+VEText="VE"
+VEFaktText="VEFakt"
+VEAnz=Blank()
+VE=Blank()
+VEFakt=Blank()
+            ArtikelBezeichnung.moveTo()
+endIf
+endIf
+endIf
+endIf
+endIf
+endmethod
+depart
+method arrive(var eventInfo MoveEvent)
+if BESTELLERFASSUNG.editing=true
+then
+action (DataLockRecord)
+endIf
+endmethod
+arrive
+BestMenge
+method depart(var eventInfo MoveEvent)
+TCursor
+endVar
+if BESTELLERFASSUNG.editing=true
+then
+if ArtikelNr.value <> 100
+then
+if BestMenge=0 then
+msgStop("Fehler", "Menge vergessen !")
+DisableDefault
+BestMenge.moveto()
+else
+tc.open(":SERVER:DEKOART.DB")
+tc.locate("ArtikelNr",ArtikelNr)
+if tc.WG=1
+and tc.UWGP2 < 3
+then
+VEFakt=((BestMenge/VE/VEAnz)*100)
+VEAnz=((BestMenge/VEFakt/VE)*100)
+endIf
+EKPreis.moveto()
+dmPut(":LOKAL:ORDERPOS","LiefMenge",BestMenge)
+endIf
+else
+BestMenge=Blank()
+dmPut(":LOKAL:ORDERPOS","LiefMenge","")
+EKPreis.moveto()
+endif
+endIf
+endmethod
+depart
+EKPreis
+method depart(var eventInfo MoveEvent)
+MWStDMx String
+tc  TCursor
+endVar
+if BESTELLERFASSUNG.editing=true
+then
+if ArtikelNr.value <> 100
+then 
+if EKPreis=0 then
+msgStop("Fehler", " Preis vergessen !")
+DisableDefault
+EKPreis.moveto()
+else
+Poswert =formatStringToNumber(BestMenge*EKPreis,"W.W")
+tc.open(":LOKAL:ORDERKOP.DB")
+tc.locate("OrderNr",OrderNr)
+tc.edit()
+NettoDM.value=Summe
+MWStDMx=string(NettoDM.value*MwSTP.value/100)
+dmPut(":LOKAL:ORDERKOP","MwstDM",formatStringToNumber(MWStDMx,"W.W"))
+dmPut(":LOKAL:ORDERKOP","BruttoDM",NettoDM.value+formatStringToNumber(MWStDMx,"W.W"))
+Action(DataPostRecord)
+endIf
+else
+VE=blank()
+VEFakt=blank()
+VEANz=blank()
+EkPreis=blank()
+PosWert=blank()
+dmput(":LOKAL:ORDERPOS", "VEEinheit","")
+Action(DataPostRecord)
+endIf
+endIf
+endmethod
+depart
+ArtikelBezeichnung
+method depart(var eventInfo MoveEvent)
+Tcursor
+endVar
+tc.open(":SERVER:DEKOART.DB")
+tc.locate("ArtikelNr",ArtikelNr)
+if tc.MengeKz =2 
+then
+VEAnz.moveto()
+else
+BestMenge.moveto()
+endIf
+endmethod
+depart
+method depart(var eventInfo MoveEvent)
+TCursor
+endVar
+if BESTELLERFASSUNG.editing=true
+then
+if VE=0 then
+msgStop("Fehler", "VE vergessen !")
+DisableDefault
+VE.moveto()
+else
+tc.open(":SERVER:DEKOART.DB")
+tc.locate("ArtikelNr",ArtikelNr)
+if tc.MengeKz =2 then
+VEFakt.moveto()
+else
+Bestmenge.moveto()
+endIf
+endIf
+endIf
+endmethod
+depart
+VEFakt
+method depart(var eventInfo MoveEvent)
+if BESTELLERFASSUNG.editing=true
+then
+BestMenge=VEAnz*VE*VEFakt/100
+Action(DataPostRecord)
+endIf
+endmethod
+depart
+PosWert
+VEAnz
+method depart(var eventInfo MoveEvent)
+TCursor
+endVar
+if BESTELLERFASSUNG.editing=true
+then
+if VEAnz=0 then
+msgStop("Fehler", "VE vergessen !")
+DisableDefault
+VEAnz.moveto()
+else
+tc.open(":SERVER:DEKOART.DB")
+tc.locate("ArtikelNr",ArtikelNr)
+if tc.MengeKz =2 then
+VE.moveto()
+else
+Bestmenge.moveto()
+endIf
+endIf
+endIf
+endmethod
+depart
+LiefDat
+method keyPhysical(var eventInfo KeyEvent)
+ if eventInfo.vChar() = "VK_DOWN" then
+        disableDefault
+ Self.Value="sofort "
+endIf
+endmethod
+keyPhysical
+method action(var eventInfo ActionEvent)
+ if  eventInfo.id()=  DataDeleteRecord
+then
+   disableDefault
+endIf
+endmethod
+action
+method depart(var eventInfo MoveEvent)
+disableDefault
+Bemerkung.moveto()
+endmethod
+depart
+Liefer-Datum
+Lieferant
+method depart(var eventInfo MoveEvent)
+tc,strg
+TCursor
+endvar
+if BESTELLERFASSUNG.editing=true
+then
+if Lieferant=0 then
+msgStop("Fehler", "Lieferant vergessen!")
+DisableDefault
+Lieferant.moveto()
+else
+tc.open(":SERVER:dekolif.db")
+if not tc.locate("LiefNr",Lieferant) then
+msgStop("Fehler", "Lieferant-Nr. nicht vorhanden!")
+DisableDefault
+Lieferant.moveto()
+      else
+dmput(":LOKAL:ORDERKOP", "Land",tc.Land)
+If Land<>"D" then
+dmput(":LOKAL:ORDERKOP", "MWSTP","0")
+else
+strg.open(":SERVER:DEKOSTRG.DB")
+     
+dmput(":LOKAL:ORDERKOP", "MWSTP",strg.MwstP)     
+ tc.close()
+      
+endif
+endif
+endIf
+endIf
+endmethod
+depart
+method action(var eventInfo ActionEvent)
+ if  eventInfo.id()=  DataDeleteRecord
+then
+   disableDefault
+endIf
+endmethod
+action
+Lieferant
+Filiale
+method depart(var eventInfo MoveEvent)
+tc,Filtc
+TCursor
+endvar
+if BESTELLERFASSUNG.editing=true
+then
+if Filiale=0 then
+msgStop("Fehler", "Filiale. vergessen!")
+DisableDefault
+Filiale.moveto()
+else
+tc.open(":SERVER:dekofil.db")
+if not tc.locate("Filiale",Filiale) then
+msgStop("Fehler", "Filiale nicht vorhanden!")
+DisableDefault
+Filiale.moveto()
+      else
+if OrderNR <>0
+then
+tc.open(":SERVER:DEKOSTRG.DB")
+tc.locate("BestNr",OrderNr)
+FilTc.open(":SERVER:DEKOFIL.DB")
+FilTC.locate("FILIALE",tc.filiale)
+tc.locate("Filiale",Filiale)
+if OrderNr.substr(1,1)<> tc.BestNr.substr(1,1)
+then
+MsgStop("Fehler","Filiale >> "+MarktName+" << "+"\n"+
+  "hat einen andern Nummernkreis !!! "+"\n"+
+        "Wenn Sie die Bestellung "+OrderNr+" nicht f
+r die"+"\n"+
+  "Filiale >> "+filtc.Marktname+" << "+"\n"+
+  "verwenden k
+nnen, mu
+ sie storniert werden !")
+DisableDefault
+Filiale.Moveto()
+action(DataCancelRecord)
+else
+ Lieferant.moveto()
+      
+endif
+endif
+endIf
+endIf
+endIf
+endmethod
+depart
+method action(var eventInfo ActionEvent)
+ if  eventInfo.id()=  DataDeleteRecord
+then
+   disableDefault
+endIf
+endmethod
+action
+Filiale
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+Kop()
+close()
+endMethod 
+pushButton
+method L
+Kop()
+Query
+endVar
+q=Query
+:LOKAL:ORDERKOP.DB | OrderNr |
+Loeschen    | leer    |
+EndQuery
+if not ExecuteQBE(q,":PRIVAT:ANTWORT.DB")
+then
+errorshow()
+return
+endIf
+endmethod
+ENDE
+method pushButton(var eventInfo Event)
+tc TCursor
+User1
+String
+endVar
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+action(DataEndEdit)
+Filiale.moveto()
+action(DataBeginEdit)
+action(DataInsertRecord)
+User1=getNetUserName()
+User1=User1.substr(1, 2) 
+dmput(":LOKAL:OrderKop", "BuchDat", today())
+dmput(":LOKAL:OrderKop", "OrderDat", today())
+dmput(":LOKAL:OrderKop", "MM",month(today()))
+dmput(":LOKAL:OrderKop", "JJJJ",year(today()))
+dmput(":LOKAL:OrderKop", "User", User1)
+endMethod
+pushButton
+Schalter
+method pushButton(var eventInfo Event)
+TCursor
+endVar
+tc.open(":LOKAL:ORDERKOP")
+if not tc.IsEmpty()
+then
+action(dataUnlockRecord)
+tc.locate("OrderNR",Ordernr.value)
+tc.edit()
+if tc.AKZ=blank()
+  then
+  tc.AKZ=1
+   tc.KZ="B"
+  self.LabelText="aktiviert"
+KZ.Font.color=red
+else
+self.LabelText="deaktiviert"
+KZ.Font.color=blue
+tc.AKZ=blank()
+   tc.KZ=blank()
+endIf
+else
+lib.msg("H
+ ???")
+sleep(400)
+lib.msgEnd()
+endIf
+endMethod 
+pushButton
+method depart(var eventInfo MoveEvent)
+disableDefault
+Filiale.moveto()
+endmethod
+depart
+deaktiviert
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+N(Integer),S-
+N(Windows Kurz),DWSMSDSYSOS
+buffer
+:PRG:bbwy.ldl
+VK_ADD
+VK_NEXT
+VK_PRIOR
+VK_F1
+:PRG:Artstamm.fdl
+aktiviert
+deaktiviert
+:LOKAL:ORDERKOP
+OrderNR
+ ???
+:LOKAL:OrderKop
+BuchDat
+OrderDat
+JJJJ
+User
+:PRIVAT:ANTWORT.DB
+Fehler
+Filiale. vergessen!
+:SERVER:dekofil.db
+Filiale
+Filiale nicht vorhanden!
+:SERVER:DEKOSTRG.DB
+BestNr
+:SERVER:DEKOFIL.DB
+FILIALE
+BESTNR
+Filiale >> 
+ << 
+"hat einen andern Nummernkreis !!! 
+Wenn Sie die Bestellung 
+ nicht f
+r die
+MARKTNAME,verwenden k
+nnen, mu
+ sie storniert werden !
+Lieferant vergessen!
+:SERVER:dekolif.db
+LiefNr
+Lieferant-Nr. nicht vorhanden!
+Land
+LAND
+MWSTP
+VK_DOWN
+sofort 
+VE vergessen !
+:SERVER:DEKOART.DB
+ArtikelNr
+MENGEKZ
+ Preis vergessen !
+:LOKAL:ORDERKOP.DB
+OrderNr
+MwstDM
+BruttoDM
+:LOKAL:ORDERPOS
+VEEinheit
+Menge vergessen !
+UWGP2
+LiefMenge Keine Menge ohne Artikel-Nr. !!!
+:SERVER:dekoart.db
+LiefArtNrArtikel-Nr. 
+ nicht vorhanden!
+LIEFERANT?erste Suche gescheitert, Suche nach weiterem Vorkommen l
+uft...
+Lieferant
+:SERVER:DEKOLIF.DB
+Artikel : 
+ARTIKELBEZEICHNUNG
+wird von Lieferant : 
+NAME1
+geliefert!
+ARTIKELNR
+EKPREIS
+Breite
+VEFakt
+ Bitte DM Netto eingeben!
+MWSTDM
+BRUTTODM
+:SERVER:Dekostrg.db
+EingabeEingabe o.k.
+write
+Halt!)Ein anderer Benutzer bearbeitet Tabelle  
+ !!!
+Vorzeichen
+Filiale 
+ hat keinen Nummernkreis
+ von 

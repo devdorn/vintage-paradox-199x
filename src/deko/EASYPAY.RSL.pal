@@ -1,0 +1,90 @@
+This program must be run under Microsoft Windows.
+EASYPAY
+LIBENTRY
+Borland Standard File
+Report
+Form
+UIManager
+UIContainer
+UIObject
+Band
+FormObj
+Text
+Field
+Line
+TableFrame
+Header
+Record
+PageBreak
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+C:\PDOXWIN\DEFAULT.FP
+:PRIV:ANTWORT.DB
+TraceNr
+Datum
+Uhrzeit
+Betrag
+EingabeDat
+PARADOX
+intl
+#Report_Kopfbereich
+#Seite_Kopfbereich
+Seite *
+Seitennummer
+Heutiges_Datum
+EASYPAY Protokoll
+#Datensatz_Abschnitt
+EASYPAY
+TraceNr
+Datum
+Uhrzeit
+Betrag
+TraceNr
+Datum
+Uhrzeit
+Betrag
+Betrag
+#Seite_Fu
+bereich
+#Report_Fu
+bereich
+Arial
+Arial
+N(Integer),S-
+N(Windows Lang),DWLMLDLYLOL
+N(Allgemein),W.2,ED,T
+N(Windows Kurz),DWSMSDSYSOS
+N(Windows Zeit),THWMWSWNWOW
+N(Windows Zahl),W.W,ENWDWLW

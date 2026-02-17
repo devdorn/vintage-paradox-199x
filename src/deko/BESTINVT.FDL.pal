@@ -1,0 +1,209 @@
+This program must be run under Microsoft Windows.
+BESTINVT
+LIBENTRY
+VERGL
+ENDE
+FILNR
+QUERY
+               |ArtikelNr|Best                      |WW                          |
+                       |check    |check nicht leer, als BestMeng|check nicht leer, als BestWert |
+ENDQUERY
+BESTMSG
+QUERY
+            | ArtNr  | MarktNr    | PosMen                  |
+                     | Check  |   | rechne Summe als EKMeng |
+            | Poswert                 | WENummer |
+                    | rechne summe als EKWert |       |
+ENDQUERY
+EKMSG
+QUERY
+   | ArtikelNr | LGNr |Menge                               | EKB                                    |EKK                            |
+           | Check     |    |rechne summe als VKMeng | rechne summe als GesEKB  |rechne summe als GesEKK  |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB  | ArtikelNr | VKMeng  | GesEKB | GesEKK                                             |
+           | Check     | Check     | _bar       | _Kred, rechne _bar+_Kred als VKWert  |
+ENDQUERY
+VKMSG
+QUERY
+:SERVER:DEKOART.DB | ArtikelNr        |
+                                            | _Verbindung1 |
+    | ArtikelNr    |
+Einfuegen   | _Verbindung1 |
+ENDQUERY
+QUERY
+              |ArtikelNr|BestMeng |BestWert|
+                          |_art     |_Best    |_Wert |
+           | ArtikelNr | BestMeng           | BestWert          |
+                   | _art      | aendernzu _Best    |aendernzu _Wert    |
+ENDQUERY
+QUERY
+              |ArtikelNr|BestMeng |BestWert|
+                              |_art     |_Best    |_Wert |
+           | ArtikelNr | BestMengALt             | BestWertAlt          |
+                       | _art        | aendernzu _Best    |aendernzu _Wert    |
+ENDQUERY
+QUERY
+               |ArtNr   | EKMeng   | EKWert    |
+                         |_art    |_Best      |_Wert   |
+            | ArtikelNr | EKMeng             | EKWert    |
+                    | _art      | aendernzu _Best    |aendernzu _Wert    |
+ENDQUERY
+QUERY
+               |ArtikelNr| VKMeng  | VKWert    |
+                         |_art     |_Best    |_Wert      |
+            | ArtikelNr | VKMeng          | VKWert        |
+                    | _art      | aendernzu _Best |aendernzu _Wert|
+ENDQUERY
+QUERY
+                      | ArtikelNr |Filiale|BestMengAlt | BestWertAlt|BestMeng | BestWert  |
+                                  | Check     |check|Check _ba | Check _bwa | Check _b | Check _bw |
+                      | EKMeng   | EKWert    |
+                                   | Check _e | Check _ew |
+                      | VKMeng                                                           |
+                                   | Check _v,rechne _bw-(_bwa+_ew-_vw) als DiffWert |
+                      | VKWert                                      |
+                              | Check _vw,rechne _b-(_ba+_e-_v) als DiffMeng |
+ENDQUERY
+QUERY
+                      | ArtikelNr |Filiale   | BestMengAlt | BestWertAlt | EKMeng |
+                                  | Check     | check |Check            | Check          | Check |
+                      | EKWert | VKMeng | VKWert |BestMeng|BestWert| DiffWert      | DiffMeng      |
+                                  | Check    | Check    | Check   |check      |check     | Check nicht 0 | Check  |
+ENDQUERY
+QUERY
+                | Filiale      |
+                           |aendernzu | 
+ENDQUERY
+ERGEBMSG
+QUERY
+               |ArtikelNr|Best99                      |WWert                          |
+                            |check    |check nicht leer, als BestMeng|check nicht leer, als BestWert |
+ENDQUERY
+BESTALTMSG
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Text
+Line
+Button
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+Bestand
+Einkauf
+Verkauf
+Ergebnis
+Report
+BestandAlt
+open
+keyPhysical
+C:\PDOXWIN\DEFAULT.FT
+Bestand - Test - Programm nach Inventur - Jahresende
+ENDE
+pushButton
+menuAction
+ENDE
+Vergl
+pushButton
+Bestand
+Einkauf
+Verkauf
+Ergebnis
+Report
+BestandAlt
+Vergl.
+Vergl. Positionen-Archive <> Bestandsdatei
+BestMsg
+Aktueller Bestand...
+BestAltMsg
+Alter Bestand...
+EKMsg
+Zugang...
+VKMsg
+Abgang...
+Ergebmsg
+Ergebnisberechnung...
+FilNr
+Momentmsg
+Einen Moment bitte...
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+deko
+Bitte Filial-Nr. eingeben:
+:SERVER:DEKOFIL
+Filiale
+Fehler
+Filiale 
+ nicht vorhanden !!
+:SERVER:Bestand.DB
+:SERVERINV:INV
+B.DB
+:SERVER:Ekfposi.DB
+:SERVER:Umsabgr.DB
+:LOKAL:
+Best.DB
+Bestal.DB
+EK.DB
+VK.DB
+:LOKAL:abgrenz.db
+:LOKAL:ERGLETBL.DB
+:LOKAL:Ergeb1.db
+:LOKAL:Ergebnis.db
+Erg.DB
+Full
+Halt!
+Kann Tabelle 
+ nicht sperren.
+ArtikelNr
+:LOKAL:Abgrenz.db
+ArtNr
+:PRIVAT:ANTWORT.DB
+Ausdruck
+BestandsDiff f
+r  Filiale 
+ ausdrucken
+:PRG:Ergebnis.rdl

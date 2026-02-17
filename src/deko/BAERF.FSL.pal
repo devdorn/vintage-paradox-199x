@@ -1,0 +1,948 @@
+This program must be run under Microsoft Windows.
+BAERF
+LIBENTRY
+LEISTE
+BBWY
+STEUER
+ACTIVE
+POSTBL
+WENUMMER
+ENDE
+BBWY
+BAERFASSUNG
+RGNR
+VORZEICHEN
+WENUMMER
+RGDATUM
+RGDATUM
+WENUMMER
+BAERFASSUNG
+REKLADAT
+NETTODM
+WENUMMER
+RGDATUM
+REKLADAT
+MONAT
+BAERFASSUNG
+JAHR
+BEGR
+NDUNG
+BAERFASSUNG
+WENUMMER
+FILIALE
+BRUTTODM
+NETTODM
+MWSTDM
+MWSTP
+BAERFASSUNG
+VORZEICHEN
+WENUMMER
+BEGR
+NDUNG
+MWSTDM
+MWSTP
+SUMME
+NETTODM
+MENGE
+POSWERT
+EKPREIS
+BAERFASSUNG
+BRUTTODM
+MENGE
+BAERFASSUNG
+VORZEICHEN
+WENUMMER
+REKLADAT
+RGDATUM
+RGNR
+MENGE
+LIEFERANT
+FILIALE
+ARTNR
+EKPREIS
+BAERFASSUNG
+JJJJ
+BAERFASSUNG
+BBWY
+POSTBL
+FILIALE
+BBWY
+FILIALE
+BAERFASSUNG
+LIEFERANT
+WENUMMER
+POSTBL
+LAND
+LIEFERANT
+BAERFASSUNG
+MWSTP1
+BAERFASSUNG
+SELF
+VORZEICHEN
+RGNR
+WENUMMER
+VORZEICHEN
+BAERFASSUNG
+FILIALE
+VORZMELD
+WENUMMER
+POSTBL
+WENUMMER
+CANCEL2
+CANCEL1
+BAERFASSUNG
+ARTNR
+RGNR
+POSTBL
+VORZEICHEN
+FILIALE
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Group
+Field
+Text
+Button
+Line
+TableFrame
+Header
+Record
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX0
+BAErfassung
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+addPassword("buffer")
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endMethod
+open
+method keyPhysical(var eventInfo KeyEvent)
+form Form
+endVar
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+ if eventInfo.vChar() = "VK_ADD" then
+        disableDefault
+ active.action(dataDitto)
+endIf
+ if eventInfo.vChar() = "VK_NEXT" or
+  eventInfo.vChar() = "VK_PRIOR" then
+dodefault
+if Isblank(WENummer) then
+PosTbl.visible=false
+ else
+PosTbl.visible=true
+endIf
+endIf
+     if eventInfo.vChar() = "VK_F1" then
+        disableDefault
+        form.open(":PRG:ARTSTAMM.fdl")
+        else   
+     if eventInfo.vChar() = "VK_F3" then
+        disableDefault
+        form.open(":PRG:DEKOLIEF.fdl")
+        else   
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "N" then
+         disableDefault
+         pushButton(Neu)
+        else      
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+        else
+endif
+endif
+endif
+endIf
+else
+endif
+endmethod
+keyPhysical
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+removePassword("buffer")
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+Library
+Form
+Form
+endVar
+C:\PDOXWIN\DORN.FT
+:LOKAL:BAKOP.DB
+Lieferant
+Filiale
+BANr
+Vorzeichen
+BruttoDM
+NettoDM
+MWStP
+MWStDM
+RGNr
+RGDatum
+ReklaDat
+WENummer
+Begr
+ndung
+JJJJ
+PARADOX
+intl
+:SERVER:DEKOFIL.DB
+Filiale
+MarktName
+PARADOX
+intl
+:SERVER:DEKOLIF.DB
+LiefNr
+Name1
+Name2
+Land
+PARADOX
+intl
+:SERVER:DEKOMA.DB
+Name
+PARADOX
+intl
+:SERVER:DEKOVORZ.DB
+Vorzeichen
+Bezeichnung
+PARADOX
+intl
+:LOKAL:BAPOS.DB
+BANr
+ArtNr
+Menge
+EKPreis
+PosWert
+PARADOX
+intl
+:SERVER:DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+PARADOX
+intl
+:SERVER:DEKOSTRG.DB
+Monat
+Jahr
+MwStP
+PARADOX
+intl
+Seite1
+Formular
+Datum_Zeit
+Nutzer
+Datei
+method open(var eventInfo Event)
+if not Isblank(WENummer) then
+PosTbl.visible =true    
+endIf   
+endmethod
+open
+WENummer
+WENummer
+method depart(var eventInfo MoveEvent)
+TCursor
+StrgTable,WEN  string
+EndVar
+if BAErfassung.editing=true
+then
+WEN = WENummer.Value
+if not isblank(WENummer) then
+    if WEN.size() <> 6 then
+    msgStop("Fehler", "WENummer mu
+ 6stellig sein !")
+    DisableDefault 
+    WENummer.moveto()
+    else  
+      
+if WEN.substr(1, 2) <> Filiale then
+msgStop("Fehler", " Falscher Markt ???")
+DisableDefault
+Filiale.moveto()
+else
+if Vorzeichen < 8 then
+tc.open(":SERVER:invWE.db")
+if tc.isempty() then
+PosTbl.visible =true
+RGNr.moveto()
+doDefault
+else
+if tc.locate("Filiale",Filiale.value) then
+  if WENummer.value > tc.WENummer then
+If  ArtNr.value<>0 then
+action(DataCancelRecord)
+  MsgStop("ACHTUNG","Wareneingang ist nach Inventur !!!"+"\n"+
+     
+   " Es sind schon Positionen vorhanden !!!")
+else
+StrgTable=":SERVER:DEKOSTRG.db"
+  Cancel1.visible =true
+  Cancel2.visible =true
+  MsgStop("ACHTUNG","Wareneingang ist nach Inventur !!!"+"\n"+
+        " Bitte andere BA erfassen !!!")
+ Action(dataDeleteRecord)
+PosTbl.visible=false
+ Cancel1.visible =false
+ Cancel2.visible =false
+tc.open(StrgTable)
+   if not tc.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + StrgTable + " !!!")
+ return
+ else
+tc.edit()
+tc.BANr = tc.BANr -1
+tc.close()
+ Action(dataEndEdit)
+ Filiale.moveto()
+ return
+endIf
+endIf
+else
+PosTbl.visible =true
+RGNr.moveto()
+doDefault
+endIf
+      endIf
+endIf
+else
+MsgStop("Fehler","WENummer bei diesem Vorzeichen nicht zul
+ssig!")
+WENummer=blank()
+DisableDefault
+RGNr.moveto()
+endIf
+endIf
+endIf
+else
+If ArtNr.value=0 then
+RGNr.moveto()
+PosTbl.visible =false
+else
+action(DataCancelRecord)
+MsgStop("Fehler","Es sind Positionen vorhanden")
+DisableDefault
+WEnummer.moveto()
+endIf
+endif
+else
+DoDefault
+endif
+endmethod
+depart
+Vorzeichen
+method depart(var eventInfo MoveEvent)
+if BAErfassung.editing=true then
+if isblank(Vorzeichen) then
+msgStop("Fehler", "Vorzeichen vergessen!")
+DisableDefault
+Vorzeichen.moveto()
+else
+VorzMeld.visible=true
+If Vorzeichen.value >9 or Vorzeichen.value <6 then
+ MsgStop("ACHTUNG","Vorzeichen nur 6 - 9 ! ")
+disableDefault
+VorzMeld.visible=false
+Vorzeichen.moveto()
+else
+if Vorzeichen >7 then
+  if Filiale <> 10 then
+  MsgStop("Fehler","Bei Bonus mu
+ Filiale 10 eingegeben werden")
+DisableDefault
+   Filiale.moveto()
+dmput(":LOKAL:BAKOP", "Vorzeichen",blank())
+  else
+VorzMeld.visible=true
+    if isBlank(WEnummer) then 
+RGNr.moveto()
+          
+else
+disableDefault
+Vorzeichen.moveto()
+ MsgStop("Fehler","WENummer vorhanden ")
+endIf
+endIf
+else
+WENummer.moveto()
+endIf
+endIf
+VorzMeld.visible=true
+dmput(":LOKAL:BAKOP", "RechnArt",Vorzeichen.value)
+endIf
+endIf
+endmethod
+depart
+method depart(var eventInfo MoveEvent)
+tc TCursor
+endVar
+if BAErfassung.editing=true
+then
+if isblank(MA) then
+msgStop("Fehler", "Benutzerk
+rzel vergessen!")
+DisableDefault
+MA.moveto()
+else
+   self.value=format("cu",Self)
+tc.open(":SERVER:dekoma.db")
+if not tc.locate("MA",MA) then
+msgStop("Fehler", "Mitarbeiter. nicht vorhanden!")
+DisableDefault
+MA.moveto()
+      else
+   Vorzeichen.moveto()
+endIf
+endIf
+endIf
+endmethod
+depart
+Lieferant
+method depart(var eventInfo MoveEvent)
+TCursor
+endvar
+if BAErfassung.editing=true
+then
+if isblank(Lieferant) then
+msgStop("Fehler", "LiefNr. vergessen!")
+DisableDefault
+Lieferant.moveto()
+else
+tc.open(":SERVER:dekolif.db")
+if not tc.locate("LiefNr",Lieferant) then
+msgStop("Fehler", "Lieferant-Nr. nicht vorhanden!")
+DisableDefault
+Lieferant.moveto()
+      else
+dmput(":LOKAL:BAKOP", "ZahlZiel",tc.ZahlArt)
+dmput(":LOKAL:BAKOP", "Land",tc.Land)
+If Land<>"D" then
+dmput(":LOKAL:BAKOP", "MWSTP","0")
+else
+     
+dmput(":LOKAL:BAKOP", "MWSTP",Mwstp1)     
+      tc.close()
+      
+endif
+endif
+endIf
+endIf
+endmethod
+depart
+Lieferant
+Filiale
+method depart(var eventInfo MoveEvent)
+TCursor
+endvar
+if BAErfassung.editing=true
+then
+if isblank(Filiale) then
+msgStop("Fehler", "Filiale. vergessen!")
+DisableDefault
+Filiale.moveto()
+else
+tc.open(":SERVER:dekofil.db")
+if not tc.locate("Filiale",Filiale) then
+msgStop("Fehler", "Filiale nicht vorhanden!")
+DisableDefault
+Filiale.moveto()
+      else
+dmput(":LOKAL:BAKop", "KostStelle", tc.Kostelle)
+dmput(":LOKAL:BAKop", "EingKto", tc.Warkto)
+ tc.close()
+ Lieferant.moveto()
+      
+endif
+endif
+endIf
+endmethod
+depart
+method arrive(var eventInfo MoveEvent)
+if Isblank(WENummer) then
+PosTbl.visible=false
+ else
+PosTbl.visible=true
+endIf
+endmethod
+arrive
+Filiale
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+close()
+endMethod 
+pushButton
+ENDE
+BANr
+MarktName
+method pushButton(var eventInfo Event)
+tc TCursor
+StrgTAble,User1
+String
+endVar
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+action(DataEndEdit)
+Filiale.moveto()
+Postbl.visible=false
+strgTable=":SERVER:Dekostrg.db"
+tc.open(strgTable)
+   if not tc.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + StrgTable + " !!!")
+    return
+ else
+action(DataBeginEdit)
+action(DataInsertRecord)
+tc.edit()
+tc.BANr = tc.BANr +1
+dmput(":LOKAL:BAKop","BANr", tc.BANr)
+tc.endEdit()
+tc.close()
+action(DataPostRecord)
+dmput(":LOKAL:BAKOP", "BuchDat", today())
+User1=getNetUserName()
+User1=User1.substr(1, 2) 
+dmput(":LOKAL:BAKOP", "User", User1)
+endIf
+endMethod
+pushButton
+Name
+F3 = Lieferantenstamm
+PosTbl
+ArtNr
+Menge
+EKPreis
+PosWert
+ArtikelBezeichnung
+ArtNr
+method depart(var eventInfo MoveEvent)
+TCursor
+endvar
+if BAErfassung.editing=true then
+if ArtNr.value=0 then
+if Menge.value=0 then
+Pos.moveto()
+else
+action(DataCancelRecord)
+msgStop("Fehler","Keine Menge ohne Artikel-Nr. !!!")
+DisableDefault
+ArtNr.moveto()
+endIf
+else
+tc.open(":SERVER:dekoart.db")
+if not tc.locate("ArtikelNr",ArtNr) then
+msgStop("Fehler", "Artikel-Nr. "+ArtNr+" nicht vorhanden!")
+DisableDefault
+ArtNr.moveto()
+       else
+EKPreis.value = tc.EKPreis
+           tc.close()
+dmput(":LOKAL:BAPOS", "FILIALE", FILIALE)
+dmput(":LOKAL:BAPOS", "Lieferant", Lieferant)
+dmput(":LOKAL:BAPOS", "RGNr", RGNr)
+dmput(":LOKAL:BAPOS", "RGDatum", RGDatum)
+dmput(":LOKAL:BAPOS", "ReklaDat", ReklaDat)
+dmput(":LOKAL:BAPOS", "WENummer", WENummer)
+dmput(":LOKAL:BAPOS", "MM", MM)
+dmput(":LOKAL:BAPOS", "JJJJ", JJJJ)
+menge.moveto()
+endIf
+endIf
+endIf
+endmethod
+depart
+method arrive(var eventInfo MoveEvent)
+if BAErfassung.editing=true
+then
+action (DataLockRecord)
+endIf
+endmethod
+arrive
+Menge
+method depart(var eventInfo MoveEvent)
+if BAErfassung.editing=true
+then
+if Menge=0 then
+msgStop("Fehler", " Menge vergessen !")
+DisableDefault
+Menge.moveto()
+else
+if Vorzeichen.Value =6 and Menge.Value > 0 then
+Menge.Value = Menge.Value * -1
+else
+if Vorzeichen.Value =7 and Menge.Value < 0 then
+Menge.Value =Menge.Value / -1
+endif
+endif
+endif
+endif
+endmethod
+depart
+EKPreis
+method depart(var eventInfo MoveEvent)
+MWStDMx String
+Summex Number
+endVar
+if BAErfassung.editing=true
+then
+if EKPreis=0 then
+msgStop("Fehler", " Preis vergessen !")
+DisAbleDefault
+EKPreis.moveto()
+else
+Poswert =formatStringToNumber(Menge*EKPreis,"W.W")
+NettoDM.value=summe
+MWStDMx=string(NettoDM.value*MWSTP/100)
+MWSTDM=formatStringToNumber(MWStDMx,"W.W")
+BruttoDM=NettoDM.value+MWSTDM.Value
+endIf
+endIf
+endmethod
+depart
+PosWert
+ArtikelBezeichnung
+BruttoDM
+BruttoDM
+NettoDM
+method depart(var eventInfo MoveEvent)
+MWStDMx
+String
+endVar
+if BAErfassung.editing=true
+then
+if NettoDM=0 then
+if isblank(WENummer) 
+then
+msgStop("Fehler", " Bitte DM Netto eingeben!")
+DisAbleDefault
+NettoDM.moveto()
+endif
+else
+if Vorzeichen.Value =6 or 
+   Vorzeichen.Value =8 then
+    if  NettoDM.Value >0 then
+    NettoDM.Value = NettoDM.Value * -1
+endIf
+endIf
+if Vorzeichen.Value = 7 or
+   Vorzeichen.Value = 9 then
+if NettoDM.Value < 0 then
+NettoDM.Value = NettoDM.Value / -1
+endif
+endIf
+MWStDMx=string(NettoDM.value*MWSTP/100)
+MWSTDM=formatStringToNumber(MWStDMx,"W.W")
+BruttoDM=NettoDM.value+MWStDM.value
+Begr
+ndung.moveto()
+endIf
+endIf
+endmethod
+depart
+NettoDM
+MwstDM
+MwstDM
+MwSt%
+MWStP
+Begr
+ndung
+method depart(var eventInfo MoveEvent)
+if BAErfassung.editing=true
+then
+if msgQuestion("Eingabe","Eingabe o.k.")="Yes" then
+  if isBlank(WENummer) then
+if msgQuestion("Weiter","Weitere BA erfassen?")="Yes" then
+pushbutton(Neu)
+else
+Action(DataEndEdit)
+endIf
+     else
+Pos.moveto()
+endIf
+else
+Filiale.moveto()
+endIf
+endIf
+endmethod
+depart
+Begr
+ndung
+Summe
+Summe
+ReklaDat
+method depart(var eventInfo MoveEvent)
+If BAErfassung.editing=true then
+if isblank(ReklaDat) then
+msgStop("Fehler", " Bitte Rekla-Datum eingeben!")
+disableDefault
+ReklaDat.moveto()
+else
+If ReklaDat=RGDatum then
+msgStop("Fehler", " Rechnungs-Datum und Rekla-Dat identisch !")
+disableDefault
+ReklaDat=blank()
+RGDatum.moveto()
+else
+If ReklaDat < RGDatum then
+msgStop("Fehler", "Reklamation vor Rechnung !?")
+disableDefault
+ReklaDat=blank()
+RGDatum.moveto()
+else
+If ReklaDat.year() <> Jahr then
+msgStop("Fehler", "Reklamation betrifft nicht dieses Jahr !?")
+disableDefault
+ReklaDat=blank()
+RGDatum.moveto()
+else
+If ReklaDat.month() > Monat+1 then
+msgStop("Fehler", "Falscher Monat !?")
+disableDefault
+ReklaDat=blank()
+RGDatum.moveto()
+else
+dmput(":LOKAL:BAKop", "MM", ReklaDat.Month())
+dmput(":LOKAL:BAKop", "JJJJ", ReklaDat.Year())
+If WENummer =blank()
+then
+doDefault
+NettoDM.moveto()
+else
+Begr
+ndung.moveto()
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endmethod
+depart
+ReklaDatum
+RGDatum
+method depart(var eventInfo MoveEvent)
+If BAErfassung.editing=true then
+If  isblank(WENummer) then
+if isblank(RGDatum) then
+msgStop("Fehler", "Bitte RG-Datum eingeben!")
+disableDefault
+RGDatum.moveto()
+else
+ReklaDat.moveto()
+endIf
+else
+doDefault
+ReklaDat.moveto()
+endIf
+endIf
+endmethod
+depart
+RGDatum
+RGNr
+method depart(var eventInfo MoveEvent)
+If BAErfassung.editing=true then
+If  isBlank(WENummer) then
+If Vorzeichen <8 then
+if RGNr=0 then
+msgStop("Fehler", "Bitte RGNr eingeben!")
+disableDefault
+RGNr.moveto()
+else
+RGDatum.moveto()
+endIf
+endIf
+endIf
+endIf
+endmethod
+depart
+RGNr.
+8 = Bonus-GS
+9 = Bonus-RG
+   * 6 = BA-GS
+      7 = BA-RG
+VorzMeld
+cancel2
+cancel1
+JJJJ
+BANr.recno+" von "+BANr.nrecords
+calcField
+Name1
+Name2
+Land
+( aktivieren / deaktivieren: [SHIFT][F2]/[F2] )
+MwStP1
+Jahr
+Monat
+F1 = Artikelstamm
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+N(Integer),S-
+N(Windows Kurz),DWSMSDSYSOS
+buffer
+:PRG:bbwy.ldl
+VK_ADD
+VK_NEXT
+VK_PRIOR
+VK_F1
+:PRG:ARTSTAMM.fdl
+VK_F3
+:PRG:DEKOLIEF.fdl
+ von 
+Fehler
+Bitte RGNr eingeben!
+Bitte RG-Datum eingeben!
+ Bitte Rekla-Datum eingeben!* Rechnungs-Datum und Rekla-Dat identisch !
+Reklamation vor Rechnung !?)Reklamation betrifft nicht dieses Jahr !?
+Falscher Monat !?:LOKAL:BAKop
+JJJJ
+EingabeEingabe o.k.
+Weiter
+Weitere BA erfassen?
+ Bitte DM Netto eingeben!
+ Preis vergessen !
+ Menge vergessen ! Keine Menge ohne Artikel-Nr. !!!
+:SERVER:dekoart.db
+ArtikelNrArtikel-Nr. 
+ nicht vorhanden!
+EKPREIS:LOKAL:BAPOS
+FILIALE
+Lieferant
+RGNr
+RGDatum
+ReklaDat
+WENummer
+:SERVER:Dekostrg.db
+write
+Halt!)Ein anderer Benutzer bearbeitet Tabelle  
+ !!!
+BANR
+BANr:LOKAL:BAKOP
+BuchDat
+User
+Filiale. vergessen!
+:SERVER:dekofil.db
+Filiale
+Filiale nicht vorhanden!
+KostStelle
+KOSTELLE
+EingKto
+WARKTO
+LiefNr. vergessen!
+:SERVER:dekolif.db
+LiefNr
+Lieferant-Nr. nicht vorhanden!
+ZahlZiel
+ZAHLART
+Land
+LAND
+MWSTP
+Benutzerk
+rzel vergessen!
+:SERVER:dekoma.db
+Mitarbeiter. nicht vorhanden!
+Vorzeichen vergessen!
+ACHTUNG
+Vorzeichen nur 6 - 9 ! *Bei Bonus mu
+ Filiale 10 eingegeben werden
+Vorzeichen
+WENummer vorhanden 
+RechnArt
+WENummer mu
+ 6stellig sein !
+ Falscher Markt ???
+:SERVER:invWE.db
+WENUMMER"Wareneingang ist nach Inventur !!!
+' Es sind schon Positionen vorhanden !!!
+:SERVER:DEKOSTRG.db
+ Bitte andere BA erfassen !!!
+.WENummer bei diesem Vorzeichen nicht zul
+ssig!
+Es sind Positionen vorhanden

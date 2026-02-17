@@ -1,0 +1,138 @@
+This program must be run under Microsoft Windows.
+DEKOMENU
+LIBENTRY
+ENDE
+SELF
+MENUEKONTROLLE
+MENUEKONTROLLE
+SELF
+MENUEKONTROLLE
+SELF
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+TableFrame
+Header
+Record
+Field
+Group
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+MENUEKONTROLLE
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+      else  
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endif
+endmethod
+keyPhysical
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+action(DataBeginEdit)
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endmethod
+open
+C:\PDOXWIN\DEFAULT.FT
+:SERVER:DEKOCTRL.DB
+User
+Formular
+Objekt
+PARADOX
+intl
+Ende
+method pushButton(var eventInfo Event)
+close()
+endmethod
+pushButton
+Ende
+DEKOCTRL
+User
+Formular
+Objekt
+User
+method depart(var eventInfo MoveEvent)
+if MENUEKONTROLLE.editing=true
+then
+self.value=format("cu",self)
+endIf
+endmethod
+depart
+method arrive(var eventInfo MoveEvent)
+action(dataLockRecord)
+endmethod
+arrive
+Formular
+method depart(var eventInfo MoveEvent)
+if MENUEKONTROLLE.editing=true
+then
+self.value=format("cu",self)
+endIf
+endmethod
+depart
+Objekt
+method depart(var eventInfo MoveEvent)
+if MENUEKONTROLLE.editing=true
+then
+self.value=format("cu",self)
+endIf
+endmethod
+depart
+kontrolle
+Arial
+Arial
+Arial

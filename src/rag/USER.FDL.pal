@@ -1,0 +1,146 @@
+This program must be run under Microsoft Windows.
+user
+LIBENTRY
+%Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Field
+EditRegion
+Group
+Line
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+init
+Uses
+Type
+Const
+Proc
+USERANLAGE
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSUses
+|/-\
+UIOBJECT
+COVar
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+open
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+%s %d %d
+RulerVert
+RulkeyPhysical
+C:\PDOXWIN\DEFAULT.FT
+USERNAME.DB
+GNUMMER
+ANWENDER
+USRNT
+USRUNIX
+EMAIL
+FAXNR
+IN_FAX
+GRUPPEN
+PARADOX
+ascii
+ENDE
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTpushButton
+Ende
+USRNT
+USRNT : 
+ANWENDER
+ANWENDER : 
+GNUMMER
+|/-\
+UIOBJECT
+CONTAINER
+ACTIVE
+LASTMOUSECLICKED
+SUBJECT
+LASTMOUSERIGHTCLICKED
+SELF
+'^; 
+depart
+GNUMMER : 
+Formular
+Datum_Zeit
+Nutzer
+Datei
+EMAIL
+EMAIL : 
+FAXNR
+FAXNR : 
+GRUPPEN
+GRUPPE(N) : 
+IN_FAX
+IN_FAX : 
+KST : 
+USRUNIX
+USRUNIX : 
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Allgemein),W.2,ED,T
+LEISTE
+ENDE
+SELF
+USERANLAGE
+:SYSTEM:steuer.ldl

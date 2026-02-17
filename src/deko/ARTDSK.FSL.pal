@@ -1,0 +1,443 @@
+This program must be run under Microsoft Windows.
+ARTDSK
+LIBENTRY
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+BBWY
+MSGEND
+ZAHL
+SELF
+QUERY
+:SERVER:DEKOART.DB | ArtikelNr | ArtikelBezeichnung | VPreis0 |
+                   | Check     | Check              | Check   |
+                   | Check     | Check              | Check   |
+:SERVER:DEKOART.DB | EkPreis | WG     |
+  | Check   | Check  |
+  | Check   | Check  |
+:SERVER:DEKOART.DB | Gebinde | Lieferant| EAN1   |
+                       | Check   | Check    | Check  |
+                       | Check   | Check    | Check  |
+:SERVER:DEKOART.DB | EAN2   | LiefArtNr |
+                       | Check  | Check     |
+                       | Check  | Check     |
+:SERVER:DEKOART.DB | ListFix         | ListVar | UWGP2  |EinlDatum     |AendDatum      |DskDatum|KZ   |
+                   | Check nicht "*" | Check   | Check  |check >-1 |check          |check   |check|
+                   | Check nicht "*" | Check   | Check  |check         |check >-1  |check   |check|
+ENDQUERY
+MSGEND
+QUERY
+:SERVER:DEKOART.DB |DskDatum       |
+                   |aendernzu today|
+ ENDQUERY
+MSGEND
+BBWY
+MSGEND
+SELF
+ZAHL
+QUERY
+:SERVER:DEKOART.DB |ArtikelNr|ArtikelBezeichnung|VPreis0|VPreis1|Preh |FMin |FMax |DatumAb|EkPreis|MWSt |WG   |X    |VPreis2|VPreis3|Gebinde|Lieferant|EAN1 |EAN2 |GGVS |Gewicht|
+                       |check    |check             |check  |check  |check|check|check|check  |check  |check|check|check|check  |check  |check  |check    |check|check|check|check  |   
+ ENDQUERY
+5>-$
+MSGEND
+BBWY
+X.Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+Group
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+VerArb
+dskdat
+DskWdhlg
+DskAus
+ARTIKELDISKETTEN
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter()
+then
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+; Anweisungen f
+r jedes Objekt im Formular.
+else
+; Anweisungen nur f
+r das Formular.
+endIf
+endIf
+endMethod
+keyPhysical
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+Library
+endVar
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+C:\PDOXWIN\DEFAULT.FT
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+close()
+endMethod 
+pushButton
+ENDE
+Formular
+Datum_Zeit
+Nutzer
+Datei
+ALLESCHALTER
+PB1Grp
+method depart(var eventInfo MoveEvent)
+endmethod
+depart
+method pushButton(var eventInfo Event)
+self.name="ArtDisk ausspielen"
+zahl.Font.color=red
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB1"
+if msgQuestion("Artikel-Diskette ? ","Artikel-Stamm ausspielen ?")="Yes" then
+lib.msg("einen Momemt bitte...")
+VerArb()
+lib.msgend()
+msgInfo("ARTIKEL-STAMM", "
+bertragung beendet")
+endIf 
+zahl.Font.color=Black
+endMethod
+pushButton
+method VerArb()
+fs  FileSystem
+Query
+tbl Table
+TblTemp String 
+ENDVAR
+q = Query
+:SERVER:DEKOART.DB |ArtikelNr|ArtikelBezeichnung|VPreis0|VPreis1|Preh |FMin |FMax |DatumAb|EkPreis|MWSt |WG   |X    |VPreis2|VPreis3|Gebinde|Lieferant|EAN1 |EAN2 |GGVS |Gewicht|
+                       |check    |check             |check  |check  |check|check|check|check  |check  |check|check|check|check  |check  |check  |check    |check|check|check|check  |   
+ endQuery
+if not executeQBE(q,":SERVERINFO:Arttemp.db") then
+   errorshow()
+ else
+exportASCIIFix(":SERVERINFO:ARTTEMP.DB",":LOKAL:ARTIKELA.TXT",":PRG:DEKOARTC.DB",False)
+execute("C:\\PDOXWIN\\DEKO\\ARTIKAUS.PIF",Yes,WinStyleDefault)
+fs.delete(":LOKAL:D-PR-MC.ZIP")
+fs.delete(":LOKAL:ARTIKELA.TXT")
+execute("C:\\PDOXwin\\DEKO\\ARTIKZIP.PIF",Yes,WinStyleDefault)
+TblTemp =":SERVERINFO:ARTTEMP.DB"
+tbl.attach(TblTemp)
+tbl.delete()
+MsgInfo("Diskette","Bitte Artikel-Diskette einlegen !")
+DskAus()
+endIf
+endMethod
+VerArb
+method DskWdhlg()
+if msgQuestion("Weiter ? ","Weitere Diskette ausspielen ?")="Yes"then
+DskAus()
+else
+endIf
+endmethod
+DskWdhlg
+method DskAus()
+var 
+fs FileSystem
+QuelleA,QuelleB,Ziel,DMCPR String
+endVar
+QuelleA=":LOKAL:d-pr-mc.zip"
+Ziel   ="a:\\d-pr-mc.zip"
+Lib.Msg("einen Moment bitte...")
+if fs.findFirst(QuelleA) then
+fs.copy(QuelleA, Ziel) 
+lib.MsgEnd()
+DskWdhlg()
+else
+MsgStop("Datei(n) nicht gefunden", QuelleA +" oder "+QuelleB)
+endIf
+endmethod
+DskAus
+zahl
+Artikel-Diskette (komplett) ausspielen
+PB2GRP
+method pushButton(var eventInfo Event)
+self.name="ArtProt drucken"
+zahl.Font.color=red
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB2"
+if msgQuestion("
+nderungs-Protokoll ","Artikel-Protokoll drucken ?")="Yes" then
+lib.msg("einen Moment bitte...")
+VerArb()
+lib.msgend()
+endIf 
+if MsgQuestion("DskDatum","Update Ausspieldatum im Artikel-Stamm")="Yes" then
+dskDat()
+endIf
+zahl.Font.color=black
+endMethod
+pushButton
+method VerArb()
+Dat String
+tc   TCursor
+Query
+rep Report
+ENDVAR
+tc.open(":SERVER:DEKOART.DB")
+dat=tc."DskDatum"
+tc.Close()
+      
+lib.msg("einen Moment bitte...")
+q = query
+:SERVER:DEKOART.DB | ArtikelNr | ArtikelBezeichnung | VPreis0 |
+                   | Check     | Check              | Check   |
+                   | Check     | Check              | Check   |
+:SERVER:DEKOART.DB | EkPreis | WG     |
+  | Check   | Check  |
+  | Check   | Check  |
+:SERVER:DEKOART.DB | Gebinde | Lieferant| EAN1   |
+                       | Check   | Check    | Check  |
+                       | Check   | Check    | Check  |
+:SERVER:DEKOART.DB | EAN2   | LiefArtNr |
+                       | Check  | Check     |
+                       | Check  | Check     |
+:SERVER:DEKOART.DB | ListFix         | ListVar | UWGP2  |EinlDatum     |AendDatum      |DskDatum|KZ   |
+                   | Check nicht "*" | Check   | Check  |check >~Dat-1 |check          |check   |check|
+                   | Check nicht "*" | Check   | Check  |check         |check >~Dat-1  |check   |check|
+EndQuery
+if not executeQBE(q,":LOKAL:AendArt.db") then
+   errorshow()
+else
+lib.msgEnd()
+rep.open(":PRG:Aendart.rdl")
+rep.print()
+rep.close()
+endIf
+endMethod
+VerArb
+method dskdat()
+var 
+q Query 
+ArtTbl String
+tbl Table
+endvar
+ArtTbl =":SERVER:DEKOART.DB"
+Tbl.Attach(ArtTbl)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + ArtTbl + " !!!")
+    return
+ else
+addPassword("buffer")
+lib.msg("einen Moment bitte...")
+q = Query
+:SERVER:DEKOART.DB |DskDatum       |
+                   |aendernzu today|
+ endQuery
+if not executeQBE(q,":SERVER:DEKOART.db") then
+   errorshow()
+else
+tbl.attach(ArtTbl)
+tbl.unlock("write") 
+removePassword("buffer")
+lib.msgEnd()
+endIf
+endIf
+endmethod
+dskdat
+Zahl
+nderungs-Protokoll drucken
+Auswahl :
+anwahl
+method depart(var eventInfo MoveEvent)
+nummer String
+knopf,knopfGruppe
+UIOBJECT
+form Form
+ALLE,gruppe,formular string
+FileSystem
+endVar
+if Anwahl.value=Blank()
+then
+else
+nummer ="PB"+anwahl.value
+Gruppe="PB"+anwahl.value+"GRP"
+Alle
+="ALLESCHALTER"
+if knopf.attach(nummer)
+then
+knopfGruppe.attach(ALLE)
+if KnopfGruppe.visible=true
+  then
+knopfGruppe.attach(Gruppe)
+if KnopfGruppe.visible=true
+then
+knopf.pushButton()
+else
+lib.msg("Programm gesperrt : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+else
+lib.msg("Alle Programme gesperrt ! ")
+sleep(500)
+lib.msgEnd()
+endIf
+else
+formular=":PRG:"+self.value+".FDL"
+if fs.findfirst(formular)then
+form.open(formular)
+else
+lib.msg("Programm nicht existent : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+endIf
+endIf
+disableDefault
+anwahl.moveto()
+anwahl=blank()
+endmethod
+depart
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+:PRG:bbwy.ldl
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : 
+ArtProt drucken
+nderungs-Protokoll 
+Artikel-Protokoll drucken ?
+einen Moment bitte...
+DskDatum%Update Ausspieldatum im Artikel-Stamm
+:SERVER:DEKOART.DB
+:LOKAL:AendArt.db
+:PRG:Aendart.rdl
+write
+Halt!)Ein anderer Benutzer bearbeitet Tabelle  
+ !!!
+buffer
+:SERVER:DEKOART.db
+ArtDisk ausspielen
+Artikel-Diskette ? 
+Artikel-Stamm ausspielen ?
+einen Momemt bitte...
+ARTIKEL-STAMM
+bertragung beendet
+:SERVERINFO:Arttemp.db
+:SERVERINFO:ARTTEMP.DB
+:LOKAL:ARTIKELA.TXT
+:PRG:DEKOARTC.DB
+C:\PDOXWIN\DEKO\ARTIKAUS.PIF
+:LOKAL:D-PR-MC.ZIP
+C:\PDOXwin\DEKO\ARTIKZIP.PIF
+Diskette!Bitte Artikel-Diskette einlegen !
+Weiter ? 
+Weitere Diskette ausspielen ?
+:LOKAL:d-pr-mc.zip
+a:\d-pr-mc.zip
+Datei(n) nicht gefunden
+ oder 

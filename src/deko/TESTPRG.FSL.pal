@@ -1,0 +1,609 @@
+This program must be run under Microsoft Windows.
+TESTPRG
+LIBENTRY
+LEISTE
+BBWY
+STEUER
+SUCH
+SUCHGRP
+ARTIKELBEZEICHNUNG
+ENDE
+ARTIKELNR
+BBWY
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+PRINTBACKWARDS
+MAKECOPIES
+PANELOPTIONS
+NCOPIES
+STARTPAGE
+ENDPAGE
+STARTPAGENUM
+PAGEINCREMENT
+XOFFSET
+YOFFSET
+ORIENT
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+SELF
+BBWY
+BBWY
+FELD
+SUCH
+SUCH1
+SELF
+FELD
+SELF
+ARTIKELBEZEICHNUNG
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+PRECHTS
+FELD
+SUCH1
+TEST
+NEXT
+SUCH
+PRECHTS
+PRECHTS
+MSGEND
+MSGEND
+MSGEND
+MSGEND
+SUCH
+SUCH1
+TEST
+PLINKS
+FELD
+PLINKS
+PLINKS
+ZAHL
+ZAHL
+MSGEND
+ACTIVE
+ACTIVE
+ACTIVE
+ACTIVE
+BBWY
+jSBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Group
+Bitmap
+Field
+List
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX28
+test
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open("bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+  else
+      If  eventInfo.vChar() = "VK_NUMPAD1" or
+eventInfo.vChar() = "1" then
+         disableDefault
+         pushButton(PB1)
+        else      
+      If eventInfo.vChar() = "VK_NUMPAD2" or
+eventInfo.vChar() = "2" then
+         disableDefault
+         pushButton(PB2) 
+       else
+     if eventInfo.vChar() = "VK_F1" then
+        disableDefault
+if ArtikelBezeichnung.focus=true
+then
+        
+suchgrp.visible=true
+such.moveto()
+else
+if suchgrp.visible=true
+THEN
+ArtikelNr.moveto()
+   ArtikelBezeichnung.moveto()   
+endIf   
+endIf   
+endIf   
+        
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endIf   
+endif
+endIf   
+else
+endIf
+endmethod
+keyPhysical
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+Library
+Form
+Form
+endVar
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+C:\PDOXWIN\DEFAULT.FT
+:SERVER:DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+VPreis0
+Lieferant
+PARADOX
+intl
+einTc,tc
+TCursor
+x,Best,FilBest,UBest,Umsa,UVK, Fil,Umschl String
+table
+Query
+Monat
+Date
+mm,mm1
+   anytype
+Report
+endVar
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+close()
+endMethod 
+pushButton
+ENDE
+Mover
+method pushButton(var eventInfo Event)
+active.Action(DataEnd)
+endmethod
+pushButton
+Next
+method pushButton(var eventInfo Event)
+active.Action(DataNextRecord)
+endmethod
+pushButton
+Prior
+method pushButton(var eventInfo Event)
+active.Action(DataPriorRecord)
+endmethod
+pushButton
+Home
+method pushButton(var eventInfo Event)
+active.Action(DataBegin)
+endmethod
+pushButton
+Satzz
+hler
+"ArtikelNr.recno"+" von "+"ArtikelNr.nrecords"
+calcField
+method pushButton(var eventInfo Event)
+Menge1 =100
+Wert1 =1000
+Menge =500
+Wert =5000
+if Lib.isAssigned()
+then
+lib.Msg("Einen Moment bitte..")
+sleep(1500)
+lib.Msg("Bestands-Werte f
+r  Filiale Gesamt-Menge : "+String(Menge)+"\n"+
+        "Gesamt-Wert : "+String(Wert)+"\n"+
+   "d
+jkvnd
+vknd
+kvnd
+vknyv
+kn")
+sleep(1500)
+lib.MsgEnd()
+endIf
+endmethod
+pushButton
+Formular
+Datum_Zeit
+Nutzer
+Datei
+method newValue(var eventInfo Event)
+if d1="x" then
+d1="y"
+dodefault
+endIf
+endmethod
+newValue
+Sortieren nach Namen
+method newValue(var eventInfo Event)
+if d="x" then
+d="y"
+endIf
+endmethod
+newValue
+Sortieren nach Nummer
+ArtikelNr
+ArtikelBezeichnung
+VPreis0
+Lieferant
+method pushButton(var eventInfo Event)
+action(DataSearchReplace)
+endmethod
+pushButton
+SearchRpl
+Name1
+PB1GRP
+method depart(var eventInfo MoveEvent)
+endmethod
+depart
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+MsgInfo("TEST","Knopf gedr
+ckt")
+zahl.Font.color=black
+endmethod
+pushButton
+zahl
+Artikel-Diskette (komplett) ausspielen
+ArtListGRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+MsgInfo("TEST","Knopf gedr
+ckt")
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+nderungs-Protokoll drucken
+suchgrp
+method depart(var eventInfo MoveEvent)
+self.visible=false
+endmethod
+depart
+method open(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endmethod
+open
+method close(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endmethod
+close
+method arrive(var eventInfo MoveEvent)
+such=""
+feld=""
+such1=""
+endmethod
+arrive
+Prior
+method pushButton(var eventInfo Event)
+plinks.frame.color=red
+tc.attach(Test)
+if such1.isblank()
+then
+lib.msg("suche  : "+such)
+if tc.locatePriorPattern("ArtikelBezeichnung",such)
+then
+test.moveToRecord(tc)
+lib.msgEnd()
+else
+lib.msgEnd()
+msgInfo(such,"Kein weiterer Satz gefunden")
+endIf
+else
+lib.msg("Suche  : "+such+"  "+feld+" : "+such1)
+if tc.locatePriorPattern(feld,such1,"ArtikelBezeichnung",such)
+then
+test.moveToRecord(tc)
+lib.msgEnd()
+else
+lib.msgEnd()
+msgInfo(such+"  "+feld+" : "+such1,"Kein weiterer Satz gefunden")
+endIf
+endIf
+plinks.frame.color=gray
+endmethod
+pushButton
+method arrive(var eventInfo MoveEvent)
+plinks.frame.color=black
+endmethod
+arrive
+method depart(var eventInfo MoveEvent)
+plinks.frame.color=gray
+endmethod
+depart
+plinks
+Next
+method pushButton(var eventInfo Event)
+prechts.frame.color=red
+tc.attach(Test)
+if such1.isblank()
+then
+lib.msg("suche  : "+such)
+if tc.locateNextPattern("ArtikelBezeichnung",such)
+then
+DisableDefault
+next.moveto()
+test.moveToRecord(tc)
+lib.msgEnd()
+else
+lib.msgEnd()
+DisableDefault
+next.moveto()
+msgInfo(such,"Kein weiterer Satz gefunden")
+endIf
+else
+lib.msg("Suche : "+such+"  "+feld+" : "+such1)
+if tc.locateNextPattern(feld,such1,"ArtikelBezeichnung",such)
+then
+DisableDefault
+next.moveto()
+test.moveToRecord(tc)
+lib.msgEnd()
+else
+DisableDefault
+next.moveto()
+lib.msgEnd()
+msgInfo(such+"  "+feld+" : "+such1,"Kein weiterer Satz gefunden")
+endIf
+endIf
+prechts.frame.color=black
+endmethod
+pushButton
+method arrive(var eventInfo MoveEvent)
+prechts.frame.color=black
+endmethod
+arrive
+method depart(var eventInfo MoveEvent)
+prechts.frame.color=gray
+endmethod
+depart
+prechts
+such
+method depart(var eventInfo MoveEvent)
+if self.isblank()
+then
+disableDefault
+ArtikelBezeichnung.moveto()
+endIf
+endmethod
+depart
+such1
+method depart(var eventInfo MoveEvent)
+if self.isblank()
+ not feld.isblank()
+then
+disableDefault
+feld.moveto()
+endIf
+if feld.isblank()
+ not self.isblank()
+then
+disableDefault
+self.blank()
+feld.moveto()
+endIf
+endmethod
+depart
+feld
+VPreis0
+Lieferant
+EkPreis
+UWGP2
+method pushButton(var eventInfo Event)
+db DataBase
+tbl1
+String
+Table
+tabelle
+TableView
+endVar
+tc.open(":LOKAL:test.DB")
+;tc.locate("DBName","SERVER")
+;db.open(tc.DBName)
+;tabelle.open(tc.TableName)
+tbl1=tc.TableName
+tbl.attach(tbl1)
+     
+   tbl=create tbl1
+         struct "test.db"
+         endCreate
+endmethod
+pushButton
+Umstrukturieren Tabelle
+Auswahl :
+anwahl
+method depart(var eventInfo MoveEvent)
+nummer String
+knopf,knopfGruppe
+UIOBJECT
+form Form
+ALLE,gruppe,formular string
+FileSystem
+endVar
+if Anwahl.value=Blank()
+then
+else
+nummer ="PB"+anwahl.value
+Gruppe="PB"+anwahl.value+"GRP"
+Alle
+="ALLESCHALTER"
+if knopf.attach(nummer)
+then
+knopfGruppe.attach(ALLE)
+if KnopfGruppe.visible=true
+  then
+knopfGruppe.attach(Gruppe)
+if KnopfGruppe.visible=true
+then
+knopf.pushButton()
+else
+lib.msg("Programm gesperrt : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+else
+lib.msg("Alle Programme gesperrt ! ")
+sleep(500)
+lib.msgEnd()
+endIf
+else
+formular=":PRG:"+self.value+".FDL"
+if fs.findfirst(formular)then
+form.open(formular)
+else
+lib.msg("Programm nicht existent : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+endIf
+endIf
+disableDefault
+anwahl.moveto()
+anwahl=blank()
+endmethod
+depart
+method pushButton(var eventInfo Event)
+Report
+repINfo ReportPrintInfo
+endVar
+rep.open("ErfeinK2.rsl")
+rep.
+berschrift="TEST"
+endmethod
+pushButton
+Report
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+bbwy.ldl
+VK_NUMPAD1
+VK_NUMPAD2
+VK_F1ErfeinK2.rsl
+BERSCHRIFT
+TEST
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : 
+:LOKAL:test.DB
+TABLENAME
+test.db
+suche  : 
+ArtikelBezeichnung
+Kein weiterer Satz gefunden
+Suche : 
+Suche  : 
+Knopf gedr
+Einen Moment bitte..+Bestands-Werte f
+r  Filiale Gesamt-Menge : 
+Gesamt-Wert : 
+jkvnd
+vknd
+kvnd
+vknyv
+ArtikelNr.recno
+ von 
+ArtikelNr.nrecords

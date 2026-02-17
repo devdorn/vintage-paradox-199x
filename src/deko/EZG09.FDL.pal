@@ -1,0 +1,98 @@
+This program must be run under Microsoft Windows.
+EZG09
+LIBENTRY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+TableFrame
+Header
+Text
+Record
+Field
+Button
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+D:\PDOX50\DEFAULT.FT
+F:\PDOXDATA\EKFRECH.DB
+LifNr
+Netto
+RechDat
+RechNr
+WeNum
+PARADOX
+intl
+F:\PDOXDATA\DEKOLIF.DB
+LiefNr
+Name1
+Name2
+PARADOX
+intl
+F:\PDOXDATA\DEKOFIL.DB
+Filiale
+MarktName
+PARADOX
+intl
+EKFRECH
+LifNr
+Netto
+RechDat
+RechNr
+WeNum
+LifNr
+Netto
+RechDat
+RechNr
+WeNum
+Name1
+Name2
+MarktName
+Geliefert an:
+Anzeige Rechnungsablage  Fibu-Daten  DEKO
+pushButton
+ ENDE 
+pushButton
+     >     
+pushButton
+ SUCHEN 
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+N(Windows Kurz),DWSMSDSYSOS

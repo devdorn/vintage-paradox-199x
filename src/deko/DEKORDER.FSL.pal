@@ -1,0 +1,927 @@
+This program must be run under Microsoft Windows.
+g(Pg(
+DEKORDER
+LIBENTRY
+BESTELL_STORNO
+ENDE
+LEISTE
+BBWY
+STEUER
+BBWY
+BBWY
+QUERY
+ :SERVER:ORDERARK |OrderNr|Liefdat |BuchDat|
+      EINFUEGEN|   |"gel
+scht"|today|
+ENDQUERY
+QUERY
+ :LOKAL:ORDERKOP|OrderNr|
+            loeschen|   |  
+ENDQUERY
+QUERY
+ :LOKAL:ORDERPOS|OrderNr|
+            loeschen|   |  
+ENDQUERY
+MSGEND
+ZAHL
+SELF
+TEXT
+BBWY
+ZAHL
+SELF
+BBWY
+SELF
+ZAHL
+TEXT
+QUERY
+:LOKAL:ORDERKOP.DB | OrderNr | Firma  | Filiale | Lieferant | Vorzeichen | BruttoDM |
+         | Check   | Check  | Check   | Check     | Check      | Check    |
+:LOKAL:ORDERKOP.DB | NettoDM | MWStP  | MWStDM | OrderDat | LiefDat | Bemerkung |
+         | Check   | Check  | Check  | Check    | Check   | Check     |
+:LOKAL:ORDERKOP.DB | MM     | JJJJ   | Land   | User   | BuchDat | KZ     | WENummer |
+         | Check  | Check  | Check  | Check  | Check   | Check nicht "B" | Check    |
+:LOKAL:ORDERKOP.DB | RGNummer | AKZ     |
+         | Check    | Check nicht 1 |
+ENDQUERY
+QUERY
+:LOKAL:ORDERKOP.DB | KZ |
+            
+| aendernzu B  |
+ENDQUERY
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+PRINTBACKWARDS
+MAKECOPIES
+PANELOPTIONS
+NCOPIES
+STARTPAGE
+ENDPAGE
+STARTPAGENUM
+PAGEINCREMENT
+XOFFSET
+YOFFSET
+ORIENT
+QUERY
+ORDERKOP.DB | OrderNr |
+            | Check   |
+ENDQUERY
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+PRINTBACKWARDS
+MAKECOPIES
+PANELOPTIONS
+NCOPIES
+STARTPAGE
+ENDPAGE
+STARTPAGENUM
+PAGEINCREMENT
+XOFFSET
+YOFFSET
+ORIENT
+QUERY
+:LOKAL:ORDERKOP.DB | OrderNr | Firma  | Filiale | Lieferant | Vorzeichen | BruttoDM |
+            | Check   | Check  | Check   | Check     | Check      | Check    |
+:LOKAL:ORDERKOP.DB | NettoDM | MWStP  | MWStDM | OrderDat | LiefDat | Bemerkung |
+            | Check   | Check  | Check  | Check    | Check   | Check     |
+:LOKAL:ORDERKOP.DB | MM     | JJJJ   | Land   | User   | BuchDat | KZ     | WENummer |
+            | Check  | Check  | Check  | Check  | Check   | Check  | Check    |
+:LOKAL:ORDERKOP.DB | RGNummer | AKZ     |
+            | Check    | Check 1 |
+ENDQUERY
+NAME
+MASTERTABLE
+QUERYSTRING
+RESTARTOPTIONS
+PRINTBACKWARDS
+MAKECOPIES
+PANELOPTIONS
+NCOPIES
+STARTPAGE
+ENDPAGE
+STARTPAGENUM
+PAGEINCREMENT
+XOFFSET
+YOFFSET
+ORIENT
+BBWY
+ZAHL
+SELF
+BBWY
+MSGEND
+SELF
+ZAHL
+QUERY
+| OrderNr      | AKZ |
+                  | _Verbindung1 | 1   |
+| OrderNr            | Pos    | Filiale | Lieferant | ArtikelNr |
+                  | Check _Verbindung1 | Check  | Check   | Check     | Check     |
+ | OrderDat | ArtikelBezeichnung | VE     | VEAnz  |
+                   | Check    | Check              | Check  | Check  |
+| VEEinheit | VEFakt | BestMenge | LiefMenge | EKPreis | PosWert |
+                   | Check     | Check  | Check     | Check     | Check   | Check   |
+| LiefDiff | MM     | JJJJ   | WENummer |
+                  | Check    | Check  | Check  | Check    |
+ENDQUERY
+QUERY
+ | OrderNr| Firma  | Filiale | Lieferant | Vorzeichen |
+                    | Check | Check  | Check   | Check     | Check      |
+| BruttoDM | NettoDM | MWStP  | MWStDM | OrderDat | LiefDat |
+            | Check    | Check   | Check  | Check  | Check    | Check   |
+ | Bemerkung | MM     | JJJJ   | Land   | User   | BuchDat |
+            | Check     | Check  | Check  | Check  | Check  | Check   |
+ | KZ     | WENummer | RGNummer | AKZ     |
+                   | Check  | Check    | Check    |  1 |
+ENDQUERY
+QUERY
+| OrderNr      | AKZ |
+                  | _Verbindung1 | 1   |
+| OrderNr            |
+ LOESCHEN| _Verbindung1 | 
+ENDQUERY
+QUERY
+ | AKZ |
+ LOESCHEN | 1   |
+ENDQUERY
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+BBWY
+x[Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Group
+Field
+TableFrame
+Header
+Record
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+Print
+PrintSeite
+Print2
+Print3
+Seitennum
+bergab
+BESTELLUNGEN
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+        else
+ if eventInfo.vChar() = "VK_F12" then
+        disableDefault
+        form.open(":PRG:Orderval.fdl")
+        else   
+ if eventInfo.vChar() = "VK_F7" then
+        disableDefault
+if Bestell_Storno.visible=true
+then 
+Bestell_Storno.visible=False
+else
+Bestell_Storno.visible=true
+endIf
+        else   
+    
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endif
+endif
+endif
+endMethod
+keyPhysical
+Uses objectPal
+BBWY()
+STEUER()
+Leiste()
+Msg(Text1 String)
+MsgEnd()
+endUses
+Uses
+Library
+Form
+form
+endVar
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+if Lib.isAssigned()
+then
+lib.Leiste()
+endIf
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+lib.open(":PRG:bbwy.ldl",GlobalToDesktop)then
+lib.BBWY()
+lib.steuer()
+else
+endif
+endif
+endmethod
+open
+method close(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+endif
+endmethod
+close
+C:\PDOXWIN\DEFAULT.FT
+ORDERKOP.DB
+OrderNr
+PARADOX
+intl
+Page1
+Ende
+method pushButton(var eventInfo Event)
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+close()
+endMethod 
+pushButton
+ENDE
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Auswahl :
+anwahl
+method depart(var eventInfo MoveEvent)
+nummer String
+knopf,knopfGruppe
+UIOBJECT
+form Form
+ALLE,gruppe,formular string
+FileSystem
+endVar
+if Anwahl.value=Blank()
+then
+else
+nummer ="PB"+anwahl.value
+Gruppe="PB"+anwahl.value+"GRP"
+Alle
+="ALLESCHALTER"
+if knopf.attach(nummer)
+then
+knopfGruppe.attach(ALLE)
+if KnopfGruppe.visible=true
+  then
+knopfGruppe.attach(Gruppe)
+if KnopfGruppe.visible=true
+then
+knopf.pushButton()
+else
+lib.msg("Programm gesperrt : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+else
+lib.msg("Alle Programme gesperrt ! ")
+sleep(500)
+lib.msgEnd()
+endIf
+else
+formular=":PRG:"+self.value+".FDL"
+if fs.findfirst(formular)then
+form.open(formular)
+else
+lib.msg("Programm nicht existent : "+anwahl)
+sleep(400)
+lib.msgEnd()
+endIf
+endIf
+endIf
+disableDefault
+anwahl.moveto()
+anwahl=blank()
+endmethod
+depart
+ALLESCHALTER
+PB4GRP
+bergabe in Bestelldatei
+method pushButton(var eventInfo Event)
+TCursor
+q     Query
+Table
+endVar
+zahl.Font.color=red
+self.name="
+bergabe_Bestelldatei"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB4"
+if tc.open(":LOKAL:ORDERKOP.DB") then
+   if tc.isEmpty() then
+  msgStop("
+bergabe", "Keine Daten vorhanden !")
+  else
+   if not tc.locate("AKZ",1) then
+     
+ msgStop("
+bergabe", "Keine Bestellung zur 
+bergabe freigegeben !")
+else
+tc.close()
+if MsgQuestion("Archiv","Bestellungen 
+bergeben")="Yes" then
+lib.msg("Bestelldaten werden 
+bergeben...")
+bergab()
+lib.msgEnd()
+endIF
+endIF
+endIF
+endIF
+zahl.Font.color=black
+endMethod
+pushButton
+method 
+bergab()
+Archtbl,Archtbl1,OrderPo,OrderKo String
+tbl,tbl1,tbl2,tbl3   Table
+Query
+endVar
+ArchTbl =":SERVER:ORDERARK.DB"
+OrderKo=":LOKAL:ORDERKOP.db"
+ArchTbl1 =":SERVER:ORDERARP.DB"
+OrderPo=":LOKAL:ORDERPOS.db"
+Tbl.Attach(ArchTbl)
+  if not tbl.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + ArchTbl + " !!!")
+    return
+ else
+Tbl1.Attach(ArchTbl1)
+  if not tbl1.lock("write") then
+    msgStop("Halt!", "Ein anderer Benutzer bearbeitet Tabelle  " + ArchTbl1 + " !!!")
+    return
+ else
+q=Query
+~ORDERKO| OrderNr      | AKZ |
+                  | _Verbindung1 | 1   |
+~ORDERPO| OrderNr            | Pos    | Filiale | Lieferant | ArtikelNr |
+                  | Check _Verbindung1 | Check  | Check   | Check     | Check     |
+~ORDERPO | OrderDat | ArtikelBezeichnung | VE     | VEAnz  |
+                   | Check    | Check              | Check  | Check  |
+~ORDERPO| VEEinheit | VEFakt | BestMenge | LiefMenge | EKPreis | PosWert |
+                   | Check     | Check  | Check     | Check     | Check   | Check   |
+~ORDERPO| LiefDiff | MM     | JJJJ   | WENummer |
+                  | Check    | Check  | Check  | Check    |
+EndQuery
+if not executeQBE(q,":PRIVAT:ANTWORT.DB")then
+errorshow()
+return
+else
+Tbl2.Attach(":PRIVAT:ANTWORT.DB")
+Tbl2.add(ArchTbl1, true, false)
+q=Query
+~ORDERKO | OrderNr| Firma  | Filiale | Lieferant | Vorzeichen |
+                    | Check | Check  | Check   | Check     | Check      |
+~ORDERKO| BruttoDM | NettoDM | MWStP  | MWStDM | OrderDat | LiefDat |
+            | Check    | Check   | Check  | Check  | Check    | Check   |
+~ORDERKO | Bemerkung | MM     | JJJJ   | Land   | User   | BuchDat |
+            | Check     | Check  | Check  | Check  | Check  | Check   |
+~ORDERKO | KZ     | WENummer | RGNummer | AKZ     |
+                   | Check  | Check    | Check    |  1 |
+EndQuery
+if not executeQBE(q,":PRIVAT:ANTWORT.DB")then
+errorshow()
+return
+else
+Tbl3.Attach(":PRIVAT:ANTWORT.DB")
+Tbl3.add(ArchTbl, true, false)
+tbl.unlock("write")
+tbl1.unlock("write")
+q=Query
+~ORDERKO| OrderNr      | AKZ |
+                  | _Verbindung1 | 1   |
+~ORDERPO| OrderNr            |
+ LOESCHEN| _Verbindung1 | 
+EndQuery
+if not executeQBE(q,":PRIVAT:ANTWORT.DB")then
+errorshow()
+return
+else
+q=Query
+~ORDERKO | AKZ |
+ LOESCHEN | 1   |
+EndQuery
+if not executeQBE(q,":PRIVAT:ANTWORT.DB")then
+errorshow()
+return
+else
+msgInfo("
+bergabe","Bestelldaten sind 
+bergeben")
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endmethod
+bergab
+Zahl
+PB3GRP
+Korrektur Bestellungen
+method pushButton(var eventInfo Event)
+TCursor
+endVar
+zahl.Font.color=red
+self.name="Bestellungen korrigieren"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB3"
+if tc.open(":LOKAL:ORDERKop.DB") then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Korrektur", "Keine Daten vorhanden !")
+   else
+form.open(":PRG:ORDERKOR.FDL")
+endIf
+endIf
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+PB2GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Bestellungen drucken"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB2"
+if tc.open(":LOKAL:ORDERKop.DB") then
+   if tc.isEmpty() then
+      tc.close()
+      msgStop("Bestellungen", "Keine Daten vorhanden !")
+   else
+kopTc.open(":LOKAL:ORDERKOP.DB")
+scan KopTC :
+  Seitennum()
+endScan
+if text="Neue"
+then
+Print()
+else
+if text="Alle"
+then
+print2()
+else
+if text="Aktivierte"
+then
+Print3()
+endIf
+endIf
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endMethod
+pushButton
+method Print()
+rep 
+Report
+Query
+repInfo
+ReportPrintInfo
+TCursor
+endVar
+tc.open(":LOKAL:ORDERKOP.DB")
+if not tc.locate("KZ","")
+then
+tc.close()
+MsgInfo("Achtung","Keine neuen Bestellungen vorhanden !")
+else
+q=Query
+:LOKAL:ORDERKOP.DB | OrderNr | Firma  | Filiale | Lieferant | Vorzeichen | BruttoDM |
+         | Check   | Check  | Check   | Check     | Check      | Check    |
+:LOKAL:ORDERKOP.DB | NettoDM | MWStP  | MWStDM | OrderDat | LiefDat | Bemerkung |
+         | Check   | Check  | Check  | Check    | Check   | Check     |
+:LOKAL:ORDERKOP.DB | MM     | JJJJ   | Land   | User   | BuchDat | KZ     | WENummer |
+         | Check  | Check  | Check  | Check  | Check   | Check nicht "B" | Check    |
+:LOKAL:ORDERKOP.DB | RGNummer | AKZ     |
+         | Check    | Check nicht 1 |
+EndQuery
+if not executeQBE(q,":PRIVAT:ANTWORT.DB")
+then
+errorshow()
+return
+else
+repinfo.name=":PRG:Orderdrk.rdl"
+repinfo.MasterTable=":PRIVAT:ANTWORT.DB"
+rep.open(repinfo)
+rep.print()
+rep.close()
+if msgQuestion("Druckkennzeichen","Neue Bestellungen als gedruckt kennzeichnen")="Yes"
+then
+q=Query
+:LOKAL:ORDERKOP.DB | KZ |
+            
+| aendernzu B  |
+EndQuery
+if not executeQBE(q,":LOKAL:ORDERKOP.DB")
+then
+errorshow()
+return
+else
+endIf
+endIf
+endIf
+endIf
+endMethod
+Print
+method PrintSeite()
+tc TCursor
+Report
+Query
+RPI ReportPrintInfo
+endVar
+q=Query
+ORDERKOP.DB | OrderNr |
+            | Check   |
+EndQuery
+if not executeQBE(q,":PRIVAT:ANTWORT.DB")
+then
+errorshow()
+return
+else
+tc.open(":PRIVAT:ANTWORT.DB")
+RPI.name=":PRG:Orderdrk.rsl"
+scan tc :
+rpi.queryString="Query\n\n"+
+":LOKAL:ORDERKOP.DB | OrderNr | Firma  | Filiale | Lieferant | Vorzeichen | BruttoDM |\n"+
+           
+ "|Check "+String(tc."OrderNr") +"  | Check  | Check   | Check     | Check      | Check    |\n\n"+
+":LOKAL:ORDERKOP.DB | NettoDM | MWStP  | MWStDM | OrderDat | Bemerkung | MM     |\n"+
+            "| Check   | Check  | Check  | Check    | Check     | Check  |\n\n"+
+":LOKAL:ORDERKOP.DB | JJJJ   | Land   | User   | BuchDat |\n"+
+            "| Check  | Check  | Check  | Check   |\n\n"+
+"EndQuery"
+rep.open(RPI)
+rep.print()
+rep.close()
+endScan
+;rep.wait()
+endIf
+endmethod
+PrintSeite
+method Print2()
+rep 
+Report
+endVar
+rep.open(":PRG:Orderdrk.rdl")
+rep.print()
+rep.close()
+endmethod
+Print2
+method Print3()
+rep 
+Report
+Query
+repInfo
+ReportPrintInfo
+TCursor
+endVar
+tc.open(":LOKAL:ORDERKOP.DB")
+if not tc.locate("AKZ",1)
+then
+tc.close()
+MsgInfo("Achtung","Keine Bestellungen zur 
+bergabe gekennzeichnet !")
+else
+q=Query
+:LOKAL:ORDERKOP.DB | OrderNr | Firma  | Filiale | Lieferant | Vorzeichen | BruttoDM |
+            | Check   | Check  | Check   | Check     | Check      | Check    |
+:LOKAL:ORDERKOP.DB | NettoDM | MWStP  | MWStDM | OrderDat | LiefDat | Bemerkung |
+            | Check   | Check  | Check  | Check    | Check   | Check     |
+:LOKAL:ORDERKOP.DB | MM     | JJJJ   | Land   | User   | BuchDat | KZ     | WENummer |
+            | Check  | Check  | Check  | Check  | Check   | Check  | Check    |
+:LOKAL:ORDERKOP.DB | RGNummer | AKZ     |
+            | Check    | Check 1 |
+EndQuery
+if not executeQBE(q,":PRIVAT:ANTWORT.DB")
+then
+errorshow()
+return
+else
+repinfo.name=":PRG:Orderdrk.rdl"
+repinfo.MasterTable=":PRIVAT:ANTWORT.DB"
+rep.open(repinfo)
+rep.print()
+rep.close()
+endIf
+endIf
+endmethod
+Print3
+method Seitennum()
+Postc.open(":LOKAL:ORDERPOS.DB")
+PosTC.edit()
+num=1
+scan Postc for postc.OrderNr=koptc.OrderNr :
+seite = num /15
+seite=seite.ceil()
+PosTC.seite = seite
+num=num+1
+endscan
+endmethod
+Seitennum
+Seite, num Number
+tc,kopTc,PosTc
+TCursor
+q Query
+rep Report
+endVar
+Zahl
+Druck Bestellungen
+PB1GRP
+method pushButton(var eventInfo Event)
+zahl.Font.color=red
+self.name="Bestellungen erfassen"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+self.name="PB1"
+form.open(":PRG:OrderERF.fdl")
+zahl.Font.color=black
+endMethod
+pushButton
+Zahl
+Erfassen Bestellungen
+(Nicht 
+bergebene Bestellungen :*)
+Datensatzanzahl
+Auswahl
+method pushButton(var eventInfo Event)
+if text.value="Neue"
+then
+text.value="Alle"
+text.font.color=red
+else
+if text.value="Alle"
+then
+text.value="Aktivierte"
+text.font.color=darkred
+else
+if text.value="Aktivierte"
+then
+text.value="Neue"
+text.font.color=DarkBlue
+endIf
+endIf
+endIf
+endmethod
+pushButton
+Text
+Neue
+Bestell_Storno
+method pushButton(var eventInfo Event)
+query
+Bn   AnyType
+tc   TCursor
+endvar
+self.name="Bestell_Storno"
+if Lib.isAssigned()
+then
+lib.BBWY()
+endIf
+Bn =0
+      Bn.view("Bitte Bestell-Nr. eingeben")
+      
+if MsgQuestion("L
+schen","Bestellung l
+schen")="Yes" Then
+tc.open(":LOKAL:ORDERKOP.DB")      
+if not tc.locate("OrderNr",bn) then
+msgStop("Fehler","Bestellung nicht vorhanden")
+else
+if MsgQuestion("L
+schen","Bestellung  "+String(Bn)+" wirklich l
+schen ???")="Yes" then
+lib.msg("Bestellung "+String(Bn)+" wird gel
+scht...")
+       q = query
+ :SERVER:ORDERARK |OrderNr|Liefdat |BuchDat|
+      EINFUEGEN|~bn   |"gel
+scht"|today|
+endquery
+if not executeQBE(q,":SERVER:ORDERARK.DB") then
+   errorshow()
+return
+else
+       q = query
+ :LOKAL:ORDERKOP|OrderNr|
+            loeschen|~bn   |  
+endquery
+if not executeQBE(q,":LOKAL:ORDERKOP.db") then
+   errorshow()
+return
+else
+       q = query
+ :LOKAL:ORDERPOS|OrderNr|
+            loeschen|~bn   |  
+endquery
+if not executeQBE(q,":LOKAL:ORDERPOS.db") then
+   errorshow()
+return
+else
+lib.msgEnd()
+MsgInfo("L
+schen","Bestellung "+String(Bn)+" ist gel
+scht !")
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+zahl.Font.color=black
+endMethod
+pushButton
+Storno
+bergabe
+method action(var eventInfo ActionEvent)
+if eventInfo.Id()=DataInsertRecord or
+  eventINfo.id()=DataDeleteRecord
+then
+DisableDefault
+endIf
+endmethod
+action
+OrderNr1
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.vChar() = "VK_RETURN" 
+then
+DisableDefault
+Action(FieldDown)
+endIf
+if eventInfo.vChar() = "VK_ADD" 
+then
+DisableDefault
+Action(FieldUp)
+endIf
+endmethod
+keyPhysical
+bergabe
+Nein
+Keine 
+bergabe
+ noch getestet werden
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+MS Sans Serif
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+N(Integer),S-
+N(Allgemein),W.2,ED,T
+N(Windows Zahl),W.W,ENWDWLW
+VK_F12
+:PRG:Orderval.fdl
+VK_F7
+:PRG:bbwy.ldl
+VK_RETURN
+VK_ADD
+Bestell_Storno
+Bitte Bestell-Nr. eingeben
+schen
+Bestellung l
+schen
+:LOKAL:ORDERKOP.DB
+OrderNr
+Fehler
+Bestellung nicht vorhandenBestellung  
+ wirklich l
+schen ???
+Bestellung 
+ wird gel
+scht...
+:SERVER:ORDERARK.DB
+:LOKAL:ORDERKOP.db
+:LOKAL:ORDERPOS.db
+ ist gel
+scht !
+Neue
+Alle
+Aktivierte
+Bestellungen erfassen
+:PRG:OrderERF.fdl
+Bestellungen drucken
+:LOKAL:ORDERKop.DBBestellungen
+Keine Daten vorhanden !
+Achtung$Keine neuen Bestellungen vorhanden !
+:PRIVAT:ANTWORT.DB
+:PRG:Orderdrk.rdl
+Druckkennzeichen+Neue Bestellungen als gedruckt kennzeichnen
+:PRG:Orderdrk.rsl
+Query
+V:LOKAL:ORDERKOP.DB | OrderNr | Firma  | Filiale | Lieferant | Vorzeichen | BruttoDM |
+|Check 
+<  | Check  | Check   | Check     | Check      | Check    |
+Q:LOKAL:ORDERKOP.DB | NettoDM | MWStP  | MWStDM | OrderDat | Bemerkung | MM     |
+?| Check   | Check  | Check  | Check    | Check     | Check  |
+::LOKAL:ORDERKOP.DB | JJJJ   | Land   | User   | BuchDat |
+(| Check  | Check  | Check  | Check   |
+EndQuery
+AKZ0Keine Bestellungen zur 
+bergabe gekennzeichnet !
+:LOKAL:ORDERPOS.DB
+ORDERNR
+SEITE
+Bestellungen korrigieren
+Korrektur
+:PRG:ORDERKOR.FDL
+bergabe_Bestelldatei
+bergabe+Keine Bestellung zur 
+bergabe freigegeben !
+Archiv
+Bestellungen 
+bergeben Bestelldaten werden 
+bergeben...
+:SERVER:ORDERARP.DB
+write
+Halt!)Ein anderer Benutzer bearbeitet Tabelle  
+ !!!
+Bestelldaten sind 
+bergeben
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : 

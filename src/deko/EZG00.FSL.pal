@@ -1,0 +1,737 @@
+This program must be run under Microsoft Windows.
+` P` 
+EZG00
+LIBENTRY
+QUERY
+f:\pdoxdata\infodb\EWG.DB | HWG          |UWG|LGNr   | Umsatz                  | MM       | JJJJ  |
+           
+               | Check  |check|check  | rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | HWG   |UWG|LGNr  | Umsatz                  | JJJJ  |
+     
+                     | Check |check|check | rechne Summe als Umsatz | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB| HWG  |LGNr   | Umsatz                  | MM       | JJJJ  |
+           
+         | Check |check  | rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | HWG  |LGNr  | Umsatz                  | JJJJ  |
+     
+                    | Check |check | rechne Summe als Umsatz | Check |
+ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\EWG.DB | HWG        |UWG| Umsatz                  | MM       | JJJJ  |
+           
+              | Check  |check| rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | HWG   | Umsatz                             | JJJJ  |
+           
+          | Check | rechne Summe als Umsatz | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | UWG  | Umsatz                             | JJJJ  |
+           
+          | Check | rechne Summe als Umsatz | Check |
+ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\EART.DB | ArtNr 
+|MarktNr| Umsatz                  | MM       | JJJJ  |
+                  | Check  |check  | rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | ArtNr |MarktNr  | Umsatz                  | JJJJ  |
+          | Check |check    | rechne Summe als Umsatz | Check |
+ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\ELief.DB | Fil   | LifNr          | Umsatz                  | MM       | JJJJ  |
+                   | Check | Check   | rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | Fil         | LifNr        | JJJJ   | Umsatz                  |
+                   | Check   | Check     | Check  | rechne Summe als Umsatz |
+ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\ELief.DB | Umsatz                  | MM       | JJJJ  |
+                   | rechne Summe als Umsatz | Check    | Check |
+  ENDQUERY
+QUERY
+ :PRIVAT:ANTWORT.DB | JJJJ     | Umsatz                                 |
+                    | Check  | rechne summe  als Umsatz    |
+ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\ELief.DB | Fil    | Umsatz                  | MM       | JJJJ  |
+                   | Check   | rechne Summe als Umsatz | Check    | Check |
+     ENDQUERY
+QUERY
+ :PRIVAT:ANTWORT.DB | Fil | JJJJ   | Umsatz |
+                    | Check   | Check  | rechne summe als Umsatz     |
+     ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\ELief.DB | LifNr  
+  | Umsatz                  | MM       | JJJJ  |
+                   | Check   | rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+ :PRIVAT:ANTWORT.DB | LifNr        | JJJJ      | Umsatz                                 |
+                    | Check     | Check  | rechne summe  als Umsatz    |
+ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\EART.DB | ArtNr 
+ | Umsatz                  | MM       | JJJJ  |
+                  | Check   | rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | ArtNr | Umsatz                  | JJJJ  |
+          | Check | rechne Summe als Umsatz | Check |
+ENDQUERY
+MOMENTMSG
+/aBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+inekf02
+inekf01
+C:\PDOXWIN\DEFAULT.FT
+:SERVERINFO:UPDTIME.DB
+EKDatum
+EKZeit
+PARADOX
+intl
+method pushButton(var eventInfo Event)
+query
+artnr1
+AnyType
+lifm
+form
+          x              String
+TCursor
+endvar
+artnr1 = 0
+artnr1.view("Bitte Art.-Nr. eingeben")
+x  = String(artnr1)
+      if X <> "0" then
+      
+tc.open("F:\\PDOXDATA\\DEKOART.DB")
+if tc.locate("ArtikelNr", artnr1) then
+tc.close()
+      MomentMsg.visible = true   
+q = query
+f:\pdoxdata\infodb\EART.DB | ArtNr 
+ | Umsatz                  | MM       | JJJJ  |
+                  | Check  ~artnr1 | rechne Summe als Umsatz | Check    | Check |
+endquery
+if not executeQBE(q,":Privat:ANTWORT.DB") then
+   errorshow()
+else
+q = query
+:PRIVAT:ANTWORT.DB | ArtNr | Umsatz                  | JJJJ  |
+          | Check | rechne Summe als Umsatz | Check |
+endquery
+if not executeQBE(q,":Privat:Antwort1.DB") then
+   errorshow()
+else
+inekf02()
+inekf01()
+      MomentMsg.visible = false
+lifm.open("ezg01.fdl")
+endIf
+endIf
+else
+MsgStop("Fehler","Artikel-Nr. nicht vorhanden")
+endIf
+endIf
+endMethod
+pushButton
+method inekf02()
+  tblToIndex String
+  tblVar Table
+  indexedFlds Array[] String
+  tv TableView
+endVar
+tblToIndex = ":PRIVAT:ANTWORT.DB"
+if isTable(tblToIndex) then
+  tblVar.attach(tblToIndex)
+  if not tblVar.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + tblToIndex + 
+                     " nicht sperren.")
+    return
+  endIf
+  index tblVar                 ; Erzeugt einen 
+                               ; f
+r KUNDEN.DB.
+    ;maintained                 ; Wartet den Index 
+                               ; automatisch.
+    on "ArtNr", "MM"  
+                               ; Felder.
+    to "ArtnrMM"             ; Benennt den Index 
+                               ; "StadtLand".
+  endIndex
+    ; Zeigt die Schl
+sselfelder von Kunden in einem 
+    ; Dialogfenster an.
+  ;tblVar.enumFieldNamesInIndex("ArtNrMM", indexedFlds)
+  ;indexedFlds.view("Felder im ArtNrMM-Index")
+else
+  msgStop("Halt!", "Kann Tabelle " + tblToIndex + 
+                   " nicht finden.")
+endIf
+endMethod
+inekf02
+method inekf01()
+  tblToIndex String
+  tblVar Table
+  indexedFlds Array[] String
+  tv TableView
+endVar
+tblToIndex = ":PRIVAT:ANTWORT1.DB"
+if isTable(tblToIndex) then
+  tblVar.attach(tblToIndex)
+  if not tblVar.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + tblToIndex + 
+                     " nicht sperren.")
+    return
+  endIf
+  index tblVar                 ; Erzeugt einen 
+                               ; f
+r KUNDEN.DB.
+    ;maintained                 ; Wartet den Index 
+                               ; automatisch.
+    on "ArtNr", "JJJJ"  
+                               ; Felder.
+    to "ArtnrJJJJ"             ; Benennt den Index 
+                               ; "StadtLand".
+  endIndex
+    ; Zeigt die Schl
+sselfelder von Kunden in einem 
+    ; Dialogfenster an.
+  ;tblVar.enumFieldNamesInIndex("ArtNrJJJJ", indexedFlds)
+  ;indexedFlds.view("Felder im ArtNrJJJJ-Index")
+else
+  msgStop("Halt!", "Kann Tabelle " + tblToIndex + 
+                   " nicht finden.")
+endIf
+endMethod
+inekf01
+EZG01
+method pushButton(var eventInfo Event)
+   query
+lifnr1
+anytype
+lifm
+form
+String
+TCursor
+endvar
+lifnr1 = 0
+lifnr1.view("Bitte Lief.-Nr. eingeben")
+      
+     
+x  = String(lifnr1)
+      if X <> "0" then
+tc.open("F:\\PDOXDATA\\DEKOLIF.DB")
+if tc.locate("LiefNr", lifnr1) then
+tc.close()
+     
+    MomentMsg.visible = true
+    q = query
+f:\pdoxdata\infodb\ELief.DB | LifNr  
+  | Umsatz                  | MM       | JJJJ  |
+                   | Check  ~lifnr1 | rechne Summe als Umsatz | Check    | Check |
+endquery
+if not executeQBE(q,":Privat:ANTWORT.DB") then
+   errorshow()
+else
+q=Query
+ :PRIVAT:ANTWORT.DB | LifNr        | JJJJ      | Umsatz                                 |
+                    | Check     | Check  | rechne summe  als Umsatz    |
+EndQuery
+if not executeQBE(q,":Privat:ANTWORT1.DB") then
+   errorshow()
+else
+      MomentMsg.visible = false
+lifm.open("ezg05.fdl")
+endIf
+endIf
+else
+MsgStop("Fehler","Lieferant nicht vorhanden")
+endIf
+endIf
+endMethod
+pushButton
+EZG05
+EinkVol Artikel
+;.......................................
+; Anzeige  SUMMEN  Einkaufsvolumen Filiale
+;.......................................
+method pushButton(var eventInfo Event)
+query
+lifm
+form
+endvar
+      MomentMsg.visible = true
+q = query
+f:\pdoxdata\infodb\ELief.DB | Fil    | Umsatz                  | MM       | JJJJ  |
+                   | Check   | rechne Summe als Umsatz | Check    | Check |
+     endQuery
+if not executeQBE(q,":Privat:ANTWORT.DB") then
+   errorshow()
+else
+ q=Query
+ :PRIVAT:ANTWORT.DB | Fil | JJJJ   | Umsatz |
+                    | Check   | Check  | rechne summe als Umsatz     |
+     endQuery
+if not executeQBE(q,":Privat:ANTWORT1.DB") then
+   errorshow()
+else
+      MomentMsg.visible = false
+lifm.open("ezg08.fdl")
+endIf
+endIf
+endMethod
+pushButton
+EZG08
+;.......................................
+; Anzeige  SUMMEN  Einkaufsvolumen Gesamt
+;.......................................
+method pushButton(var eventInfo Event)
+query
+lifm
+form
+endvar
+      MomentMsg.visible = true
+ q = query
+f:\pdoxdata\infodb\ELief.DB | Umsatz                  | MM       | JJJJ  |
+                   | rechne Summe als Umsatz | Check    | Check |
+  endQuery
+if not executeQBE(q,":Privat:ANTWORT.DB") then
+   errorshow()
+else
+q=Query
+ :PRIVAT:ANTWORT.DB | JJJJ     | Umsatz                                 |
+                    | Check  | rechne summe  als Umsatz    |
+endquery
+if not executeQBE(q,":Privat:ANTWORT1.DB") then
+   errorshow()
+else
+      MomentMsg.visible = false
+lifm.open("ezg07.fdl")
+endIf
+endIf
+endMethod
+pushButton
+EZG07
+method pushButton(var eventInfo Event)
+query
+lifnr1
+anytype
+lifm
+form
+String
+TCursor
+endvar
+lifnr1 = 0
+lifnr1.view("Bitte Lief.-Nr. eingeben")
+      
+     
+x  = String(lifnr1)
+      if X <> "0" then
+tc.open("F:\\PDOXDATA\\DEKOLIF.DB")
+if tc.locate("LiefNr", lifnr1) then
+tc.close()
+      MomentMsg.visible = true
+     q = query
+f:\pdoxdata\infodb\ELief.DB | Fil   | LifNr          | Umsatz                  | MM       | JJJJ  |
+                   | Check | Check  ~lifnr1 | rechne Summe als Umsatz | Check    | Check |
+endquery
+if not executeQBE(q,":Privat:ANTWORT.DB") then
+   errorshow()
+else
+  q=query
+:PRIVAT:ANTWORT.DB | Fil         | LifNr        | JJJJ   | Umsatz                  |
+                   | Check   | Check     | Check  | rechne Summe als Umsatz |
+EndQuery
+if not executeQBE(q,":Privat:ANTWORT1.DB") then
+   errorshow()
+else
+      MomentMsg.visible = false
+lifm.open("ezg06.fdl")
+endIf
+endIf
+else
+MsgStop("Fehler","Lieferant nicht vorhanden")
+endIf
+endIf
+endMethod
+pushButton
+EZG06
+EinkVol Artikel / Filiale
+EinkVol WG
+EinkVol WG/ Filiale
+EinkVol Lieferant
+EinkVol Lieferant / Filiale
+EinkVol Gesamt
+EinkVol Filiale
+method pushButton(var eventInfo Event)
+form
+endvar
+fm.open("ezg09.fdl")
+endMethod
+pushButton
+EZG09
+method pushButton(var eventInfo Event)
+form
+endvar
+fm.open("ezg10.fdl")
+endMethod
+pushButton
+EZG10
+Suche in Kopfdaten-Ablage
+Suche in Positions-Ablage
+method pushButton(var eventInfo Event)
+query
+artnr1
+anytype
+lifm
+form
+          x              String
+    TCursor
+endvar
+artnr1 = 0
+artnr1.view("Bitte Art.-Nr. eingeben")
+x  = String(artnr1)
+      if X <> "0" then
+      
+tc.open("F:\\PDOXDATA\\DEKOART.DB")
+if tc.locate("ArtikelNr", artnr1) then
+tc.close()
+    
+      MomentMsg.visible = true
+q = query
+f:\pdoxdata\infodb\EART.DB | ArtNr 
+|MarktNr| Umsatz                  | MM       | JJJJ  |
+                  | Check  ~artnr1|check  | rechne Summe als Umsatz | Check    | Check |
+endquery
+if not executeQBE(q,":Privat:ANTWORT.DB") then
+   errorshow()
+else
+q = query
+:PRIVAT:ANTWORT.DB | ArtNr |MarktNr  | Umsatz                  | JJJJ  |
+          | Check |check    | rechne Summe als Umsatz | Check |
+endquery
+if not executeQBE(q,":Privat:Antwort1.DB") then
+   errorshow()
+else
+inekf02()
+inekf01()
+      MomentMsg.visible = false
+lifm.open("ezg02.fdl")
+endIf
+endIf
+else
+MsgStop("Fehler","Artikel-Nr. nicht vorhanden")
+endIf
+endIf
+endMethod
+pushButton
+method inekf02()
+  tblToIndex String
+  tblVar Table
+  indexedFlds Array[] String
+  tv TableView
+endVar
+tblToIndex = ":PRIVAT:ANTWORT.DB"
+if isTable(tblToIndex) then
+  tblVar.attach(tblToIndex)
+  if not tblVar.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + tblToIndex + 
+                     " nicht sperren.")
+    return
+  endIf
+  index tblVar                 ; Erzeugt einen 
+                               ; f
+r KUNDEN.DB.
+    ;maintained                 ; Wartet den Index 
+                               ; automatisch.
+    on "ArtNr", "MM"  
+                               ; Felder.
+    to "ArtnrMM"             ; Benennt den Index 
+                               ; "StadtLand".
+  endIndex
+    ; Zeigt die Schl
+sselfelder von Kunden in einem 
+    ; Dialogfenster an.
+  ;tblVar.enumFieldNamesInIndex("ArtNrMM", indexedFlds)
+  ;indexedFlds.view("Felder im ArtNrMM-Index")
+else
+  msgStop("Halt!", "Kann Tabelle " + tblToIndex + 
+                   " nicht finden.")
+endIf
+endMethod
+inekf02
+method inekf01()
+  tblToIndex String
+  tblVar Table
+  indexedFlds Array[] String
+  tv TableView
+endVar
+tblToIndex = ":PRIVAT:ANTWORT1.DB"
+if isTable(tblToIndex) then
+  tblVar.attach(tblToIndex)
+  if not tblVar.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + tblToIndex + 
+                     " nicht sperren.")
+    return
+  endIf
+  index tblVar                 ; Erzeugt einen 
+                               ; f
+r KUNDEN.DB.
+    ;maintained                 ; Wartet den Index 
+                               ; automatisch.
+    on "ArtNr", "JJJJ"  
+                               ; Felder.
+    to "ArtnrJJJJ"             ; Benennt den Index 
+                               ; "StadtLand".
+  endIndex
+    ; Zeigt die Schl
+sselfelder von Kunden in einem 
+    ; Dialogfenster an.
+  ;tblVar.enumFieldNamesInIndex("ArtNrJJJJ", indexedFlds)
+  ;indexedFlds.view("Felder im ArtNrJJJJ-Index")
+else
+  msgStop("Halt!", "Kann Tabelle " + tblToIndex + 
+                   " nicht finden.")
+endIf
+endMethod
+inekf01
+EZG02
+Einkaufsinformation
+Ende2
+method pushButton(var eventInfo Event)
+close()
+endMethod 
+pushButton
+method menuAction(var eventInfo MenuEvent)
+endMethod
+menuAction
+ENDE
+MomentMsg
+Einen Moment bitte...
+method pushButton(var eventInfo Event)
+query
+wg    
+anytype
+lifm
+form
+          x
+String
+TCursor
+endvar
+wg   = 0
+wg.view("Bitte HWG eingeben ")
+      
+x  = String(wg)
+      if X <> "0" then
+tc.open("F:\\PDOXDATA\\DEKOHWG.DB")
+if tc.locate("HWG", wg) then
+tc.close()
+      MomentMsg.visible = true
+q = query
+f:\pdoxdata\infodb\EWG.DB | HWG        |UWG| Umsatz                  | MM       | JJJJ  |
+           
+              | Check ~wg |check| rechne Summe als Umsatz | Check    | Check |
+endquery
+if not executeQBE(q,":Privat:ANTWORT.DB") then
+   errorshow()
+else
+q = query
+:PRIVAT:ANTWORT.DB | HWG   | Umsatz                             | JJJJ  |
+           
+          | Check | rechne Summe als Umsatz | Check |
+endquery
+if not executeQBE(q,":Privat:Antwort1.DB") then
+   errorshow()
+else
+q = query
+:PRIVAT:ANTWORT.DB | UWG  | Umsatz                             | JJJJ  |
+           
+          | Check | rechne Summe als Umsatz | Check |
+endquery
+if not executeQBE(q,":Privat:Antwort2.DB") then
+   errorshow()
+else
+      MomentMsg.visible = false
+lifm.open("EZG03.fdl")
+endIf
+endIf
+endIf
+else
+MsgStop("Fehler","WG nicht vorhanden")
+endIf
+endIf
+endMethod
+pushButton
+EZG03
+method pushButton(var eventInfo Event)
+query
+wg    
+anytype
+lifm
+form
+          x
+String
+TCursor
+endvar
+wg     = 0
+wg.view("Bitte HWG eingeben ")
+x  = String(wg)
+      if X <> "0" then
+     
+tc.open("F:\\PDOXDATA\\DEKOHWG.DB")
+if tc.locate("HWG", wg) then
+tc.close()
+      MomentMsg.visible = true
+q = query
+f:\pdoxdata\infodb\EWG.DB | HWG          |UWG|LGNr   | Umsatz                  | MM       | JJJJ  |
+           
+               | Check  ~wg|check|check  | rechne Summe als Umsatz | Check    | Check |
+endquery
+if not executeQBE(q,":Privat:ANTWORT.DB") then
+   errorshow()
+else
+q = query
+:PRIVAT:ANTWORT.DB | HWG   |UWG|LGNr  | Umsatz                  | JJJJ  |
+     
+                     | Check |check|check | rechne Summe als Umsatz | Check |
+endquery
+if not executeQBE(q,":Privat:Antwort1.DB") then
+   errorshow()
+else
+q = query
+:PRIVAT:ANTWORT.DB| HWG  |LGNr   | Umsatz                  | MM       | JJJJ  |
+           
+         | Check |check  | rechne Summe als Umsatz | Check    | Check |
+endquery
+if not executeQBE(q,":Privat:ANTWORT2.DB") then
+   errorshow()
+else
+q = query
+:PRIVAT:ANTWORT.DB | HWG  |LGNr  | Umsatz                  | JJJJ  |
+     
+                    | Check |check | rechne Summe als Umsatz | Check |
+endquery
+if not executeQBE(q,":Privat:Antwort3.DB") then
+   errorshow()
+else
+      MomentMsg.visible = false
+lifm.open("EZG04.fdl")
+endIf
+endIf
+endIf
+endIf
+else
+MsgStop("Fehler","WG nicht vorhanden")
+endIf
+endIf
+endMethod
+pushButton
+EZG04
+Datum letztes Update :
+EKZeit
+EKDatum
+Arial
+Arial
+Arial
+Arial
+N(Windows Zeit),THWMWSWNWOW
+N(Windows Kurz),DWSMSDSYSOS
+Bitte HWG eingeben 
+F:\PDOXDATA\DEKOHWG.DB
+:Privat:ANTWORT.DB
+:Privat:Antwort1.DB
+:Privat:ANTWORT2.DB
+:Privat:Antwort3.DB
+EZG04.fdl
+Fehler
+WG nicht vorhanden
+:Privat:Antwort2.DB
+EZG03.fdl
+Bitte Art.-Nr. eingeben
+F:\PDOXDATA\DEKOART.DB
+ArtikelNr
+ezg02.fdl
+Artikel-Nr. nicht vorhanden
+:PRIVAT:ANTWORT.DB
+Full
+Halt!
+Kann Tabelle 
+ nicht sperren.
+ArtNr
+ArtnrMM
+ nicht finden.
+:PRIVAT:ANTWORT1.DB
+JJJJ
+ArtnrJJJJ
+ezg10.fdl
+ezg09.fdl
+Bitte Lief.-Nr. eingeben
+F:\PDOXDATA\DEKOLIF.DB
+LiefNr
+:Privat:ANTWORT1.DB
+ezg06.fdl
+Lieferant nicht vorhanden
+ezg07.fdl
+ezg08.fdl
+ezg05.fdl
+ezg01.fdl

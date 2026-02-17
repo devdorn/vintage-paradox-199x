@@ -1,0 +1,145 @@
+This program must be run under Microsoft Windows.
+xPx
+INVMAN
+LIBENTRY
+LEISTE
+BBWY
+STEUER
+ENDE
+BBWY
+BBWY
+MSGEND
+SELF
+ZAHL
+BBWY
+SELF
+ZAHL
+BBWY
+SELF
+ZAHL
+MSGEND
+MSGEND
+MSGEND
+SELF
+ANWAHL
+BBWY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Group
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+Uebergab
+INVENTURERFASSUNG
+open
+keyPhysical
+Uses
+close
+C:\PDOXWIN\DEFAULT.FT
+Ende
+pushButton
+ENDE
+Formular
+Datum_Zeit
+Nutzer
+Datei
+Auswahl :
+anwahl
+depart
+ALLESCHALTER
+PB1GRP
+pushButton
+Zahl
+Inventur-Erfassung
+PB2GRP
+pushButton
+Zahl
+Liste Inventur-Erfassung
+PB3GRP
+bergabe in vorl
+ufige Bestandsdatei
+pushButton
+Uebergab
+Zahl
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Win.Datum/Zeit),DWSMSDSYSOS,THWMWSWNWOW
+:PRG:bbwy.ldl
+bergabe_VorlBestand
+:LOKAL:Invkopf.db
+bergabe
+Keine Daten erfasst !
+FILIALE
+bergabe Filiale 
++Daten in vorl
+ufige Bestandsdatei 
+bergeben
+einen Moment bitte...
+:LOKAL:Invpos.db
+Invpos.db
+:SERVERINV:MAN
+write
+Halt!)Ein anderer Benutzer bearbeitet Tabelle  
+ !!!
+:LOKAL:InvStatu.db
+ in Datei 
+ beendet!
+Liste_Inventurerfassung
+Inventur-Erfassung
+Liste ausdrucken
+:PRG:inverfa.rdl
+Inventur_erfassen
+:LOKAL:invstatu.db
+:PRG:Inverfa.fdl
+Inventur8Programm mu
+ber Inventur-Hauptmen
+ aufgerufen werden !
+GRPALLESCHALTER
+Programm gesperrt : 
+Alle Programme gesperrt ! 
+:PRG:
+.FDL
+Programm nicht existent : 

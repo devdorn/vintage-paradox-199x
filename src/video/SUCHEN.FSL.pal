@@ -1,0 +1,419 @@
+This program must be run under Microsoft Windows.
+SUCHEN
+LIBENTRY
+DATUM
+BEREICH
+RESTZEIT
+DARSTELLER
+TITEL
+ENDE
+QUERY
+          VFilm.DB|Datum     |CNr   |FNr  |Titel     |Darsteller|Anfang|Ende |Laenge|Art  |Bereich|GesL |
+         
+   |check|check |check|check     |check     |check |check|check |check|check  |check|  
+ENDQUERY
+QUERY
+          VFilm.DB|Bereich          |CNr   |FNr  |Titel     |Darsteller|Anfang|Ende |Laenge|Art  |Datum|GesL |
+         
+   |check ....  |check |check|check     |check     |check |check|check |check|check|check|  
+ENDQUERY
+QUERY
+          VFilm.DB|CNr   |FNr  |Titel|Darsteller|Anfang|Ende |Laenge|Art               |Bereich|Datum|GesL |
+         
+   |check |check|check|check     |check |check|check |check LPL oder SPL|check  |check|check|  
+ENDQUERY
+QUERY
+          VCas.DB|Restzeit    |Nr   |Laenge|
+         
+  |check >|check|check |
+ENDQUERY
+QUERY
+          VFilm.DB|Darsteller     |CNr   |FNr  |Titel     |Anfang|Ende |Laenge|Art  |Bereich|Datum|GesL |
+         
+   |check....|check |check|check     |check |check|check |check|check  |check|check|  
+ENDQUERY
+QUERY
+          VFilm.DB| Titel         |CNr   |FNr  |Darsteller|Anfang|Ende |Laenge|Art  |Bereich|Datum|GesL |
+         
+   |check.... |check |check|check     |check |check|check |check|check  |check|check|  
+ENDQUERY
+1Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Text
+Button
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter() then
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "T" then
+         disableDefault
+         pushButton(Titel) 
+        else  
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "D" then
+         disableDefault
+         pushButton(Darsteller) 
+        else 
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "R" then
+         disableDefault
+         pushButton(Restzeit) 
+        else
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "B" then
+         disableDefault
+         pushButton(Bereich) 
+        else
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "A" then
+         disableDefault
+         pushButton(Datum) 
+        else
+   if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+    
+     ;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endmethod
+keyPhysical
+Suchen
+C:\PDOXWIN\video\PXTOOLS.FT
+Titel
+method pushButton(var eventInfo Event)
+query
+tc   TCursor
+Form Form
+tittmp,titl,pr
+f String
+tbl Table
+endvar
+titl=blank()
+      pr
+f = titl
+      titl.view("Bitte Titel eingeben")
+    if titl = pr
+f then
+       return
+    else
+       q = query
+          VFilm.DB| Titel         |CNr   |FNr  |Darsteller|Anfang|Ende |Laenge|Art  |Bereich|Datum|GesL |
+         
+   |check..~titl.. |check |check|check     |check |check|check |check|check  |check|check|  
+endquery
+if not executeQBE(q,"Tittemp.db") then
+   errorshow()
+else
+tittmp = "tittemp.db"
+if tc.open(tittmp) then
+   if not tc.isEmpty() then
+      tc.close()
+   tbl.attach("Tittemp.db")
+      sort tbl
+      on  "Titel" 
+      to  "Tittemp.db"
+      endSort
+      Form.open("Titel.fdl")
+      else
+   tc.close()
+MsgStop("Tschuldige","Den find' isch net !!!")
+endIf
+endIf
+endIf
+endIf
+endMethod 
+pushButton
+Titel
+Darsteller
+method pushButton(var eventInfo Event)
+query
+tc   TCursor
+Form Form
+darsttmp,Darst,pr
+f String
+tbl Table
+endvar
+darst=Blank()
+      pr
+f = darst
+      darst.view("Bitte Darsteller eingeben")
+    if darst = pr
+f then
+       return
+    else
+      
+       q = query
+          VFilm.DB|Darsteller     |CNr   |FNr  |Titel     |Anfang|Ende |Laenge|Art  |Bereich|Datum|GesL |
+         
+   |check..~darst..|check |check|check     |check |check|check |check|check  |check|check|  
+endquery
+if not executeQBE(q,"Darstemp.db") then
+   errorshow()
+else
+darsttmp = "darstemp.db"
+if tc.open(darsttmp) then
+   if not tc.isEmpty() then
+      tc.close()
+   tbl.attach("Dastemp.db")
+      sort tbl
+      on  "Darsteller" 
+      to  "darstemp.db"
+      endSort
+     Form.open("Darstell.fdl")
+      else
+   tc.close()
+MsgStop("Tschuldige","Den find' isch net !!!")
+endIf
+endIf
+endIf
+endIf
+endMethod 
+pushButton
+Darsteller
+Restzeit
+method pushButton(var eventInfo Event)
+query
+rest,pr
+f AnyType
+tc   TCursor
+Form Form
+resttmp1,resttmp2 String
+tbl Table
+endvar
+      
+rest=0
+      pr
+f = rest
+      rest.view("Bitte Restzeit eingeben")
+    if rest = pr
+f then
+       return
+    else
+       q = query
+          VFilm.DB|CNr   |FNr  |Titel|Darsteller|Anfang|Ende |Laenge|Art               |Bereich|Datum|GesL |
+         
+   |check |check|check|check     |check |check|check |check LPL oder SPL|check  |check|check|  
+endquery
+if not executeQBE(q,"Rest1.db") then
+   errorshow()
+else
+       q = query
+          VCas.DB|Restzeit    |Nr   |Laenge|
+         
+  |check >~rest|check|check |
+endquery
+if not executeQBE(q,"Rest2.db") then
+   errorshow()
+else
+resttmp1 = "Rest1.db"
+resttmp2 = "Rest2.db"
+if tc.open(resttmp1) then
+   if not tc.isEmpty() then
+      tc.close()
+if tc.open(resttmp2) then
+   if not tc.isEmpty() then
+      tc.close()
+   tbl.attach("Rest2.db")
+      sort tbl
+      on  "Restzeit" 
+      to  "Rest.db"
+      endSort
+      Form.open("Rest.fdl")
+      else
+   tc.close()
+MsgStop("Tschuldige","Die find' isch net !!!")
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endMethod 
+pushButton
+Restzeit
+Bereich
+method pushButton(var eventInfo Event)
+query
+tc   TCursor
+Form Form
+brchtmp,brch,pr
+f String
+tbl Table
+endvar
+brch=Blank()
+      pr
+f = brch
+      brch.view("Bitte Bereich eingeben")
+      
+    if brch = pr
+f then
+       return
+    else
+       q = query
+          VFilm.DB|Bereich          |CNr   |FNr  |Titel     |Darsteller|Anfang|Ende |Laenge|Art  |Datum|GesL |
+         
+   |check ..~brch..  |check |check|check     |check     |check |check|check |check|check|check|  
+endquery
+if not executeQBE(q,"Brchtemp.db") then
+   errorshow()
+else
+brchtmp = "brchtemp.db"
+if tc.open(brchtmp) then
+   if not tc.isEmpty() then
+      tc.close()
+   tbl.attach("brchtemp.db")
+      sort tbl
+      on  "Bereich" 
+      to  "brchtemp.db"
+      endSort
+      Form.open("Bereich.fdl")
+      else
+   tc.close()
+MsgStop("Tschuldige","Den find' isch net !!!")
+endIf
+endIf
+endIf
+endIf
+endMethod 
+pushButton
+Bereich
+Datum
+method pushButton(var eventInfo Event)
+query
+tc   TCursor
+form Form
+datetmp,date,pr
+f String
+tbl Table
+endvar
+date=Blank()
+      pr
+f=date
+      date.view("Bitte Datum eingeben")
+    if date = pr
+f then
+       return
+    else
+      
+       q = query
+          VFilm.DB|Datum     |CNr   |FNr  |Titel     |Darsteller|Anfang|Ende |Laenge|Art  |Bereich|GesL |
+         
+   |check~date|check |check|check     |check     |check |check|check |check|check  |check|  
+endquery
+if not executeQBE(q,"Datetemp.db") then
+   errorshow()
+else
+datetmp = "datetemp.db"
+if tc.open(datetmp) then
+  if not tc.isEmpty() then
+      tc.close()
+   tbl.attach("Datetemp.db")
+      sort tbl
+      on  "Datum" 
+      to  "datetemp.db"
+      endSort
+    form.open("Datum.fdl")      
+   else 
+   tc.close()
+MsgStop("Tschuldige","Den find' isch net !!!")
+      
+endIf
+endIf
+endIf
+endIf
+endMethod 
+pushButton
+Datum
+Ende
+method pushButton(var eventInfo Event)
+close()
+endMethod 
+pushButton
+method menuAction(var eventInfo MenuEvent)
+endMethod
+menuAction
+ENDE
+Arial
+Arial
+Arial
+Bitte Datum eingeben
+Datetemp.db
+datetemp.db
+Datum
+Datum.fdl
+Tschuldige
+Den find' isch net !!!
+Bitte Bereich eingeben
+Brchtemp.db
+brchtemp.db
+Bereich
+Bereich.fdl
+Bitte Restzeit eingeben
+Rest1.db
+Rest2.db
+Restzeit
+Rest.db
+Rest.fdl
+Die find' isch net !!!
+Bitte Darsteller eingeben
+Darstemp.db
+darstemp.db
+Dastemp.db
+DarstellerDarstell.fdl
+Bitte Titel eingeben
+Tittemp.db
+tittemp.db
+Titel
+Titel.fdl

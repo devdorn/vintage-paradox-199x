@@ -1,0 +1,143 @@
+This program must be run under Microsoft Windows.
+SCHEN
+LIBENTRY
+ARTNR
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Button
+Text
+Line
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+schenArtikel
+method action(var eventInfo ActionEvent)
+if eventInfo.isPreFilter()
+then
+; Anweisungen f
+r jedes Objekt im Formular.
+else
+; Anweisungen nur f
+r das Formular.
+if eventInfo.id() = DataUnlockRecord or
+      eventInfo.id() = DataPostRecord then
+       doDefault
+    if errorCode() = peKeyViol then
+       msgStop("Problem", "Artikel-Nr. existiert bereits")
+    endIf
+   endIf
+endIf
+endMethod
+action
+method open(var eventInfo Event)
+if eventInfo.isPreFilter()
+then
+; Anweisungen f
+r jedes Objekt im Formular.
+else
+; Anweisungen nur f
+r das Formular.
+endIf
+endMethod
+open
+schen Artikel
+C:\PDOXWIN\DEFAULT.FT
+SCHUNG.DB
+PARADOX
+intl
+Seite
+method open(var eventInfo Event)
+tc.open ("Nobeweg.db")
+tc1.open ("L
+schung.db")
+tc1.edit()
+tc1.insertrecord()
+endmethod
+open
+tc,tc1
+TCursor
+endVar
+Ende
+method pushButton(var eventInfo Event)
+close()
+endMethod 
+pushButton
+method menuAction(var eventInfo MenuEvent)
+endMethod
+menuAction
+ENDE
+ArtNr
+method action(var eventInfo ActionEvent)
+ if  eventInfo.id()= FieldEnter
+then
+if tc1.locate("ArtikelNr",ArtNr) then
+beep()
+msgInfo("FEHLER","Is schon erfasst !!!")
+artNr.value=Blank()
+else
+if not tc.locate("ArtikelNr",ArtNr)
+then
+beep()
+msgInfo("FEHLER","Gibts net !!!")
+artNr.value=Blank()
+else
+tc1.insertrecord()
+tc1.ArtikelNr = ArtNr.value
+artNr.value=Blank()
+disableDefault
+endIf
+endIf
+endIf
+endmethod
+action
+Datensatzanzahl
+Arial
+Arial
+Arial Rounded MT Bold
+N(Integer),S-
+Problem
+Artikel-Nr. existiert bereits
+Nobeweg.db
+schung.db
+ArtikelNr
+FEHLER
+Is schon erfasst !!!
+Gibts net !!!
+ARTIKELNR

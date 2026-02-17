@@ -1,0 +1,154 @@
+This program must be run under Microsoft Windows.
+RECHALT
+LIBENTRY
+i;Borland Standard File
+Report
+Form
+UIManager
+UIContainer
+UIObject
+Band
+FormObj
+Field
+TableFrame
+Record
+Text
+Group
+Line
+Header
+PageBreak
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+GENPROCXX12
+GENPROCXX13
+C:\PDOXWIN\DEFAULT.FP
+KREDKOP.DB
+RechNr
+KundenNr
+LfsNr
+LfsDat
+Filiale
+MWST%
+RechDat
+PARADOX
+intl
+F:\PDOXDATA\DEKOKUN.DB
+KundNr
+Name1
+Name2
+Strasse
+PARADOX
+intl
+F:\PDOXDATA\DEKOKON.DB
+ZalNr
+PARADOX
+intl
+F:\PDOXDATA\DEKOFIL.DB
+Filiale
+MarktName
+PARADOX
+intl
+KREDPOS.DB
+RechNr
+ArtikelNr
+ArtikelBezeichnung
+Gebinde
+Menge
+VKPreis
+GesVK
+Rabatt
+PARADOX
+intl
+#Report_Kopfbereich
+#Seite_Kopfbereich
+#Datensatz_Abschnitt
+LfsNr
+LfsDat
+Filiale
+Name1
+Name2
+Strasse
+MarktName
+KREDPOS
+ArtikelNr
+ArtikelBezeichnung
+Gebinde
+Menge
+VKPreis
+GesVK
+Rabatt
+Lieferschein-Nr. :
+Lieferschein vom : 
+Filiale :
+RechNr
+KundenNr
+RechDat
+Kunden-Nr. :
+Rechnungs-Nr. :
+Rechnungs-Datum :
+Bei Zahlung bitte angeben
+Artikel-Nr
+Artikel-Bezeichnung
+Gebinde
+Menge
+Preis
+Summe
+Rabatt %
+Box2
+BruttoDM
+Summe([KREDPOS.GesVK])/100*115
+calcField
+GesVK
+MWST_
+MWSTDM
+Summe([KREDPOS.GesVK])/100*15
+calcField
+Netto DM
+MwSt
+MwSt DM
+Brutto DM
+#Seite_Fu
+bereich
+#Report_Fu
+bereich
+Arial
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Allgemein),W.2,ED,T
+N(Windows Kurz),DWSMSDSYSOS
+N(Windows Zahl),W.W,ENWDWLW

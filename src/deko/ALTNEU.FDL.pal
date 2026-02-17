@@ -1,0 +1,125 @@
+This program must be run under Microsoft Windows.
+ALTNEU
+LIBENTRY
+BISHER
+PFEIL
+GESSATZ
+TABLE
+BISHER
+PFEIL
+GESSATZ
+SELF
+FIELD
+TABLE
+SELF
+WINDOWSTYLE
+ALLOWABLETYPES
+SELECTEDTYPE
+FILEFILTERS
+ALIAS
+PATH
+PATHONLY
+TABLE
+FIELD
+SELF
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Field
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+Feuer
+ALTNEU
+Umsetzen Gro
+-/Kleinbuchstaben
+C:\PDOXWIN\DEFAULT.FT
+Ende
+pushButton
+menuAction
+ENDE
+Pfeil
+Anzahl S
+tze     :
+GesSatz
+bisher
+tze bearbeitet :
+ Alt 
+ Neu 
+pushButton
+Drucker
+ Alt-Neu 
+Table
+action
+*@[.DB]
+Tabelle
+Field
+Feuer
+action
+FeldName
+pushButton
+pushButton
+LABEL
+Arial
+Arial
+Times New Roman
+Arial
+N(Allgemein),W.2,ED,T
+WEITER
+  Wirklich abfeuern
+Yes"F:\DEKODAT\LISTUNG\DUPLIC\dcart.DB
+ArtikelBezeichnung
+NoTabelle
+NoFeld
+FERTISCH
+Ich w
+dann fertisch !
+Feldnamen der Tabelle 
+Fehler
+Angaben Stimmen nicht Feld nicht vorhanden in Tabelle 
+EingabeEingabe o.k.
+ANZEIGE
+Inhaltsverzeichnis anzeigen
+*.db
+NoTbl
+Fehlende Auswahl
+Falsche Auswahl !
+Umsatz.rdl

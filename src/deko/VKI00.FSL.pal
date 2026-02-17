@@ -1,0 +1,1044 @@
+This program must be run under Microsoft Windows.
+VKI00
+LIBENTRY
+QUERY
+f:\pdoxdata\infodb\VLief.DB | Umsatz                  | MM       | JJJJ  |
+               
+          | rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+        :PRIVAT:ANTWORT.DB | JJJJ     | Umsatz                                 |
+                           | Check  | rechne summe  als Umsatz    |
+ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\VLief.DB | LGNr    | Umsatz                  | MM       | JJJJ  |
+            | Check   | rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+      
+         :PRIVAT:ANTWORT.DB | LGNr     | JJJJ   | Umsatz                                   |
+                            | Check   | Check  | rechne summe als Umsatz     |
+      ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\INFODB\VART.DB | ArtikelNr  
+ |Menge                  | Umsatz                  | MM      | JJJJ  |
+                  | Check   | rechne summe als Menge|rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | ArtikelNr |Menge                  | Umsatz                 | JJJJ  |
+          | Check     | rechne summe als Menge|rechne Summe als Umsatz | Check |
+ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\VART.DB | ArtikelNr 
+|LGNr   |Menge                 | Umsatz                  | MM       | JJJJ  |
+                  | Check  |check  |rechne summe als Menge| rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | ArtikelNr |LGNr  |Menge                 | Umsatz                  | JJJJ  |
+          | Check     |check |rechne summe als Menge| rechne Summe als Umsatz | Check |
+ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\VKund.DB | KundenNr| Umsatz                  | MM       | JJJJ  |
+                   | Check   | rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+      :PRIVAT:ANTWORT.DB | KundenNr |JJJJ   | Umsatz                                 |
+                         | Check    |Check  | rechne summe  als Umsatz    |
+       ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\VWG.DB | HWG        |UWG| Umsatz                  | MM       | JJJJ  |
+           
+              | Check  |check| rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | HWG   | Umsatz                             | JJJJ  |
+           
+          | Check | rechne Summe als Umsatz | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | UWG  | Umsatz                             | JJJJ  |
+           
+          | Check | rechne Summe als Umsatz | Check |
+ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\VWG.DB | HWG          |UWG|LGNr   | Umsatz                  | MM       | JJJJ  |
+           
+               | Check  |check|check  | rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | HWG   |UWG|LGNr  | Umsatz                  | JJJJ  |
+     
+                     | Check |check|check | rechne Summe als Umsatz | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB| HWG  |LGNr   | Umsatz                  | MM       | JJJJ  |
+           
+         | Check |check  | rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB | HWG  |LGNr  | Umsatz                  | JJJJ  |
+     
+                    | Check |check | rechne Summe als Umsatz | Check |
+ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\VKund.DB | KundenNr| Filiale  |  Umsatz                  | MM       | JJJJ  |
+                   | Check   | Check  | rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+      :PRIVAT:ANTWORT.DB | KundenNr| Filiale | JJJJ   | Umsatz                             |
+                         | Check   | Check   | Check| rechne Summe als Umsatz |
+ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\VART.DB | ArtikelNr 
+  |LGNr               |Menge                            | Umsatz                             |EK                             | JJJJ                      |
+           
+               | Check  |check nicht 10  |rechne summe als Menge| rechne Summe als Umsatz |rechne Summe als EK |check 1996,als BestWert  |
+ENDQUERY
+QUERY
+:Privat:ANTWORT.DB |LGNr                  |
+                                           |52, aendernzu 11|           
+     
+ENDQUERY
+QUERY
+:Privat:ANTWORT.DB| ArtikelNr |LGNr  |Menge                            | Umsatz                             |EK                             |BestWert   |
+           
+      | Check   |check |rechne summe als Menge| rechne Summe als Umsatz |rechne Summe als EK |check        |
+ENDQUERY
+QUERY
+:PRIVAT:ANTWORT.DB| ArtikelNr|LGNr  |Menge| Umsatz   |EK                                                                  | BestWert                                              |
+           
+       | Check    |check |check |check_u   |check _e, rechne (_e/*12)/_B als Umschlag |check _B, rechne (_u-_e)*100/_u als RE |
+ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\VLief.DB | Lieferant
+  | Umsatz                  | MM       | JJJJ  |
+                   | Check   | rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+      :PRIVAT:ANTWORT.DB | Lieferant |JJJJ   | Umsatz                                 |
+                         | Check     |Check  | rechne summe  als Umsatz    |
+       ENDQUERY
+MOMENTMSG
+QUERY
+f:\pdoxdata\infodb\VLief.DB | Lieferant
+    | LGNr   |  Umsatz                  | MM       | JJJJ  |
+            | Check  | Check  | rechne Summe als Umsatz | Check    | Check |
+ENDQUERY
+QUERY
+      :PRIVAT:ANTWORT.DB | Lieferant| LGNr  | JJJJ   | Umsatz                             |
+                         | Check   | Check| Check| rechne Summe als Umsatz |
+ENDQUERY
+MOMENTMSG
+QUERY
+F:\PDOXDATA\INFODB\VUVK.DB| HWG             | UWG  | LGNr               | VK                                                  | EK                                                  |
+                                                 | Check   | Check    | Check nicht 10 |check _v, rechne _v/*12 als VKJ |check _e, rechne _e/*12 als EKJ |
+ENDQUERY
+MOMENTMSG
+QUERY
+:PRIVAT:ANTWORT.DB | LGNr                         | HWG                              | UWG                       |  VK       |
+                                     | Check _Verbindung3!| Check  , _Verbindung1! | Check _Verbindung2! | Check _v |
+:PRIVAT:ANTWORT.DB | EK                                                    | VKJ     | EKJ       |
+                                   | Check _e,rechne (_v-_e)*100/_v als RE | Check  | Check _ej |
+F:\PDOXDATA\INFODB\VUBEST.DB | HWG          | UWG          | LGNr         |
+                                                     | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+F:\PDOXDATA\INFODB\VUBEST.DB | BestMeng | BestWert                            |
+                                                        | Check    | Check _b,rechne _ej/_b als Umschlag |
+ENDQUERY
+Borland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Text
+Line
+Button
+Field
+Group
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+VKIDX01
+VKIDX02
+HochRG
+Umschlag
+C:\PDOXWIN\DEFAULT.FT
+:SERVERINFO:UPDTIME.DB
+VKDatum
+VKZeit
+PARADOX
+intl
+Verkaufsinformation
+Ende2
+method pushButton(var eventInfo Event)
+close()
+endMethod 
+pushButton
+method menuAction(var eventInfo MenuEvent)
+endMethod
+menuAction
+ENDE
+MomentMsg
+Einen Moment bitte...
+VKDatum
+VKZeit
+Datum letztes Update :
+Umschlag
+method HochRG()
+q= Query
+F:\PDOXDATA\INFODB\VUVK.DB| HWG             | UWG  | LGNr               | VK                                                  | EK                                                  |
+                                                 | Check~wg   | Check    | Check nicht 10 |check _v, rechne _v/~mm*12 als VKJ |check _e, rechne _e/~mm*12 als EKJ |
+endQuery
+if not executeqbe(q,":PRIVAT:ANTWORT.DB")then
+errorshow()
+else
+  tbl.attach(":PRIVAT:ANTWORT.DB")
+  if not tbl.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle nicht sperren.")
+    return
+ else
+ index tbl
+  primary                              
+  on"HWG","UWG","LGNr"
+ endIndex
+tbl.unlock("Full")
+endIf
+endIf
+endmethod
+HochRG
+method pushButton(var eventInfo Event)
+Monat=Today()
+mm1=monat
+mm1=mm1.month()-1
+mm= 0
+     mm.view("Monat f
+r Hochrechnung eingeben :")
+x  = String(mm)
+if x =String(mm1) or x =String(mm1+1)then
+wg   = 0
+wg.view("Bitte WG eingeben ")
+      
+x  = String(wg)
+  if X <> "0" then
+       tc.open("F:\\PDOXDATA\\DEKOHWG.DB")
+         if tc.locate("HWG", wg) then
+         tc.close()
+         MomentMsg.visible=true
+         HochRG()
+         Umschlag()
+         Form.open("VKI12.FDL")
+         Form.mm.value=mm
+else
+MsgStop("Fehler","WG falsch !!!")
+endIf
+endIf
+else
+MsgStop("Fehler","Monat falsch !!!")
+endIf
+MomentMsg.visible=false
+endmethod
+pushButton
+method Umschlag()
+q=Query
+:PRIVAT:ANTWORT.DB | LGNr                         | HWG                              | UWG                       |  VK       |
+                                     | Check _Verbindung3!| Check ~wg , _Verbindung1! | Check _Verbindung2! | Check _v |
+:PRIVAT:ANTWORT.DB | EK                                                    | VKJ     | EKJ       |
+                                   | Check _e,rechne (_v-_e)*100/_v als RE | Check  | Check _ej |
+F:\PDOXDATA\INFODB\VUBEST.DB | HWG          | UWG          | LGNr         |
+                                                     | _Verbindung1 | _Verbindung2 | _Verbindung3 |
+F:\PDOXDATA\INFODB\VUBEST.DB | BestMeng | BestWert                            |
+                                                        | Check    | Check _b,rechne _ej/_b als Umschlag |
+endQuery
+if not executeqbe(q,":PRIVAT:ANTWORT1.DB")then
+errorshow()
+else
+  tbl.attach(":PRIVAT:ANTWORT1.DB")
+  if not tbl.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle nicht sperren.")
+    return
+ else
+ index tbl
+  primary                              
+  on"LGNr","HWG","UWG"
+ endIndex
+tbl.unlock("Full")
+endIf
+endIf
+endmethod
+Umschlag
+      
+query
+wg,mm,mm1    
+anytype
+Form
+form
+          x
+String
+TCursor
+           Monat
+Date
+Table
+endVar
+VKI12
+Umschlag WG/Filiale
+method pushButton(var eventInfo Event)
+query
+lifnr1
+anytype
+lifm
+form
+String
+TCursor
+endvar
+lifnr1 = 0
+lifnr1.view("Bitte Lief.-Nr. eingeben")
+x  = String(lifnr1)
+      if X <> "0" then
+tc.open("F:\\PDOXDATA\\DEKOLIF.DB")
+if tc.locate("LiefNr", lifnr1) then
+tc.close()
+      MomentMsg.visible = true
+q  = query
+f:\pdoxdata\infodb\VLief.DB | Lieferant
+    | LGNr   |  Umsatz                  | MM       | JJJJ  |
+            | Check  ~lifnr1| Check  | rechne Summe als Umsatz | Check    | Check |
+endquery
+      if not executeQBE(q,":Privat:ANTWORT.DB") then
+      errorshow()
+      else
+q  = query
+      :PRIVAT:ANTWORT.DB | Lieferant| LGNr  | JJJJ   | Umsatz                             |
+                         | Check   | Check| Check| rechne Summe als Umsatz |
+endquery
+      if not executeQBE(q,":Privat:ANTWORT1.DB") then
+      errorshow()
+      else
+      MomentMsg.visible = false
+lifm.open("VKI06.fdl")
+endIf
+endIf
+else
+MsgStop("Fehler","Lieferant nicht vorhanden")
+endIf
+endIf
+endMethod
+pushButton
+VKI06
+VerkVol Lieferant / Filiale
+method pushButton(var eventInfo Event)
+query
+lifnr1
+anytype
+lifm
+form
+String
+TCursor
+endvar
+lifnr1 = 0
+lifnr1.view("Bitte Lief.-Nr. eingeben")
+x  = String(lifnr1)
+      if X <> "0" then
+tc.open("F:\\PDOXDATA\\DEKOLIF.DB")
+if tc.locate("LiefNr", lifnr1) then
+tc.close()
+      MomentMsg.visible = true
+q = query
+f:\pdoxdata\infodb\VLief.DB | Lieferant
+  | Umsatz                  | MM       | JJJJ  |
+                   | Check  ~lifnr1 | rechne Summe als Umsatz | Check    | Check |
+endquery
+     if not executeQBE(q,":Privat:Antwort.DB") then
+      errorshow()
+  else
+q = query
+      :PRIVAT:ANTWORT.DB | Lieferant |JJJJ   | Umsatz                                 |
+                         | Check     |Check  | rechne summe  als Umsatz    |
+       EndQuery
+if not executeQBE(q,":Privat:Antwort1.DB") then
+   errorshow()
+else
+      MomentMsg.visible = false
+lifm.open("VKI05.fdl")
+endIf
+endIf
+else
+MsgStop("Fehler","Lieferant nicht vorhanden")
+endIf
+endIf
+endMethod
+pushButton
+VKI05
+VerkVol Lieferant
+method pushButton(var eventInfo Event)
+query
+artnr1,mm,mm1
+anytype
+lifm
+form
+x,fil,Art,Feld,Feld1 String
+EinTc,TC TCursor 
+Best  Number
+Monat
+  Date
+endVar
+Monat=Today()
+mm1=monat
+mm1=mm1.month()-1
+mm= 0
+     mm.view("Monat f
+r Hochrechnung eingeben :")
+x  = String(mm)
+     if x =String(mm1) or x =String(mm1+1)then
+artnr1 = 0
+artnr1.view("Bitte Art.-Nr. eingeben")
+x  = String(artnr1)
+      if X <> "0" then
+      MomentMsg.visible = true
+q = query
+f:\pdoxdata\infodb\VART.DB | ArtikelNr 
+  |LGNr               |Menge                            | Umsatz                             |EK                             | JJJJ                      |
+           
+               | Check  ~artnr1|check nicht 10  |rechne summe als Menge| rechne Summe als Umsatz |rechne Summe als EK |check 1996,als BestWert  |
+endquery
+if not executeQBE(q,":Privat:ANTWORT.DB") then
+   errorshow()
+else
+q = query
+:Privat:ANTWORT.DB |LGNr                  |
+                                           |52, aendernzu 11|           
+     
+endquery
+if not executeQBE(q,":Privat:ANTWORT.DB") then
+   errorshow()
+else
+q = query
+:Privat:ANTWORT.DB| ArtikelNr |LGNr  |Menge                            | Umsatz                             |EK                             |BestWert   |
+           
+      | Check   |check |rechne summe als Menge| rechne Summe als Umsatz |rechne Summe als EK |check        |
+endquery
+if not executeQBE(q,":Privat:ANTWORT.DB") then
+   errorshow()
+else
+einTC.open(":PRIVAT:ANTWORT.DB")
+einTC.edit()
+tc.open("F:\\PDOXDATA\\BESTAND.DB")
+scan einTC:
+fil=EINTC.LGNr
+Feld1=format("W2",Fil)
+Feld="WW"+Feld1
+tc.locate("ArtikelNr",einTc.ArtikelNr)
+Best=tc.(Feld)
+EinTC.BestWert=Best
+endScan
+eintc.close()
+tc.close()
+q = query
+:PRIVAT:ANTWORT.DB| ArtikelNr|LGNr  |Menge| Umsatz   |EK                                                                  | BestWert                                              |
+           
+       | Check    |check |check |check_u   |check _e, rechne (_e/~mm*12)/_B als Umschlag |check _B, rechne (_u-_e)*100/_u als RE |
+endquery
+if not executeQBE(q,":Privat:ANTWORT.DB") then
+   errorshow()
+else
+VKIDX01()
+ MomentMsg.visible = false
+lifm.open("vki11.fdl")
+Lifm.mm.value=mm
+endIf
+endIf
+endIf
+endIf
+endIf
+endIf
+endMethod
+pushButton
+method VKIDX01()
+  tblToIndex String
+  tblVar Table
+  indexedFlds Array[] String
+  tv TableView
+endVar
+tblToIndex = ":PRIVAT:ANTWORT.DB"
+if isTable(tblToIndex) then
+  tblVar.attach(tblToIndex)
+  if not tblVar.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + tblToIndex + 
+                     " nicht sperren.")
+    return
+  endIf
+    index tblVar                 
+    on "ArtikelNr","LGNr"
+    to "ArtnrLGNr"             
+                        
+    endIndex
+else
+  msgStop("Halt!", "Kann Tabelle " + tblToIndex + 
+                   " nicht finden.")
+endIf
+endMethod
+VKIDX01
+VKI11
+Umschlag Artikel/Filiale
+VerkVol Kredit / Filiale
+method pushButton(var eventInfo Event)
+query
+lifnr1
+anytype
+lifm
+form
+endvar
+      MomentMsg.visible = true
+q  = query
+f:\pdoxdata\infodb\VKund.DB | KundenNr| Filiale  |  Umsatz                  | MM       | JJJJ  |
+                   | Check   | Check  | rechne Summe als Umsatz | Check    | Check |
+endquery
+      if not executeQBE(q,":Privat:ANTWORT.DB") then
+      errorshow()
+      else
+q  = query
+      :PRIVAT:ANTWORT.DB | KundenNr| Filiale | JJJJ   | Umsatz                             |
+                         | Check   | Check   | Check| rechne Summe als Umsatz |
+endquery
+      if not executeQBE(q,":Privat:ANTWORT1.DB") then
+      errorshow()
+      else
+      MomentMsg.visible = false
+lifm.open("VKI10.fdl")
+endIf
+endIf
+endMethod
+pushButton
+VKI10
+VerkVol WG / Filiale
+method pushButton(var eventInfo Event)
+query
+wg    
+anytype
+lifm
+form
+          x
+String
+TCursor
+endvar
+wg     = 0
+wg.view("Bitte HWG eingeben ")
+x  = String(wg)
+      if X <> "0" then
+tc.open("F:\\PDOXDATA\\DEKOHWG.DB")
+if tc.locate("HWG", wg) then
+tc.close()
+     
+      MomentMsg.visible = true
+q = query
+f:\pdoxdata\infodb\VWG.DB | HWG          |UWG|LGNr   | Umsatz                  | MM       | JJJJ  |
+           
+               | Check  ~wg|check|check  | rechne Summe als Umsatz | Check    | Check |
+endquery
+if not executeQBE(q,":Privat:ANTWORT.DB") then
+   errorshow()
+else
+q = query
+:PRIVAT:ANTWORT.DB | HWG   |UWG|LGNr  | Umsatz                  | JJJJ  |
+     
+                     | Check |check|check | rechne Summe als Umsatz | Check |
+endquery
+if not executeQBE(q,":Privat:Antwort1.DB") then
+   errorshow()
+else
+q = query
+:PRIVAT:ANTWORT.DB| HWG  |LGNr   | Umsatz                  | MM       | JJJJ  |
+           
+         | Check |check  | rechne Summe als Umsatz | Check    | Check |
+endquery
+if not executeQBE(q,":Privat:ANTWORT2.DB") then
+   errorshow()
+else
+q = query
+:PRIVAT:ANTWORT.DB | HWG  |LGNr  | Umsatz                  | JJJJ  |
+     
+                    | Check |check | rechne Summe als Umsatz | Check |
+endquery
+if not executeQBE(q,":Privat:Antwort3.DB") then
+   errorshow()
+else
+      MomentMsg.visible = false
+lifm.open("VKI04.fdl")
+endIf
+endIf
+endIf
+endIf
+else
+MsgStop("Fehler","WG nicht vorhanden")
+endIf
+endIf
+endMethod
+pushButton
+VKI04
+VerkVol WG
+method pushButton(var eventInfo Event)
+query
+wg    
+anytype
+lifm
+form
+          x
+String
+TCursor
+endvar
+wg   = 0
+wg.view("Bitte WG eingeben ")
+      
+x  = String(wg)
+      if X <> "0" then
+tc.open("F:\\PDOXDATA\\DEKOHWG.DB")
+if tc.locate("HWG", wg) then
+tc.close()
+      MomentMsg.visible = true
+q = query
+f:\pdoxdata\infodb\VWG.DB | HWG        |UWG| Umsatz                  | MM       | JJJJ  |
+           
+              | Check ~wg |check| rechne Summe als Umsatz | Check    | Check |
+endquery
+if not executeQBE(q,":Privat:ANTWORT.DB") then
+   errorshow()
+else
+q = query
+:PRIVAT:ANTWORT.DB | HWG   | Umsatz                             | JJJJ  |
+           
+          | Check | rechne Summe als Umsatz | Check |
+endquery
+if not executeQBE(q,":Privat:Antwort1.DB") then
+   errorshow()
+else
+q = query
+:PRIVAT:ANTWORT.DB | UWG  | Umsatz                             | JJJJ  |
+           
+          | Check | rechne Summe als Umsatz | Check |
+endquery
+if not executeQBE(q,":Privat:Antwort2.DB") then
+   errorshow()
+else
+      MomentMsg.visible = false
+lifm.open("VKI03.fdl")
+endIf
+endIf
+endIf
+else
+MsgStop("Fehler","WG nicht vorhanden")
+endIf
+endIf
+endMethod
+pushButton
+VKI03
+VerkVol Kunde
+method pushButton(var eventInfo Event)
+query
+Kdnr  
+anytype
+form
+endvar
+      MomentMsg.visible = true
+q = query
+f:\pdoxdata\infodb\VKund.DB | KundenNr| Umsatz                  | MM       | JJJJ  |
+                   | Check   | rechne Summe als Umsatz | Check    | Check |
+endquery
+     if not executeQBE(q,":Privat:Antwort.DB") then
+      errorshow()
+  else
+q = query
+      :PRIVAT:ANTWORT.DB | KundenNr |JJJJ   | Umsatz                                 |
+                         | Check    |Check  | rechne summe  als Umsatz    |
+       EndQuery
+if not executeQBE(q,":Privat:Antwort1.DB") then
+   errorshow()
+else
+      MomentMsg.visible = false
+      vkidx02() 
+kd.open("VKI09.fdl")
+endIf
+endIf
+endMethod
+pushButton
+method vkidx02()
+  tblToIndex String
+  tblVar Table
+  indexedFlds Array[] String
+  tv TableView
+endVar
+tblToIndex = ":PRIVAT:ANTWORT1.DB"
+if isTable(tblToIndex) then
+  tblVar.attach(tblToIndex)
+  if not tblVar.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + tblToIndex + 
+                     " nicht sperren.")
+    return
+  endIf
+  index tblVar               
+    on "KundenNr", "JJJJ"  
+    to "KdJJJJ"             
+                               
+  endIndex
+else
+  msgStop("Halt!", "Kann Tabelle " + tblToIndex + 
+                   " nicht finden.")
+endIf
+endMethod
+vkidx02
+VKI09
+VerkVol Artikel / Filiale
+method pushButton(var eventInfo Event)
+query
+artnr1
+anytype
+lifm
+form
+           x
+String
+TCursor
+endvar
+artnr1 = 0
+artnr1.view("Bitte Art.-Nr. eingeben")
+x  = String(artnr1)
+      if X <> "0" then
+tc.open("F:\\PDOXDATA\\DEKOART.DB")
+if tc.locate("ArtikelNr", artnr1) then
+tc.close()
+      MomentMsg.visible = true
+q = query
+f:\pdoxdata\infodb\VART.DB | ArtikelNr 
+|LGNr   |Menge                 | Umsatz                  | MM       | JJJJ  |
+                  | Check  ~artnr1|check  |rechne summe als Menge| rechne Summe als Umsatz | Check    | Check |
+endquery
+if not executeQBE(q,":Privat:ANTWORT.DB") then
+   errorshow()
+else
+q = query
+:PRIVAT:ANTWORT.DB | ArtikelNr |LGNr  |Menge                 | Umsatz                  | JJJJ  |
+          | Check     |check |rechne summe als Menge| rechne Summe als Umsatz | Check |
+endquery
+if not executeQBE(q,":Privat:Antwort1.DB") then
+   errorshow()
+else
+VKIDX01()
+VKIDX02()
+      MomentMsg.visible = false
+lifm.open("VKI02.fdl")
+endIf
+endIf
+else
+MsgStop("Fehler","Artikel-Nr. nicht vorhanden")
+endIf
+endIf
+endMethod
+pushButton
+method VKIDX01()
+  tblToIndex String
+  tblVar Table
+  indexedFlds Array[] String
+  tv TableView
+endVar
+tblToIndex = ":PRIVAT:ANTWORT.DB"
+if isTable(tblToIndex) then
+  tblVar.attach(tblToIndex)
+  if not tblVar.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + tblToIndex + 
+                     " nicht sperren.")
+    return
+  endIf
+    index tblVar                 
+    on "ArtNr","LGNr","MM"  
+    to "ArtnrLGNrMM"             
+                        
+    endIndex
+else
+  msgStop("Halt!", "Kann Tabelle " + tblToIndex + 
+                   " nicht finden.")
+endIf
+endMethod
+VKIDX01
+method VKIDX02()
+  tblToIndex String
+  tblVar Table
+  indexedFlds Array[] String
+  tv TableView
+endVar
+tblToIndex = ":PRIVAT:ANTWORT1.DB"
+if isTable(tblToIndex) then
+  tblVar.attach(tblToIndex)
+  if not tblVar.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + tblToIndex + 
+                     " nicht sperren.")
+    return
+  endIf
+  index tblVar               
+    on "ArtNr","LGNr", "JJJJ"  
+    to "ArtnrLGNrJJJJ"             
+                               
+  endIndex
+else
+  msgStop("Halt!", "Kann Tabelle " + tblToIndex + 
+                   " nicht finden.")
+endIf
+endMethod
+VKIDX02
+VKI02
+method pushButton(var eventInfo Event)
+query
+artnr1
+     anytype
+lifm
+form
+          x
+String
+      
+TCursor
+endvar
+artnr1 = 0
+artnr1.view("Bitte Art.-Nr. eingeben")
+x  = String(artnr1)
+      if X <> "0" then
+tc.open("F:\\PDOXDATA\\DEKOART.DB")
+if tc.locate("ArtikelNr", artnr1) then
+tc.close()
+ MomentMsg.visible = true
+q = query
+f:\pdoxdata\INFODB\VART.DB | ArtikelNr  
+ |Menge                  | Umsatz                  | MM      | JJJJ  |
+                  | Check  ~artnr1 | rechne summe als Menge|rechne Summe als Umsatz | Check    | Check |
+endquery
+if not executeQBE(q,":Privat:ANTWORT.DB") then
+   errorshow()
+else
+q = query
+:PRIVAT:ANTWORT.DB | ArtikelNr |Menge                  | Umsatz                 | JJJJ  |
+          | Check     | rechne summe als Menge|rechne Summe als Umsatz | Check |
+endquery
+if not executeQBE(q,":Privat:Antwort1.DB") then
+   errorshow()
+else
+VKIDX01()
+VKIDX02()
+      MomentMsg.visible = false
+lifm.open("VKI01.fdl")
+endIf
+endIf
+else
+MsgStop("Fehler","Artikel-Nr. nicht vorhanden")
+endIf
+endIf
+endMethod
+pushButton
+method VKIDX01()
+  tblToIndex String
+  tblVar Table
+  indexedFlds Array[] String
+  tv TableView
+endVar
+tblToIndex = ":PRIVAT:ANTWORT.DB"
+if isTable(tblToIndex) then
+  tblVar.attach(tblToIndex)
+  if not tblVar.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + tblToIndex + 
+                     " nicht sperren.")
+    return
+  endIf
+  index tblVar                 
+    on "ArtNr", "MM"  
+    to "ArtnrMM"            
+                            
+  endIndex
+else
+  msgStop("Halt!", "Kann Tabelle " + tblToIndex + 
+                   " nicht finden.")
+endIf
+endMethod
+VKIDX01
+method VKIDX02()
+  tblToIndex String
+  tblVar Table
+  indexedFlds Array[] String
+  tv TableView
+endVar
+tblToIndex = ":PRIVAT:ANTWORT1.DB"
+if isTable(tblToIndex) then
+  tblVar.attach(tblToIndex)
+  if not tblVar.lock("Full") then
+    msgStop("Halt!", "Kann Tabelle " + tblToIndex + 
+                     " nicht sperren.")
+    return
+  endIf
+  index tblVar             
+    on "ArtNr", "JJJJ"  
+    to "ArtnrJJJJ"             
+                               
+  endIndex
+else
+  msgStop("Halt!", "Kann Tabelle " + tblToIndex + 
+                   " nicht finden.")
+endIf
+endMethod
+VKIDX02
+VKI01
+VerkVol Artikel
+method pushButton(var eventInfo Event)
+query
+lifm
+form
+endvar
+      MomentMsg.visible = true
+q = query
+f:\pdoxdata\infodb\VLief.DB | LGNr    | Umsatz                  | MM       | JJJJ  |
+            | Check   | rechne Summe als Umsatz | Check    | Check |
+endquery
+     if not executeQBE(q,":Privat:Antwort.DB") then
+      errorshow()
+     else
+      q = Query
+      
+         :PRIVAT:ANTWORT.DB | LGNr     | JJJJ   | Umsatz                                   |
+                            | Check   | Check  | rechne summe als Umsatz     |
+      endQuery
+     if not executeQBE(q,":Privat:Antwort1.DB") then
+      errorshow()
+  else
+      MomentMsg.visible = false
+lifm.open("VKI07.fdl")
+endIf
+endIf
+endMethod
+pushButton
+VKI07
+VerkVol Filiale
+method pushButton(var eventInfo Event)
+query
+lifm
+form
+endvar
+      MomentMsg.visible = true
+q = query
+f:\pdoxdata\infodb\VLief.DB | Umsatz                  | MM       | JJJJ  |
+               
+          | rechne Summe als Umsatz | Check    | Check |
+endquery
+     if not executeQBE(q,":Privat:Antwort.DB") then
+      errorshow()
+     else
+q = query
+        :PRIVAT:ANTWORT.DB | JJJJ     | Umsatz                                 |
+                           | Check  | rechne summe  als Umsatz    |
+endquery
+     if not executeQBE(q,":Privat:Antwort1.DB") then
+      errorshow()
+  else
+      MomentMsg.visible = false
+lifm.open("VKI08.fdl")
+endIf
+endIf
+endMethod
+pushButton
+VKI08
+VerkVol Gesamt
+Arial
+Arial
+Arial
+Arial
+N(Windows Kurz),DWSMSDSYSOS
+N(Windows Zeit),THWMWSWNWOW
+:Privat:Antwort.DB
+:Privat:Antwort1.DB
+VKI08.fdl
+VKI07.fdl
+Bitte Art.-Nr. eingeben
+F:\PDOXDATA\DEKOART.DB
+ArtikelNr
+:Privat:ANTWORT.DB
+VKI01.fdl
+Fehler
+Artikel-Nr. nicht vorhanden
+:PRIVAT:ANTWORT.DB
+Full
+Halt!
+Kann Tabelle 
+ nicht sperren.
+ArtNr
+ArtnrMM
+ nicht finden.
+:PRIVAT:ANTWORT1.DB
+JJJJ
+ArtnrJJJJ
+VKI02.fdl
+LGNr
+ArtnrLGNrMM
+ArtnrLGNrJJJJ
+VKI09.fdl
+KundenNr
+KdJJJJ
+Bitte WG eingeben 
+F:\PDOXDATA\DEKOHWG.DB
+:Privat:Antwort2.DB
+VKI03.fdl
+WG nicht vorhanden
+Bitte HWG eingeben 
+:Privat:ANTWORT2.DB
+:Privat:Antwort3.DB
+VKI04.fdl
+:Privat:ANTWORT1.DB
+VKI10.fdl!Monat f
+r Hochrechnung eingeben :
+F:\PDOXDATA\BESTAND.DB
+LGNR
+ARTIKELNR
+BESTWERT
+vki11.fdl
+ArtnrLGNr
+Bitte Lief.-Nr. eingeben
+F:\PDOXDATA\DEKOLIF.DB
+LiefNr
+VKI05.fdl
+Lieferant nicht vorhanden
+VKI06.fdl
+Kann Tabelle nicht sperren.
+VKI12.FDL
+WG falsch !!!
+Monat falsch !!!

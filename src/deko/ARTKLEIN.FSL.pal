@@ -1,0 +1,373 @@
+This program must be run under Microsoft Windows.
+ARTKLEIN
+LIBENTRY
+ARTNUM
+ARTIKELNR
+WEITERSUCHEN
+SUCHEN
+ENDE
+ARTNUM
+ARTIKELNR
+GGVS
+LIEFARTNR
+GEWICHT
+LISTFIX
+LISTVAR
+MWST
+MWST
+SELF
+LISTVAR
+LISTVAR
+ARTIKELNR
+ARTFELD
+ARTIKELSTAMMANZEIGE
+BEZEICHNUNG
+SELF
+ARTNUM
+ARTIKELNR
+ARTNUM
+ARTFELD
+LIEFERANT
+EAN2
+VKPREIS
+EAN1
+EKPREIS
+GEBINDE
+CBorland Standard File
+Form
+UIManager
+UIContainer
+UIObject
+Page
+FormObj
+Line
+Button
+Text
+Field
+EditRegion
+Group
+open
+close
+canArrive
+arrive
+setFocus
+canDepart
+removeFocus
+depart
+mouseEnter
+mouseExit
+mouseMove
+mouseDown
+mouseUp
+mouseDouble
+mouseRightDown
+mouseRightUp
+mouseRightDouble
+keyPhysical
+keyChar
+action
+menuAction
+timer
+pushButton
+changeValue
+calcField
+newValue
+proc
+error
+status
+mouseClick
+Uses
+Type
+Const
+Proc
+ArtikelStammAnzeige
+method action(var eventInfo ActionEvent)
+if eventInfo.isPreFilter()
+then
+; Anweisungen f
+r jedes Objekt im Formular.
+else
+; Anweisungen nur f
+r das Formular.
+if eventInfo.id() = DataNextRecord or
+      eventInfo.id() = DataPriorRecord then
+ArtNum.value =ArtikelNr.value
+    endIf
+   endIf
+endMethod
+action
+method keyPhysical(var eventInfo KeyEvent)
+if eventInfo.isPreFilter()
+then
+; Anweisungen f
+r jedes Objekt im Formular.
+      if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "S" then
+         disableDefault
+         pushButton(SUCHEN) 
+        else
+    if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "W" then
+         disableDefault
+         pushButton(WeiterSuchen) 
+        else 
+ if eventInfo.isAltKeyDown() and
+         eventInfo.vChar() = "E" then
+         disableDefault
+         pushButton(Ende) 
+else
+; Anweisungen nur f
+r das Formular.
+endIf
+endIf
+endIf
+endIf
+endMethod
+keyPhysical
+method open(var eventInfo Event)
+if eventInfo.isPreFilter() then
+;// Dieser Code wird f
+r jedes einzelne Objekt ausgef
+hrt im Formular:
+ArtNum.value = ArtikelNr.value
+else
+;// Dieser Code wird nur ausgef
+hrt f
+r das Formular:
+endif
+endmethod
+open
+Artikelstamm
+C:\PDOXWIN\DEFAULT.FT
+:WORK:DEKOART.DB
+ArtikelNr
+ArtikelBezeichnung
+VPreis0
+EkPreis
+MWSt
+Gebinde
+Lieferant
+EAN1
+EAN2
+GGVS
+Gewicht
+LiefArtNr
+ListFix
+ListVar
+UWGP2
+PARADOX
+intl
+Seite
+SUCHEN
+method pushButton(var eventInfo Event)
+action(DataSearch)
+endMethod
+pushButton
+Suchen
+WeiterSuchen
+method pushButton(var eventInfo Event)
+action(DataSearchNext)
+endMethod
+pushButton
+Ende
+method pushButton(var eventInfo Event)
+close()
+endMethod 
+pushButton
+method menuAction(var eventInfo MenuEvent)
+endMethod
+menuAction
+ENDE
+Artikel-Stamm
+Bezeichnung
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+Gebinde.moveTo()
+endIf
+endMethod
+action
+Bezeichnung : 
+VKPreis
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+EKPreis.moveTo() 
+endIf
+endMethod
+action
+VKPreis : 
+EkPreis
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+EAN1.moveTo() 
+endIf
+endMethod
+action
+EKPreis : 
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+UWG.moveTo() 
+endIf
+endMethod
+action
+HWG : 
+Gebinde
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+VKPreis.moveTo()  
+endIf
+endMethod
+action
+Gebinde : 
+EAN1
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+EAN2.moveTo() 
+endIf
+endMethod
+action
+EAN1 : 
+EAN2
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+HWG.moveTo() 
+endIf
+endMethod
+action
+EAN2 : 
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+Lieferant.moveTo() 
+endIf
+endMethod
+action
+UWG : 
+artikelgrp
+artNum
+method removeFocus(var eventInfo Event)
+ArtNr Number
+tc TCursor
+endVar
+ArtNr = artNum.value
+if self.value=Blank()then
+Bezeichnung.moveto()
+else
+tc.attach(ArtikelStammAnzeige)
+if tc.locate("ArtikelNr",ArtNr) then
+   Artfeld.color =gray
+   ArtikelStammAnzeige.moveToRecord(tc)
+ArtikelNr.Visible =true
+Artfeld.Visible =false
+   if HWG.Value = "64" then
+      ListVar.visible=true
+Bezeichnung.moveto()
+   else ListVar.visible =false
+Bezeichnung.moveto()
+   endIf
+else
+artNum.moveto()
+Artfeld.color =red
+disableDefault
+endIf
+endIf
+endMethod
+removeFocus
+method setFocus(var eventInfo Event)
+ArtNum.value = ArtikelNr.Value
+ArtikelNr.Visible =false
+Artfeld.Visible =true
+Artfeld.color =gray
+endmethod
+setFocus
+artfeld
+ArtikelNr :
+ArtikelNr
+ListVar
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+MWST.moveTo() 
+endIf
+endMethod
+action
+method depart(var eventInfo MoveEvent)
+if self.value < 25 and
+   self.value  > 0 then
+MsgInfo("Rohertrag","Roertrag mu
+ber 25% betragen !")
+ListVar.moveto()
+endIF
+endmethod
+depart
+RE %  : 
+ListFix
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+if ListVar.visible=true then
+ListVar.moveTo() 
+else
+MWst.moveto()
+endIf
+endIf
+endMethod
+action
+ListFix : 
+LiefArtNr
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+ListFix.moveTo() 
+endIf
+endMethod
+action
+LiefArtNr : 
+Gewicht
+method action(var eventInfo ActionEvent)
+endMethod
+action
+Gewicht : 
+GGVS
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+Gewicht.moveTo() 
+endIf
+endMethod
+action
+GGVS : 
+Lieferant
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+LiefArtNr.moveTo() 
+endIf
+endMethod
+action
+Lieferant : 
+MWSt
+method action(var eventInfo ActionEvent)
+if eventInfo.id() = FieldForward then
+disableDefault
+GGVS.moveTo() 
+endIf
+endMethod
+action
+MWSt : 
+Arial
+Arial
+Arial
+Arial
+Arial
+N(Windows Zahl),W.W,ENWDWLW
+N(Allgemein),W.2,ED,T
+Rohertrag Roertrag mu
+ber 25% betragen !
+ArtikelNr
